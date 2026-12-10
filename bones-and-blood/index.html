@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=2" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=3" />
   <style>
     :root,
     [data-theme="crimson"] {
@@ -224,6 +224,58 @@
 
     .poll-bar-fill { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
+    /* Echoes of Skynet Style Hero Live Motion Reel + Scrubber */
+    .hero-reel-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 1.4s ease;
+      will-change: transform, opacity;
+    }
+    .hero-reel-img.is-visible {
+      opacity: 1;
+      animation: kenA 16s ease-in-out infinite alternate;
+    }
+    body.motion-off .hero-reel-img.is-visible { animation: none !important; }
+    .hud-scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(var(--t-accent-soft-rgb), 0.55), transparent);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: scanSweep 9s linear infinite;
+    }
+    @keyframes scanSweep {
+      0%   { top: -4%; opacity: 0; }
+      10%  { opacity: 0.45; }
+      90%  { opacity: 0.45; }
+      100% { top: 104%; opacity: 0; }
+    }
+    .rec-dot { animation: recPulse 1.6s ease-in-out infinite; }
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .reel-seg {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .reel-seg:hover { background: rgba(255, 255, 255, 0.32); transform: scaleY(1.4); }
+    .reel-seg.is-active {
+      background: var(--t-accent-soft);
+      box-shadow: 0 0 10px rgba(var(--t-accent-rgb), 0.8);
+    }
+
     /* Guaranteed Dead-Center Desktop Navigation + Clean Mobile Strip */
     .header-inner {
       display: flex;
@@ -376,116 +428,132 @@
     <!-- ==================== TAB 1: HOME (POSTER + PULSE + COMPLETE SAGA MURAL) ==================== -->
     <section id="tab-home" data-tab-panel="home" class="tab-panel is-active space-y-8">
 
-      <!-- HERO SHOWCASE WITH OFFICIAL POSTER -->
-      <div class="hud-frame rounded-xl overflow-hidden">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-5 sm:p-8 items-center">
-          <div class="md:col-span-4 flex justify-center">
-            <div class="relative w-full max-w-[280px] aspect-[2/3] rounded-lg overflow-hidden border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] group">
-              <img src="../assets/posters/poster_bones_and_blood.webp?v=2" alt="Chronicles of Bones & Blood Official Poster" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
-              <div class="absolute top-3 left-3 font-mono-hud text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded bg-black/75 border border-[rgba(var(--t-accent-soft-rgb),0.55)] text-white flex items-center gap-1.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span data-i18n="hero_badge_live">19 FILMS ON YOUTUBE</span>
-              </div>
+      <!-- SECTION 1: HERO WITH LIVE 8-SCENE MOTION REEL (EXACT ECHOES OF SKYNET STYLE) -->
+      <div id="hero-reel-card" class="hud-frame relative overflow-hidden rounded-lg">
+        <!-- Double-Buffered Motion Reel Stage -->
+        <div id="hero-reel-stage" class="absolute inset-0 overflow-hidden bg-black">
+          <img id="hero-reel-a" src="./assets/episodes/ep05_arthur_holy_grail.webp" alt="Chronicles of Bones & Blood cinema reel" class="hero-reel-img is-visible" />
+          <img id="hero-reel-b" src="./assets/episodes/ep04_dracula_origin.webp" alt="" class="hero-reel-img" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#060508]/[0.94] via-[#060508]/[0.72] to-[#060508]/25"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#060508]/[0.92] via-transparent to-[#060508]/45"></div>
+          <div class="hud-scan-beam"></div>
+        </div>
+
+        <!-- Top Telemetry Strip -->
+        <div class="relative z-10 flex items-center justify-between gap-2 border-b border-white/10 bg-black/45 px-5 py-2 font-mono-hud text-xs text-slate-300">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-[var(--t-accent-soft)] font-semibold">ARCHIVE.OPTICS // ONLINE</span>
+            <span class="hidden sm:inline text-slate-400">@BloodChronicles</span>
+            <span class="hidden md:inline-flex items-center gap-1.5 rounded border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span data-i18n="hero_badge_live">19 FILMS ON YOUTUBE</span>
+            </span>
+          </div>
+          <span id="hud-clock" class="text-[var(--t-accent-soft)] tabular-nums">00:00:00</span>
+        </div>
+
+        <!-- Hero Main Copy -->
+        <div class="relative z-10 px-5 py-10 sm:px-9 sm:py-14 max-w-2xl space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span data-i18n="hero_eyebrow" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// DARK FANTASY ANTHOLOGY • NO SEASONS • @BLOODCHRONICLES</span>
+          </div>
+
+          <h1 class="font-gothic text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.06] text-white">
+            CHRONICLES OF <span class="text-[var(--t-accent-soft)]">BONES &amp; BLOOD</span>
+          </h1>
+
+          <p data-i18n="hero_desc" class="text-sm sm:text-base leading-relaxed text-slate-200 max-w-xl">
+            Where stories of old are reborn in darkness and fire. Independent episodes and dark fantasy tales — no seasons — organized in the Chronicles Mural below with full episode summaries and direct YouTube links.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" data-nav-section="mural" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="9" />
+                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
+              </svg>
+              <span data-i18n="hero_cta_universe">ENTER BLOOD CHRONICLES UNIVERSE</span>
+            </button>
+            <a href="https://www.youtube.com/watch?v=uJV6RTlHOSQ" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider border-[rgba(var(--t-accent-rgb),0.55)]">
+              <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+              </svg>
+              <span data-i18n="cta_watch_latest">WATCH LATEST ON YOUTUBE ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Live Cinema Feed Bar + 8-Scene Scrubber -->
+        <div class="relative z-10 border-t border-white/10 bg-black/60 backdrop-blur-sm px-5 py-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="inline-flex items-center gap-1.5 rounded bg-[rgba(var(--t-accent-rgb),0.22)] border border-[rgba(var(--t-accent-soft-rgb),0.45)] px-2 py-0.5 text-[var(--t-accent-soft)] font-bold shrink-0">
+                <span id="hero-rec-dot" class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-[var(--t-accent-soft)]"></span>
+                REC
+              </span>
+              <span id="reel-scene-label" class="truncate text-white font-bold uppercase tracking-wider">KING ARTHUR: THE HOLY GRAIL CURSE</span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button id="btn-reel-prev" type="button" class="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-slate-300 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Previous scene">◂</button>
+              <button id="btn-reel-playpause" type="button" class="rounded border border-white/15 bg-white/5 px-2.5 py-0.5 text-slate-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer">PAUSE</button>
+              <button id="btn-reel-next" type="button" class="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-slate-300 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Next scene">▸</button>
             </div>
           </div>
 
-          <div class="md:col-span-8 space-y-5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span data-i18n="hero_eyebrow" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// ORIGINAL DARK FANTASY SERIES • BY @BLOODCHRONICLES</span>
-              <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[10px] font-black uppercase text-white hover:bg-[#ff0033] transition">
-                <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-                <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
-              </a>
-            </div>
-
-            <h1 class="font-gothic text-3xl sm:text-5xl font-black tracking-wide leading-[1.08] text-white">
-              CHRONICLES OF<br />
-              <span class="text-[var(--t-accent-soft)]">BONES &amp; BLOOD</span>
-            </h1>
-
-            <p data-i18n="hero_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-              Where stories of old are reborn in darkness and fire. Explore the official Chronicles Mural below — all 19 dark fantasy films separated by saga in exact story order, with full episode summaries and direct YouTube links.
-            </p>
-
-            <div class="grid grid-cols-3 gap-3 max-w-lg pt-1">
-              <div class="rounded-lg border border-white/10 bg-black/45 px-3 py-2.5">
-                <div class="font-gothic text-xl sm:text-2xl font-black text-white">19</div>
-                <div data-i18n="stat_films" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">PUBLISHED FILMS</div>
-              </div>
-              <div class="rounded-lg border border-white/10 bg-black/45 px-3 py-2.5">
-                <div class="font-gothic text-xl sm:text-2xl font-black text-[var(--t-accent-soft)]">6</div>
-                <div data-i18n="stat_arcs" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">ANTHOLOGY WALLS</div>
-              </div>
-              <div class="rounded-lg border border-white/10 bg-black/45 px-3 py-2.5">
-                <div class="font-gothic text-xl sm:text-2xl font-black text-amber-300">650K+</div>
-                <div data-i18n="stat_views" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">CHANNEL VIEWS</div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="https://www.youtube.com/watch?v=uJV6RTlHOSQ" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase">
-                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-                <span data-i18n="cta_watch_latest">WATCH LATEST ON YOUTUBE ↗</span>
-              </a>
-              <button type="button" data-nav-section="sequence" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer">
-                <span>☰</span>
-                <span data-i18n="cta_rows_view">ECHOES STYLE ROWS LIST</span>
-              </button>
-            </div>
-          </div>
+          <div id="reel-scrubber" class="grid grid-cols-8 gap-1.5" aria-hidden="true"></div>
         </div>
       </div>
 
-      <!-- COMMUNITY PULSE (VISITOR COUNTER + 1x FACTION POLL) -->
-      <div class="hud-frame rounded-xl p-5 sm:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="flex items-center gap-4 shrink-0">
-            <div class="h-12 w-12 rounded-lg border border-[rgba(var(--t-accent-soft-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.15)] flex items-center justify-center text-xl">
-              🩸
-            </div>
-            <div>
-              <div data-i18n="pulse_eyebrow" class="font-mono-hud text-[10px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">REALM TELEMETRY • LIVE PULSE</div>
-              <div class="flex items-baseline gap-2">
-                <span id="visit-counter" class="font-gothic text-2xl sm:text-3xl font-black text-white">---</span>
-                <span data-i18n="pulse_visitors" class="font-mono-hud text-xs text-slate-400">SOULS ENTERED</span>
-              </div>
-            </div>
+      <!-- COMPACT VISITOR COUNTER + CHOOSE YOUR SIDE (EXACT ECHOES OF SKYNET STYLE) -->
+      <div class="hud-frame rounded-lg bg-[#070a10]/95 p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-4 flex md:flex-col items-center md:items-start justify-between gap-2 md:border-r md:border-white/10 md:pr-4">
+          <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-emerald-300 font-bold">
+            <span class="rec-dot inline-block h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span data-i18n="pulse_eyebrow">SITE VISITORS</span>
           </div>
+          <div class="flex items-baseline gap-2">
+            <span id="visit-counter" class="font-mono-hud text-2xl sm:text-3xl font-black tracking-tight text-white tabular-nums">---</span>
+            <span data-i18n="pulse_visitors" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">SOULS ENTERED</span>
+          </div>
+        </div>
 
-          <div class="flex-1 space-y-3 border-t lg:border-t-0 lg:border-l border-white/10 pt-4 lg:pt-0 lg:pl-6">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div data-i18n="poll_question" class="font-mono-hud text-xs font-bold uppercase tracking-wider text-slate-200">CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)</div>
-              <div id="poll-status" class="font-mono-hud text-[11px] text-[var(--t-accent-soft)]"></div>
+        <div class="md:col-span-8 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-white font-bold">
+              <span class="text-[var(--t-accent-soft)]">//</span>
+              <span data-i18n="poll_question">CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button type="button" data-vote="arthur" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
-                <div class="flex items-center justify-between text-xs font-bold">
-                  <span data-i18n="poll_opt_arthur">⚔️ KING ARTHUR</span>
-                  <span id="pct-arthur" class="font-mono-hud text-[var(--t-accent-soft)]">—</span>
-                </div>
-                <div class="mt-2 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                  <div id="bar-arthur" class="poll-bar-fill h-full bg-amber-400" style="width:0%"></div>
-                </div>
-              </button>
-              <button type="button" data-vote="dracula" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
-                <div class="flex items-center justify-between text-xs font-bold">
-                  <span data-i18n="poll_opt_dracula">🩸 DRACULA</span>
-                  <span id="pct-dracula" class="font-mono-hud text-[var(--t-accent-soft)]">—</span>
-                </div>
-                <div class="mt-2 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                  <div id="bar-dracula" class="poll-bar-fill h-full bg-red-500" style="width:0%"></div>
-                </div>
-              </button>
-              <button type="button" data-vote="bone" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
-                <div class="flex items-center justify-between text-xs font-bold">
-                  <span data-i18n="poll_opt_bone">💀 BONE COLLECTOR</span>
-                  <span id="pct-bone" class="font-mono-hud text-[var(--t-accent-soft)]">—</span>
-                </div>
-                <div class="mt-2 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                  <div id="bar-bone" class="poll-bar-fill h-full bg-sky-400" style="width:0%"></div>
-                </div>
-              </button>
-            </div>
+            <div id="poll-status" class="font-mono-hud text-[10px] font-bold uppercase text-[var(--t-accent-soft)]"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" data-vote="arthur" class="poll-choice hud-btn-steel rounded px-3 py-2 text-left cursor-pointer">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span data-i18n="poll_opt_arthur">⚔️ KING ARTHUR</span>
+                <span id="pct-arthur" class="font-mono-hud text-[var(--t-accent-soft)] tabular-nums">—</span>
+              </div>
+              <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div id="bar-arthur" class="poll-bar-fill h-full bg-amber-400" style="width:0%"></div>
+              </div>
+            </button>
+            <button type="button" data-vote="dracula" class="poll-choice hud-btn-steel rounded px-3 py-2 text-left cursor-pointer">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span data-i18n="poll_opt_dracula">🩸 DRACULA</span>
+                <span id="pct-dracula" class="font-mono-hud text-[var(--t-accent-soft)] tabular-nums">—</span>
+              </div>
+              <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div id="bar-dracula" class="poll-bar-fill h-full bg-red-500" style="width:0%"></div>
+              </div>
+            </button>
+            <button type="button" data-vote="bone" class="poll-choice hud-btn-steel rounded px-3 py-2 text-left cursor-pointer">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span data-i18n="poll_opt_bone">💀 BONE COLLECTOR</span>
+                <span id="pct-bone" class="font-mono-hud text-[var(--t-accent-soft)] tabular-nums">—</span>
+              </div>
+              <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div id="bar-bone" class="poll-bar-fill h-full bg-sky-400" style="width:0%"></div>
+              </div>
+            </button>
           </div>
         </div>
       </div>
@@ -614,41 +682,107 @@
       <div id="season1-episodes-list" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== TAB 4: STUDIO ==================== -->
-    <section id="tab-studio" data-tab-panel="studio" class="tab-panel space-y-6">
-      <div class="hud-frame rounded-xl p-6 sm:p-8 space-y-6">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-          <img src="./assets/avatar.webp" alt="Chronicles of Bones & Blood" class="h-20 w-20 rounded-full border-2 border-[var(--t-accent-soft)] object-cover shadow-lg shrink-0" />
-          <div class="space-y-1.5">
-            <div class="font-mono-hud text-[11px] uppercase tracking-[0.2em] text-[var(--t-accent-soft)]">CLEVER TALES STUDIOS</div>
-            <h2 class="font-gothic text-2xl sm:text-3xl font-black text-white">CHRONICLES OF BONES &amp; BLOOD</h2>
-            <p data-i18n="studio_tagline" class="text-slate-300 text-sm italic">"Where stories of old are reborn in darkness and fire."</p>
+    <!-- ==================== TAB 4: WHO I AM (EXACT ECHOES OF SKYNET STYLE + TV-TO-PHONE QR CODES) ==================== -->
+    <section id="tab-studio" data-tab-panel="studio" class="tab-panel space-y-5">
+      <div>
+        <p data-i18n="about_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// BEHIND THE CHANNEL</p>
+        <h2 data-i18n="about_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">WHO I AM</h2>
+      </div>
+
+      <div class="hud-frame rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
+        <!-- Creator Avatar Frame -->
+        <div class="md:col-span-4 bg-[#070a10]/95 p-5 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10">
+          <div class="relative w-full max-w-[230px] aspect-square overflow-hidden rounded-lg border-2 border-[rgba(var(--t-accent-soft-rgb),0.55)] bg-[#070a10] shadow-2xl">
+            <img src="./assets/avatar.webp" alt="Rafael — Chronicles of Bones & Blood" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+            <span class="font-mono-hud absolute bottom-2.5 left-2.5 rounded bg-black/80 border border-white/15 px-2 py-0.5 text-[10px] text-slate-200">@BloodChronicles</span>
           </div>
         </div>
 
-        <p data-i18n="studio_bio" class="text-slate-300 text-sm sm:text-base leading-relaxed">
-          Chronicles of Bones &amp; Blood is an original dark fantasy cinematic universe produced by Clever Tales Studios — connecting Arthurian dark legends, the Bloodborn witch hunters, Dracula, Ancient Egypt curses, and medieval horror exclusively on YouTube.
-        </p>
+        <!-- Creator Bio -->
+        <div class="md:col-span-8 p-5 sm:p-7 space-y-4 bg-[#090c12]/90">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h3 class="font-gothic text-xl sm:text-2xl font-black uppercase tracking-tight text-white">RAFAEL // CLEVER TALES STUDIOS</h3>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-0.5 font-mono-hud text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                <span data-i18n="hero_badge_live">19 FILMS ON YOUTUBE</span>
+              </span>
+            </div>
+            <p data-i18n="about_role" class="font-mono-hud text-xs sm:text-sm text-[var(--t-accent-soft)]">Independent Brazilian Filmmaker • Creator, Editor &amp; Sound Designer</p>
+          </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-          <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-xl p-4 space-y-1 block">
+          <p data-i18n="studio_bio" class="text-sm sm:text-base leading-relaxed text-slate-200">
+            Chronicles of Bones &amp; Blood is an original dark fantasy cinematic anthology produced by Clever Tales Studios — connecting Arthurian dark legends, the Bloodborn witch hunters, Dracula, Ancient Egypt curses, and medieval horror exclusively on YouTube.
+          </p>
+
+          <p data-i18n="studio_tagline" class="text-slate-400 text-xs sm:text-sm italic">"Where stories of old are reborn in darkness and fire."</p>
+
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+              <span data-i18n="about_subscribe_btn">SUBSCRIBE ON YOUTUBE ↗</span>
+            </a>
+            <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-2 rounded border border-amber-400/70 bg-amber-400/15 px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-200 hover:bg-amber-400 hover:text-black transition">
+              <span>☕</span>
+              <span data-i18n="bmac_btn">BUY ME A COFFEE</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- WATCHING ON TV? SCAN WITH YOUR PHONE (EXACT ECHOES OF SKYNET QR BRIDGE) -->
+      <div class="hud-frame rounded-lg p-5 sm:p-6 bg-[#080b11]/95">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+          <div class="space-y-1.5 max-w-md">
+            <div data-i18n="qr_eyebrow" class="font-mono-hud text-xs font-bold uppercase tracking-wider text-[var(--t-accent-soft)]">📺 WATCHING ON TV?</div>
+            <h3 data-i18n="qr_title" class="text-lg sm:text-xl font-black text-white">SCAN WITH YOUR PHONE CAMERA</h3>
+            <p data-i18n="qr_desc" class="text-sm text-slate-300 leading-relaxed">
+              Point your phone camera at the TV screen to subscribe on YouTube or open this portal on your phone in 1 second.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 w-full sm:w-auto">
+            <div class="rounded-lg border border-white/15 bg-black/55 p-3 flex flex-col items-center gap-2 text-center">
+              <div class="bg-white p-2 rounded-md shadow-lg">
+                <img src="./assets/qr_youtube.svg" alt="QR Code for @BloodChronicles YouTube channel" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
+              </div>
+              <div data-i18n="qr_yt_title" class="font-mono-hud text-xs font-bold text-white uppercase">YOUTUBE CHANNEL</div>
+              <div class="font-mono-hud text-[11px] text-slate-400">@BloodChronicles</div>
+            </div>
+
+            <div class="rounded-lg border border-white/15 bg-black/55 p-3 flex flex-col items-center gap-2 text-center">
+              <div class="bg-white p-2 rounded-md shadow-lg">
+                <img src="./assets/qr_site.svg" alt="QR Code to open Chronicles of Bones & Blood on your phone" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
+              </div>
+              <div data-i18n="qr_phone_title" class="font-mono-hud text-xs font-bold text-amber-200 uppercase">OPEN ON PHONE</div>
+              <div data-i18n="qr_phone_sub" class="font-mono-hud text-[11px] text-slate-400">All 19 Films &amp; Support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHANNELS & OTHER CLEVER TALES STUDIOS PORTALS -->
+      <div class="hud-frame rounded-lg p-5 sm:p-6 bg-[#080b11]/95 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
             <div data-i18n="studio_yt_en" class="font-mono-hud text-[11px] text-[#ff0033] font-bold">YOUTUBE • ENGLISH</div>
             <div class="font-gothic text-base font-bold text-white">@BloodChronicles</div>
             <div data-i18n="studio_yt_en_desc" class="text-xs text-slate-400">19 Published Dark Fantasy Films ↗</div>
           </a>
-          <a href="https://www.youtube.com/@Sangre_Cronicas" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-xl p-4 space-y-1 block">
+          <a href="https://www.youtube.com/@Sangre_Cronicas" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
             <div data-i18n="studio_yt_es" class="font-mono-hud text-[11px] text-amber-400 font-bold">YOUTUBE • ESPAÑOL</div>
             <div class="font-gothic text-base font-bold text-white">@Sangre_Cronicas</div>
             <div class="text-xs text-slate-400">Crónicas de Huesos y Sangre ↗</div>
           </a>
-          <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-xl p-4 space-y-1 block">
+          <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
             <div data-i18n="studio_support_label" class="font-mono-hud text-[11px] text-emerald-400 font-bold">SUPPORT THE STUDIO</div>
             <div class="font-gothic text-base font-bold text-white">Buy Me a Coffee</div>
             <div class="text-xs text-slate-400">buymeacoffee.com/clever_tales_studios ↗</div>
           </a>
         </div>
 
-        <div class="border-t border-white/10 pt-5 space-y-3">
+        <div class="border-t border-white/10 pt-4 space-y-3">
           <div data-i18n="studio_other_worlds" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-slate-400">// OTHER CLEVER TALES STUDIOS PORTALS</div>
           <div class="flex flex-wrap gap-3">
             <a href="../" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase px-4 py-2.5 rounded-lg">← CLEVER TALES STUDIOS HUB</a>
@@ -1156,17 +1290,18 @@
           nav_home: 'HOME',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
           nav_sequence: 'ROWS LIST',
-          nav_studio: 'STUDIO',
+          nav_studio: 'WHO I AM',
           hero_badge_live: '19 FILMS ON YOUTUBE',
           hero_eyebrow: '// DARK FANTASY ANTHOLOGY • NO SEASONS • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
           hero_desc: 'Where stories of old are reborn in darkness and fire. Independent episodes and dark fantasy tales — no seasons — organized in the Chronicles Mural below with full episode summaries and direct YouTube links.',
+          hero_cta_universe: 'ENTER BLOOD CHRONICLES UNIVERSE',
           stat_films: 'PUBLISHED FILMS',
           stat_arcs: 'ANTHOLOGY WALLS',
           stat_views: 'CHANNEL VIEWS',
           cta_watch_latest: 'WATCH LATEST ON YOUTUBE ↗',
           cta_rows_view: 'ECHOES STYLE ROWS LIST',
-          pulse_eyebrow: 'REALM TELEMETRY • LIVE PULSE',
+          pulse_eyebrow: 'SITE VISITORS',
           pulse_visitors: 'SOULS ENTERED',
           poll_question: 'CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)',
           poll_opt_arthur: '⚔️ KING ARTHUR',
@@ -1205,6 +1340,19 @@
           motion_off: 'MOTION: OFF',
           music_on: 'MUSIC: ON',
           music_off: 'MUSIC: OFF',
+          reel_pause: 'PAUSE',
+          reel_play: 'PLAY',
+          about_eyebrow: '// BEHIND THE CHANNEL',
+          about_title: 'WHO I AM',
+          about_role: 'Independent Brazilian Filmmaker • Creator, Editor & Sound Designer',
+          about_subscribe_btn: 'SUBSCRIBE ON YOUTUBE ↗',
+          bmac_btn: 'BUY ME A COFFEE',
+          qr_eyebrow: '📺 WATCHING ON TV?',
+          qr_title: 'SCAN WITH YOUR PHONE CAMERA',
+          qr_desc: 'Point your phone camera at the TV screen to subscribe on YouTube or open this portal on your phone in 1 second.',
+          qr_yt_title: 'YOUTUBE CHANNEL',
+          qr_phone_title: 'OPEN ON PHONE',
+          qr_phone_sub: 'All 19 Films & Support',
           studio_tagline: '"Where stories of old are reborn in darkness and fire."',
           studio_bio: 'Chronicles of Bones & Blood is an original dark fantasy cinematic anthology produced by Clever Tales Studios — connecting Arthurian dark legends, the Bloodborn witch hunters, Dracula, Ancient Egypt curses, and medieval horror exclusively on YouTube.',
           studio_yt_en: 'YOUTUBE • ENGLISH',
@@ -1221,18 +1369,19 @@
           nav_home: 'INÍCIO',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
           nav_sequence: 'LISTA EM LINHAS',
-          nav_studio: 'ESTÚDIO',
+          nav_studio: 'QUEM SOU EU',
           hero_badge_live: '19 FILMES NO YOUTUBE',
           hero_eyebrow: '// ANTOLOGIA DARK FANTASY • SEM TEMPORADAS • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO NO YOUTUBE',
           hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Episódios independentes e histórias próprias — sem temporadas — organizados no Mural abaixo com resumo real de cada episódio e link direto para assistir no YouTube.',
+          hero_cta_universe: 'ENTRAR NO BLOOD CHRONICLES UNIVERSE',
           stat_films: 'FILMES PUBLICADOS',
           stat_arcs: 'MURAIS DE HISTÓRIAS',
           stat_views: 'VIEWS NO CANAL',
           cta_watch_latest: 'ASSISTIR ÚLTIMO NO YOUTUBE ↗',
           cta_rows_view: 'VER LISTA EM LINHAS (ECHOES)',
-          pulse_eyebrow: 'TELEMETRIA DO REINO • PULSO AO VIVO',
-          pulse_visitors: 'VISITANTES',
+          pulse_eyebrow: 'VISITANTES DO SITE',
+          pulse_visitors: 'ACESSOS GLOBAIS',
           poll_question: 'ESCOLHA SEU LADO NO REINO SOMBRIO (1 VOTO POR PESSOA)',
           poll_opt_arthur: '⚔️ REI ARTHUR',
           poll_opt_dracula: '🩸 DRÁCULA',
@@ -1270,6 +1419,19 @@
           motion_off: 'FUNDO: OFF',
           music_on: 'MÚSICA: ON',
           music_off: 'MÚSICA: OFF',
+          reel_pause: 'PAUSAR',
+          reel_play: 'TOCAR',
+          about_eyebrow: '// POR TRÁS DO CANAL',
+          about_title: 'QUEM SOU EU',
+          about_role: 'Cineasta Brasileiro Independente • Criador, Editor e Sound Designer',
+          about_subscribe_btn: 'INSCREVER-SE NO YOUTUBE ↗',
+          bmac_btn: 'BUY ME A COFFEE',
+          qr_eyebrow: '📺 ASSISTINDO NA TV?',
+          qr_title: 'APONTE A CÂMERA DO CELULAR',
+          qr_desc: 'Aponte a câmera do seu celular para a tela da TV para se inscrever no YouTube ou abrir este portal no celular em 1 segundo.',
+          qr_yt_title: 'CANAL NO YOUTUBE',
+          qr_phone_title: 'ABRIR NO CELULAR',
+          qr_phone_sub: '19 Filmes e Apoio',
           studio_tagline: '"Onde histórias antigas renascem nas trevas e no fogo."',
           studio_bio: 'Chronicles of Bones & Blood é uma antologia cinematográfica original de dark fantasy produzida pela Clever Tales Studios — com episódios independentes e sagas sombrias exclusivamente no YouTube.',
           studio_yt_en: 'YOUTUBE • INGLÊS',
@@ -1286,18 +1448,19 @@
           nav_home: 'INICIO',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
           nav_sequence: 'LISTA EN FILAS',
-          nav_studio: 'ESTUDIO',
+          nav_studio: 'QUIÉN SOY',
           hero_badge_live: '19 PELÍCULAS EN YOUTUBE',
           hero_eyebrow: '// ANTOLOGÍA DARK FANTASY • SIN TEMPORADAS • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO EN YOUTUBE',
           hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Episodios independientes y relatos propios — sin temporadas — organizados en el Mural con resumen real y enlace directo a YouTube.',
+          hero_cta_universe: 'ENTRAR A BLOOD CHRONICLES UNIVERSE',
           stat_films: 'PELÍCULAS PUBLICADAS',
           stat_arcs: 'MURALES DE HISTORIAS',
           stat_views: 'VISTAS EN EL CANAL',
           cta_watch_latest: 'VER ÚLTIMA EN YOUTUBE ↗',
           cta_rows_view: 'VER LISTA EN FILAS (ECHOES)',
-          pulse_eyebrow: 'TELEMETRÍA DEL REINO • PULSO EN VIVO',
-          pulse_visitors: 'VISITANTES',
+          pulse_eyebrow: 'VISITANTES DEL SITIO',
+          pulse_visitors: 'ACCESOS GLOBALES',
           poll_question: 'ELIGE TU BANDO EN EL REINO OSCURO (1 VOTO POR PERSONA)',
           poll_opt_arthur: '⚔️ REY ARTURO',
           poll_opt_dracula: '🩸 DRÁCULA',
@@ -1335,6 +1498,19 @@
           motion_off: 'FONDO: OFF',
           music_on: 'MÚSICA: ON',
           music_off: 'MÚSICA: OFF',
+          reel_pause: 'PAUSAR',
+          reel_play: 'REPRODUCIR',
+          about_eyebrow: '// DETRÁS DEL CANAL',
+          about_title: 'QUIÉN SOY',
+          about_role: 'Cineasta Brasileño Independiente • Creador, Editor y Diseñador de Sonido',
+          about_subscribe_btn: 'SUSCRIBIRSE EN YOUTUBE ↗',
+          bmac_btn: 'BUY ME A COFFEE',
+          qr_eyebrow: '📺 ¿VIENDO EN TV?',
+          qr_title: 'ESCANEA CON LA CÁMARA DEL MÓVIL',
+          qr_desc: 'Apunta la cámara de tu teléfono a la pantalla del televisor para suscribirte en YouTube o abrir este portal en 1 segundo.',
+          qr_yt_title: 'CANAL DE YOUTUBE',
+          qr_phone_title: 'ABRIR EN MÓVIL',
+          qr_phone_sub: '19 Películas y Apoyo',
           studio_tagline: '"Donde las historias antiguas renacen en oscuridad y fuego."',
           studio_bio: 'Chronicles of Bones & Blood es una antología cinematográfica original de fantasía oscura producida por Clever Tales Studios, exclusiva en YouTube.',
           studio_yt_en: 'YOUTUBE • INGLÉS',
@@ -1598,6 +1774,7 @@
         });
         document.querySelectorAll('[data-lang-pick]').forEach(b => b.classList.toggle('is-active', b.dataset.langPick === currentLang));
         syncMediaLabels();
+        if (typeof updateReelSceneText === 'function') updateReelSceneText();
         renderAllViews();
       }
       document.querySelectorAll('[data-lang-pick]').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.langPick)));
@@ -1627,34 +1804,102 @@
       applyTheme(localStorage.getItem('cts_bones_theme') || 'crimson');
 
       // ============================================================
-      // 7. FULLSCREEN KEN BURNS CINEMA REEL + MOTION ON/OFF
+      // 7. ECHOES STYLE LIVE 8-SCENE MOTION REEL + HUD CLOCK + SCRUBBER
       // ============================================================
+      const HERO_SCENES = [
+        { img: './assets/episodes/ep05_arthur_holy_grail.webp', label: { en: 'KING ARTHUR: THE HOLY GRAIL CURSE', pt: 'REI ARTHUR: A MALDIÇÃO DO SANTO GRAAL', es: 'REY ARTURO: LA MALDICIÓN DEL SANTO GRIAL' } },
+        { img: './assets/episodes/ep04_dracula_origin.webp', label: { en: 'DRACULA ORIGIN — THE BLOOD GOD', pt: 'ORIGEM DE DRÁCULA — O DEUS DO SANGUE', es: 'ORIGEN DE DRÁCULA — EL DIOS DE LA SANGRE' } },
+        { img: './assets/episodes/ep13_arthur_undead_ep6.webp', label: { en: 'BONE COLLECTOR vs MASTER OF THE UNDEAD', pt: 'COLECIONADOR DE OSSOS vs MESTRE DOS MORTOS-VIVOS', es: 'COLECCIONISTA DE HUESOS vs SEÑOR DE LOS NO-MUERTOS' } },
+        { img: './assets/episodes/ep06_little_red_p2.webp', label: { en: "LITTLE RED'S BLOOD PACT — PART II", pt: 'O PACTO DE SANGUE DE LITTLE RED — PARTE II', es: 'EL PACTO DE SANGRE DE LITTLE RED — PARTE II' } },
+        { img: './assets/episodes/ep16_arthur_excalibur_ep9.webp', label: { en: "EXCALIBUR'S AWAKENING — EPISODE 9", pt: 'O DESPERTAR DE EXCALIBUR — EPISÓDIO 9', es: 'EL DESPERTAR DE EXCALIBUR — EPISODIO 9' } },
+        { img: './assets/episodes/ep10_headless_horseman.webp', label: { en: 'HEADLESS HORSEMAN & MALIFRA', pt: 'CAVALEIRO SEM CABEÇA & MALIFRA', es: 'JINETE SIN CABEZA Y MALIFRA' } },
+        { img: './assets/episodes/ep09_scorpion_king.webp', label: { en: 'SCORPION KING: CURSE OF ANUBIS', pt: 'REI ESCORPIÃO: A MALDIÇÃO DE ANÚBIS', es: 'REY ESCORPIÓN: LA MALDICIÓN DE ANUBIS' } },
+        { img: './assets/episodes/ep19_devils_mother_full_movie.webp', label: { en: "DEVIL'S MOTHER — FULL MOVIE (1348)", pt: "DEVIL'S MOTHER — FILME COMPLETO (1348)", es: "DEVIL'S MOTHER — PELÍCULA COMPLETA (1348)" } }
+      ];
+
       const layerA = document.getElementById('reel-layer-a');
       const layerB = document.getElementById('reel-layer-b');
+      const heroA = document.getElementById('hero-reel-a');
+      const heroB = document.getElementById('hero-reel-b');
+      const sceneLabelEl = document.getElementById('reel-scene-label');
+      const scrubberEl = document.getElementById('reel-scrubber');
+      const btnPlayPause = document.getElementById('btn-reel-playpause');
+      const hudClockEl = document.getElementById('hud-clock');
+
       let reelIdx = 0, showingA = true;
-      layerA.style.backgroundImage = `url('${REEL_IMAGES[0]}')`;
-      layerB.style.backgroundImage = `url('${REEL_IMAGES[1]}')`;
-      setInterval(() => {
-        if (!motionOn) return;
-        reelIdx = (reelIdx + 1) % REEL_IMAGES.length;
+
+      function updateHudClock() {
+        if (!hudClockEl) return;
+        const d = new Date();
+        hudClockEl.textContent = d.toTimeString().slice(0, 8);
+      }
+      updateHudClock();
+      setInterval(updateHudClock, 1000);
+
+      function renderScrubber() {
+        if (!scrubberEl) return;
+        scrubberEl.innerHTML = HERO_SCENES.map((_, i) => `<button type="button" data-scene-idx="${i}" class="reel-seg ${i === reelIdx ? 'is-active' : ''}" aria-label="Scene ${i + 1}"></button>`).join('');
+      }
+
+      function updateReelSceneText() {
+        const sc = HERO_SCENES[reelIdx];
+        if (sceneLabelEl && sc) sceneLabelEl.textContent = sc.label[currentLang] || sc.label.en;
+        const dict = I18N[currentLang] || I18N.en;
+        if (btnPlayPause) btnPlayPause.textContent = motionOn ? dict.reel_pause : dict.reel_play;
+      }
+
+      function showScene(targetIdx) {
+        reelIdx = (targetIdx + HERO_SCENES.length) % HERO_SCENES.length;
+        const imgUrl = HERO_SCENES[reelIdx].img;
         if (showingA) {
-          layerB.style.backgroundImage = `url('${REEL_IMAGES[reelIdx]}')`;
+          layerB.style.backgroundImage = `url('${imgUrl}')`;
           layerB.classList.add('is-visible');
           layerA.classList.remove('is-visible');
+          if (heroB && heroA) { heroB.src = imgUrl; heroB.classList.add('is-visible'); heroA.classList.remove('is-visible'); }
         } else {
-          layerA.style.backgroundImage = `url('${REEL_IMAGES[reelIdx]}')`;
+          layerA.style.backgroundImage = `url('${imgUrl}')`;
           layerA.classList.add('is-visible');
           layerB.classList.remove('is-visible');
+          if (heroA && heroB) { heroA.src = imgUrl; heroA.classList.add('is-visible'); heroB.classList.remove('is-visible'); }
         }
         showingA = !showingA;
-      }, 9500);
+        updateReelSceneText();
+        renderScrubber();
+      }
 
-      document.getElementById('btn-reel-toggle').addEventListener('click', () => {
+      layerA.style.backgroundImage = `url('${HERO_SCENES[0].img}')`;
+      layerB.style.backgroundImage = `url('${HERO_SCENES[1].img}')`;
+      renderScrubber();
+      updateReelSceneText();
+
+      setInterval(() => {
+        if (!motionOn) return;
+        showScene(reelIdx + 1);
+      }, 7000);
+
+      function toggleMotionState() {
         motionOn = !motionOn;
         document.body.classList.toggle('motion-off', !motionOn);
         syncMediaLabels();
-        document.getElementById('reel-dot').style.opacity = motionOn ? '1' : '0.3';
-      });
+        updateReelSceneText();
+        const rd = document.getElementById('reel-dot');
+        if (rd) rd.style.opacity = motionOn ? '1' : '0.3';
+        const hrd = document.getElementById('hero-rec-dot');
+        if (hrd) hrd.style.opacity = motionOn ? '1' : '0.3';
+      }
+
+      document.getElementById('btn-reel-toggle').addEventListener('click', toggleMotionState);
+      if (btnPlayPause) btnPlayPause.addEventListener('click', toggleMotionState);
+      const btnPrev = document.getElementById('btn-reel-prev');
+      if (btnPrev) btnPrev.addEventListener('click', () => showScene(reelIdx - 1));
+      const btnNext = document.getElementById('btn-reel-next');
+      if (btnNext) btnNext.addEventListener('click', () => showScene(reelIdx + 1));
+      if (scrubberEl) {
+        scrubberEl.addEventListener('click', (e) => {
+          const seg = e.target.closest('[data-scene-idx]');
+          if (seg) showScene(Number(seg.dataset.sceneIdx));
+        });
+      }
 
       // ============================================================
       // 8. WEB AUDIO DARK GOTHIC AMBIENT DRONE + VOLUME CONTROLS

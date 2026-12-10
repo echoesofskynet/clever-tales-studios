@@ -405,8 +405,8 @@
                 <div data-i18n="stat_films" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">PUBLISHED FILMS</div>
               </div>
               <div class="rounded-lg border border-white/10 bg-black/45 px-3 py-2.5">
-                <div class="font-gothic text-xl sm:text-2xl font-black text-[var(--t-accent-soft)]">4</div>
-                <div data-i18n="stat_arcs" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">SAGA MURALS</div>
+                <div class="font-gothic text-xl sm:text-2xl font-black text-[var(--t-accent-soft)]">6</div>
+                <div data-i18n="stat_arcs" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">ANTHOLOGY WALLS</div>
               </div>
               <div class="rounded-lg border border-white/10 bg-black/45 px-3 py-2.5">
                 <div class="font-gothic text-xl sm:text-2xl font-black text-amber-300">650K+</div>
@@ -490,11 +490,13 @@
             <h2 data-i18n="mural_title" class="font-gothic text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">THE CHRONICLES MURAL</h2>
             <p data-i18n="mural_subtitle" class="text-sm text-slate-300 max-w-3xl">Every episode analyzed directly from @BloodChronicles, grouped into its true connected saga in chronological sequence — with episode summary and direct YouTube link on every single film.</p>
           </div>
-          <!-- Quick Jump Pills -->
+          <!-- Quick Jump Pills (Independent Anthology Groups — No Seasons) -->
           <div class="flex flex-wrap items-center gap-1.5 font-mono-hud text-[11px]">
             <a href="#mural-arthur" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">⚔️ ARTHUR (8)</a>
-            <a href="#mural-bloodlines" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🩸 BLOODLINES (5)</a>
-            <a href="#mural-origins" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🕯️ CURSES (5)</a>
+            <a href="#mural-bloodlines" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🩸 LITTLE RED (3)</a>
+            <a href="#mural-witches" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🧙‍♀️ WITCHES (2)</a>
+            <a href="#mural-legends" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🦇 LEGENDS (3)</a>
+            <a href="#mural-anubis" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🏜️ ANUBIS (2)</a>
             <a href="#mural-movies" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🎬 MOVIE (1)</a>
           </div>
         </div>
@@ -504,12 +506,13 @@
 
     </section>
 
-    <!-- ==================== TAB 2: DEDICATED CHRONICLES MURAL WITH SAGA FILTERS ==================== -->
+    <!-- ==================== TAB 2: BLOOD CHRONICLES UNIVERSE (INDEPENDENT EPISODES — NO SEASONS) ==================== -->
     <section id="tab-mural" data-tab-panel="mural" class="tab-panel space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="space-y-1.5">
-          <p data-i18n="mural_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// OFFICIAL CHANNEL STORY ARCHIVE • SEPARATED BY SAGA IN SEQUENCE</p>
-          <h2 data-i18n="mural_title" class="font-gothic text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">THE CHRONICLES MURAL</h2>
+          <p data-i18n="mural_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// ANTHOLOGY ARCHIVE • NO SEASONS — INDEPENDENT &amp; CONNECTED EPISODES</p>
+          <h2 data-i18n="mural_title" class="font-gothic text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">BLOOD CHRONICLES UNIVERSE</h2>
+          <p data-i18n="mural_subtitle" class="text-sm text-slate-300 max-w-3xl">Different, independent dark fantasy tales &amp; story arcs — no seasons. Pick any universe branch below to read each episode summary and watch directly on YouTube.</p>
         </div>
         <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
@@ -517,24 +520,30 @@
         </a>
       </div>
 
-      <!-- Saga Filter Bar -->
+      <!-- Independent Episode & Tale Separation Bar (No Seasons) -->
       <div id="mural-subtabs" class="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-[#070a10]/90 p-1.5 font-mono-hud text-xs">
-        <button type="button" data-mural-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-mural-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
           <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-          <span data-i18n="mural_all">ALL 4 MURALS</span>
+          <span data-i18n="mural_all">ALL EPISODES</span>
           <span class="opacity-75">(19)</span>
         </button>
-        <button type="button" data-mural-arc="arthur" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          ⚔️ <span data-i18n="arc_arthur">KING ARTHUR SAGA</span> <span class="opacity-75">(8)</span>
+        <button type="button" data-mural-arc="arthur" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          ⚔️ <span data-i18n="arc_arthur">KING ARTHUR</span> <span class="opacity-75">(8)</span>
         </button>
-        <button type="button" data-mural-arc="bloodlines" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          🩸 <span data-i18n="arc_bloodlines">BLOODLINES &amp; WITCHES</span> <span class="opacity-75">(5)</span>
+        <button type="button" data-mural-arc="bloodlines" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🩸 <span data-i18n="arc_bloodlines">BLOODLINES / LITTLE RED</span> <span class="opacity-75">(3)</span>
         </button>
-        <button type="button" data-mural-arc="origins" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          🕯️ <span data-i18n="arc_origins">DRACULA, CURSES &amp; ANUBIS</span> <span class="opacity-75">(5)</span>
+        <button type="button" data-mural-arc="witches" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🧙‍♀️ <span data-i18n="arc_witches">BLOOD WITCHES</span> <span class="opacity-75">(2)</span>
         </button>
-        <button type="button" data-mural-arc="movies" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          🎬 <span data-i18n="arc_movies">FULL MOVIES</span> <span class="opacity-75">(1)</span>
+        <button type="button" data-mural-arc="legends" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🦇 <span data-i18n="arc_legends">STANDALONE LEGENDS</span> <span class="opacity-75">(3)</span>
+        </button>
+        <button type="button" data-mural-arc="anubis" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🏜️ <span data-i18n="arc_anubis">ANUBIS &amp; EGYPT</span> <span class="opacity-75">(2)</span>
+        </button>
+        <button type="button" data-mural-arc="movies" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🎬 <span data-i18n="arc_movies">FULL MOVIE</span> <span class="opacity-75">(1)</span>
         </button>
       </div>
 
@@ -546,38 +555,40 @@
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2">
-            <p data-i18n="films_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// ORIGINAL DARK FANTASY SERIES • BY @BLOODCHRONICLES</p>
+            <p data-i18n="films_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// ORIGINAL DARK FANTASY ANTHOLOGY • BY @BLOODCHRONICLES</p>
             <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[11px] font-black uppercase text-white hover:bg-[#ff0033] transition">
               <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
               <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
             </a>
           </div>
-          <h2 data-i18n="films_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">ALL 19 FILMS — SEQUENTIAL ROWS (ECHOES STYLE)</h2>
-          <p data-i18n="films_subtitle" class="text-sm text-slate-300 max-w-3xl">Every film listed in horizontal rows from the 1st upload to the latest — click any row to watch directly on YouTube.</p>
+          <h2 data-i18n="films_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">ALL 19 EPISODES — SEQUENTIAL ROWS (ECHOES STYLE)</h2>
+          <p data-i18n="films_subtitle" class="text-sm text-slate-300 max-w-3xl">Every episode listed in horizontal rows from the 1st upload to the latest — click any row to watch directly on YouTube.</p>
         </div>
       </div>
 
-      <!-- Sub-bar Filter -->
+      <!-- Sub-bar Filter (Separated by Independent Episode Category) -->
       <div id="rows-subtabs" class="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-[#070a10]/90 p-1.5 font-mono-hud text-xs">
-        <button type="button" data-row-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-row-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
           <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
           <span data-i18n="arc_all">ALL 19 IN ORDER</span>
         </button>
-        <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
-        <button type="button" data-row-arc="arthur" class="universe-subtab rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          <span data-i18n="arc_arthur">KING ARTHUR SAGA</span> (8)
+        <button type="button" data-row-arc="arthur" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          ⚔️ <span data-i18n="arc_arthur">KING ARTHUR</span> (8)
         </button>
-        <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
-        <button type="button" data-row-arc="bloodlines" class="universe-subtab rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          <span data-i18n="arc_bloodlines">BLOODLINES &amp; WITCHES</span> (5)
+        <button type="button" data-row-arc="bloodlines" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🩸 <span data-i18n="arc_bloodlines">BLOODLINES / LITTLE RED</span> (3)
         </button>
-        <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
-        <button type="button" data-row-arc="origins" class="universe-subtab rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          <span data-i18n="arc_origins">DRACULA, CURSES &amp; ANUBIS</span> (5)
+        <button type="button" data-row-arc="witches" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🧙‍♀️ <span data-i18n="arc_witches">BLOOD WITCHES</span> (2)
         </button>
-        <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
-        <button type="button" data-row-arc="movies" class="universe-subtab rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          <span data-i18n="arc_movies">FULL MOVIES</span> (1)
+        <button type="button" data-row-arc="legends" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🦇 <span data-i18n="arc_legends">STANDALONE LEGENDS</span> (3)
+        </button>
+        <button type="button" data-row-arc="anubis" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🏜️ <span data-i18n="arc_anubis">ANUBIS &amp; EGYPT</span> (2)
+        </button>
+        <button type="button" data-row-arc="movies" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🎬 <span data-i18n="arc_movies">FULL MOVIE</span> (1)
         </button>
       </div>
 
@@ -666,82 +677,134 @@
           key: 'arthur',
           roman: 'MURAL I',
           icon: '⚔️',
+          standalone: false,
           accentBorder: 'border-amber-500/40',
           accentBadge: 'bg-amber-500/20 text-amber-200 border-amber-400/50',
           accentGlow: 'from-amber-950/55 via-[#0c0910] to-[#08070c]',
           title: {
-            en: 'KING ARTHUR & THE BONE COLLECTOR SAGA',
-            pt: 'SAGA REI ARTHUR & O COLECIONADOR DE OSSOS',
-            es: 'SAGA REY ARTURO Y EL COLECCIONISTA DE HUESOS'
+            en: 'KING ARTHUR & THE BONE COLLECTOR',
+            pt: 'REI ARTHUR & O COLECIONADOR DE OSSOS',
+            es: 'REY ARTURO Y EL COLECCIONISTA DE HUESOS'
           },
           loreLink: {
-            en: '8 CONNECTED CHAPTERS • ARTHUR, BONE COLLECTOR, DR. FRIEDRICH, DRACULA & EXCALIBUR',
-            pt: '8 CAPÍTULOS CONECTADOS • ARTHUR, COLECIONADOR DE OSSOS, DR. FRIEDRICH, DRÁCULA & EXCALIBUR',
-            es: '8 CAPÍTULOS CONECTADOS • ARTURO, COLECCIONISTA DE HUESOS, DR. FRIEDRICH, DRÁCULA Y EXCALIBUR'
+            en: '8 SEQUENTIAL EPISODES • ARTHUR, BONE COLLECTOR, DR. FRIEDRICH, DRACULA & EXCALIBUR',
+            pt: '8 EPISÓDIOS EM SEQUÊNCIA • ARTHUR, COLECIONADOR DE OSSOS, DR. FRIEDRICH, DRÁCULA & EXCALIBUR',
+            es: '8 EPISODIOS EN SECUENCIA • ARTURO, COLECCIONISTA DE HUESOS, DR. FRIEDRICH, DRÁCULA Y EXCALIBUR'
           },
           desc: {
-            en: 'From the corruption of the Holy Grail to Arthur’s transformation into the skeletal Bone Collector, his clash and uneasy convergence with Dracula, the awakening of Excalibur, and the apocalyptic secret buried beneath the mountain.',
-            pt: 'Da corrupção do Santo Graal à transformação de Arthur no Colecionador de Ossos, sua jornada com o misterioso Dr. Friedrich, o embate com Drácula, o despertar de Excalibur e o segredo apocalíptico sob a montanha.',
-            es: 'Desde la corrupción del Santo Grial hasta la transformación de Arturo en el Coleccionista de Huesos, su enfrentamiento con Drácula, el despertar de Excalibur y el secreto bajo la montaña.'
+            en: 'From the corruption of the Holy Grail to Arthur’s transformation into the skeletal Bone Collector, his clash with Dracula, the awakening of Excalibur, and the apocalyptic secret buried beneath the mountain.',
+            pt: 'Da corrupção do Santo Graal à transformação de Arthur no Colecionador de Ossos, sua jornada com o Doutor Friedrich, o embate com Drácula, o despertar de Excalibur e o segredo sob a montanha.',
+            es: 'Desde la corrupción del Santo Grial hasta la transformación de Arturo en el Coleccionista de Huesos, su choque con Drácula, el despertar de Excalibur y el secreto bajo la montaña.'
           }
         },
         {
           key: 'bloodlines',
           roman: 'MURAL II',
           icon: '🩸',
+          standalone: false,
           accentBorder: 'border-red-500/40',
           accentBadge: 'bg-red-500/20 text-red-200 border-red-400/50',
           accentGlow: 'from-red-950/55 via-[#0c0910] to-[#08070c]',
           title: {
-            en: 'THE BLOODLINES, BLOOD WITCHES & LITTLE RED',
-            pt: 'THE BLOODLINES, BRUXAS DE SANGUE & LITTLE RED',
-            es: 'THE BLOODLINES, BRUJAS DE SANGRE Y LITTLE RED'
+            en: 'THE BLOODLINES & LITTLE RED TRILOGY',
+            pt: 'TRILOGIA THE BLOODLINES & LITTLE RED',
+            es: 'TRILOGÍA THE BLOODLINES Y LITTLE RED'
           },
           loreLink: {
-            en: '5 CONNECTED CHAPTERS • THOMAS, THE 7 BLOOD WITCHES, LITTLE RED & COMMANDER LUCIUS',
-            pt: '5 CAPÍTULOS CONECTADOS • THOMAS, CONSELHO DAS 7 BRUXAS, LITTLE RED & COMANDANTE LUCIUS',
-            es: '5 CAPÍTULOS CONECTADOS • THOMAS, LAS 7 BRUJAS DE SANGRE, LITTLE RED Y COMANDANTE LUCIUS'
+            en: '3 CONNECTED PARTS • THOMAS, THE BLOODBORNS & LITTLE RED',
+            pt: '3 PARTES CONECTADAS • THOMAS, OS BLOODBORNS & LITTLE RED',
+            es: '3 PARTES CONECTADAS • THOMAS, LOS BLOODBORNS Y LITTLE RED'
           },
           desc: {
-            en: 'The origin of the Bloodborn witch hunters, the fracturing of Queen Snow White’s Council of Seven Blood Witches after Nebula breaks the ancient protocols, Little Red’s savage wolf-blood pact, and the Desert Witch’s vengeance.',
-            pt: 'A origem dos caçadores Bloodborns, o colapso do Conselho das Sete Bruxas da Rainha Branca de Neve após Nebula quebrar os protocolos, o pacto de sangue de lobo de Little Red e a vingança brutal contra o Comandante Lucius.',
-            es: 'El origen de los cazadores Bloodborns, la ruptura del Consejo de las Siete Brujas de Blancanieves, el pacto sangriento de Little Red y la venganza de la Bruja del Desierto.'
+            en: 'The origin of the Bloodborn witch hunters (Part I), Little Red’s savage wolf-blood pact (Part II), and her deadly first mission deep inside the Black Forest (Part III).',
+            pt: 'A origem dos caçadores Bloodborns (Parte I), o pacto de sangue de lobo de Little Red (Parte II) e sua primeira missão mortal na Floresta Negra (Parte III).',
+            es: 'El origen de los cazadores Bloodborns (Parte I), el pacto sangriento de Little Red (Parte II) y su primera misión en el Bosque Negro (Parte III).'
           }
         },
         {
-          key: 'origins',
+          key: 'witches',
           roman: 'MURAL III',
-          icon: '🕯️',
+          icon: '🧙‍♀️',
+          standalone: true,
+          accentBorder: 'border-fuchsia-500/40',
+          accentBadge: 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/50',
+          accentGlow: 'from-fuchsia-950/50 via-[#0c0910] to-[#08070c]',
+          title: {
+            en: 'BLOOD WITCHES & VENGEANCE',
+            pt: 'BRUXAS DE SANGUE & VINGANÇA',
+            es: 'BRUJAS DE SANGRE Y VENGANZA'
+          },
+          loreLink: {
+            en: '2 INDEPENDENT WITCH EPISODES • COUNCIL OF 7 WITCHES & COMMANDER LUCIUS',
+            pt: '2 EPISÓDIOS INDEPENDENTES DE BRUXAS • CONSELHO DAS 7 BRUXAS & COMANDANTE LUCIUS',
+            es: '2 EPISODIOS INDEPENDIENTES DE BRUJAS • CONSEJO DE LAS 7 BRUJAS Y COMANDANTE LUCIUS'
+          },
+          desc: {
+            en: 'Two dark independent tales of blood magic: the fracturing of Queen Snow White’s Council of Seven Blood Witches after Nebula’s betrayal, and the Desert Witch’s merciless judgment of Commander Lucius.',
+            pt: 'Dois episódios sombrios independentes sobre magia de sangue: a ruptura do Conselho das Sete Bruxas da Rainha Branca de Neve após a traição de Nebula, e o julgamento impiedoso da Bruxa do Deserto contra o Comandante Lucius.',
+            es: 'Dos episodios oscuros independientes: la ruptura del Consejo de las Siete Brujas y el juicio implacable contra el Comandante Lucius.'
+          }
+        },
+        {
+          key: 'legends',
+          roman: 'MURAL IV',
+          icon: '🦇',
+          standalone: true,
           accentBorder: 'border-purple-500/40',
           accentBadge: 'bg-purple-500/20 text-purple-200 border-purple-400/50',
           accentGlow: 'from-purple-950/55 via-[#0c0910] to-[#08070c]',
           title: {
-            en: 'DARK ORIGINS, DRACULA & CURSES OF ANUBIS',
-            pt: 'ORIGENS SOMBRIAS, DRÁCULA & MALDIÇÕES DE ANÚBIS',
-            es: 'ORÍGENES OSCUROS, DRÁCULA Y MALDICIONES DE ANUBIS'
+            en: 'STANDALONE DARK LEGENDS',
+            pt: 'EPISÓDIOS INDEPENDENTES — LENDAS SOMBRIAS',
+            es: 'EPISODIOS INDEPENDIENTES — LEYENDAS OSCURAS'
           },
           loreLink: {
-            en: '5 DARK LEGENDS • HOOK & NEBULA, VLAD DRACULA, HEADLESS HORSEMAN, SCORPION KING & CLEOPATRA',
-            pt: '5 LENDAS SOMBRIAS • GANCHO & NEBULA, VLAD DRÁCULA, CAVALEIRO SEM CABEÇA, REI ESCORPIÃO & CLEÓPATRA',
-            es: '5 LEYENDAS OSCURAS • GARFIO Y NEBULA, VLAD DRÁCULA, JINETE SIN CABEZA, REY ESCORPIÓN Y CLEOPATRA'
+            en: '3 INDEPENDENT EPISODES • DRACULA ORIGIN, CAPTAIN HOOK & HEADLESS HORSEMAN',
+            pt: '3 EPISÓDIOS INDEPENDENTES • DRÁCULA, CAPITÃO GANCHO & CAVALEIRO SEM CABEÇA',
+            es: '3 EPISODIOS INDEPENDIENTES • DRÁCULA, CAPITÁN GARFIO Y JINETE SIN CABEZA'
           },
           desc: {
-            en: 'The forbidden pacts that birthed the realm’s deadliest icons: Captain Hook hunting Tinker Bell to break Nebula’s curse, Vlad the Impaler’s ritual with the Original Witch, the Headless Horseman’s bond with the Mother of Curses, and Anubis’s desert pacts.',
-            pt: 'Os pactos proibidos que criaram os maiores ícones das trevas: Capitão Gancho caçando Sininho para quebrar o feitiço de Nebula, Vlad o Empalador virando o Deus do Sangue, o Cavaleiro Sem Cabeça sob a Mãe das Maldições e os pactos de Anúbis no Egito.',
-            es: 'Los pactos prohibidos que dieron vida a los íconos más oscuros: Garfio contra la maldición de Nebula, Vlad el Empalador como el Dios de la Sangre, el Jinete Sin Cabeza y los pactos de Anubis.'
+            en: 'Self-contained dark origin films reimagining classic legends in blood and shadow: Vlad the Impaler becoming the Blood God, Captain Hook’s blood curse by Nebula, and the Headless Horseman’s pact with Malifra.',
+            pt: 'Episódios independentes reimaginando grandes lendas em sangue e trevas: a origem de Vlad Drácula como o Deus do Sangue, a maldição do Capitão Gancho lançada por Nebula e o pacto do Cavaleiro Sem Cabeça com Malifra.',
+            es: 'Episodios independientes que reimaginan leyendas clásicas: el origen de Drácula, la maldición del Capitán Garfio y el Jinete Sin Cabeza.'
+          }
+        },
+        {
+          key: 'anubis',
+          roman: 'MURAL V',
+          icon: '🏜️',
+          standalone: true,
+          accentBorder: 'border-yellow-500/40',
+          accentBadge: 'bg-yellow-500/20 text-yellow-200 border-yellow-400/50',
+          accentGlow: 'from-yellow-950/45 via-[#0c0910] to-[#08070c]',
+          title: {
+            en: 'CURSES OF ANUBIS — DARK EGYPT',
+            pt: 'MALDIÇÕES DE ANÚBIS — EGITO SOMBRIO',
+            es: 'MALDICIONES DE ANUBIS — EGIPTO OSCURO'
+          },
+          loreLink: {
+            en: '2 INDEPENDENT EGYPTIAN EPISODES • SCORPION KING & CLEOPATRA',
+            pt: '2 EPISÓDIOS INDEPENDENTES DO EGITO • REI ESCORPIÃO & CLEÓPATRA',
+            es: '2 EPISODIOS INDEPENDIENTES DE EGIPTO • REY ESCORPIÓN Y CLEOPATRA'
+          },
+          desc: {
+            en: 'Two independent desert horror episodes bound to the god of the dead: the Scorpion King’s soul-for-power bargain in Ahm Shere, and Cleopatra’s tragic eternal sacrifice to Anubis.',
+            pt: 'Dois episódios independentes sob o sol e as tumbas do Egito: o pacto do Rei Escorpião em Ahm Shere e o sacrifício eterno de Cleópatra diante de Anúbis.',
+            es: 'Dos episodios independientes bajo las arenas de Egipto: el pacto del Rey Escorpión y el sacrificio eterno de Cleopatra ante Anubis.'
           }
         },
         {
           key: 'movies',
-          roman: 'MURAL IV',
+          roman: 'MURAL VI',
           icon: '🎬',
+          standalone: true,
           accentBorder: 'border-emerald-500/40',
           accentBadge: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50',
           accentGlow: 'from-emerald-950/50 via-[#0c0910] to-[#08070c]',
           title: {
-            en: 'SPECIAL FULL MOVIE — MEDIEVAL HORROR',
-            pt: 'FILME COMPLETO ESPECIAL — TERROR MEDIEVAL',
-            es: 'PELÍCULA COMPLETA ESPECIAL — TERROR MEDIEVAL'
+            en: 'SPECIAL INDEPENDENT FULL MOVIE',
+            pt: 'FILME COMPLETO INDEPENDENTE',
+            es: 'PELÍCULA COMPLETA INDEPENDIENTE'
           },
           loreLink: {
             en: 'STANDALONE FEATURE FILM • ENGLAND 1348 • BLACK DEATH ERA',
@@ -750,15 +813,15 @@
           },
           desc: {
             en: 'A gripping standalone dark medieval horror feature set during the 1348 plague — where a calm, unmarked prisoner turns a castle interrogation into an unforgettable nightmare.',
-            pt: 'Um filme completo sombrio ambientado na Peste Negra de 1348 — onde uma prisioneira imune e serena transforma o interrogatório em uma masmorra no pior pesadelo de seus captores.',
-            es: 'Una película completa ambientada en la Peste Negra de 1348, donde una prisionera ilesa convierte su interrogatorio en una pesadilla.'
+            pt: 'Um filme completo independente ambientado na Peste Negra de 1348 — onde uma prisioneira imune transforma o interrogatório na masmorra no pior pesadelo de seus captores.',
+            es: 'Una película completa independiente ambientada en la Peste Negra de 1348, donde una prisionera ilesa convierte su interrogatorio en una pesadilla.'
           }
         }
       ];
 
       // ALL 19 REAL EPISODES WITH ACCURATE SUMMARIES EXTRACTED FROM @BloodChronicles
       const EPISODES = [
-        // --- CHRONOLOGICAL CHANNEL ORDER (#01 -> #19) + EXACT SAGA CHAPTER ORDER ---
+        // --- CHRONOLOGICAL CHANNEL ORDER (#01 -> #19) + EXACT INDEPENDENT / STORY GROUP ---
         {
           id: 'gdeHxciCK_s',
           channelNum: 1,
@@ -778,8 +841,9 @@
         {
           id: '-i2qHrjb_Ls',
           channelNum: 2,
-          arc: 'bloodlines',
-          arcStep: 2,
+          arc: 'witches',
+          arcStep: 1,
+          standalone: true,
           date: 'MAR 2026',
           duration: '10:02',
           views: '29K',
@@ -794,8 +858,9 @@
         {
           id: 'doXBKNVOjVU',
           channelNum: 3,
-          arc: 'origins',
+          arc: 'legends',
           arcStep: 1,
+          standalone: true,
           date: 'MAR 2026',
           duration: '10:38',
           views: '41K',
@@ -810,8 +875,9 @@
         {
           id: 'A21s-D3A8Zc',
           channelNum: 4,
-          arc: 'origins',
+          arc: 'legends',
           arcStep: 2,
+          standalone: true,
           date: 'MAR 2026',
           duration: '10:05',
           views: '88K',
@@ -843,7 +909,7 @@
           id: 'WjEQUX8P41Q',
           channelNum: 6,
           arc: 'bloodlines',
-          arcStep: 3,
+          arcStep: 2,
           date: 'APR 2026',
           duration: '10:46',
           views: '17.5K',
@@ -859,7 +925,7 @@
           id: 'T18yk3FsHQ8',
           channelNum: 7,
           arc: 'bloodlines',
-          arcStep: 4,
+          arcStep: 3,
           date: 'MAY 2026',
           duration: '10:51',
           views: '32.7K',
@@ -874,8 +940,9 @@
         {
           id: '6BdcZs37zuI',
           channelNum: 8,
-          arc: 'bloodlines',
-          arcStep: 5,
+          arc: 'witches',
+          arcStep: 2,
+          standalone: true,
           date: 'MAY 2026',
           duration: '13:25',
           views: '34.3K',
@@ -890,8 +957,9 @@
         {
           id: '4-jqbVwxwzU',
           channelNum: 9,
-          arc: 'origins',
-          arcStep: 3,
+          arc: 'anubis',
+          arcStep: 1,
+          standalone: true,
           date: 'MAY 2026',
           duration: '14:43',
           views: '26.3K',
@@ -906,8 +974,9 @@
         {
           id: 'J-9Lk-yL5XY',
           channelNum: 10,
-          arc: 'origins',
-          arcStep: 4,
+          arc: 'legends',
+          arcStep: 3,
+          standalone: true,
           date: 'JUN 2026',
           duration: '11:19',
           views: '38.6K',
@@ -922,8 +991,9 @@
         {
           id: 'gt8DdMu5ew8',
           channelNum: 11,
-          arc: 'origins',
-          arcStep: 5,
+          arc: 'anubis',
+          arcStep: 2,
+          standalone: true,
           date: 'JUN 2026',
           duration: '12:51',
           views: '12.9K',
@@ -1084,32 +1154,35 @@
           yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
           hero_desc: 'Where stories of old are reborn in darkness and fire. Explore the official Chronicles Mural below — all 19 dark fantasy films separated by saga in exact story order, with full episode summaries and direct YouTube links.',
           stat_films: 'PUBLISHED FILMS',
-          stat_arcs: 'SAGA MURALS',
+          stat_arcs: 'ANTHOLOGY WALLS',
           stat_views: 'CHANNEL VIEWS',
           cta_watch_latest: 'WATCH LATEST ON YOUTUBE ↗',
           cta_rows_view: 'ECHOES STYLE ROWS LIST',
           pulse_eyebrow: 'REALM TELEMETRY • LIVE PULSE',
           pulse_visitors: 'SOULS ENTERED',
           poll_question: 'CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)',
-          mural_eyebrow: '// OFFICIAL CHANNEL STORY ARCHIVE • SEPARATED BY SAGA IN SEQUENCE',
-          mural_title: 'THE CHRONICLES MURAL',
-          mural_subtitle: 'Every episode analyzed directly from @BloodChronicles, grouped into its true connected saga in chronological sequence — with episode summary and direct YouTube link on every single film.',
-          mural_all: 'ALL 4 MURALS',
-          films_eyebrow: '// ORIGINAL DARK FANTASY SERIES • BY @BLOODCHRONICLES',
-          films_title: 'ALL 19 FILMS — SEQUENTIAL ROWS (ECHOES STYLE)',
-          films_subtitle: 'Every film listed in horizontal rows from the 1st upload to the latest — click any row to watch directly on YouTube.',
+          mural_eyebrow: '// ANTHOLOGY ARCHIVE • NO SEASONS — INDEPENDENT & CONNECTED EPISODES',
+          mural_title: 'BLOOD CHRONICLES UNIVERSE',
+          mural_subtitle: 'Different, independent dark fantasy tales & story arcs — no seasons. Pick any universe branch below to read each episode summary and watch directly on YouTube.',
+          mural_all: 'ALL EPISODES',
+          films_eyebrow: '// ORIGINAL DARK FANTASY ANTHOLOGY • BY @BLOODCHRONICLES',
+          films_title: 'ALL 19 EPISODES — SEQUENTIAL ROWS (ECHOES STYLE)',
+          films_subtitle: 'Every episode listed in horizontal rows from the 1st upload to the latest — click any row to watch directly on YouTube.',
           s1_yt_cta: 'SUBSCRIBE FOR NEW EPISODES ↗',
           arc_all: 'ALL 19 IN ORDER',
-          arc_arthur: 'KING ARTHUR SAGA',
-          arc_bloodlines: 'BLOODLINES & WITCHES',
-          arc_origins: 'DRACULA, CURSES & ANUBIS',
-          arc_movies: 'FULL MOVIES',
+          arc_arthur: 'KING ARTHUR',
+          arc_bloodlines: 'BLOODLINES / LITTLE RED',
+          arc_witches: 'BLOOD WITCHES',
+          arc_legends: 'STANDALONE LEGENDS',
+          arc_anubis: 'ANUBIS & EGYPT',
+          arc_movies: 'FULL MOVIE',
           s1_status_live: 'RELEASED NOW',
           s1_btn_watch: 'WATCH ON YOUTUBE ↗',
           chapter_word: 'CHAPTER',
+          standalone_word: 'INDEPENDENT EPISODE',
           summary_label: 'EPISODE SUMMARY',
           studio_tagline: '"Where stories of old are reborn in darkness and fire."',
-          studio_bio: 'Chronicles of Bones & Blood is an original dark fantasy cinematic universe produced by Clever Tales Studios — connecting Arthurian dark legends, the Bloodborn witch hunters, Dracula, Ancient Egypt curses, and medieval horror exclusively on YouTube.',
+          studio_bio: 'Chronicles of Bones & Blood is an original dark fantasy cinematic anthology produced by Clever Tales Studios — connecting Arthurian dark legends, the Bloodborn witch hunters, Dracula, Ancient Egypt curses, and medieval horror exclusively on YouTube.',
           studio_other_worlds: '// OTHER CLEVER TALES STUDIOS PORTALS',
           footer_back: '← Back to Studios Hub',
           voted_msg: 'VOTE LOCKED'
@@ -1121,36 +1194,39 @@
           nav_sequence: 'LISTA EM LINHAS',
           nav_studio: 'ESTÚDIO',
           hero_badge_live: '19 FILMES NO YOUTUBE',
-          hero_eyebrow: '// SÉRIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
+          hero_eyebrow: '// ANTOLOGIA DARK FANTASY • SEM TEMPORADAS • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO NO YOUTUBE',
-          hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Explore abaixo o Mural Oficial das Crônicas — todos os 19 filmes separados por saga na sequência exata da história, com resumo completo de cada episódio e link direto para assistir no YouTube.',
+          hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Episódios independentes e histórias próprias — sem temporadas — organizados no Mural abaixo com resumo real de cada episódio e link direto para assistir no YouTube.',
           stat_films: 'FILMES PUBLICADOS',
-          stat_arcs: 'MURAIS DE SAGAS',
+          stat_arcs: 'MURAIS DE HISTÓRIAS',
           stat_views: 'VIEWS NO CANAL',
           cta_watch_latest: 'ASSISTIR ÚLTIMO NO YOUTUBE ↗',
           cta_rows_view: 'VER LISTA EM LINHAS (ECHOES)',
           pulse_eyebrow: 'TELEMETRIA DO REINO • PULSO AO VIVO',
           pulse_visitors: 'VISITANTES',
           poll_question: 'ESCOLHA SEU LADO NO REINO SOMBRIO (1 VOTO POR PESSOA)',
-          mural_eyebrow: '// MEGA ANÁLISE DO CANAL • SEPARAÇÃO EM SEQUÊNCIA POR SAGA',
-          mural_title: 'MURAL DAS CRÔNICAS',
-          mural_subtitle: 'Todos os 19 episódios do @BloodChronicles analisados e separados em suas sagas reais na ordem da história — com resumo do episódio e link direto para o YouTube em TODOS os filmes.',
-          mural_all: 'TODOS OS 4 MURAIS',
-          films_eyebrow: '// SÉRIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
-          films_title: 'TODOS OS 19 FILMES — LINHAS EM SEQUÊNCIA (ESTILO ECHOES)',
-          films_subtitle: 'Todos os filmes em linhas horizontais do 1º lançamento até o último — clique em qualquer filme para assistir diretamente no YouTube.',
+          mural_eyebrow: '// ANTOLOGIA OFICIAL • SEM TEMPORADAS — EPISÓDIOS INDEPENDENTES E HISTÓRIAS PRÓPRIAS',
+          mural_title: 'BLOOD CHRONICLES UNIVERSE',
+          mural_subtitle: 'Episódios diferentes e independentes separados por universo — sem temporadas — com resumo real de cada episódio e link direto para o YouTube em TODOS os filmes.',
+          mural_all: 'TODOS OS EPISÓDIOS',
+          films_eyebrow: '// ANTOLOGIA ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
+          films_title: 'TODOS OS 19 EPISÓDIOS — LINHAS EM SEQUÊNCIA (ESTILO ECHOES)',
+          films_subtitle: 'Todos os episódios em linhas horizontais do 1º lançamento até o último — clique em qualquer filme para assistir diretamente no YouTube.',
           s1_yt_cta: 'INSCREVA-SE PARA NOVOS EPISÓDIOS ↗',
           arc_all: 'TODOS OS 19 EM ORDEM',
-          arc_arthur: 'SAGA REI ARTHUR',
-          arc_bloodlines: 'BLOODLINES & BRUXAS',
-          arc_origins: 'DRÁCULA, MALDIÇÕES & ANÚBIS',
-          arc_movies: 'FILMES COMPLETOS',
+          arc_arthur: 'REI ARTHUR',
+          arc_bloodlines: 'BLOODLINES / LITTLE RED',
+          arc_witches: 'BRUXAS DE SANGUE',
+          arc_legends: 'LENDAS INDEPENDENTES',
+          arc_anubis: 'ANÚBIS & EGITO',
+          arc_movies: 'FILME COMPLETO',
           s1_status_live: 'NO YOUTUBE',
           s1_btn_watch: 'ASSISTIR NO YOUTUBE ↗',
           chapter_word: 'CAPÍTULO',
+          standalone_word: 'EPISÓDIO INDEPENDENTE',
           summary_label: 'RESUMO DO EPISÓDIO',
           studio_tagline: '"Onde histórias antigas renascem nas trevas e no fogo."',
-          studio_bio: 'Chronicles of Bones & Blood é um universo cinematográfico original de dark fantasy produzido pela Clever Tales Studios — conectando lendas arturianas sombrias, caçadores Bloodborns, Drácula, maldições do Egito Antigo e terror medieval exclusivamente no YouTube.',
+          studio_bio: 'Chronicles of Bones & Blood é uma antologia cinematográfica original de dark fantasy produzida pela Clever Tales Studios — com episódios independentes e sagas sombrias exclusivamente no YouTube.',
           studio_other_worlds: '// OUTROS PORTAIS DA CLEVER TALES STUDIOS',
           footer_back: '← Voltar para Clever Tales Studios',
           voted_msg: 'VOTO REGISTRADO'
@@ -1162,36 +1238,39 @@
           nav_sequence: 'LISTA EN FILAS',
           nav_studio: 'ESTUDIO',
           hero_badge_live: '19 PELÍCULAS EN YOUTUBE',
-          hero_eyebrow: '// SERIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
+          hero_eyebrow: '// ANTOLOGÍA DARK FANTASY • SIN TEMPORADAS • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO EN YOUTUBE',
-          hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Explora el Mural Oficial de Crónicas con las 19 películas separadas por saga en secuencia, con resumen de cada episodio y enlace directo a YouTube.',
+          hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Episodios independientes y relatos propios — sin temporadas — organizados en el Mural con resumen real y enlace directo a YouTube.',
           stat_films: 'PELÍCULAS PUBLICADAS',
-          stat_arcs: 'MURALES DE SAGAS',
+          stat_arcs: 'MURALES DE HISTORIAS',
           stat_views: 'VISTAS EN EL CANAL',
           cta_watch_latest: 'VER ÚLTIMA EN YOUTUBE ↗',
           cta_rows_view: 'VER LISTA EN FILAS (ECHOES)',
           pulse_eyebrow: 'TELEMETRÍA DEL REINO • PULSO EN VIVO',
           pulse_visitors: 'VISITANTES',
           poll_question: 'ELIGE TU BANDO EN EL REINO OSCURO (1 VOTO POR PERSONA)',
-          mural_eyebrow: '// ARCHIVO OFICIAL DEL CANAL • SEPARADO POR SAGA EN SECUENCIA',
-          mural_title: 'MURAL DE LAS CRÓNICAS',
-          mural_subtitle: 'Todos los 19 episodios de @BloodChronicles organizados en sus sagas conectadas con resumen completo y enlace directo a YouTube en cada película.',
-          mural_all: 'LOS 4 MURALES',
-          films_eyebrow: '// SERIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
+          mural_eyebrow: '// ANTOLOGÍA OFICIAL • SIN TEMPORADAS — EPISODIOS INDEPENDIENTES',
+          mural_title: 'BLOOD CHRONICLES UNIVERSE',
+          mural_subtitle: 'Episodios diferentes e independientes separados por historia — sin temporadas — con resumen completo y enlace directo a YouTube en cada película.',
+          mural_all: 'TODOS LOS EPISODIOS',
+          films_eyebrow: '// ANTOLOGÍA ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
           films_title: 'LAS 19 PELÍCULAS — FILAS EN SECUENCIA (ESTILO ECHOES)',
           films_subtitle: 'Todas las películas en filas horizontales del primero al último — haz clic para ver directamente en YouTube.',
           s1_yt_cta: 'SUSCRÍBETE PARA NUEVOS EPISODIOS ↗',
           arc_all: 'LAS 19 EN ORDEN',
-          arc_arthur: 'SAGA REY ARTURO',
-          arc_bloodlines: 'BLOODLINES Y BRUJAS',
-          arc_origins: 'DRÁCULA, MALDICIONES Y ANUBIS',
-          arc_movies: 'PELÍCULAS COMPLETAS',
+          arc_arthur: 'REY ARTURO',
+          arc_bloodlines: 'BLOODLINES / LITTLE RED',
+          arc_witches: 'BRUJAS DE SANGRE',
+          arc_legends: 'LEYENDAS INDEPENDIENTES',
+          arc_anubis: 'ANUBIS Y EGIPTO',
+          arc_movies: 'PELÍCULA COMPLETA',
           s1_status_live: 'EN YOUTUBE',
           s1_btn_watch: 'VER EN YOUTUBE ↗',
           chapter_word: 'CAPÍTULO',
+          standalone_word: 'EPISODIO INDEPENDIENTE',
           summary_label: 'RESUMEN DEL EPISODIO',
           studio_tagline: '"Donde las historias antiguas renacen en oscuridad y fuego."',
-          studio_bio: 'Chronicles of Bones & Blood es un universo cinematográfico original de fantasía oscura producido por Clever Tales Studios, exclusivo en YouTube.',
+          studio_bio: 'Chronicles of Bones & Blood es una antología cinematográfica original de fantasía oscura producida por Clever Tales Studios, exclusiva en YouTube.',
           studio_other_worlds: '// OTROS PORTALES DE CLEVER TALES STUDIOS',
           footer_back: '← Volver a Clever Tales Studios',
           voted_msg: 'VOTO REGISTRADO'
@@ -1209,8 +1288,8 @@
       }
 
       // ============================================================
-      // 2. RENDER SAGA MURAL (EXHIBITION WALL BY SAGA IN SEQUENCE)
-      //    Every episode displays: Sequence #, Thumbnail, Title, FULL Summary, Direct YouTube CTA!
+      // 2. RENDER ANTHOLOGY MURAL (INDEPENDENT & CONNECTED EPISODES — NO SEASONS)
+      //    Every episode displays: Badge, Thumbnail, Title, FULL Summary, Direct YouTube CTA!
       // ============================================================
       function buildMuralWallsHtml(filterKey = 'all') {
         const dict = I18N[currentLang] || I18N.en;
@@ -1229,6 +1308,8 @@
             const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
             const stepNum = String(ep.arcStep).padStart(2, '0');
             const summaryText = (ep.summary && (ep.summary[currentLang] || ep.summary.en)) || '';
+            const isStandalone = Boolean(ep.standalone || wall.standalone);
+            const pillText = isStandalone ? dict.standalone_word : `${dict.chapter_word} ${stepNum}`;
             return `
               <article class="mural-card rounded-xl overflow-hidden flex flex-col justify-between">
                 <div>
@@ -1236,9 +1317,9 @@
                   <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video w-full overflow-hidden bg-black group">
                     <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent"></div>
-                    <!-- Top-Left: Sequence Chapter Number -->
+                    <!-- Top-Left: Independent Episode / Sequence Chapter Pill -->
                     <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                      <span class="font-mono-hud text-[10px] font-black uppercase px-2.5 py-1 rounded bg-[var(--t-accent)] text-white shadow-lg">${esc(dict.chapter_word)} ${stepNum}</span>
+                      <span class="font-mono-hud text-[10px] font-black uppercase px-2.5 py-1 rounded bg-[var(--t-accent)] text-white shadow-lg">${esc(pillText)}</span>
                       <span class="font-mono-hud text-[10px] font-bold uppercase px-2 py-1 rounded bg-black/80 border border-amber-400/40 text-amber-200">${esc(ep.views)} VIEWS</span>
                     </div>
                     <!-- Top-Right: Duration -->

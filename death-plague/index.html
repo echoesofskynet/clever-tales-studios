@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=4" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=5" />
   <style>
     :root,
     [data-theme="emerald"] {
@@ -368,13 +368,13 @@
 
         <!-- 5-Track Gothic Plague Soundtrack + Volume (Echoes of Skynet Style) -->
         <div id="music-controls" class="flex h-8 items-center rounded border border-white/15 bg-black/60 overflow-hidden font-mono-hud text-[11px] shrink-0">
-          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap cursor-pointer">
+          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap cursor-pointer" title="Toggle soundtrack">
             <span id="sound-icon">🔊</span>
             <span id="label-sound" class="hidden sm:inline">MUSIC: ON</span>
           </button>
-          <button id="btn-vol-down" type="button" class="flex h-full items-center border-l border-white/15 px-1.5 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer" aria-label="Volume down">−</button>
-          <span id="label-vol-pct" class="hidden md:inline px-1.5 text-[10px] font-bold text-[var(--t-accent-soft)] tabular-nums">75%</span>
-          <button id="btn-vol-up" type="button" class="flex h-full items-center border-l border-white/15 px-1.5 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer" aria-label="Volume up">+</button>
+          <button id="btn-vol-down" type="button" class="flex h-full items-center justify-center border-l border-white/15 px-2 text-sm font-black leading-none text-slate-200 hover:bg-white/15 hover:text-white active:bg-white/25 transition cursor-pointer select-none" title="Volume -10%" aria-label="Decrease volume">−</button>
+          <span id="label-vol-pct" class="inline-flex items-center justify-center min-w-[36px] px-1 text-[10px] font-bold text-[var(--t-accent-soft)] tabular-nums select-none">60%</span>
+          <button id="btn-vol-up" type="button" class="flex h-full items-center justify-center border-l border-white/15 px-2 text-sm font-black leading-none text-slate-200 hover:bg-white/15 hover:text-white active:bg-white/25 transition cursor-pointer select-none" title="Volume +10%" aria-label="Increase volume">+</button>
         </div>
 
         <!-- 4 Themes + Rainbow -->
@@ -1333,8 +1333,28 @@
 
       let motionOn = true;
       let musicEnabled = true;
-      let musicVolPct = 75;
+      let musicVolPct = (() => {
+        try {
+          const saved = Number(localStorage.getItem('cts_music_vol_v1'));
+          if (Number.isFinite(saved) && saved >= 10 && saved <= 100) return Math.round(saved / 10) * 10;
+        } catch {}
+        return 60;
+      })();
       let currentTrackName = 'BLACK DEATH BELLS';
+      let toastTimer = null;
+      function showAudioToast(msg) {
+        let el = document.getElementById('audio-toast');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'audio-toast';
+          el.className = 'fixed bottom-5 right-5 z-50 pointer-events-none rounded-lg border border-white/20 bg-black/90 px-3.5 py-2 font-mono-hud text-[11px] font-bold text-white shadow-2xl transition-opacity duration-200';
+          document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.style.opacity = '1';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 1600);
+      }
       function syncMediaLabels() {
         const dict = I18N[currentLang] || I18N.en;
         const lr = document.getElementById('label-reel');
@@ -1344,7 +1364,7 @@
         const si = document.getElementById('sound-icon');
         if (si) si.textContent = musicEnabled ? '🔊' : '🔇';
         const vp = document.getElementById('label-vol-pct');
-        if (vp) vp.textContent = `${musicVolPct}%`;
+        if (vp) vp.textContent = `${musicEnabled ? musicVolPct : 0}%`;
         const tn = document.getElementById('track-name-display');
         if (tn) tn.textContent = currentTrackName;
         const ps = document.getElementById('poll-status');
@@ -1579,7 +1599,8 @@
         let unlockArmed = false;
 
         function targetMasterGain() {
-          return Math.max(0.0001, (musicVolPct / 100) * 0.44);
+          if (musicVolPct <= 0) return 0.0001;
+          return Math.max(0.0001, Math.pow(musicVolPct / 100, 1.55) * 0.72);
         }
 
         function ensureGraph() {
@@ -1863,22 +1884,44 @@
             trackStartedAt = ctx.currentTime;
             nextStepTime = ctx.currentTime + 0.08;
           }
-          if (!musicEnabled || !running) start({ gentleFadeIn: false });
-          else syncMediaLabels();
+          if (!musicEnabled || !running) {
+            if (musicVolPct <= 0) musicVolPct = 60;
+            start({ gentleFadeIn: false });
+          } else {
+            if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+            syncMediaLabels();
+          }
+          showAudioToast(`♪ ${currentTrackName}`);
         }
 
         function stepVolume(delta) {
-          musicVolPct = Math.max(0, Math.min(100, musicVolPct + delta));
-          if (musicVolPct === 0) {
-            stop();
+          if (!musicEnabled && delta > 0) {
+            musicVolPct = Math.max(20, Math.min(100, (musicVolPct > 0 ? musicVolPct : 0) + delta));
+            try { localStorage.setItem('cts_music_vol_v1', String(musicVolPct)); } catch {}
+            start({ gentleFadeIn: false });
+            showAudioToast(`🔊 VOLUME: ${musicVolPct}%`);
             return;
           }
+          const currentPct = musicEnabled ? musicVolPct : 0;
+          const nextPct = Math.max(0, Math.min(100, currentPct + delta));
+          musicVolPct = nextPct;
+          if (nextPct === 0) {
+            stop();
+            showAudioToast('🔇 VOLUME: 0% (OFF)');
+            return;
+          }
+          try { localStorage.setItem('cts_music_vol_v1', String(musicVolPct)); } catch {}
           if (!musicEnabled || !running) {
             start({ gentleFadeIn: false });
           } else if (ctx && masterGain) {
-            masterGain.gain.setTargetAtTime(targetMasterGain(), ctx.currentTime, 0.14);
+            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.linearRampToValueAtTime(targetMasterGain(), now + 0.12);
           }
           syncMediaLabels();
+          showAudioToast(`🔊 VOLUME: ${musicVolPct}%`);
         }
 
         function armAutoStart() {
@@ -1905,8 +1948,14 @@
       })();
 
       document.getElementById('btn-sound-toggle').addEventListener('click', () => {
-        if (musicEnabled) PlagueMusicEngine.stop();
-        else PlagueMusicEngine.start({ gentleFadeIn: false });
+        if (musicEnabled) {
+          PlagueMusicEngine.stop();
+          showAudioToast('🔇 MUSIC: OFF');
+        } else {
+          if (musicVolPct <= 0) musicVolPct = 60;
+          PlagueMusicEngine.start({ gentleFadeIn: false });
+          showAudioToast(`🔊 ${currentTrackName} (${musicVolPct}%)`);
+        }
       });
       document.getElementById('btn-vol-up').addEventListener('click', () => PlagueMusicEngine.stepVolume(10));
       document.getElementById('btn-vol-down').addEventListener('click', () => PlagueMusicEngine.stepVolume(-10));

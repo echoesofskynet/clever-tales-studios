@@ -415,38 +415,28 @@
 
     </section>
 
-    <!-- ==================== TAB 2: FILMS & EPISODES ==================== -->
-    <section id="tab-episodes" data-tab-panel="episodes" class="tab-panel space-y-6">
+    <!-- ==================== TAB 2: FILMS & EPISODES (EXACT ECHOES OF SKYNET ROW STYLE) ==================== -->
+    <section id="tab-episodes" data-tab-panel="episodes" class="tab-panel space-y-5">
 
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <div data-i18n="ep_eyebrow" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// SEASON 1 OFFICIAL LINEUP • CROW</div>
-          <h2 data-i18n="ep_title" class="font-gothic text-2xl sm:text-4xl font-black text-white mt-0.5">FILMS &amp; EPISODES</h2>
-          <p data-i18n="ep_subtitle" class="text-slate-400 text-sm mt-1">Official thumbnails &amp; production previews ready for YouTube premiere links.</p>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <p data-i18n="ep_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// SEASON 1 OFFICIAL LINEUP • CROW</p>
+            <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[11px] font-black uppercase text-white hover:bg-[#ff0033] transition">
+              <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+              <span>EXCLUSIVE ON YOUTUBE ONLY</span>
+            </a>
+          </div>
+          <h2 data-i18n="ep_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">DEATH PLAGUE CHRONICLES — SEASON 1</h2>
+          <p data-i18n="ep_subtitle" class="text-sm text-slate-300 max-w-3xl">Episodes listed in sequence from first to last — every episode redirects directly to YouTube upon release.</p>
         </div>
-        <span data-i18n="ep_badge_ready" class="font-mono-hud text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 self-start sm:self-auto">
-          YOUTUBE PLAYER READY
-        </span>
+        <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span>YOUTUBE CHANNEL ↗</span>
+        </a>
       </div>
 
-      <!-- INLINE YOUTUBE PLAYER STAGE (AUTO-ACTIVATES AS SOON AS ANY EPISODE HAS A YOUTUBE ID) -->
-      <div id="cinema-stage" class="hud-panel hidden rounded-xl overflow-hidden border-[rgba(var(--t-accent-soft-rgb),0.55)]">
-        <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-white/10 bg-black/60">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="h-2.5 w-2.5 rounded-full bg-[var(--t-accent-soft)] animate-pulse"></span>
-            <span id="player-now-playing" class="font-gothic text-sm sm:text-base font-bold text-white truncate">NOW PLAYING</span>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <a id="player-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud text-[11px] font-bold px-2.5 py-1.5 rounded">YOUTUBE ↗</a>
-            <button type="button" id="btn-close-player" class="hud-btn-steel font-mono-hud text-[11px] font-bold px-2.5 py-1.5 rounded cursor-pointer">✕ CLOSE</button>
-          </div>
-        </div>
-        <div class="relative w-full aspect-video bg-black">
-          <iframe id="yt-iframe" class="absolute inset-0 h-full w-full" src="" title="Death Plague Chronicles Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-      </div>
-
-      <div id="episodes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      <div id="episodes-grid" class="space-y-3"></div>
 
     </section>
 
@@ -811,72 +801,74 @@
       modal.addEventListener('click', (e) => { if (e.target === modal) closePreview(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePreview(); });
 
+      const YT_ICON_SVG = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
+      const YT_SUB_URL = 'https://www.youtube.com/@BloodChronicles?sub_confirmation=1';
+
       function handleEpisodeAction(idx) {
         const ep = EPISODES[idx];
         if (!ep) return;
-        if (ep.youtubeId) {
-          switchTab('episodes');
-          const stage = document.getElementById('cinema-stage');
-          stage.classList.remove('hidden');
-          document.getElementById('yt-iframe').src = `https://www.youtube-nocookie.com/embed/${ep.youtubeId}?autoplay=1&rel=0`;
-          document.getElementById('player-now-playing').textContent = `${ep.code} — ${ep.title}`;
-          document.getElementById('player-yt-link').href = `https://www.youtube.com/watch?v=${ep.youtubeId}`;
-          stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else {
-          openPreview(ep.thumb, `${ep.code} — ${ep.title}`, ep.synopsis[currentLang] || ep.synopsis.en);
-        }
+        const url = ep.youtubeId ? `https://www.youtube.com/watch?v=${ep.youtubeId}` : YT_SUB_URL;
+        window.open(url, '_blank', 'noopener,noreferrer');
       }
-
-      document.getElementById('btn-close-player').addEventListener('click', () => {
-        document.getElementById('yt-iframe').src = '';
-        document.getElementById('cinema-stage').classList.add('hidden');
-      });
 
       function renderAll() {
         const dict = I18N[currentLang] || I18N.en;
-        // Home 4 First-Look Stills
-        document.getElementById('home-stills-grid').innerHTML = EPISODES.slice(0, 4).map((ep, i) => `
-          <button type="button" data-ep-idx="${i}" class="ep-card rounded-xl overflow-hidden text-left cursor-pointer group flex flex-col">
-            <div class="relative aspect-video w-full overflow-hidden bg-black">
-              <img src="${ep.thumb}" alt="${ep.title}" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-              <span class="absolute top-2 left-2 font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-black/75 border border-emerald-400/40 text-emerald-200">${ep.code}</span>
-            </div>
-            <div class="p-3.5 space-y-1">
-              <div class="font-gothic text-sm font-bold text-white leading-snug">${ep.title}</div>
-              <div class="font-mono-hud text-[10px] text-[var(--t-accent-soft)]">${ep.status}</div>
-            </div>
-          </button>
-        `).join('');
+        const watchLabel = currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗';
+        const soonLabel = currentLang === 'pt' ? 'EM BREVE NO YOUTUBE ↗' : currentLang === 'es' ? 'PRONTO EN YOUTUBE ↗' : 'EXCLUSIVE ON YOUTUBE ↗';
 
-        // Episodes Grid
-        document.getElementById('episodes-grid').innerHTML = EPISODES.map((ep, i) => `
-          <article class="ep-card rounded-xl overflow-hidden flex flex-col">
-            <button type="button" data-ep-idx="${i}" class="relative aspect-video w-full overflow-hidden bg-black group text-left cursor-pointer block">
-              <img src="${ep.thumb}" alt="${ep.title}" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
-              <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                <span class="font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-black/80 border border-emerald-400/45 text-emerald-200">${ep.code}</span>
-                <span class="font-mono-hud text-[9px] font-black uppercase px-2 py-0.5 rounded bg-[var(--t-accent)]/90 text-black">${ep.status}</span>
+        // Home 4 First-Look Stills
+        document.getElementById('home-stills-grid').innerHTML = EPISODES.slice(0, 4).map((ep) => {
+          const href = ep.youtubeId ? `https://www.youtube.com/watch?v=${ep.youtubeId}` : YT_SUB_URL;
+          return `
+            <a href="${href}" target="_blank" rel="noopener noreferrer" class="ep-card rounded-xl overflow-hidden text-left group flex flex-col">
+              <div class="relative aspect-video w-full overflow-hidden bg-black">
+                <img src="${ep.thumb}" alt="${ep.title}" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <span class="absolute top-2 left-2 font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-black/75 border border-emerald-400/40 text-emerald-200">${ep.code}</span>
               </div>
-              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                <span class="h-12 w-12 rounded-full bg-[var(--t-accent)]/90 border border-white/50 flex items-center justify-center text-black font-black text-base shadow-xl">${ep.youtubeId ? '▶' : '🔍'}</span>
+              <div class="p-3.5 space-y-1">
+                <div class="font-gothic text-sm font-bold text-white leading-snug">${ep.title}</div>
+                <div class="font-mono-hud text-[10px] text-[var(--t-accent-soft)]">${ep.status}</div>
               </div>
-            </button>
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <h3 class="font-gothic text-base sm:text-lg font-bold text-white leading-snug">${ep.title}</h3>
-                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${ep.synopsis[currentLang] || ep.synopsis.en}</p>
+            </a>
+          `;
+        }).join('');
+
+        // Episodes Horizontal Rows (Exact Echoes of Skynet style — always redirects to YouTube)
+        document.getElementById('episodes-grid').innerHTML = EPISODES.map((ep, idx) => {
+          const hasYt = Boolean(ep.youtubeId && ep.youtubeId.trim());
+          const href = hasYt ? `https://www.youtube.com/watch?v=${ep.youtubeId}` : YT_SUB_URL;
+          const pct = hasYt ? 100 : (idx === 0 ? 95 : idx < 3 ? 80 : 65);
+          return `
+            <a href="${href}" target="_blank" rel="noopener noreferrer" class="hud-panel group rounded-lg overflow-hidden flex flex-col sm:flex-row bg-[#050c0a]/95 border ${hasYt ? 'border-emerald-500/65 hover:border-emerald-400' : 'border-white/15 hover:border-emerald-400/60'} transition">
+              <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
+                <img src="${ep.thumb}" alt="${ep.title}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
               </div>
-              <div class="flex items-center justify-between gap-2 pt-1">
-                <button type="button" data-ep-idx="${i}" class="btn-primary-accent font-mono-hud text-[11px] font-bold uppercase tracking-wider px-4 py-2 rounded-lg cursor-pointer">
-                  ${ep.youtubeId ? `▶ ${dict.btn_play}` : `🔍 ${dict.btn_preview}`}
-                </button>
-                <span class="font-mono-hud text-[10px] text-slate-500">${ep.youtubeId ? 'YOUTUBE LIVE' : 'COMING SOON'}</span>
+              <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+                <div class="space-y-2 min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
+                    <span class="rounded px-2 py-0.5 text-[10px] font-black bg-[var(--t-accent)] text-black">${ep.code}</span>
+                    <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase ${hasYt ? 'bg-emerald-500 text-black border-emerald-400' : 'bg-amber-500/20 text-amber-200 border-amber-400/50'}">${ep.status}</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-soft)] transition">${ep.title}</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${ep.synopsis[currentLang] || ep.synopsis.en}</p>
+                  <div class="flex items-center gap-2.5 pt-0.5 max-w-xs">
+                    <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                      <div class="h-full ${hasYt ? 'bg-emerald-400' : 'bg-amber-400'}" style="width: ${pct}%;"></div>
+                    </div>
+                    <span class="font-mono-hud text-[11px] font-bold text-slate-300">${pct}%</span>
+                  </div>
+                </div>
+                <div class="shrink-0">
+                  <span class="${hasYt ? 'btn-primary-accent' : 'hud-btn-steel border-[#ff0033]/50'} font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+                    <span class="${hasYt ? '' : 'text-[#ff0033]'}">${YT_ICON_SVG}</span>
+                    <span>${hasYt ? watchLabel : soonLabel}</span>
+                  </span>
+                </div>
               </div>
-            </div>
-          </article>
-        `).join('');
+            </a>
+          `;
+        }).join('');
 
         // Characters Grid
         document.getElementById('characters-grid').innerHTML = CHARACTERS.map((c, idx) => `

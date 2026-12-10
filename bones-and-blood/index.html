@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CHRONICLES OF BONES &amp; BLOOD — Official Film Portal | Clever Tales Studios</title>
-  <meta name="description" content="Official film portal for Chronicles of Bones & Blood (@BloodChronicles) by Clever Tales Studios — King Arthur, Bone Collector, Dracula, Little Red & Bloodlines, and Dark Fantasy Full Movies." />
+  <meta name="description" content="Official film portal for Chronicles of Bones & Blood (@BloodChronicles) by Clever Tales Studios — All 19 dark fantasy films in sequence, exclusively on YouTube." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -100,10 +100,10 @@
         linear-gradient(180deg, rgba(6,5,8,0.78) 0%, rgba(6,5,8,0.88) 55%, rgba(6,5,8,0.97) 100%);
     }
 
-    /* HUD / Gothic Cards matching Echoes of Skynet */
-    .hud-panel {
-      background: linear-gradient(160deg, rgba(16, 13, 20, 0.90), rgba(8, 7, 11, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.10);
+    /* Exact Echoes of Skynet HUD Panel & Button Styles */
+    .hud-frame {
+      background: linear-gradient(160deg, rgba(16, 13, 20, 0.92), rgba(8, 7, 11, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(12px);
     }
@@ -118,17 +118,17 @@
       background: rgba(var(--t-accent-rgb), 0.16);
       color: #ffffff;
     }
-    .btn-primary-accent {
+    .hud-btn-primary {
       background: linear-gradient(135deg, var(--t-accent), var(--t-accent-deep));
-      border: 1px solid rgba(var(--t-accent-soft-rgb), 0.55);
+      border: 1px solid rgba(var(--t-accent-soft-rgb), 0.6);
       color: #ffffff;
-      box-shadow: 0 10px 30px rgba(var(--t-accent-rgb), 0.35);
+      box-shadow: 0 10px 28px rgba(var(--t-accent-rgb), 0.35);
       transition: all 0.22s ease;
     }
-    .btn-primary-accent:hover {
+    .hud-btn-primary:hover {
       filter: brightness(1.12);
       transform: translateY(-1px);
-      box-shadow: 0 14px 36px rgba(var(--t-accent-rgb), 0.48);
+      box-shadow: 0 14px 36px rgba(var(--t-accent-rgb), 0.5);
     }
 
     .nav-section-link.is-active {
@@ -160,36 +160,30 @@
       background: conic-gradient(#ef4444, #f59e0b, #10b981, #38bdf8, #a855f7, #ef4444);
     }
 
-    .arc-pill {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    /* Universe Subtabs (Exact Echoes of Skynet style) */
+    .universe-subtab {
       color: #cbd5e1;
+      border: 1px solid transparent;
       transition: all 0.2s ease;
     }
-    .arc-pill:hover {
-      border-color: rgba(var(--t-accent-soft-rgb), 0.55);
+    .universe-subtab:hover {
       color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
     }
-    .arc-pill.is-active {
-      background: rgba(var(--t-accent-rgb), 0.24);
-      border-color: var(--t-accent-soft);
+    .universe-subtab.is-active {
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.28);
+      background: rgba(var(--t-accent-rgb), 0.24);
+      border-color: rgba(var(--t-accent-soft-rgb), 0.65);
+      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.25);
     }
 
-    .ep-card {
-      background: linear-gradient(165deg, rgba(18, 14, 22, 0.92), rgba(9, 7, 12, 0.97));
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    /* Exact Echoes of Skynet Horizontal Row Hover */
+    .season1-ep-row {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .ep-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(var(--t-accent-soft-rgb), 0.55);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 28px rgba(var(--t-accent-rgb), 0.18);
-    }
-    .ep-card.is-playing {
-      border-color: var(--t-accent-soft);
-      box-shadow: 0 0 0 1px rgba(var(--t-accent-soft-rgb), 0.5), 0 16px 38px rgba(var(--t-accent-rgb), 0.28);
+    .season1-ep-row:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72), 0 0 24px rgba(var(--t-accent-rgb), 0.2);
     }
 
     .tab-panel { display: none; }
@@ -201,11 +195,9 @@
 
     .poll-bar-fill { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #07060a; }
     ::-webkit-scrollbar-thumb { background: rgba(var(--t-accent-rgb), 0.45); border-radius: 99px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(var(--t-accent-soft-rgb), 0.7); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -217,7 +209,7 @@
   </div>
   <div class="reel-overlay" aria-hidden="true"></div>
 
-  <!-- FIXED TOP NAVIGATION BAR (ECHOES OF SKYNET STYLE) -->
+  <!-- FIXED TOP NAVIGATION BAR (EXACT ECHOES OF SKYNET STYLE) -->
   <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#07050a]/92 backdrop-blur-md shadow-[0_6px_28px_rgba(0,0,0,0.72)]">
     <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-5 py-2.5">
 
@@ -244,7 +236,7 @@
         </a>
       </div>
 
-      <!-- Desktop Navigation (Focused Strictly on the Films & Studio) -->
+      <!-- Desktop Navigation -->
       <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1 font-mono-hud text-xs whitespace-nowrap">
         <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">HOME</a>
         <a href="#films" data-nav-section="films" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-black text-white transition">
@@ -252,11 +244,10 @@
           <span data-i18n="nav_films">FILMS &amp; EPISODES</span>
           <span class="rounded bg-black/40 px-1.5 py-0.5 text-[10px] text-amber-200">19</span>
         </a>
-        <a href="#sagas" data-nav-section="sagas" data-i18n="nav_sagas" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">SAGAS ORDER</a>
         <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">STUDIO</a>
       </nav>
 
-      <!-- Top-Right Utility Controls: YouTube + EN/PT/ES + MOTION + MUSIC + 4 Themes + Rainbow -->
+      <!-- Top-Right Utility Controls -->
       <div class="flex items-center gap-1.5 shrink-0">
         <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hud-btn-steel hidden sm:flex h-8 w-8 items-center justify-center rounded border-[#ff0033]/40 hover:border-[#ff0033] hover:bg-[#ff0033]/15" title="Chronicles of Bones & Blood on YouTube" aria-label="YouTube Channel">
           <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
@@ -272,14 +263,14 @@
         </div>
 
         <!-- Motion Toggle -->
-        <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden md:flex h-8 items-center gap-1.5 rounded px-2 text-[11px] whitespace-nowrap shrink-0" title="Toggle background cinema motion">
+        <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden md:flex h-8 items-center gap-1.5 rounded px-2 text-[11px] whitespace-nowrap shrink-0">
           <span id="reel-dot" class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)]"></span>
           <span id="label-reel">MOTION: ON</span>
         </button>
 
-        <!-- Ambient Dark Gothic Audio + Volume -->
-        <div class="flex h-8 items-center rounded border border-white/15 bg-black/60 overflow-hidden font-mono-hud text-[11px] shrink-0" role="group" aria-label="Ambient Audio">
-          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap" title="Toggle dark gothic ambient music">
+        <!-- Ambient Audio + Volume -->
+        <div class="flex h-8 items-center rounded border border-white/15 bg-black/60 overflow-hidden font-mono-hud text-[11px] shrink-0">
+          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap">
             <span id="sound-icon">🔇</span>
             <span id="label-sound" class="hidden sm:inline">MUSIC: OFF</span>
           </button>
@@ -287,8 +278,8 @@
           <button id="btn-vol-up" type="button" class="flex h-full items-center border-l border-white/15 px-1.5 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white" aria-label="Volume up">+</button>
         </div>
 
-        <!-- 4 Dark Fantasy Color Themes + Rainbow -->
-        <div class="flex h-8 items-center gap-1.5 rounded border border-white/15 bg-black/60 px-2 shrink-0" role="group" aria-label="Theme">
+        <!-- 4 Themes + Rainbow -->
+        <div class="flex h-8 items-center gap-1.5 rounded border border-white/15 bg-black/60 px-2 shrink-0">
           <button type="button" data-theme-pick="crimson" class="theme-dot is-active hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#dc2626]" title="Blood Crimson"></button>
           <button type="button" data-theme-pick="gold" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#d97706]" title="Cursed Gold"></button>
           <button type="button" data-theme-pick="violet" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#9333ea]" title="Necro Violet"></button>
@@ -298,7 +289,7 @@
       </div>
     </div>
 
-    <!-- Mobile / Tablet Navigation Strip -->
+    <!-- Mobile Navigation Strip -->
     <nav aria-label="Mobile navigation" class="flex lg:hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/10 px-3 py-2 font-mono-hud text-xs">
       <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">HOME</a>
       <a href="#films" data-nav-section="films" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border text-xs font-black text-white">
@@ -306,7 +297,6 @@
         <span data-i18n="nav_films">FILMS &amp; EPISODES</span>
         <span class="rounded bg-black/40 px-1.5 py-0.5 text-[10px] text-amber-200">19</span>
       </a>
-      <a href="#sagas" data-nav-section="sagas" data-i18n="nav_sagas" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">SAGAS ORDER</a>
       <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">STUDIO</a>
     </nav>
   </header>
@@ -317,25 +307,26 @@
     <!-- ==================== TAB 1: HOME ==================== -->
     <section id="tab-home" data-tab-panel="home" class="tab-panel is-active space-y-8">
 
-      <!-- HERO SHOWCASE WITH OFFICIAL POSTER + LIVE TELEMETRY -->
-      <div class="hud-panel rounded-xl overflow-hidden">
+      <!-- HERO SHOWCASE WITH OFFICIAL POSTER -->
+      <div class="hud-frame rounded-xl overflow-hidden">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-5 sm:p-8 items-center">
-          <!-- Left: Official Hyper-Realistic Vertical Poster -->
           <div class="md:col-span-4 flex justify-center">
             <div class="relative w-full max-w-[280px] aspect-[2/3] rounded-lg overflow-hidden border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] group">
               <img src="../assets/posters/poster_bones_and_blood.webp?v=2" alt="Chronicles of Bones & Blood Official Poster" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
               <div class="absolute top-3 left-3 font-mono-hud text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded bg-black/75 border border-[rgba(var(--t-accent-soft-rgb),0.55)] text-white flex items-center gap-1.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-[var(--t-accent-soft)] animate-pulse"></span>
-                <span data-i18n="hero_badge_live">19 FILMS LIVE</span>
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span data-i18n="hero_badge_live">19 FILMS ON YOUTUBE</span>
               </div>
             </div>
           </div>
 
-          <!-- Right: Hero Copy, Stats & CTAs -->
           <div class="md:col-span-8 space-y-5">
-            <div class="inline-flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">
-              <span>⚔️</span>
-              <span data-i18n="hero_eyebrow">CLEVER TALES STUDIOS • DARK FANTASY CINEMA</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-i18n="hero_eyebrow" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// ORIGINAL DARK FANTASY SERIES • BY @BLOODCHRONICLES</span>
+              <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[10px] font-black uppercase text-white hover:bg-[#ff0033] transition">
+                <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
+              </a>
             </div>
 
             <h1 class="font-gothic text-3xl sm:text-5xl font-black tracking-wide leading-[1.08] text-white">
@@ -344,10 +335,9 @@
             </h1>
 
             <p data-i18n="hero_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-              Where stories of old are reborn in darkness and fire. Watch all 19 official dark fantasy films — from King Arthur's war against the Bone Collector &amp; Dracula to Little Red's Bloodlines and cursed ancient legends.
+              Where stories of old are reborn in darkness and fire. Watch all 19 official dark fantasy films in exact chronological sequence — from The Bloodlines &amp; Dracula to King Arthur's war against the Bone Collector, exclusively on YouTube.
             </p>
 
-            <!-- Compact Stats Bar -->
             <div class="grid grid-cols-3 gap-3 max-w-lg pt-1">
               <div class="rounded-lg border border-white/10 bg-black/45 px-3 py-2.5">
                 <div class="font-gothic text-xl sm:text-2xl font-black text-white">19</div>
@@ -363,29 +353,23 @@
               </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <button type="button" id="btn-hero-latest" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded-lg px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer">
-                <span>▶</span>
-                <span data-i18n="cta_watch_latest">WATCH LATEST FILM</span>
-              </button>
-              <button type="button" id="btn-hero-catalog" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded-lg px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer">
-                <span>⚔️</span>
-                <span data-i18n="cta_all_films">EXPLORE ALL 19 FILMS</span>
-              </button>
-              <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded-lg px-4 py-3 text-xs font-bold tracking-wider uppercase">
-                <span class="text-[#ff0033]">●</span>
-                <span data-i18n="cta_subscribe">SUBSCRIBE</span>
+              <a href="https://www.youtube.com/watch?v=uJV6RTlHOSQ" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                <span data-i18n="cta_watch_latest">WATCH LATEST ON YOUTUBE ↗</span>
               </a>
+              <button type="button" data-nav-section="films" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer">
+                <span>⚔️</span>
+                <span data-i18n="cta_all_films">ALL 19 FILMS IN SEQUENCE</span>
+              </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- COMMUNITY PULSE: VISITOR COUNTER + 1x FACTION POLL (ECHOES OF SKYNET STYLE) -->
-      <div class="hud-panel rounded-xl p-5 sm:p-6">
+      <!-- COMMUNITY PULSE (VISITOR COUNTER + 1x FACTION POLL) -->
+      <div class="hud-frame rounded-xl p-5 sm:p-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <!-- Visitor Counter -->
           <div class="flex items-center gap-4 shrink-0">
             <div class="h-12 w-12 rounded-lg border border-[rgba(var(--t-accent-soft-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.15)] flex items-center justify-center text-xl">
               🩸
@@ -399,7 +383,6 @@
             </div>
           </div>
 
-          <!-- 1x Per Person Faction Poll -->
           <div class="flex-1 space-y-3 border-t lg:border-t-0 lg:border-l border-white/10 pt-4 lg:pt-0 lg:pl-6">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div data-i18n="poll_question" class="font-mono-hud text-xs font-bold uppercase tracking-wider text-slate-200">CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)</div>
@@ -438,101 +421,105 @@
         </div>
       </div>
 
-      <!-- FEATURED HIGHLIGHTS (MOST WATCHED + LATEST RELEASE) -->
+      <!-- COMPLETE SEQUENTIAL FILM LIST RIGHT ON HOME TOO (EXACT ECHOES OF SKYNET ROW STYLE) -->
       <div class="space-y-4">
-        <div class="flex items-end justify-between gap-4">
-          <div>
-            <div data-i18n="featured_eyebrow" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// MOST WATCHED &amp; LATEST RELEASE</div>
-            <h2 data-i18n="featured_title" class="font-gothic text-2xl sm:text-3xl font-black text-white mt-0.5">ESSENTIAL FILMS TO START</h2>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-1">
+            <p data-i18n="home_seq_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// WATCH IN ORDER FROM FIRST TO LAST • YOUTUBE DIRECT LINKS</p>
+            <h2 data-i18n="home_seq_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">CHRONICLES OF BONES &amp; BLOOD — FILM SEQUENCE</h2>
           </div>
-          <button type="button" data-nav-section="films" class="hud-btn-steel font-mono-hud text-[11px] font-bold uppercase tracking-wider rounded px-3 py-2 cursor-pointer">
-            <span data-i18n="view_all_19">VIEW ALL 19 →</span>
+          <button type="button" data-nav-section="films" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase tracking-wider rounded px-3.5 py-2 cursor-pointer">
+            <span data-i18n="filter_by_saga">FILTER BY SAGA →</span>
           </button>
         </div>
 
-        <div id="featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div id="home-sequence-list" class="space-y-3"></div>
       </div>
 
     </section>
 
-    <!-- ==================== TAB 2: FILMS & EPISODES (ALL 19 REAL VIDEOS) ==================== -->
-    <section id="tab-films" data-tab-panel="films" class="tab-panel space-y-6">
+    <!-- ==================== TAB 2: FILMS & EPISODES (EXACT ECHOES OF SKYNET SEASON 1 ROW LAYOUT) ==================== -->
+    <section id="tab-films" data-tab-panel="films" class="tab-panel space-y-5">
 
-      <!-- Section Heading -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <div data-i18n="films_eyebrow" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// COMPLETE OFFICIAL CATALOG • @BLOODCHRONICLES</div>
-          <h2 data-i18n="films_title" class="font-gothic text-2xl sm:text-4xl font-black text-white mt-0.5">FILMS &amp; EPISODES</h2>
-          <p data-i18n="films_subtitle" class="text-slate-400 text-sm mt-1">All 19 dark fantasy films with official thumbnails and instant inline cinema playback.</p>
-        </div>
-        <div id="catalog-count-badge" class="font-mono-hud text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-lg border border-white/10 bg-black/50 text-slate-200 self-start sm:self-auto">
-          19 / 19 FILMS
-        </div>
-      </div>
-
-      <!-- INLINE CINEMA PLAYER STAGE (OPENS WHEN ANY EPISODE IS PLAYED) -->
-      <div id="cinema-stage" class="hud-panel hidden rounded-xl overflow-hidden border-[rgba(var(--t-accent-soft-rgb),0.55)]">
-        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-white/10 bg-black/60">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="h-2.5 w-2.5 rounded-full bg-[var(--t-accent-soft)] animate-pulse shrink-0"></span>
-            <span id="player-now-playing" class="font-gothic text-sm sm:text-base font-bold text-white truncate">NOW PLAYING</span>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <a id="player-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud text-[11px] font-bold px-2.5 py-1.5 rounded">
-              YOUTUBE ↗
+      <!-- Exact Echoes of Skynet Header Block -->
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <p data-i18n="films_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// ORIGINAL DARK FANTASY SERIES • BY @BLOODCHRONICLES</p>
+            <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[11px] font-black uppercase text-white hover:bg-[#ff0033] transition">
+              <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+              <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
             </a>
-            <button type="button" id="btn-close-player" class="hud-btn-steel font-mono-hud text-[11px] font-bold px-2.5 py-1.5 rounded cursor-pointer">
-              ✕ CLOSE
-            </button>
           </div>
+          <h2 data-i18n="films_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">CHRONICLES OF BONES &amp; BLOOD — ALL FILMS</h2>
+          <p data-i18n="films_subtitle" class="text-sm text-slate-300 max-w-3xl">Every film listed in sequential order from first to last — click any row to watch directly on our official YouTube channel.</p>
         </div>
-        <div class="relative w-full aspect-video bg-black">
-          <iframe id="yt-iframe" class="absolute inset-0 h-full w-full" src="" title="Chronicles of Bones & Blood Film Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+        <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span data-i18n="s1_yt_cta">SUBSCRIBE FOR NEW EPISODES ↗</span>
+        </a>
+      </div>
+
+      <!-- Exact Echoes of Skynet Sub-Navigation Bar -->
+      <div id="universe-subtabs" role="tablist" aria-label="Filter story arc" class="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-[#070a10]/90 p-1.5 font-mono-hud text-xs">
+        <button type="button" data-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          <span data-i18n="arc_all">ALL IN SEQUENCE</span>
+          <span class="opacity-75">(19)</span>
+        </button>
+        <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
+        <button type="button" data-arc="arthur" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          <span data-i18n="arc_arthur">KING ARTHUR SAGA</span>
+          <span class="opacity-75">(8)</span>
+        </button>
+        <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
+        <button type="button" data-arc="bloodlines" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          <span data-i18n="arc_bloodlines">BLOODLINES &amp; LITTLE RED</span>
+          <span class="opacity-75">(5)</span>
+        </button>
+        <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
+        <button type="button" data-arc="origins" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          <span data-i18n="arc_origins">ORIGINS &amp; MYTHS</span>
+          <span class="opacity-75">(5)</span>
+        </button>
+        <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
+        <button type="button" data-arc="movies" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          <span data-i18n="arc_movies">FULL MOVIES</span>
+          <span class="opacity-75">(1)</span>
+        </button>
+      </div>
+
+      <!-- Exact Echoes of Skynet Summary & Progress Card -->
+      <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 space-y-3">
+        <div class="flex flex-wrap items-center gap-2 font-mono-hud text-xs">
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/60 bg-emerald-500/20 px-2.5 py-1 font-bold uppercase text-emerald-100">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+            <span data-i18n="s1_schedule_premiere">ALL 19 FILMS — RELEASED ON YOUTUBE</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 font-bold uppercase text-amber-100">
+            <span>⚔️</span>
+            <span data-i18n="s1_schedule_order">ORDERED FROM FIRST TO LAST</span>
+          </span>
         </div>
-        <div class="px-4 py-3 bg-black/45 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
-          <p id="player-synopsis" class="max-w-3xl leading-relaxed"></p>
-          <span id="player-meta" class="font-mono-hud text-[11px] text-[var(--t-accent-soft)] shrink-0"></span>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
+          <span id="season1-summary-text" class="text-slate-200 font-bold uppercase">19 RELEASED • 4 STORY ARCS • OFFICIAL YOUTUBE ARCHIVE</span>
+          <span id="season1-pct-badge" class="rounded border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-0.5 text-emerald-300 font-black">100%</span>
+        </div>
+        <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
+          <div id="season1-progress-bar" class="h-full bg-emerald-400 transition-all duration-500" style="width: 100%;"></div>
         </div>
       </div>
 
-      <!-- ARC FILTER SUB-BAR (MATCHING ECHOES OF SKYNET SUB-BAR) -->
-      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter by story arc">
-        <button type="button" data-arc="all" class="arc-pill is-active font-mono-hud text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-lg cursor-pointer">
-          <span data-i18n="arc_all">ALL FILMS</span> <span class="opacity-70">(19)</span>
-        </button>
-        <button type="button" data-arc="arthur" class="arc-pill font-mono-hud text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-lg cursor-pointer">
-          ⚔️ <span data-i18n="arc_arthur">KING ARTHUR SAGA</span> <span class="opacity-70">(8)</span>
-        </button>
-        <button type="button" data-arc="bloodlines" class="arc-pill font-mono-hud text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-lg cursor-pointer">
-          🩸 <span data-i18n="arc_bloodlines">BLOODLINES &amp; LITTLE RED</span> <span class="opacity-70">(5)</span>
-        </button>
-        <button type="button" data-arc="origins" class="arc-pill font-mono-hud text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-lg cursor-pointer">
-          🕯️ <span data-i18n="arc_origins">ORIGINS &amp; MYTHS</span> <span class="opacity-70">(5)</span>
-        </button>
-        <button type="button" data-arc="movies" class="arc-pill font-mono-hud text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-lg cursor-pointer">
-          🎬 <span data-i18n="arc_movies">FULL MOVIES</span> <span class="opacity-70">(1)</span>
-        </button>
-      </div>
-
-      <!-- EPISODES GRID -->
-      <div id="episodes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <!-- SEQUENTIAL HORIZONTAL ROWS LIST (EXACT COPY OF ECHOES OF SKYNET SEASON 1) -->
+      <div id="season1-episodes-list" class="space-y-3"></div>
 
     </section>
 
-    <!-- ==================== TAB 3: SAGAS VIEWING ORDER ==================== -->
-    <section id="tab-sagas" data-tab-panel="sagas" class="tab-panel space-y-6">
-      <div>
-        <div data-i18n="sagas_eyebrow" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// CHRONOLOGICAL VIEWING ORDER</div>
-        <h2 data-i18n="sagas_title" class="font-gothic text-2xl sm:text-4xl font-black text-white mt-0.5">THE 4 STORY ARCS</h2>
-        <p data-i18n="sagas_subtitle" class="text-slate-400 text-sm mt-1">Follow every saga in exact chapter order — click any chapter to launch the inline cinema player.</p>
-      </div>
-
-      <div id="sagas-container" class="space-y-6"></div>
-    </section>
-
-    <!-- ==================== TAB 4: STUDIO ==================== -->
+    <!-- ==================== TAB 3: STUDIO ==================== -->
     <section id="tab-studio" data-tab-panel="studio" class="tab-panel space-y-6">
-      <div class="hud-panel rounded-xl p-6 sm:p-8 space-y-6">
+      <div class="hud-frame rounded-xl p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
           <img src="./assets/avatar.webp" alt="Chronicles of Bones & Blood" class="h-20 w-20 rounded-full border-2 border-[var(--t-accent-soft)] object-cover shadow-lg shrink-0" />
           <div class="space-y-1.5">
@@ -543,7 +530,7 @@
         </div>
 
         <p data-i18n="studio_bio" class="text-slate-300 text-sm sm:text-base leading-relaxed">
-          Chronicles of Bones &amp; Blood is an original dark fantasy cinematic universe produced by Clever Tales Studios — reimagining classic folklore, Arthurian legends, vampires, blood witches, and ancient curses with original scripts, gothic sound design, and hyper-realistic dark cinema visuals.
+          Chronicles of Bones &amp; Blood is an original dark fantasy cinematic universe produced by Clever Tales Studios — reimagining classic folklore, Arthurian legends, vampires, blood witches, and ancient curses exclusively on YouTube.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -564,7 +551,6 @@
           </a>
         </div>
 
-        <!-- Quick Portal Switcher across all 3 Clever Tales Studios Worlds -->
         <div class="border-t border-white/10 pt-5 space-y-3">
           <div data-i18n="studio_other_worlds" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-slate-400">// OTHER CLEVER TALES STUDIOS PORTALS</div>
           <div class="flex flex-wrap gap-3">
@@ -593,143 +579,16 @@
   <script>
     (() => {
       // ============================================================
-      // 1. OFFICIAL CATALOG — ALL 19 REAL @BloodChronicles VIDEOS
+      // 1. ALL 19 REAL @BloodChronicles FILMS — EXACT SEQUENCE FROM 1ST TO LAST
+      //    EVERY ROW REDIRECTS DIRECTLY TO YOUTUBE (target="_blank")
       // ============================================================
       const EPISODES = [
-        // --- ARC 1: KING ARTHUR / BONE COLLECTOR SAGA (8 FILMS) ---
-        {
-          id: 'rkquXrbk0jo',
-          num: '01',
-          arc: 'arthur',
-          arcOrder: 1,
-          duration: '10:08',
-          views: '129K',
-          featured: true,
-          badge: 'MOST WATCHED',
-          thumb: './assets/episodes/ep05_arthur_holy_grail.webp',
-          title: 'KING ARTHUR: The Holy Grail Curse',
-          synopsis: {
-            en: 'King Arthur drinks from a corrupted Grail and awakens an ancient curse that binds his crown to the realm of the dead.',
-            pt: 'Rei Arthur bebe de um Cálice corrompido e desperta uma maldição ancestral que prende sua coroa ao reino dos mortos.',
-            es: 'El Rey Arturo bebe de un Grial corrompido y despierta una antigua maldición que ata su corona al reino de los muertos.'
-          }
-        },
-        {
-          id: 'kam6g6jRINY',
-          num: '02',
-          arc: 'arthur',
-          arcOrder: 2,
-          duration: '13:51',
-          views: '10K',
-          thumb: './assets/episodes/ep12_arthur_bone_collector_ep5.webp',
-          title: "KING ARTHUR: The Bone Collector's Curse | Ep. 5",
-          synopsis: {
-            en: 'As the curse deepens, the shadow of the Bone Collector rises to claim the fallen king and every soul under his banner.',
-            pt: 'Enquanto a maldição se aprofunda, a sombra do Colecionador de Ossos surge para reivindicar o rei caído e seu reino.',
-            es: 'A medida que la maldición se profundiza, la sombra del Coleccionista de Huesos surge para reclamar al rey caído.'
-          }
-        },
-        {
-          id: 'BHKLjsnxFps',
-          num: '03',
-          arc: 'arthur',
-          arcOrder: 3,
-          duration: '12:10',
-          views: '36K',
-          thumb: './assets/episodes/ep13_arthur_undead_ep6.webp',
-          title: "Bone Collector's | Arthur Faces the Master of the Undead | Ep. 6",
-          synopsis: {
-            en: 'Arthur confronts the sovereign of the undead as the immortal war threatens to swallow Camelot in bone and ash.',
-            pt: 'Arthur confronta o mestre dos mortos-vivos enquanto a guerra imortal ameaça engolir Camelot em ossos e cinzas.',
-            es: 'Arturo enfrenta al señor de los no-muertos mientras la guerra inmortal amenaza con devorar Camelot.'
-          }
-        },
-        {
-          id: '9hENglTqZhg',
-          num: '04',
-          arc: 'arthur',
-          arcOrder: 4,
-          duration: '11:45',
-          views: '25K',
-          thumb: './assets/episodes/ep14_arthur_cursed_king_ep7.webp',
-          title: 'KING ARTHUR: The Cursed King | Ep. 7',
-          synopsis: {
-            en: 'Returning to a ruined throne, Arthur discovers the curse is not a disease—it is a dark power controlled from the abyss.',
-            pt: 'Retornando a um trono em ruínas, Arthur descobre que a maldição não é uma praga, mas um poder sombrio controlado do abismo.',
-            es: 'Al volver a un trono en ruinas, Arturo descubre que la maldición es un poder oscuro controlado desde el abismo.'
-          }
-        },
-        {
-          id: 'L7uxuDODUJQ',
-          num: '05',
-          arc: 'arthur',
-          arcOrder: 5,
-          duration: '11:12',
-          views: '17K',
-          thumb: './assets/episodes/ep15_arthur_dracula_ep8.webp',
-          title: 'KING ARTHUR & DRACULA: One Curse, Two Kings | Ep. 8',
-          synopsis: {
-            en: 'Two immortal sovereigns collide: King Arthur and Dracula stand face to face bound by the same forbidden blood curse.',
-            pt: 'Dois reis imortais colidem: Rei Arthur e Drácula ficam frente a frente ligados pela mesma maldição de sangue.',
-            es: 'Dos reyes inmortales colisionan: el Rey Arturo y Drácula cara a cara unidos por la misma maldición de sangre.'
-          }
-        },
-        {
-          id: 'ZgMNapF3pMc',
-          num: '06',
-          arc: 'arthur',
-          arcOrder: 6,
-          duration: '11:04',
-          views: '11K',
-          thumb: './assets/episodes/ep16_arthur_excalibur_ep9.webp',
-          title: "KING ARTHUR: Excalibur's Awakening | Episode 9",
-          synopsis: {
-            en: 'Guided by a spectral queen, the cursed king returns to the sanctuary of light to awaken Excalibur once more.',
-            pt: 'Guiado por uma rainha espectral, o rei amaldiçoado retorna ao santuário para despertar a lendária Excalibur.',
-            es: 'Guiado por una reina espectral, el rey maldito regresa al santuario para despertar de nuevo a Excalibur.'
-          }
-        },
-        {
-          id: '2tKAIc76r9k',
-          num: '07',
-          arc: 'arthur',
-          arcOrder: 7,
-          duration: '13:37',
-          views: '10K',
-          thumb: './assets/episodes/ep17_arthur_black_knight_ep10.webp',
-          title: 'KING ARTHUR vs THE BLACK KNIGHT | Ep. 10',
-          synopsis: {
-            en: 'Steel meets lightning in a brutal duel between the awakened King Arthur and the relentless Black Knight.',
-            pt: 'Aço e relâmpagos se chocam em um duelo brutal entre o desperto Rei Arthur e o implacável Cavaleiro Negro.',
-            es: 'Acero y relámpagos chocan en un duelo brutal entre el Rey Arturo y el implacable Caballero Negro.'
-          }
-        },
-        {
-          id: 'HAdLs21ORqY',
-          num: '08',
-          arc: 'arthur',
-          arcOrder: 8,
-          duration: '16:52',
-          views: '14K',
-          thumb: './assets/episodes/ep18_arthur_end_of_world.webp',
-          title: 'KING ARTHUR | The End of the World',
-          synopsis: {
-            en: 'Something older than kings and witches stirs beneath the blackened sea—forcing Arthur into the final apocalyptic reckoning.',
-            pt: 'Algo mais antigo que reis e bruxas desperta sob o mar negro — levando Arthur ao confronto apocalíptico final.',
-            es: 'Algo más antiguo que reyes y brujas despierta bajo el mar negro, llevando a Arturo al enfrentamiento final.'
-          }
-        },
-
-        // --- ARC 2: THE BLOODLINES / LITTLE RED — WITCH HUNTERS (5 FILMS) ---
         {
           id: 'gdeHxciCK_s',
-          num: '09',
+          code: 'FILM 01',
           arc: 'bloodlines',
-          arcOrder: 1,
           duration: '10:01',
           views: '81K',
-          featured: true,
-          badge: 'FAN FAVORITE',
           thumb: './assets/episodes/ep01_bloodlines_p1.webp',
           title: 'The Bloodlines - Part I',
           synopsis: {
@@ -740,9 +599,8 @@
         },
         {
           id: '-i2qHrjb_Ls',
-          num: '10',
+          code: 'FILM 02',
           arc: 'bloodlines',
-          arcOrder: 2,
           duration: '10:02',
           views: '29K',
           thumb: './assets/episodes/ep02_blood_witches.webp',
@@ -750,14 +608,55 @@
           synopsis: {
             en: 'Rival covens clash beneath a frozen moon as forbidden blood magic unleashes a war no mortal kingdom can contain.',
             pt: 'Clãs rivais de bruxas entram em guerra sob a lua gelada enquanto a magia de sangue foge de qualquer controle mortal.',
-            es: 'Aquellarres rivales chocan bajo una luna helada mientras la magia de sangre desata una guerra imparable.'
+            es: 'Aquelarres rivales chocan bajo una luna helada mientras la magia de sangre desata una guerra imparable.'
+          }
+        },
+        {
+          id: 'doXBKNVOjVU',
+          code: 'FILM 03',
+          arc: 'origins',
+          duration: '10:38',
+          views: '41K',
+          thumb: './assets/episodes/ep03_captain_hook.webp',
+          title: "The Captain Hook's Blood Curse",
+          synopsis: {
+            en: 'Neverland turns to nightmare as Captain Hook strikes an unholy bargain in cursed green flame and blood.',
+            pt: 'A Terra do Nunca vira pesadelo quando o Capitão Gancho faz um pacto profano em chamas verdes e sangue.',
+            es: 'Nunca Jamás se convierte en pesadilla cuando el Capitán Garfio sella un pacto impío en llamas verdes y sangre.'
+          }
+        },
+        {
+          id: 'A21s-D3A8Zc',
+          code: 'FILM 04',
+          arc: 'origins',
+          duration: '10:06',
+          views: '88K',
+          thumb: './assets/episodes/ep04_dracula_origin.webp',
+          title: 'Dracula Origin - The Blood God',
+          synopsis: {
+            en: 'Before the legends and the castles, witness the terrifying birth of Dracula—the fallen warrior crowned as the Blood God.',
+            pt: 'Antes das lendas e dos castelos, testemunhe o nascimento aterrador de Drácula — o guerreiro coroado como o Deus do Sangue.',
+            es: 'Antes de las leyendas y castillos, presencia el aterrador origen de Drácula, coronado como el Dios de la Sangre.'
+          }
+        },
+        {
+          id: 'rkquXrbk0jo',
+          code: 'FILM 05',
+          arc: 'arthur',
+          duration: '10:08',
+          views: '129K',
+          thumb: './assets/episodes/ep05_arthur_holy_grail.webp',
+          title: 'KING ARTHUR: The Holy Grail Curse',
+          synopsis: {
+            en: 'King Arthur drinks from a corrupted Grail and awakens an ancient curse that binds his crown to the realm of the dead.',
+            pt: 'Rei Arthur bebe de um Cálice corrompido e desperta uma maldição ancestral que prende sua coroa ao reino dos mortos.',
+            es: 'El Rey Arturo bebe de un Grial corrompido y despierta una antigua maldición que ata su corona al reino de los muertos.'
           }
         },
         {
           id: 'WjEQUX8P41Q',
-          num: '11',
+          code: 'FILM 06',
           arc: 'bloodlines',
-          arcOrder: 3,
           duration: '10:46',
           views: '17K',
           thumb: './assets/episodes/ep06_little_red_p2.webp',
@@ -770,9 +669,8 @@
         },
         {
           id: 'T18yk3FsHQ8',
-          num: '12',
+          code: 'FILM 07',
           arc: 'bloodlines',
-          arcOrder: 4,
           duration: '10:51',
           views: '32K',
           thumb: './assets/episodes/ep07_little_red_p3.webp',
@@ -785,9 +683,8 @@
         },
         {
           id: '6BdcZs37zuI',
-          num: '13',
+          code: 'FILM 08',
           arc: 'bloodlines',
-          arcOrder: 5,
           duration: '13:25',
           views: '34K',
           thumb: './assets/episodes/ep08_vengeful_witch.webp',
@@ -798,60 +695,10 @@
             es: 'Traicionada y condenada al fuego, una bruja sobreviviente invoca a las bestias de la oscuridad por venganza.'
           }
         },
-
-        // --- ARC 3: ORIGINS, MYTHOLOGY & DARK LEGENDS (5 FILMS) ---
-        {
-          id: 'A21s-D3A8Zc',
-          num: '14',
-          arc: 'origins',
-          arcOrder: 1,
-          duration: '10:06',
-          views: '88K',
-          featured: true,
-          badge: '88K VIEWS',
-          thumb: './assets/episodes/ep04_dracula_origin.webp',
-          title: 'Dracula Origin - The Blood God',
-          synopsis: {
-            en: 'Before the legends and the castles, witness the terrifying birth of Dracula—the fallen warrior crowned as the Blood God.',
-            pt: 'Antes das lendas e dos castelos, testemunhe o nascimento aterrador de Drácula — o guerreiro coroado como o Deus do Sangue.',
-            es: 'Antes de las leyendas y castillos, presencia el aterrador origen de Drácula, coronado como el Dios de la Sangre.'
-          }
-        },
-        {
-          id: 'doXBKNVOjVU',
-          num: '15',
-          arc: 'origins',
-          arcOrder: 2,
-          duration: '10:38',
-          views: '41K',
-          thumb: './assets/episodes/ep03_captain_hook.webp',
-          title: "The Captain Hook's Blood Curse",
-          synopsis: {
-            en: 'Neverland turns to nightmare as Captain Hook strikes an unholy bargain in cursed green flame and blood.',
-            pt: 'A Terra do Nunca vira pesadelo quando o Capitão Gancho faz um pacto profano em chamas verdes e sangue.',
-            es: 'Nunca Jamás se convierte en pesadilla cuando el Capitán Garfio sella un pacto impío en llamas verdes y sangre.'
-          }
-        },
-        {
-          id: 'J-9Lk-yL5XY',
-          num: '16',
-          arc: 'origins',
-          arcOrder: 3,
-          duration: '11:20',
-          views: '38K',
-          thumb: './assets/episodes/ep10_headless_horseman.webp',
-          title: 'The Headless Horseman and the Mother of Curses!',
-          synopsis: {
-            en: 'Malifra, the Mother of Curses, binds the dreaded Headless Horseman to ride across a doomed medieval realm.',
-            pt: 'Malifra, a Mãe das Maldições, desperta o temido Cavaleiro Sem Cabeça para cavalgar sobre um reino condenado.',
-            es: 'Malifra, la Madre de las Maldiciones, desata al Jinete Sin Cabeza sobre un reino medieval condenado.'
-          }
-        },
         {
           id: '4-jqbVwxwzU',
-          num: '17',
+          code: 'FILM 09',
           arc: 'origins',
-          arcOrder: 4,
           duration: '14:43',
           views: '26K',
           thumb: './assets/episodes/ep09_scorpion_king.webp',
@@ -863,10 +710,23 @@
           }
         },
         {
-          id: 'gt8DdMu5ew8',
-          num: '18',
+          id: 'J-9Lk-yL5XY',
+          code: 'FILM 10',
           arc: 'origins',
-          arcOrder: 5,
+          duration: '11:20',
+          views: '38K',
+          thumb: './assets/episodes/ep10_headless_horseman.webp',
+          title: 'The Headless Horseman and the Mother of Curses!',
+          synopsis: {
+            en: 'Malifra, the Mother of Curses, binds the dreaded Headless Horseman to ride across a doomed medieval realm.',
+            pt: 'Malifra, a Mãe das Maldições, desperta o temido Cavaleiro Sem Cabeça para cavalgar sobre um reino condenado.',
+            es: 'Malifra, la Madre de las Maldiciones, desata al Jinete Sin Cabeza sobre un reino medieval condenado.'
+          }
+        },
+        {
+          id: 'gt8DdMu5ew8',
+          code: 'FILM 11',
+          arc: 'origins',
           duration: '12:52',
           views: '12K',
           thumb: './assets/episodes/ep11_anubis_cleopatra.webp',
@@ -877,18 +737,110 @@
             es: 'Tumbas selladas, imperios codiciosos y un guardián egipcio atado al secreto oscuro de Cleopatra.'
           }
         },
-
-        // --- ARC 4: SPECIAL FULL MOVIES (1 FILM) ---
+        {
+          id: 'kam6g6jRINY',
+          code: 'FILM 12',
+          arc: 'arthur',
+          duration: '13:51',
+          views: '10K',
+          thumb: './assets/episodes/ep12_arthur_bone_collector_ep5.webp',
+          title: "KING ARTHUR: The Bone Collector's Curse | Ep. 5",
+          synopsis: {
+            en: 'As the curse deepens, the shadow of the Bone Collector rises to claim the fallen king and every soul under his banner.',
+            pt: 'Enquanto a maldição se aprofunda, a sombra do Colecionador de Ossos surge para reivindicar o rei caído e seu reino.',
+            es: 'A medida que la maldición se profundiza, la sombra del Coleccionista de Huesos surge para reclamar al rey caído.'
+          }
+        },
+        {
+          id: 'BHKLjsnxFps',
+          code: 'FILM 13',
+          arc: 'arthur',
+          duration: '12:10',
+          views: '36K',
+          thumb: './assets/episodes/ep13_arthur_undead_ep6.webp',
+          title: "Bone Collector's | Arthur Faces the Master of the Undead | Ep. 6",
+          synopsis: {
+            en: 'Arthur confronts the sovereign of the undead as the immortal war threatens to swallow Camelot in bone and ash.',
+            pt: 'Arthur confronta o mestre dos mortos-vivos enquanto a guerra imortal ameaça engolir Camelot em ossos e cinzas.',
+            es: 'Arturo enfrenta al señor de los no-muertos mientras la guerra inmortal amenaza con devorar Camelot.'
+          }
+        },
+        {
+          id: '9hENglTqZhg',
+          code: 'FILM 14',
+          arc: 'arthur',
+          duration: '11:45',
+          views: '25K',
+          thumb: './assets/episodes/ep14_arthur_cursed_king_ep7.webp',
+          title: 'KING ARTHUR: The Cursed King | Ep. 7',
+          synopsis: {
+            en: 'Returning to a ruined throne, Arthur discovers the curse is not a disease—it is a dark power controlled from the abyss.',
+            pt: 'Retornando a um trono em ruínas, Arthur descobre que a maldição não é uma praga, mas um poder sombrio controlado do abismo.',
+            es: 'Al volver a un trono en ruinas, Arturo descubre que la maldición es un poder oscuro controlado desde el abismo.'
+          }
+        },
+        {
+          id: 'L7uxuDODUJQ',
+          code: 'FILM 15',
+          arc: 'arthur',
+          duration: '11:12',
+          views: '17K',
+          thumb: './assets/episodes/ep15_arthur_dracula_ep8.webp',
+          title: 'KING ARTHUR & DRACULA: One Curse, Two Kings | Ep. 8',
+          synopsis: {
+            en: 'Two immortal sovereigns collide: King Arthur and Dracula stand face to face bound by the same forbidden blood curse.',
+            pt: 'Dois reis imortais colidem: Rei Arthur e Drácula ficam frente a frente ligados pela mesma maldição de sangue.',
+            es: 'Dos reyes inmortales colisionan: el Rey Arturo y Drácula cara a cara unidos por la misma maldición de sangre.'
+          }
+        },
+        {
+          id: 'ZgMNapF3pMc',
+          code: 'FILM 16',
+          arc: 'arthur',
+          duration: '11:04',
+          views: '11K',
+          thumb: './assets/episodes/ep16_arthur_excalibur_ep9.webp',
+          title: "KING ARTHUR: Excalibur's Awakening | Episode 9",
+          synopsis: {
+            en: 'Guided by a spectral queen, the cursed king returns to the sanctuary of light to awaken Excalibur once more.',
+            pt: 'Guiado por uma rainha espectral, o rei amaldiçoado retorna ao santuário para despertar a lendária Excalibur.',
+            es: 'Guiado por una reina espectral, el rey maldito regresa al santuario para despertar de nuevo a Excalibur.'
+          }
+        },
+        {
+          id: '2tKAIc76r9k',
+          code: 'FILM 17',
+          arc: 'arthur',
+          duration: '13:37',
+          views: '10K',
+          thumb: './assets/episodes/ep17_arthur_black_knight_ep10.webp',
+          title: 'KING ARTHUR vs THE BLACK KNIGHT | Ep. 10',
+          synopsis: {
+            en: 'Steel meets lightning in a brutal duel between the awakened King Arthur and the relentless Black Knight.',
+            pt: 'Aço e relâmpagos se chocam em um duelo brutal entre o desperto Rei Arthur e o implacável Cavaleiro Negro.',
+            es: 'Acero y relámpagos chocan en un duelo brutal entre el Rey Arturo y el implacable Caballero Negro.'
+          }
+        },
+        {
+          id: 'HAdLs21ORqY',
+          code: 'FILM 18',
+          arc: 'arthur',
+          duration: '16:52',
+          views: '14K',
+          thumb: './assets/episodes/ep18_arthur_end_of_world.webp',
+          title: 'KING ARTHUR | The End of the World',
+          synopsis: {
+            en: 'Something older than kings and witches stirs beneath the blackened sea—forcing Arthur into the final apocalyptic reckoning.',
+            pt: 'Algo mais antigo que reis e bruxas desperta sob o mar negro — levando Arthur ao confronto apocalíptico final.',
+            es: 'Algo más antiguo que reyes y brujas despierta bajo el mar negro, llevando a Arturo al enfrentamiento final.'
+          }
+        },
         {
           id: 'uJV6RTlHOSQ',
-          num: '19',
+          code: 'FILM 19',
           arc: 'movies',
-          arcOrder: 1,
           duration: '14:22',
           views: '7.1K',
-          featured: true,
-          latest: true,
-          badge: 'LATEST FULL MOVIE',
           thumb: './assets/episodes/ep19_devils_mother_full_movie.webp',
           title: "DEVIL'S MOTHER | Full Movie",
           synopsis: {
@@ -899,31 +851,11 @@
         }
       ];
 
-      const ARC_META = {
-        arthur: {
-          icon: '⚔️',
-          color: 'text-amber-300 border-amber-500/40 bg-amber-500/10',
-          title: { en: 'KING ARTHUR & BONE COLLECTOR SAGA', pt: 'SAGA REI ARTHUR & COLECIONADOR DE OSSOS', es: 'SAGA REY ARTURO Y COLECCIONISTA DE HUESOS' },
-          desc:  { en: 'The flagship 8-film dark Arthurian epic featuring King Arthur, the Bone Collector, Dracula, Excalibur, and the Black Knight.', pt: 'A saga principal em 8 filmes com Rei Arthur, o Colecionador de Ossos, Drácula, Excalibur e o Cavaleiro Negro.', es: 'La saga principal de 8 películas con el Rey Arturo, el Coleccionista de Huesos, Drácula, Excalibur y el Caballero Negro.' }
-        },
-        bloodlines: {
-          icon: '🩸',
-          color: 'text-red-300 border-red-500/40 bg-red-500/10',
-          title: { en: 'THE BLOODLINES & LITTLE RED', pt: 'THE BLOODLINES & CHAPEUZINHO VERMELHO', es: 'THE BLOODLINES Y CAPERUCITA ROJA' },
-          desc:  { en: '5 dark gothic chapters following the Bloodborn witch hunters, Little Red, and rival blood-magic covens.', pt: '5 capítulos góticos seguindo os caçadores de bruxas Bloodborns, Little Red e guerras de magia de sangue.', es: '5 capítulos góticos siguiendo a los cazadores de brujas Bloodborns, Little Red y aquelarres de sangre.' }
-        },
-        origins: {
-          icon: '🕯️',
-          color: 'text-purple-300 border-purple-500/40 bg-purple-500/10',
-          title: { en: 'DARK ORIGINS & ANCIENT MYTHS', pt: 'ORIGENS SOMBRIAS & MITOLOGIAS', es: 'ORÍGENES OSCUROS Y MITOLOGÍA' },
-          desc:  { en: '5 standalone dark legends: Dracula Origin, Captain Hook, Headless Horseman, Scorpion King, and Anubis & Cleopatra.', pt: '5 lendas sombrias: Origem de Drácula, Capitão Gancho, Cavaleiro Sem Cabeça, Rei Escorpião e Anúbis & Cleópatra.', es: '5 leyendas oscuras: Origen de Drácula, Capitán Garfio, Jinete Sin Cabeza, Rey Escorpión y Anubis & Cleopatra.' }
-        },
-        movies: {
-          icon: '🎬',
-          color: 'text-emerald-300 border-emerald-500/40 bg-emerald-500/10',
-          title: { en: 'SPECIAL FULL MOVIES', pt: 'FILMES COMPLETOS ESPECIAIS', es: 'PELÍCULAS COMPLETAS ESPECIALES' },
-          desc:  { en: 'Standalone full-length dark horror cinema features produced by Clever Tales Studios.', pt: 'Filmes completos independentes de terror gótico produzidos pela Clever Tales Studios.', es: 'Películas completas independientes de terror gótico producidas por Clever Tales Studios.' }
-        }
+      const ARC_LABELS = {
+        arthur:     { en: 'KING ARTHUR SAGA',        pt: 'SAGA REI ARTHUR',       es: 'SAGA REY ARTURO' },
+        bloodlines: { en: 'BLOODLINES & LITTLE RED', pt: 'BLOODLINES & LITTLE RED', es: 'BLOODLINES Y LITTLE RED' },
+        origins:    { en: 'ORIGINS & MYTHS',         pt: 'ORIGENS & LENDAS',      es: 'ORÍGENES Y MITOS' },
+        movies:     { en: 'FULL MOVIE',              pt: 'FILME COMPLETO',        es: 'PELÍCULA COMPLETA' }
       };
 
       const REEL_IMAGES = [
@@ -933,294 +865,228 @@
         './assets/reel/reel_04.webp'
       ];
 
-      // ============================================================
-      // 2. I18N DICTIONARY (EN / PT / ES)
-      // ============================================================
       const I18N = {
         en: {
           nav_back: 'BACK',
           nav_home: 'HOME',
           nav_films: 'FILMS & EPISODES',
-          nav_sagas: 'SAGAS ORDER',
           nav_studio: 'STUDIO',
-          hero_badge_live: '19 FILMS LIVE',
-          hero_eyebrow: 'CLEVER TALES STUDIOS • DARK FANTASY CINEMA',
-          hero_desc: "Where stories of old are reborn in darkness and fire. Watch all 19 official dark fantasy films — from King Arthur's war against the Bone Collector & Dracula to Little Red's Bloodlines and cursed ancient legends.",
+          hero_badge_live: '19 FILMS ON YOUTUBE',
+          hero_eyebrow: '// ORIGINAL DARK FANTASY SERIES • BY @BLOODCHRONICLES',
+          yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
+          hero_desc: "Where stories of old are reborn in darkness and fire. Watch all 19 official dark fantasy films in exact chronological sequence — from The Bloodlines & Dracula to King Arthur's war against the Bone Collector, exclusively on YouTube.",
           stat_films: 'PUBLISHED FILMS',
           stat_arcs: 'STORY ARCS',
           stat_views: 'CHANNEL VIEWS',
-          cta_watch_latest: 'WATCH LATEST FILM',
-          cta_all_films: 'EXPLORE ALL 19 FILMS',
-          cta_subscribe: 'SUBSCRIBE',
+          cta_watch_latest: 'WATCH LATEST ON YOUTUBE ↗',
+          cta_all_films: 'ALL 19 FILMS IN SEQUENCE',
           pulse_eyebrow: 'REALM TELEMETRY • LIVE PULSE',
           pulse_visitors: 'SOULS ENTERED',
           poll_question: 'CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)',
-          featured_eyebrow: '// MOST WATCHED & LATEST RELEASE',
-          featured_title: 'ESSENTIAL FILMS TO START',
-          view_all_19: 'VIEW ALL 19 →',
-          films_eyebrow: '// COMPLETE OFFICIAL CATALOG • @BLOODCHRONICLES',
-          films_title: 'FILMS & EPISODES',
-          films_subtitle: 'All 19 dark fantasy films with official thumbnails and instant inline cinema playback.',
-          arc_all: 'ALL FILMS',
+          home_seq_eyebrow: '// WATCH IN ORDER FROM FIRST TO LAST • YOUTUBE DIRECT LINKS',
+          home_seq_title: 'CHRONICLES OF BONES & BLOOD — FILM SEQUENCE',
+          filter_by_saga: 'FILTER BY SAGA →',
+          films_eyebrow: '// ORIGINAL DARK FANTASY SERIES • BY @BLOODCHRONICLES',
+          films_title: 'CHRONICLES OF BONES & BLOOD — ALL FILMS',
+          films_subtitle: 'Every film listed in sequential order from first to last — click any row to watch directly on our official YouTube channel.',
+          s1_yt_cta: 'SUBSCRIBE FOR NEW EPISODES ↗',
+          arc_all: 'ALL IN SEQUENCE',
           arc_arthur: 'KING ARTHUR SAGA',
           arc_bloodlines: 'BLOODLINES & LITTLE RED',
           arc_origins: 'ORIGINS & MYTHS',
           arc_movies: 'FULL MOVIES',
-          sagas_eyebrow: '// CHRONOLOGICAL VIEWING ORDER',
-          sagas_title: 'THE 4 STORY ARCS',
-          sagas_subtitle: 'Follow every saga in exact chapter order — click any chapter to launch the inline cinema player.',
+          s1_schedule_premiere: 'ALL 19 FILMS — RELEASED ON YOUTUBE',
+          s1_schedule_order: 'ORDERED FROM FIRST TO LAST',
+          s1_status_live: 'RELEASED NOW',
+          s1_btn_watch: 'WATCH ON YOUTUBE ↗',
           studio_tagline: '"Where stories of old are reborn in darkness and fire."',
-          studio_bio: 'Chronicles of Bones & Blood is an original dark fantasy cinematic universe produced by Clever Tales Studios — reimagining classic folklore, Arthurian legends, vampires, blood witches, and ancient curses with original scripts, gothic sound design, and hyper-realistic dark cinema visuals.',
+          studio_bio: 'Chronicles of Bones & Blood is an original dark fantasy cinematic universe produced by Clever Tales Studios — reimagining classic folklore, Arthurian legends, vampires, blood witches, and ancient curses exclusively on YouTube.',
           studio_other_worlds: '// OTHER CLEVER TALES STUDIOS PORTALS',
           footer_back: '← Back to Studios Hub',
-          play_btn: 'PLAY FILM',
           voted_msg: 'VOTE LOCKED'
         },
         pt: {
           nav_back: 'VOLTAR',
           nav_home: 'INÍCIO',
           nav_films: 'FILMES & EPISÓDIOS',
-          nav_sagas: 'ORDEM DAS SAGAS',
           nav_studio: 'ESTÚDIO',
-          hero_badge_live: '19 FILMES NO AR',
-          hero_eyebrow: 'CLEVER TALES STUDIOS • CINEMA DARK FANTASY',
-          hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Assista a todos os 19 filmes oficiais de dark fantasy — da guerra do Rei Arthur contra o Colecionador de Ossos e Drácula até Bloodlines, Little Red e lendas amaldiçoadas.',
+          hero_badge_live: '19 FILMES NO YOUTUBE',
+          hero_eyebrow: '// SÉRIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
+          yt_exclusive_badge: 'EXCLUSIVO NO YOUTUBE',
+          hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Assista a todos os 19 filmes oficiais na sequência exata do primeiro até o último — de Bloodlines e Drácula até a guerra do Rei Arthur contra o Colecionador de Ossos, direto no YouTube.',
           stat_films: 'FILMES PUBLICADOS',
           stat_arcs: 'ARCOS DE HISTÓRIA',
           stat_views: 'VIEWS NO CANAL',
-          cta_watch_latest: 'ASSISTIR ÚLTIMO FILME',
-          cta_all_films: 'VER TODOS OS 19 FILMES',
-          cta_subscribe: 'INSCREVER-SE',
+          cta_watch_latest: 'ASSISTIR ÚLTIMO NO YOUTUBE ↗',
+          cta_all_films: 'VER SEQUÊNCIA DOS 19 FILMES',
           pulse_eyebrow: 'TELEMETRIA DO REINO • PULSO AO VIVO',
           pulse_visitors: 'VISITANTES',
           poll_question: 'ESCOLHA SEU LADO NO REINO SOMBRIO (1 VOTO POR PESSOA)',
-          featured_eyebrow: '// MAIS ASSISTIDOS & ÚLTIMO LANÇAMENTO',
-          featured_title: 'FILMES ESSENCIAIS PARA COMEÇAR',
-          view_all_19: 'VER TODOS OS 19 →',
-          films_eyebrow: '// CATÁLOGO OFICIAL COMPLETO • @BLOODCHRONICLES',
-          films_title: 'FILMES & EPISÓDIOS',
-          films_subtitle: 'Todos os 19 filmes de dark fantasy com thumbnails oficiais e player de cinema direto no site.',
-          arc_all: 'TODOS OS FILMES',
+          home_seq_eyebrow: '// ASSISTA EM SEQUÊNCIA DO PRIMEIRO AO ÚLTIMO • LINKS DIRETOS NO YOUTUBE',
+          home_seq_title: 'CHRONICLES OF BONES & BLOOD — SEQUÊNCIA DOS FILMES',
+          filter_by_saga: 'FILTRAR POR SAGA →',
+          films_eyebrow: '// SÉRIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
+          films_title: 'CHRONICLES OF BONES & BLOOD — TODOS OS FILMES',
+          films_subtitle: 'Todos os filmes listados em linhas na ordem exata do primeiro até o último — clique em qualquer filme para assistir diretamente no YouTube.',
+          s1_yt_cta: 'INSCREVA-SE PARA NOVOS EPISÓDIOS ↗',
+          arc_all: 'TODOS EM SEQUÊNCIA',
           arc_arthur: 'SAGA REI ARTHUR',
           arc_bloodlines: 'BLOODLINES & LITTLE RED',
           arc_origins: 'ORIGENS & LENDAS',
           arc_movies: 'FILMES COMPLETOS',
-          sagas_eyebrow: '// ORDEM CRONOLÓGICA PARA ASSISTIR',
-          sagas_title: 'OS 4 ARCOS DE HISTÓRIA',
-          sagas_subtitle: 'Acompanhe cada saga na ordem exata dos capítulos — clique em qualquer filme para assistir aqui mesmo.',
+          s1_schedule_premiere: 'TODOS OS 19 FILMES — LANÇADOS NO YOUTUBE',
+          s1_schedule_order: 'ORDENADOS DO PRIMEIRO AO ÚLTIMO',
+          s1_status_live: 'LANÇADO NO YOUTUBE',
+          s1_btn_watch: 'ASSISTIR NO YOUTUBE ↗',
           studio_tagline: '"Onde histórias antigas renascem nas trevas e no fogo."',
-          studio_bio: 'Chronicles of Bones & Blood é um universo cinematográfico original de dark fantasy produzido pela Clever Tales Studios — reimaginando contos clássicos, lendas arturianas, vampiros, bruxas de sangue e maldições antigas com roteiros originais e visual hiper-realista.',
+          studio_bio: 'Chronicles of Bones & Blood é um universo cinematográfico original de dark fantasy produzido pela Clever Tales Studios — exclusivo no YouTube.',
           studio_other_worlds: '// OUTROS PORTAIS DA CLEVER TALES STUDIOS',
           footer_back: '← Voltar para Clever Tales Studios',
-          play_btn: 'ASSISTIR FILME',
           voted_msg: 'VOTO REGISTRADO'
         },
         es: {
           nav_back: 'VOLVER',
           nav_home: 'INICIO',
           nav_films: 'PELÍCULAS Y EPISODIOS',
-          nav_sagas: 'ORDEN DE SAGAS',
           nav_studio: 'ESTUDIO',
-          hero_badge_live: '19 PELÍCULAS EN VIVO',
-          hero_eyebrow: 'CLEVER TALES STUDIOS • CINE DARK FANTASY',
-          hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Mira las 19 películas oficiales — desde la guerra del Rey Arturo contra el Coleccionista de Huesos y Drácula hasta Bloodlines, Little Red y mitos malditos.',
+          hero_badge_live: '19 PELÍCULAS EN YOUTUBE',
+          hero_eyebrow: '// SERIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
+          yt_exclusive_badge: 'EXCLUSIVO EN YOUTUBE',
+          hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Mira las 19 películas oficiales en orden exacto del primero al último, directamente en YouTube.',
           stat_films: 'PELÍCULAS PUBLICADAS',
           stat_arcs: 'ARCOS DE HISTORIA',
           stat_views: 'VISTAS EN EL CANAL',
-          cta_watch_latest: 'VER ÚLTIMA PELÍCULA',
-          cta_all_films: 'VER LAS 19 PELÍCULAS',
-          cta_subscribe: 'SUSCRIBIRSE',
+          cta_watch_latest: 'VER ÚLTIMA EN YOUTUBE ↗',
+          cta_all_films: 'VER SECUENCIA DE 19 PELÍCULAS',
           pulse_eyebrow: 'TELEMETRÍA DEL REINO • PULSO EN VIVO',
           pulse_visitors: 'VISITANTES',
           poll_question: 'ELIGE TU BANDO EN EL REINO OSCURO (1 VOTO POR PERSONA)',
-          featured_eyebrow: '// MÁS VISTOS Y ÚLTIMO ESTRENO',
-          featured_title: 'PELÍCULAS ESENCIALES PARA EMPEZAR',
-          view_all_19: 'VER TODAS (19) →',
-          films_eyebrow: '// CATÁLOGO OFICIAL COMPLETO • @BLOODCHRONICLES',
-          films_title: 'PELÍCULAS Y EPISODIOS',
-          films_subtitle: 'Las 19 películas de fantasía oscura con miniaturas oficiales y reproductor integrado.',
-          arc_all: 'TODAS LAS PELÍCULAS',
+          home_seq_eyebrow: '// MIRA EN ORDEN DEL PRIMERO AL ÚLTIMO • ENLACES DIRECTOS A YOUTUBE',
+          home_seq_title: 'CHRONICLES OF BONES & BLOOD — SECUENCIA',
+          filter_by_saga: 'FILTRAR POR SAGA →',
+          films_eyebrow: '// SERIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
+          films_title: 'CHRONICLES OF BONES & BLOOD — TODAS LAS PELÍCULAS',
+          films_subtitle: 'Todas las películas en filas del primero al último — haz clic para ver directamente en YouTube.',
+          s1_yt_cta: 'SUSCRÍBETE PARA NUEVOS EPISODIOS ↗',
+          arc_all: 'TODAS EN SECUENCIA',
           arc_arthur: 'SAGA REY ARTURO',
           arc_bloodlines: 'BLOODLINES Y LITTLE RED',
           arc_origins: 'ORÍGENES Y MITOS',
           arc_movies: 'PELÍCULAS COMPLETAS',
-          sagas_eyebrow: '// ORDEN CRONOLÓGICO',
-          sagas_title: 'LOS 4 ARCOS DE HISTORIA',
-          sagas_subtitle: 'Sigue cada saga en su orden exacto — haz clic en cualquier capítulo para reproducirlo al instante.',
+          s1_schedule_premiere: 'LAS 19 PELÍCULAS — DISPONIBLES EN YOUTUBE',
+          s1_schedule_order: 'ORDENADAS DEL PRIMERO AL ÚLTIMO',
+          s1_status_live: 'ESTRENADO EN YOUTUBE',
+          s1_btn_watch: 'VER EN YOUTUBE ↗',
           studio_tagline: '"Donde las historias antiguas renacen en oscuridad y fuego."',
-          studio_bio: 'Chronicles of Bones & Blood es un universo cinematográfico original de fantasía oscura producido por Clever Tales Studios.',
+          studio_bio: 'Chronicles of Bones & Blood es un universo cinematográfico original de fantasía oscura producido por Clever Tales Studios, exclusivo en YouTube.',
           studio_other_worlds: '// OTROS PORTALES DE CLEVER TALES STUDIOS',
           footer_back: '← Volver a Clever Tales Studios',
-          play_btn: 'VER PELÍCULA',
           voted_msg: 'VOTO REGISTRADO'
         }
       };
 
       let currentLang = localStorage.getItem('cts_lang') || (navigator.language.startsWith('pt') ? 'pt' : navigator.language.startsWith('es') ? 'es' : 'en');
       let currentArc = 'all';
-      let activeVideoId = null;
+
+      const YT_ICON_SVG = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
 
       // ============================================================
-      // 3. TAB ROUTING
+      // 2. EXACT ECHOES OF SKYNET ROW RENDERER (ALWAYS LINKS TO YOUTUBE!)
+      // ============================================================
+      function buildEchoesRowHtml(ep) {
+        const dict = I18N[currentLang] || I18N.en;
+        const arcText = (ARC_LABELS[ep.arc] && (ARC_LABELS[ep.arc][currentLang] || ARC_LABELS[ep.arc].en)) || '';
+        const descText = (ep.synopsis && (ep.synopsis[currentLang] || ep.synopsis.en)) || '';
+        const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
+
+        return `
+          <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="season1-ep-row hud-frame group rounded-lg overflow-hidden flex flex-col sm:flex-row bg-[#080b11]/95 border border-emerald-500/60 hover:border-emerald-400 transition">
+            <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
+              <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${esc(ep.duration)}</span>
+            </div>
+
+            <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+              <div class="space-y-2 min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
+                  <span class="rounded px-2 py-0.5 text-[10px] font-black shadow bg-[var(--t-accent)] text-white">${esc(ep.code)}</span>
+                  <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow bg-emerald-500 text-black border-emerald-400">${esc(dict.s1_status_live)}</span>
+                  <span class="rounded border border-white/20 bg-white/10 text-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(arcText)}</span>
+                  <span class="rounded border border-amber-400/40 bg-amber-500/15 text-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(ep.views)} VIEWS</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-soft)] transition">
+                  ${esc(ep.title)}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${esc(descText)}</p>
+                <div class="flex items-center gap-2.5 pt-0.5 max-w-xs">
+                  <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                    <div class="h-full bg-emerald-400" style="width: 100%;"></div>
+                  </div>
+                  <span class="font-mono-hud text-[11px] font-bold text-slate-300">100%</span>
+                </div>
+              </div>
+
+              <div class="shrink-0">
+                <span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+                  ${YT_ICON_SVG}
+                  <span>${esc(dict.s1_btn_watch)}</span>
+                </span>
+              </div>
+            </div>
+          </a>
+        `;
+      }
+
+      function renderLists() {
+        // Home shows the full 19-film sequence in Echoes of Skynet rows
+        const homeList = document.getElementById('home-sequence-list');
+        if (homeList) homeList.innerHTML = EPISODES.map(buildEchoesRowHtml).join('');
+
+        // Films tab shows filtered sequence in Echoes of Skynet rows
+        const filtered = currentArc === 'all' ? EPISODES : EPISODES.filter(e => e.arc === currentArc);
+        const tabList = document.getElementById('season1-episodes-list');
+        if (tabList) tabList.innerHTML = filtered.map(buildEchoesRowHtml).join('');
+
+        const summary = document.getElementById('season1-summary-text');
+        if (summary) {
+          summary.textContent = currentLang === 'pt'
+            ? `${filtered.length} LANÇADOS NO YOUTUBE • ORDEM SEQUENCIAL DO 1º AO ÚLTIMO`
+            : currentLang === 'es'
+              ? `${filtered.length} ESTRENADOS EN YOUTUBE • ORDEN SECUENCIAL DEL 1º AL ÚLTIMO`
+              : `${filtered.length} RELEASED ON YOUTUBE • SEQUENTIAL ORDER FROM FIRST TO LAST`;
+        }
+      }
+
+      // ============================================================
+      // 3. TAB ROUTING & SUBTAB FILTERS
       // ============================================================
       function switchTab(tabName) {
-        const valid = ['home', 'films', 'sagas', 'studio'];
+        const valid = ['home', 'films', 'studio'];
         const target = valid.includes(tabName) ? tabName : 'home';
-        document.querySelectorAll('[data-tab-panel]').forEach(el => {
-          el.classList.toggle('is-active', el.dataset.tabPanel === target);
-        });
-        document.querySelectorAll('[data-nav-section]').forEach(link => {
-          link.classList.toggle('is-active', link.dataset.navSection === target);
-        });
+        document.querySelectorAll('[data-tab-panel]').forEach(el => el.classList.toggle('is-active', el.dataset.tabPanel === target));
+        document.querySelectorAll('[data-nav-section]').forEach(link => link.classList.toggle('is-active', link.dataset.navSection === target));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       document.addEventListener('click', (e) => {
         const navBtn = e.target.closest('[data-nav-section]');
-        if (navBtn) {
-          e.preventDefault();
-          switchTab(navBtn.dataset.navSection);
-        }
+        if (navBtn) { e.preventDefault(); switchTab(navBtn.dataset.navSection); }
       });
 
-      // ============================================================
-      // 4. INLINE CINEMA PLAYER
-      // ============================================================
-      function playEpisode(id) {
-        const ep = EPISODES.find(x => x.id === id);
-        if (!ep) return;
-        activeVideoId = id;
-        switchTab('films');
-        const stage = document.getElementById('cinema-stage');
-        const iframe = document.getElementById('yt-iframe');
-        stage.classList.remove('hidden');
-        iframe.src = `https://www.youtube-nocookie.com/embed/${ep.id}?autoplay=1&rel=0`;
-        document.getElementById('player-now-playing').textContent = `#${ep.num} — ${ep.title}`;
-        document.getElementById('player-yt-link').href = `https://www.youtube.com/watch?v=${ep.id}`;
-        document.getElementById('player-synopsis').textContent = ep.synopsis[currentLang] || ep.synopsis.en;
-        document.getElementById('player-meta').textContent = `${ep.duration} • ${ep.views} VIEWS`;
-        renderEpisodes();
-        stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-
-      document.getElementById('btn-close-player').addEventListener('click', () => {
-        activeVideoId = null;
-        document.getElementById('yt-iframe').src = '';
-        document.getElementById('cinema-stage').classList.add('hidden');
-        renderEpisodes();
-      });
-
-      document.getElementById('btn-hero-latest').addEventListener('click', () => playEpisode('uJV6RTlHOSQ'));
-      document.getElementById('btn-hero-catalog').addEventListener('click', () => switchTab('films'));
-
-      // ============================================================
-      // 5. RENDER FEATURED, CATALOG GRID & SAGAS ORDER
-      // ============================================================
-      function buildEpisodeCard(ep, compact = false) {
-        const dict = I18N[currentLang] || I18N.en;
-        const arcInfo = ARC_META[ep.arc];
-        const isPlaying = activeVideoId === ep.id;
-        return `
-          <article class="ep-card rounded-xl overflow-hidden flex flex-col ${isPlaying ? 'is-playing' : ''}">
-            <button type="button" data-play-id="${ep.id}" class="relative aspect-video w-full overflow-hidden bg-black group text-left cursor-pointer block">
-              <img src="${ep.thumb}" alt="${ep.title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
-              <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                <span class="font-mono-hud text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${arcInfo.color} backdrop-blur-sm">${arcInfo.icon} #${ep.num}</span>
-                ${ep.badge ? `<span class="font-mono-hud text-[9px] font-black uppercase px-2 py-0.5 rounded bg-[var(--t-accent)] text-white">${ep.badge}</span>` : ''}
-              </div>
-              <div class="absolute bottom-2.5 right-2.5 font-mono-hud text-[11px] font-bold px-2 py-0.5 rounded bg-black/80 text-white border border-white/15">
-                ${ep.duration}
-              </div>
-              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-200">
-                <span class="h-12 w-12 rounded-full bg-[var(--t-accent)]/90 border border-white/50 flex items-center justify-center text-white text-lg shadow-xl">▶</span>
-              </div>
-            </button>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2 font-mono-hud text-[10px] text-slate-400">
-                  <span>${arcInfo.title[currentLang] || arcInfo.title.en}</span>
-                  <span class="text-amber-300 font-bold shrink-0">${ep.views} views</span>
-                </div>
-                <h3 class="font-gothic text-sm sm:text-[15px] font-bold text-white leading-snug">${ep.title}</h3>
-                ${!compact ? `<p class="text-xs text-slate-400 leading-relaxed line-clamp-2">${ep.synopsis[currentLang] || ep.synopsis.en}</p>` : ''}
-              </div>
-              <div class="flex items-center gap-2 pt-1">
-                <button type="button" data-play-id="${ep.id}" class="btn-primary-accent flex-1 font-mono-hud text-[11px] font-bold uppercase tracking-wider py-2 px-3 rounded-lg cursor-pointer">
-                  ▶ ${dict.play_btn}
-                </button>
-                <a href="https://www.youtube.com/watch?v=${ep.id}" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud text-[11px] font-bold px-2.5 py-2 rounded-lg" title="Open on YouTube">↗</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
-      function renderFeatured() {
-        const list = EPISODES.filter(e => e.featured);
-        document.getElementById('featured-grid').innerHTML = list.map(e => buildEpisodeCard(e, true)).join('');
-      }
-
-      function renderEpisodes() {
-        const list = currentArc === 'all' ? EPISODES : EPISODES.filter(e => e.arc === currentArc);
-        document.getElementById('episodes-grid').innerHTML = list.map(e => buildEpisodeCard(e, false)).join('');
-        document.getElementById('catalog-count-badge').textContent = `${list.length} / ${EPISODES.length} FILMS`;
-      }
-
-      function renderSagas() {
-        const order = ['arthur', 'bloodlines', 'origins', 'movies'];
-        const html = order.map(arcKey => {
-          const meta = ARC_META[arcKey];
-          const eps = EPISODES.filter(e => e.arc === arcKey).sort((a, b) => a.arcOrder - b.arcOrder);
-          const rows = eps.map((ep, idx) => `
-            <button type="button" data-play-id="${ep.id}" class="w-full flex flex-col sm:flex-row items-start sm:items-center gap-3.5 p-3 rounded-lg border border-white/10 bg-black/45 hover:border-[rgba(var(--t-accent-soft-rgb),0.55)] hover:bg-[rgba(var(--t-accent-rgb),0.10)] transition text-left cursor-pointer group">
-              <div class="relative w-full sm:w-44 aspect-video rounded overflow-hidden shrink-0 bg-black">
-                <img src="${ep.thumb}" alt="${ep.title.replace(/"/g, '&quot;')}" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-300" />
-                <span class="absolute bottom-1 right-1 font-mono-hud text-[10px] font-bold bg-black/80 text-white px-1.5 py-0.5 rounded">${ep.duration}</span>
-              </div>
-              <div class="flex-1 min-w-0 space-y-1">
-                <div class="flex items-center gap-2 font-mono-hud text-[10px] text-[var(--t-accent-soft)]">
-                  <span>CHAPTER ${String(idx + 1).padStart(2, '0')}</span>
-                  <span class="text-slate-500">•</span>
-                  <span class="text-amber-300">${ep.views} VIEWS</span>
-                </div>
-                <div class="font-gothic text-sm sm:text-base font-bold text-white">${ep.title}</div>
-                <p class="text-xs text-slate-400 line-clamp-2">${ep.synopsis[currentLang] || ep.synopsis.en}</p>
-              </div>
-              <span class="btn-primary-accent font-mono-hud text-[11px] font-bold px-3 py-2 rounded shrink-0 self-end sm:self-center">▶ PLAY</span>
-            </button>
-          `).join('');
-          return `
-            <div class="hud-panel rounded-xl p-5 sm:p-6 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                <div>
-                  <h3 class="font-gothic text-lg sm:text-xl font-black text-white">${meta.icon} ${meta.title[currentLang] || meta.title.en}</h3>
-                  <p class="text-xs sm:text-sm text-slate-400 mt-0.5">${meta.desc[currentLang] || meta.desc.en}</p>
-                </div>
-                <span class="font-mono-hud text-[11px] font-bold px-2.5 py-1 rounded border ${meta.color}">${eps.length} FILMS</span>
-              </div>
-              <div class="space-y-2.5">${rows}</div>
-            </div>
-          `;
-        }).join('');
-        document.getElementById('sagas-container').innerHTML = html;
-      }
-
-      document.addEventListener('click', (e) => {
-        const playBtn = e.target.closest('[data-play-id]');
-        if (playBtn) playEpisode(playBtn.dataset.playId);
-      });
-
-      document.querySelectorAll('[data-arc]').forEach(btn => {
+      document.querySelectorAll('#universe-subtabs [data-arc]').forEach(btn => {
         btn.addEventListener('click', () => {
           currentArc = btn.dataset.arc;
-          document.querySelectorAll('[data-arc]').forEach(b => b.classList.toggle('is-active', b.dataset.arc === currentArc));
-          renderEpisodes();
+          document.querySelectorAll('#universe-subtabs [data-arc]').forEach(b => b.classList.toggle('is-active', b.dataset.arc === currentArc));
+          renderLists();
         });
       });
 
       // ============================================================
-      // 6. LANGUAGE SWITCHER (EN / PT / ES)
+      // 4. LANGUAGE SWITCHER (EN / PT / ES)
       // ============================================================
       function applyLang(lang) {
         currentLang = I18N[lang] ? lang : 'en';
@@ -1232,18 +1098,12 @@
           if (dict[key]) el.textContent = dict[key];
         });
         document.querySelectorAll('[data-lang-pick]').forEach(b => b.classList.toggle('is-active', b.dataset.langPick === currentLang));
-        renderFeatured();
-        renderEpisodes();
-        renderSagas();
-        if (activeVideoId) {
-          const ep = EPISODES.find(x => x.id === activeVideoId);
-          if (ep) document.getElementById('player-synopsis').textContent = ep.synopsis[currentLang] || ep.synopsis.en;
-        }
+        renderLists();
       }
       document.querySelectorAll('[data-lang-pick]').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.langPick)));
 
       // ============================================================
-      // 7. 4 DARK FANTASY THEMES + RAINBOW AUTO-CYCLE
+      // 5. 4 DARK FANTASY THEMES + RAINBOW AUTO-CYCLE
       // ============================================================
       const THEME_LIST = ['crimson', 'gold', 'violet', 'emerald'];
       let rainbowTimer = null;
@@ -1267,16 +1127,13 @@
       applyTheme(localStorage.getItem('cts_bones_theme') || 'crimson');
 
       // ============================================================
-      // 8. FULLSCREEN KEN BURNS CINEMA REEL + MOTION ON/OFF
+      // 6. FULLSCREEN KEN BURNS CINEMA REEL + MOTION ON/OFF
       // ============================================================
       const layerA = document.getElementById('reel-layer-a');
       const layerB = document.getElementById('reel-layer-b');
-      let reelIdx = 0;
-      let showingA = true;
-      let motionOn = true;
+      let reelIdx = 0, showingA = true, motionOn = true;
       layerA.style.backgroundImage = `url('${REEL_IMAGES[0]}')`;
       layerB.style.backgroundImage = `url('${REEL_IMAGES[1]}')`;
-
       setInterval(() => {
         if (!motionOn) return;
         reelIdx = (reelIdx + 1) % REEL_IMAGES.length;
@@ -1300,7 +1157,7 @@
       });
 
       // ============================================================
-      // 9. WEB AUDIO DARK GOTHIC AMBIENT DRONE + VOLUME CONTROLS
+      // 7. WEB AUDIO DARK GOTHIC AMBIENT DRONE + VOLUME CONTROLS
       // ============================================================
       let audioCtx = null, masterGain = null, musicPlaying = false, musicVol = 0.28;
       function startGothicAudio() {
@@ -1314,7 +1171,6 @@
           filter.frequency.value = 260;
           masterGain.connect(filter);
           filter.connect(audioCtx.destination);
-          // Deep gothic D-minor chord drone (D2, A2, F3)
           [73.42, 110.0, 146.83, 174.61].forEach((freq, i) => {
             const osc = audioCtx.createOscillator();
             const g = audioCtx.createGain();
@@ -1351,7 +1207,7 @@
       });
 
       // ============================================================
-      // 10. COMMUNITY PULSE (ABACUS COUNTER + 1x PER PERSON POLL)
+      // 8. COMMUNITY PULSE (ABACUS COUNTER + 1x PER PERSON POLL)
       // ============================================================
       const NS = 'clever-tales-bones-blood-v1';
       const VOTE_KEY = 'cts_bones_vote_v1';
@@ -1411,7 +1267,6 @@
         });
       });
 
-      // Boot
       applyLang(currentLang);
       initCommunityPulse();
     })();

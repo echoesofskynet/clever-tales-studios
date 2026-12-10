@@ -460,7 +460,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <button type="button" data-vote="arthur" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
                 <div class="flex items-center justify-between text-xs font-bold">
-                  <span>⚔️ KING ARTHUR</span>
+                  <span data-i18n="poll_opt_arthur">⚔️ KING ARTHUR</span>
                   <span id="pct-arthur" class="font-mono-hud text-[var(--t-accent-soft)]">—</span>
                 </div>
                 <div class="mt-2 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
@@ -469,7 +469,7 @@
               </button>
               <button type="button" data-vote="dracula" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
                 <div class="flex items-center justify-between text-xs font-bold">
-                  <span>🩸 DRACULA</span>
+                  <span data-i18n="poll_opt_dracula">🩸 DRACULA</span>
                   <span id="pct-dracula" class="font-mono-hud text-[var(--t-accent-soft)]">—</span>
                 </div>
                 <div class="mt-2 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
@@ -478,7 +478,7 @@
               </button>
               <button type="button" data-vote="bone" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
                 <div class="flex items-center justify-between text-xs font-bold">
-                  <span>💀 BONE COLLECTOR</span>
+                  <span data-i18n="poll_opt_bone">💀 BONE COLLECTOR</span>
                   <span id="pct-bone" class="font-mono-hud text-[var(--t-accent-soft)]">—</span>
                 </div>
                 <div class="mt-2 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
@@ -500,12 +500,12 @@
           </div>
           <!-- Quick Jump Pills (Independent Anthology Groups — No Seasons) -->
           <div class="flex flex-wrap items-center gap-1.5 font-mono-hud text-[11px]">
-            <a href="#mural-arthur" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">⚔️ ARTHUR (8)</a>
-            <a href="#mural-bloodlines" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🩸 LITTLE RED (3)</a>
-            <a href="#mural-witches" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🧙‍♀️ WITCHES (2)</a>
-            <a href="#mural-legends" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🦇 LEGENDS (3)</a>
-            <a href="#mural-anubis" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🏜️ ANUBIS (2)</a>
-            <a href="#mural-movies" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🎬 MOVIE (1)</a>
+            <a href="#mural-arthur" data-i18n="jump_arthur" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">⚔️ ARTHUR (8)</a>
+            <a href="#mural-bloodlines" data-i18n="jump_bloodlines" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🩸 LITTLE RED (3)</a>
+            <a href="#mural-witches" data-i18n="jump_witches" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🧙‍♀️ WITCHES (2)</a>
+            <a href="#mural-legends" data-i18n="jump_legends" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🦇 LEGENDS (3)</a>
+            <a href="#mural-anubis" data-i18n="jump_anubis" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🏜️ ANUBIS (2)</a>
+            <a href="#mural-movies" data-i18n="jump_movies" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🎬 MOVIE (1)</a>
           </div>
         </div>
 
@@ -632,17 +632,17 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-xl p-4 space-y-1 block">
-            <div class="font-mono-hud text-[11px] text-[#ff0033] font-bold">YOUTUBE • ENGLISH</div>
+            <div data-i18n="studio_yt_en" class="font-mono-hud text-[11px] text-[#ff0033] font-bold">YOUTUBE • ENGLISH</div>
             <div class="font-gothic text-base font-bold text-white">@BloodChronicles</div>
-            <div class="text-xs text-slate-400">19 Published Dark Fantasy Films ↗</div>
+            <div data-i18n="studio_yt_en_desc" class="text-xs text-slate-400">19 Published Dark Fantasy Films ↗</div>
           </a>
           <a href="https://www.youtube.com/@Sangre_Cronicas" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-xl p-4 space-y-1 block">
-            <div class="font-mono-hud text-[11px] text-amber-400 font-bold">YOUTUBE • ESPAÑOL</div>
+            <div data-i18n="studio_yt_es" class="font-mono-hud text-[11px] text-amber-400 font-bold">YOUTUBE • ESPAÑOL</div>
             <div class="font-gothic text-base font-bold text-white">@Sangre_Cronicas</div>
             <div class="text-xs text-slate-400">Crónicas de Huesos y Sangre ↗</div>
           </a>
           <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-xl p-4 space-y-1 block">
-            <div class="font-mono-hud text-[11px] text-emerald-400 font-bold">SUPPORT THE STUDIO</div>
+            <div data-i18n="studio_support_label" class="font-mono-hud text-[11px] text-emerald-400 font-bold">SUPPORT THE STUDIO</div>
             <div class="font-gothic text-base font-bold text-white">Buy Me a Coffee</div>
             <div class="text-xs text-slate-400">buymeacoffee.com/clever_tales_studios ↗</div>
           </a>
@@ -668,7 +668,7 @@
       <div class="flex items-center gap-4">
         <a href="../" class="hover:text-white transition" data-i18n="footer_back">← Back to Studios Hub</a>
         <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">YouTube ↗</a>
-        <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Support ↗</a>
+        <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" data-i18n="footer_support">Support ↗</a>
       </div>
     </div>
   </footer>
@@ -1158,9 +1158,9 @@
           nav_sequence: 'ROWS LIST',
           nav_studio: 'STUDIO',
           hero_badge_live: '19 FILMS ON YOUTUBE',
-          hero_eyebrow: '// ORIGINAL DARK FANTASY SERIES • BY @BLOODCHRONICLES',
+          hero_eyebrow: '// DARK FANTASY ANTHOLOGY • NO SEASONS • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
-          hero_desc: 'Where stories of old are reborn in darkness and fire. Explore the official Chronicles Mural below — all 19 dark fantasy films separated by saga in exact story order, with full episode summaries and direct YouTube links.',
+          hero_desc: 'Where stories of old are reborn in darkness and fire. Independent episodes and dark fantasy tales — no seasons — organized in the Chronicles Mural below with full episode summaries and direct YouTube links.',
           stat_films: 'PUBLISHED FILMS',
           stat_arcs: 'ANTHOLOGY WALLS',
           stat_views: 'CHANNEL VIEWS',
@@ -1169,6 +1169,15 @@
           pulse_eyebrow: 'REALM TELEMETRY • LIVE PULSE',
           pulse_visitors: 'SOULS ENTERED',
           poll_question: 'CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)',
+          poll_opt_arthur: '⚔️ KING ARTHUR',
+          poll_opt_dracula: '🩸 DRACULA',
+          poll_opt_bone: '💀 BONE COLLECTOR',
+          jump_arthur: '⚔️ ARTHUR (8)',
+          jump_bloodlines: '🩸 LITTLE RED (3)',
+          jump_witches: '🧙‍♀️ WITCHES (2)',
+          jump_legends: '🦇 LEGENDS (3)',
+          jump_anubis: '🏜️ ANUBIS (2)',
+          jump_movies: '🎬 MOVIE (1)',
           mural_eyebrow: '// ANTHOLOGY ARCHIVE • NO SEASONS — INDEPENDENT & CONNECTED EPISODES',
           mural_title: 'BLOOD CHRONICLES UNIVERSE',
           mural_subtitle: 'Different, independent dark fantasy tales & story arcs — no seasons. Pick any universe branch below to read each episode summary and watch directly on YouTube.',
@@ -1189,10 +1198,22 @@
           chapter_word: 'CHAPTER',
           standalone_word: 'INDEPENDENT EPISODE',
           summary_label: 'EPISODE SUMMARY',
+          film_word: 'FILM',
+          films_word: 'FILMS',
+          views_word: 'VIEWS',
+          motion_on: 'MOTION: ON',
+          motion_off: 'MOTION: OFF',
+          music_on: 'MUSIC: ON',
+          music_off: 'MUSIC: OFF',
           studio_tagline: '"Where stories of old are reborn in darkness and fire."',
           studio_bio: 'Chronicles of Bones & Blood is an original dark fantasy cinematic anthology produced by Clever Tales Studios — connecting Arthurian dark legends, the Bloodborn witch hunters, Dracula, Ancient Egypt curses, and medieval horror exclusively on YouTube.',
+          studio_yt_en: 'YOUTUBE • ENGLISH',
+          studio_yt_en_desc: '19 Published Dark Fantasy Films ↗',
+          studio_yt_es: 'YOUTUBE • ESPAÑOL',
+          studio_support_label: 'SUPPORT THE STUDIO',
           studio_other_worlds: '// OTHER CLEVER TALES STUDIOS PORTALS',
           footer_back: '← Back to Studios Hub',
+          footer_support: 'Support ↗',
           voted_msg: 'VOTE LOCKED'
         },
         pt: {
@@ -1213,6 +1234,15 @@
           pulse_eyebrow: 'TELEMETRIA DO REINO • PULSO AO VIVO',
           pulse_visitors: 'VISITANTES',
           poll_question: 'ESCOLHA SEU LADO NO REINO SOMBRIO (1 VOTO POR PESSOA)',
+          poll_opt_arthur: '⚔️ REI ARTHUR',
+          poll_opt_dracula: '🩸 DRÁCULA',
+          poll_opt_bone: '💀 COLECIONADOR DE OSSOS',
+          jump_arthur: '⚔️ ARTHUR (8)',
+          jump_bloodlines: '🩸 LITTLE RED (3)',
+          jump_witches: '🧙‍♀️ BRUXAS (2)',
+          jump_legends: '🦇 LENDAS (3)',
+          jump_anubis: '🏜️ ANÚBIS (2)',
+          jump_movies: '🎬 FILME (1)',
           mural_eyebrow: '// ANTOLOGIA OFICIAL • SEM TEMPORADAS — EPISÓDIOS INDEPENDENTES E HISTÓRIAS PRÓPRIAS',
           mural_title: 'BLOOD CHRONICLES UNIVERSE',
           mural_subtitle: 'Episódios diferentes e independentes separados por universo — sem temporadas — com resumo real de cada episódio e link direto para o YouTube em TODOS os filmes.',
@@ -1233,10 +1263,22 @@
           chapter_word: 'CAPÍTULO',
           standalone_word: 'EPISÓDIO INDEPENDENTE',
           summary_label: 'RESUMO DO EPISÓDIO',
+          film_word: 'FILME',
+          films_word: 'FILMES',
+          views_word: 'VIEWS',
+          motion_on: 'FUNDO: ON',
+          motion_off: 'FUNDO: OFF',
+          music_on: 'MÚSICA: ON',
+          music_off: 'MÚSICA: OFF',
           studio_tagline: '"Onde histórias antigas renascem nas trevas e no fogo."',
           studio_bio: 'Chronicles of Bones & Blood é uma antologia cinematográfica original de dark fantasy produzida pela Clever Tales Studios — com episódios independentes e sagas sombrias exclusivamente no YouTube.',
+          studio_yt_en: 'YOUTUBE • INGLÊS',
+          studio_yt_en_desc: '19 Filmes Publicados de Dark Fantasy ↗',
+          studio_yt_es: 'YOUTUBE • ESPANHOL',
+          studio_support_label: 'APOIE O ESTÚDIO',
           studio_other_worlds: '// OUTROS PORTAIS DA CLEVER TALES STUDIOS',
           footer_back: '← Voltar para Clever Tales Studios',
+          footer_support: 'Apoiar ↗',
           voted_msg: 'VOTO REGISTRADO'
         },
         es: {
@@ -1257,6 +1299,15 @@
           pulse_eyebrow: 'TELEMETRÍA DEL REINO • PULSO EN VIVO',
           pulse_visitors: 'VISITANTES',
           poll_question: 'ELIGE TU BANDO EN EL REINO OSCURO (1 VOTO POR PERSONA)',
+          poll_opt_arthur: '⚔️ REY ARTURO',
+          poll_opt_dracula: '🩸 DRÁCULA',
+          poll_opt_bone: '💀 COLECCIONISTA DE HUESOS',
+          jump_arthur: '⚔️ ARTURO (8)',
+          jump_bloodlines: '🩸 LITTLE RED (3)',
+          jump_witches: '🧙‍♀️ BRUJAS (2)',
+          jump_legends: '🦇 LEYENDAS (3)',
+          jump_anubis: '🏜️ ANUBIS (2)',
+          jump_movies: '🎬 PELÍCULA (1)',
           mural_eyebrow: '// ANTOLOGÍA OFICIAL • SIN TEMPORADAS — EPISODIOS INDEPENDIENTES',
           mural_title: 'BLOOD CHRONICLES UNIVERSE',
           mural_subtitle: 'Episodios diferentes e independientes separados por historia — sin temporadas — con resumen completo y enlace directo a YouTube en cada película.',
@@ -1277,15 +1328,36 @@
           chapter_word: 'CAPÍTULO',
           standalone_word: 'EPISODIO INDEPENDIENTE',
           summary_label: 'RESUMEN DEL EPISODIO',
+          film_word: 'PELÍCULA',
+          films_word: 'PELÍCULAS',
+          views_word: 'VISTAS',
+          motion_on: 'FONDO: ON',
+          motion_off: 'FONDO: OFF',
+          music_on: 'MÚSICA: ON',
+          music_off: 'MÚSICA: OFF',
           studio_tagline: '"Donde las historias antiguas renacen en oscuridad y fuego."',
           studio_bio: 'Chronicles of Bones & Blood es una antología cinematográfica original de fantasía oscura producida por Clever Tales Studios, exclusiva en YouTube.',
+          studio_yt_en: 'YOUTUBE • INGLÉS',
+          studio_yt_en_desc: '19 Películas de Fantasía Oscura ↗',
+          studio_yt_es: 'YOUTUBE • ESPAÑOL',
+          studio_support_label: 'APOYA AL ESTUDIO',
           studio_other_worlds: '// OTROS PORTALES DE CLEVER TALES STUDIOS',
           footer_back: '← Volver a Clever Tales Studios',
+          footer_support: 'Apoyar ↗',
           voted_msg: 'VOTO REGISTRADO'
         }
       };
 
-      let currentLang = localStorage.getItem('cts_lang') || (navigator.language.startsWith('pt') ? 'pt' : navigator.language.startsWith('es') ? 'es' : 'en');
+      const MONTH_I18N = {
+        pt: { JAN: 'JAN', FEB: 'FEV', MAR: 'MAR', APR: 'ABR', MAY: 'MAI', JUN: 'JUN', JUL: 'JUL', AUG: 'AGO', SEP: 'SET', OCT: 'OUT', NOV: 'NOV', DEC: 'DEZ' },
+        es: { JAN: 'ENE', FEB: 'FEB', MAR: 'MAR', APR: 'ABR', MAY: 'MAY', JUN: 'JUN', JUL: 'JUL', AUG: 'AGO', SEP: 'SEP', OCT: 'OCT', NOV: 'NOV', DEC: 'DIC' }
+      };
+      function formatDate(d) {
+        if (currentLang === 'en' || !MONTH_I18N[currentLang]) return d;
+        return String(d).replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/, m => MONTH_I18N[currentLang][m] || m);
+      }
+
+      let currentLang = localStorage.getItem('cts_lang') || localStorage.getItem('echoes_of_skynet_lang_v1') || (navigator.language.startsWith('pt') ? 'pt' : navigator.language.startsWith('es') ? 'es' : 'en');
       let currentMuralArc = 'all';
       let currentRowArc = 'all';
 
@@ -1328,7 +1400,7 @@
                     <!-- Top-Left: Independent Episode / Sequence Chapter Pill -->
                     <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
                       <span class="font-mono-hud text-[10px] font-black uppercase px-2.5 py-1 rounded bg-[var(--t-accent)] text-white shadow-lg">${esc(pillText)}</span>
-                      <span class="font-mono-hud text-[10px] font-bold uppercase px-2 py-1 rounded bg-black/80 border border-amber-400/40 text-amber-200">${esc(ep.views)} VIEWS</span>
+                      <span class="font-mono-hud text-[10px] font-bold uppercase px-2 py-1 rounded bg-black/80 border border-amber-400/40 text-amber-200">${esc(ep.views)} ${esc(dict.views_word)}</span>
                     </div>
                     <!-- Top-Right: Duration -->
                     <span class="font-mono-hud absolute top-2.5 right-2.5 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[10px] font-bold text-white shadow">${esc(ep.duration)}</span>
@@ -1349,7 +1421,7 @@
                   <div class="p-4 sm:p-5 space-y-2.5">
                     <div class="flex items-center justify-between gap-2 font-mono-hud text-[10px]">
                       <span class="text-[var(--t-accent-soft)] font-bold uppercase tracking-wider">${esc(dict.summary_label)}</span>
-                      <span class="text-slate-400">${esc(ep.date)} • #${String(ep.channelNum).padStart(2, '0')}</span>
+                      <span class="text-slate-400">${esc(formatDate(ep.date))} • #${String(ep.channelNum).padStart(2, '0')}</span>
                     </div>
                     <h4 class="font-gothic text-base sm:text-lg font-black text-white leading-snug">
                       <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--t-accent-soft)] transition">${esc(ep.title)}</a>
@@ -1378,7 +1450,7 @@
                     <span class="font-mono-hud text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded border ${wall.accentBadge}">${wall.icon} ${wall.roman}</span>
                     <span class="font-mono-hud text-[10px] font-bold uppercase tracking-wider text-slate-300">${esc(wall.loreLink[currentLang] || wall.loreLink.en)}</span>
                   </div>
-                  <span class="font-mono-hud text-[11px] font-black uppercase px-3 py-1 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-200">${eps.length} ${eps.length === 1 ? 'FILM' : 'FILMS'} • 100% YOUTUBE</span>
+                  <span class="font-mono-hud text-[11px] font-black uppercase px-3 py-1 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-200">${eps.length} ${esc(eps.length === 1 ? dict.film_word : dict.films_word)} • 100% YOUTUBE</span>
                 </div>
                 <h3 class="font-gothic text-xl sm:text-3xl font-black text-white tracking-wide">${esc(wall.title[currentLang] || wall.title.en)}</h3>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">${esc(wall.desc[currentLang] || wall.desc.en)}</p>
@@ -1415,10 +1487,10 @@
             <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
               <div class="space-y-2 min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
-                  <span class="rounded px-2 py-0.5 text-[10px] font-black shadow bg-[var(--t-accent)] text-white">FILM ${String(ep.channelNum).padStart(2, '0')}</span>
+                  <span class="rounded px-2 py-0.5 text-[10px] font-black shadow bg-[var(--t-accent)] text-white">${esc(dict.film_word)} ${String(ep.channelNum).padStart(2, '0')}</span>
                   <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow bg-emerald-500 text-black border-emerald-400">${esc(dict.s1_status_live)}</span>
                   <span class="rounded border border-white/20 bg-white/10 text-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(arcTitle)}</span>
-                  <span class="rounded border border-amber-400/40 bg-amber-500/15 text-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(ep.views)} VIEWS</span>
+                  <span class="rounded border border-amber-400/40 bg-amber-500/15 text-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(ep.views)} ${esc(dict.views_word)}</span>
                 </div>
                 <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-soft)] transition">
                   ${esc(ep.title)}
@@ -1499,11 +1571,25 @@
       });
 
       // ============================================================
-      // 5. LANGUAGE SWITCHER (EN / PT / ES)
+      // 5. LANGUAGE SWITCHER (EN / PT / ES — SYNCED ACROSS ALL PORTALS)
       // ============================================================
+      let motionOn = true;
+      let musicPlaying = false;
+      function syncMediaLabels() {
+        const dict = I18N[currentLang] || I18N.en;
+        const lr = document.getElementById('label-reel');
+        if (lr) lr.textContent = motionOn ? dict.motion_on : dict.motion_off;
+        const ls = document.getElementById('label-sound');
+        if (ls) ls.textContent = musicPlaying ? dict.music_on : dict.music_off;
+        const ps = document.getElementById('poll-status');
+        if (ps && localStorage.getItem('cts_bones_vote_v1')) ps.textContent = `✓ ${dict.voted_msg}`;
+      }
       function applyLang(lang) {
         currentLang = I18N[lang] ? lang : 'en';
-        localStorage.setItem('cts_lang', currentLang);
+        try {
+          localStorage.setItem('cts_lang', currentLang);
+          localStorage.setItem('echoes_of_skynet_lang_v1', currentLang);
+        } catch {}
         const dict = I18N[currentLang];
         document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : currentLang;
         document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1511,6 +1597,7 @@
           if (dict[key]) el.textContent = dict[key];
         });
         document.querySelectorAll('[data-lang-pick]').forEach(b => b.classList.toggle('is-active', b.dataset.langPick === currentLang));
+        syncMediaLabels();
         renderAllViews();
       }
       document.querySelectorAll('[data-lang-pick]').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.langPick)));
@@ -1544,7 +1631,7 @@
       // ============================================================
       const layerA = document.getElementById('reel-layer-a');
       const layerB = document.getElementById('reel-layer-b');
-      let reelIdx = 0, showingA = true, motionOn = true;
+      let reelIdx = 0, showingA = true;
       layerA.style.backgroundImage = `url('${REEL_IMAGES[0]}')`;
       layerB.style.backgroundImage = `url('${REEL_IMAGES[1]}')`;
       setInterval(() => {
@@ -1565,14 +1652,14 @@
       document.getElementById('btn-reel-toggle').addEventListener('click', () => {
         motionOn = !motionOn;
         document.body.classList.toggle('motion-off', !motionOn);
-        document.getElementById('label-reel').textContent = motionOn ? 'MOTION: ON' : 'MOTION: OFF';
+        syncMediaLabels();
         document.getElementById('reel-dot').style.opacity = motionOn ? '1' : '0.3';
       });
 
       // ============================================================
       // 8. WEB AUDIO DARK GOTHIC AMBIENT DRONE + VOLUME CONTROLS
       // ============================================================
-      let audioCtx = null, masterGain = null, musicPlaying = false, musicVol = 0.28;
+      let audioCtx = null, masterGain = null, musicVol = 0.28;
       function startGothicAudio() {
         if (!audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
@@ -1600,13 +1687,13 @@
         masterGain.gain.setTargetAtTime(musicVol * 0.45, audioCtx.currentTime, 0.4);
         musicPlaying = true;
         document.getElementById('sound-icon').textContent = '🔊';
-        document.getElementById('label-sound').textContent = 'MUSIC: ON';
+        syncMediaLabels();
       }
       function stopGothicAudio() {
         if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25);
         musicPlaying = false;
         document.getElementById('sound-icon').textContent = '🔇';
-        document.getElementById('label-sound').textContent = 'MUSIC: OFF';
+        syncMediaLabels();
       }
       document.getElementById('btn-sound-toggle').addEventListener('click', () => musicPlaying ? stopGothicAudio() : startGothicAudio());
       document.getElementById('btn-vol-up').addEventListener('click', () => {

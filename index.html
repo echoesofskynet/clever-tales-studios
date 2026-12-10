@@ -764,10 +764,11 @@
       };
 
       const STORAGE_KEY = 'cts_lang';
+      const ECHOES_LANG_KEY = 'echoes_of_skynet_lang_v1';
       let currentLang = 'en';
 
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(ECHOES_LANG_KEY);
         if (saved && I18N[saved]) currentLang = saved;
         else if (navigator.language) {
           const code = navigator.language.toLowerCase();
@@ -780,7 +781,10 @@
         if (!I18N[lang]) lang = 'en';
         currentLang = lang;
         document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
-        try { localStorage.setItem(STORAGE_KEY, lang); } catch {}
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+          localStorage.setItem(ECHOES_LANG_KEY, lang);
+        } catch {}
         const dict = I18N[lang];
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.dataset.i18n;

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=3" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=4" />
   <style>
     :root,
     [data-theme="crimson"] {
@@ -154,7 +154,7 @@
     }
 
     .lang-btn { color: #94a3b8; transition: all 0.15s ease; }
-    .lang-btn.is-active { background: var(--t-accent); color: #ffffff; }
+    .lang-btn.is-active { background: var(--t-accent); color: #ffffff; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
 
     .theme-dot {
       border: 2px solid transparent;
@@ -238,7 +238,7 @@
     }
     .hero-reel-img.is-visible {
       opacity: 1;
-      animation: kenA 16s ease-in-out infinite alternate;
+      animation: kenBurnsA 18s ease-in-out infinite alternate;
     }
     body.motion-off .hero-reel-img.is-visible { animation: none !important; }
     .hud-scan-beam {
@@ -382,19 +382,20 @@
         </div>
 
         <!-- Motion Toggle -->
-        <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden md:flex h-8 items-center gap-1.5 rounded px-2 text-[11px] whitespace-nowrap shrink-0">
+        <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden md:flex h-8 items-center gap-1.5 rounded px-2 text-[11px] whitespace-nowrap shrink-0 cursor-pointer">
           <span id="reel-dot" class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)]"></span>
           <span id="label-reel">MOTION: ON</span>
         </button>
 
-        <!-- Ambient Audio + Volume -->
-        <div class="flex h-8 items-center rounded border border-white/15 bg-black/60 overflow-hidden font-mono-hud text-[11px] shrink-0">
-          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap">
-            <span id="sound-icon">🔇</span>
-            <span id="label-sound" class="hidden sm:inline">MUSIC: OFF</span>
+        <!-- 5-Track Dark Fantasy Soundtrack + Volume (Echoes of Skynet Style) -->
+        <div id="music-controls" class="flex h-8 items-center rounded border border-white/15 bg-black/60 overflow-hidden font-mono-hud text-[11px] shrink-0">
+          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap cursor-pointer">
+            <span id="sound-icon">🔊</span>
+            <span id="label-sound" class="hidden sm:inline">MUSIC: ON</span>
           </button>
-          <button id="btn-vol-down" type="button" class="flex h-full items-center border-l border-white/15 px-1.5 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white" aria-label="Volume down">−</button>
-          <button id="btn-vol-up" type="button" class="flex h-full items-center border-l border-white/15 px-1.5 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white" aria-label="Volume up">+</button>
+          <button id="btn-vol-down" type="button" class="flex h-full items-center border-l border-white/15 px-1.5 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer" aria-label="Volume down">−</button>
+          <span id="label-vol-pct" class="hidden md:inline px-1.5 text-[10px] font-bold text-[var(--t-accent-soft)] tabular-nums">75%</span>
+          <button id="btn-vol-up" type="button" class="flex h-full items-center border-l border-white/15 px-1.5 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer" aria-label="Volume up">+</button>
         </div>
 
         <!-- 4 Themes + Rainbow -->
@@ -447,7 +448,14 @@
               <span data-i18n="hero_badge_live">19 FILMS ON YOUTUBE</span>
             </span>
           </div>
-          <span id="hud-clock" class="text-[var(--t-accent-soft)] tabular-nums">00:00:00</span>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button id="btn-track-next" type="button" class="inline-flex items-center gap-1.5 rounded border border-white/15 bg-black/60 px-2 py-0.5 text-[10px] font-bold text-amber-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Next soundtrack">
+              <span>♪</span>
+              <span id="track-name-display" class="max-w-[130px] sm:max-w-none truncate">GRAIL OF ASHES</span>
+              <span class="text-slate-400">⏭</span>
+            </button>
+            <span id="hud-clock" class="text-[var(--t-accent-soft)] tabular-nums">00:00:00</span>
+          </div>
         </div>
 
         <!-- Hero Main Copy -->
@@ -1771,13 +1779,21 @@
       // 5. LANGUAGE SWITCHER (EN / PT / ES — SYNCED ACROSS ALL PORTALS)
       // ============================================================
       let motionOn = true;
-      let musicPlaying = false;
+      let musicEnabled = true;
+      let musicVolPct = 75;
+      let currentTrackName = 'GRAIL OF ASHES';
       function syncMediaLabels() {
         const dict = I18N[currentLang] || I18N.en;
         const lr = document.getElementById('label-reel');
         if (lr) lr.textContent = motionOn ? dict.motion_on : dict.motion_off;
         const ls = document.getElementById('label-sound');
-        if (ls) ls.textContent = musicPlaying ? dict.music_on : dict.music_off;
+        if (ls) ls.textContent = musicEnabled ? dict.music_on : dict.music_off;
+        const si = document.getElementById('sound-icon');
+        if (si) si.textContent = musicEnabled ? '🔊' : '🔇';
+        const vp = document.getElementById('label-vol-pct');
+        if (vp) vp.textContent = `${musicVolPct}%`;
+        const tn = document.getElementById('track-name-display');
+        if (tn) tn.textContent = currentTrackName;
         const ps = document.getElementById('poll-status');
         if (ps && localStorage.getItem('cts_bones_vote_v1')) ps.textContent = `✓ ${dict.voted_msg}`;
       }
@@ -1923,54 +1939,445 @@
       }
 
       // ============================================================
-      // 8. WEB AUDIO DARK GOTHIC AMBIENT DRONE + VOLUME CONTROLS
+      // 8. 5-TRACK DARK FANTASY MEDIEVAL/GOTHIC SOUNDTRACK ENGINE
       // ============================================================
-      let audioCtx = null, masterGain = null, musicVol = 0.28;
-      function startGothicAudio() {
-        if (!audioCtx) {
+      const BonesMusicEngine = (() => {
+        const TRACKS = [
+          {
+            name: 'GRAIL OF ASHES',
+            bpm: 76,
+            padWave: 'sawtooth',
+            arpWave: 'triangle',
+            leadWave: 'sawtooth',
+            padCutoff: 560,
+            harpDecay: 0.42,
+            drumSteps: [0, 6, 10, 12],
+            bellSteps: [0, 8],
+            chords: [
+              // D Minor / Phrygian — Arthurian war march & cathedral strings
+              { bass: 73.42, pad: [146.83, 220.00, 261.63, 349.23], arp: [293.66, 349.23, 440.00, 523.25, 440.00, 349.23], lead: [587.33, null, 523.25, 440.00] },
+              { bass: 58.27, pad: [116.54, 174.61, 233.08, 293.66], arp: [233.08, 293.66, 349.23, 466.16, 349.23, 293.66], lead: [466.16, null, 440.00, 349.23] },
+              { bass: 65.41, pad: [130.81, 196.00, 261.63, 329.63], arp: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63], lead: [523.25, null, 392.00, 440.00] },
+              { bass: 55.00, pad: [110.00, 164.81, 220.00, 277.18], arp: [220.00, 277.18, 329.63, 440.00, 329.63, 277.18], lead: [440.00, 554.37, null, 587.33] }
+            ]
+          },
+          {
+            name: "BLOOD GOD'S CASTLE",
+            bpm: 82,
+            padWave: 'sawtooth',
+            arpWave: 'sawtooth',
+            leadWave: 'triangle',
+            padCutoff: 640,
+            harpDecay: 0.28,
+            drumSteps: [0, 8, 14],
+            bellSteps: [0, 12],
+            chords: [
+              // C Harmonic Minor — Dracula gothic harpsichord & dark castle organ
+              { bass: 65.41, pad: [130.81, 155.56, 196.00, 261.63], arp: [261.63, 311.13, 392.00, 493.88, 523.25, 392.00], lead: [523.25, 493.88, 523.25, null] },
+              { bass: 51.91, pad: [103.83, 155.56, 207.65, 261.63], arp: [207.65, 261.63, 311.13, 415.30, 311.13, 261.63], lead: [415.30, null, 392.00, 311.13] },
+              { bass: 87.31, pad: [174.61, 207.65, 261.63, 349.23], arp: [349.23, 415.30, 523.25, 415.30, 349.23, 261.63], lead: [523.25, 415.30, 392.00, null] },
+              { bass: 49.00, pad: [98.00, 146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66, 392.00, 493.88, 392.00], lead: [493.88, null, 587.33, 523.25] }
+            ]
+          },
+          {
+            name: "BONE COLLECTOR'S OATH",
+            bpm: 70,
+            padWave: 'triangle',
+            arpWave: 'triangle',
+            leadWave: 'sawtooth',
+            padCutoff: 470,
+            harpDecay: 0.50,
+            drumSteps: [0, 4, 8, 12],
+            bellSteps: [0, 6, 12],
+            chords: [
+              // E Minor — Cathedral death bells & abyssal doom march
+              { bass: 82.41, pad: [164.81, 196.00, 246.94, 329.63], arp: [329.63, 392.00, 493.88, 659.25, 493.88, 392.00], lead: [493.88, null, 440.00, 392.00] },
+              { bass: 65.41, pad: [130.81, 196.00, 246.94, 329.63], arp: [261.63, 329.63, 392.00, 493.88, 392.00, 329.63], lead: [392.00, null, 329.63, 293.66] },
+              { bass: 55.00, pad: [110.00, 164.81, 220.00, 261.63], arp: [220.00, 261.63, 329.63, 440.00, 329.63, 261.63], lead: [440.00, 392.00, null, 329.63] },
+              { bass: 61.74, pad: [123.47, 185.00, 246.94, 311.13], arp: [246.94, 311.13, 369.99, 493.88, 369.99, 311.13], lead: [493.88, null, 622.25, 659.25] }
+            ]
+          },
+          {
+            name: 'BLACK FOREST HUNT',
+            bpm: 88,
+            padWave: 'sawtooth',
+            arpWave: 'triangle',
+            leadWave: 'triangle',
+            padCutoff: 610,
+            harpDecay: 0.30,
+            drumSteps: [0, 3, 6, 8, 11, 14],
+            bellSteps: [0],
+            chords: [
+              // A Minor — Little Red nocturnal blood-moon pursuit
+              { bass: 55.00, pad: [110.00, 164.81, 220.00, 261.63], arp: [220.00, 261.63, 329.63, 440.00, 523.25, 440.00], lead: [659.25, 587.33, 523.25, null] },
+              { bass: 43.65, pad: [87.31, 130.81, 174.61, 220.00], arp: [174.61, 220.00, 261.63, 349.23, 440.00, 349.23], lead: [523.25, null, 440.00, 392.00] },
+              { bass: 49.00, pad: [98.00, 146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66, 392.00, 493.88, 392.00], lead: [587.33, 493.88, 440.00, null] },
+              { bass: 41.20, pad: [82.41, 123.47, 164.81, 207.65], arp: [164.81, 207.65, 246.94, 329.63, 415.30, 329.63], lead: [493.88, null, 415.30, 440.00] }
+            ]
+          },
+          {
+            name: 'SANDS OF ANUBIS',
+            bpm: 74,
+            padWave: 'sawtooth',
+            arpWave: 'triangle',
+            leadWave: 'sawtooth',
+            padCutoff: 580,
+            harpDecay: 0.44,
+            drumSteps: [0, 6, 8, 12, 14],
+            bellSteps: [0, 10],
+            chords: [
+              // F# Phrygian Dominant — Ancient Egyptian augmented-2nd mystique
+              { bass: 46.25, pad: [92.50, 138.59, 185.00, 233.08], arp: [185.00, 196.00, 233.08, 277.18, 369.99, 277.18], lead: [466.16, 392.00, 369.99, null] },
+              { bass: 49.00, pad: [98.00, 146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66, 392.00, 369.99, 293.66], lead: [392.00, null, 466.16, 392.00] },
+              { bass: 61.74, pad: [123.47, 146.83, 185.00, 246.94], arp: [246.94, 293.66, 369.99, 466.16, 369.99, 293.66], lead: [554.37, 466.16, null, 392.00] },
+              { bass: 46.25, pad: [92.50, 138.59, 185.00, 233.08], arp: [185.00, 233.08, 277.18, 369.99, 392.00, 369.99], lead: [369.99, null, 277.18, 369.99] }
+            ]
+          }
+        ];
+
+        const TRACK_DURATION = 90;
+        let ctx = null, masterGain = null, bgmBus = null, delaySend = null;
+        let timer = null, nextStepTime = 0, stepCount = 0;
+        let trackIdx = Math.floor(Math.random() * TRACKS.length);
+        let trackStartedAt = 0;
+        let running = false;
+        let unlockArmed = false;
+
+        function targetMasterGain() {
+          return Math.max(0.0001, (musicVolPct / 100) * 0.42);
+        }
+
+        function ensureGraph() {
+          if (ctx) return;
           const AC = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AC();
-          masterGain = audioCtx.createGain();
+          if (!AC) return;
+          ctx = new AC();
+
+          masterGain = ctx.createGain();
           masterGain.gain.value = 0.0001;
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.value = 260;
-          masterGain.connect(filter);
-          filter.connect(audioCtx.destination);
-          [73.42, 110.0, 146.83, 174.61].forEach((freq, i) => {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = i % 2 === 0 ? 'sawtooth' : 'triangle';
-            osc.frequency.value = freq;
-            osc.detune.value = (i - 1.5) * 6;
-            g.gain.value = 0.14 / (i + 1);
-            osc.connect(g);
-            g.connect(masterGain);
-            osc.start();
+
+          const comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -16;
+          comp.knee.value = 20;
+          comp.ratio.value = 4;
+
+          const warmFilter = ctx.createBiquadFilter();
+          warmFilter.type = 'lowpass';
+          warmFilter.frequency.value = 2100;
+
+          bgmBus = ctx.createGain();
+          bgmBus.gain.value = 1.0;
+
+          // Cathedral dual-tap stereo-like warm delay
+          delaySend = ctx.createGain();
+          delaySend.gain.value = 0.42;
+
+          const delayA = ctx.createDelay(1.2);
+          delayA.delayTime.value = 0.39;
+          const delayB = ctx.createDelay(1.2);
+          delayB.delayTime.value = 0.26;
+
+          const fbA = ctx.createGain();
+          fbA.gain.value = 0.42;
+          const fbB = ctx.createGain();
+          fbB.gain.value = 0.34;
+
+          const dampFilter = ctx.createBiquadFilter();
+          dampFilter.type = 'lowpass';
+          dampFilter.frequency.value = 1250;
+
+          const wetGain = ctx.createGain();
+          wetGain.gain.value = 0.44;
+
+          bgmBus.connect(warmFilter);
+          warmFilter.connect(comp);
+          comp.connect(masterGain);
+          masterGain.connect(ctx.destination);
+
+          bgmBus.connect(delaySend);
+          delaySend.connect(delayA);
+          delaySend.connect(delayB);
+          delayA.connect(dampFilter);
+          delayB.connect(dampFilter);
+          dampFilter.connect(fbA);
+          fbA.connect(delayA);
+          dampFilter.connect(fbB);
+          fbB.connect(delayB);
+          dampFilter.connect(wetGain);
+          wetGain.connect(comp);
+        }
+
+        function playStringsPad(t, chord, dur, track) {
+          chord.pad.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const flt = ctx.createBiquadFilter();
+            const g = ctx.createGain();
+            osc.type = i % 2 === 0 ? track.padWave : 'triangle';
+            osc.frequency.setValueAtTime(freq, t);
+            osc.detune.setValueAtTime((i - 1.5) * 7, t);
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(track.padCutoff * 0.7, t);
+            flt.frequency.linearRampToValueAtTime(track.padCutoff * 1.35, t + dur * 0.55);
+            flt.frequency.linearRampToValueAtTime(track.padCutoff * 0.75, t + dur);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.055 / (1 + i * 0.15), t + 0.65);
+            g.gain.setValueAtTime(0.048 / (1 + i * 0.15), t + Math.max(0.7, dur - 0.5));
+            g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.18);
+            osc.connect(flt);
+            flt.connect(g);
+            g.connect(bgmBus);
+            osc.start(t);
+            osc.stop(t + dur + 0.25);
           });
         }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        masterGain.gain.setTargetAtTime(musicVol * 0.45, audioCtx.currentTime, 0.4);
-        musicPlaying = true;
-        document.getElementById('sound-icon').textContent = '🔊';
-        syncMediaLabels();
-      }
-      function stopGothicAudio() {
-        if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25);
-        musicPlaying = false;
-        document.getElementById('sound-icon').textContent = '🔇';
-        syncMediaLabels();
-      }
-      document.getElementById('btn-sound-toggle').addEventListener('click', () => musicPlaying ? stopGothicAudio() : startGothicAudio());
-      document.getElementById('btn-vol-up').addEventListener('click', () => {
-        musicVol = Math.min(1, +(musicVol + 0.12).toFixed(2));
-        if (!musicPlaying) startGothicAudio();
-        else masterGain.gain.setTargetAtTime(musicVol * 0.45, audioCtx.currentTime, 0.15);
+
+        function playAbyssalBass(t, freq, dur) {
+          const osc = ctx.createOscillator();
+          const sub = ctx.createOscillator();
+          const flt = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          sub.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          sub.frequency.setValueAtTime(freq * 0.5, t);
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(210, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.18, t + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          osc.connect(flt);
+          sub.connect(flt);
+          flt.connect(g);
+          g.connect(bgmBus);
+          osc.start(t);
+          sub.start(t);
+          osc.stop(t + dur + 0.06);
+          sub.stop(t + dur + 0.06);
+        }
+
+        function playHarpPluck(t, freq, track) {
+          const osc = ctx.createOscillator();
+          const flt = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = track.arpWave;
+          osc.frequency.setValueAtTime(freq, t);
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(1950, t);
+          flt.frequency.exponentialRampToValueAtTime(380, t + track.harpDecay);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.072, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0006, t + track.harpDecay);
+          osc.connect(flt);
+          flt.connect(g);
+          g.connect(bgmBus);
+          osc.start(t);
+          osc.stop(t + track.harpDecay + 0.05);
+        }
+
+        function playWarDrum(t, accent) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(accent ? 108 : 88, t);
+          osc.frequency.exponentialRampToValueAtTime(38, t + 0.28);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(accent ? 0.26 : 0.16, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + 0.34);
+          osc.connect(g);
+          g.connect(bgmBus);
+          osc.start(t);
+          osc.stop(t + 0.38);
+        }
+
+        function playCathedralBell(t, freq) {
+          [1, 2.0, 3.01].forEach((ratio, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq * ratio, t);
+            const amp = idx === 0 ? 0.052 : idx === 1 ? 0.022 : 0.010;
+            const dec = idx === 0 ? 1.85 : 1.05;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(amp, t + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0004, t + dec);
+            osc.connect(g);
+            g.connect(bgmBus);
+            osc.start(t);
+            osc.stop(t + dec + 0.06);
+          });
+        }
+
+        function playHornLead(t, freq, dur, track) {
+          const osc = ctx.createOscillator();
+          const flt = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = track.leadWave;
+          osc.frequency.setValueAtTime(freq, t);
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(620, t);
+          flt.frequency.linearRampToValueAtTime(1450, t + 0.24);
+          flt.frequency.exponentialRampToValueAtTime(480, t + dur);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.068, t + 0.18);
+          g.gain.exponentialRampToValueAtTime(0.0007, t + dur);
+          osc.connect(flt);
+          flt.connect(g);
+          g.connect(bgmBus);
+          osc.start(t);
+          osc.stop(t + dur + 0.08);
+        }
+
+        function scheduleStep(t, step) {
+          const track = TRACKS[trackIdx];
+          const stepSec = 60 / track.bpm / 2; // eighth-note resolution
+          const barIdx = Math.floor(step / 16) % track.chords.length;
+          const stepInBar = step % 16;
+          const chord = track.chords[barIdx];
+
+          if (stepInBar === 0) {
+            playStringsPad(t, chord, stepSec * 16, track);
+            playAbyssalBass(t, chord.bass, stepSec * 8);
+          } else if (stepInBar === 8) {
+            playAbyssalBass(t, chord.bass * 1.122, stepSec * 7.5);
+          }
+
+          if (stepInBar % 2 === 0) {
+            const arpNote = chord.arp[(stepInBar / 2) % chord.arp.length];
+            playHarpPluck(t, arpNote, track);
+          }
+
+          if (track.drumSteps.includes(stepInBar)) {
+            playWarDrum(t, stepInBar === 0 || stepInBar === 8);
+          }
+
+          if (track.bellSteps.includes(stepInBar)) {
+            playCathedralBell(t, chord.pad[chord.pad.length - 1] * 2);
+          }
+
+          if (stepInBar % 4 === 0) {
+            const leadNote = chord.lead[Math.floor(stepInBar / 4) % chord.lead.length];
+            if (leadNote) playHornLead(t, leadNote, stepSec * 3.6, track);
+          }
+        }
+
+        function schedulerTick() {
+          if (!running || !ctx || ctx.state !== 'running') return;
+          if (ctx.currentTime - trackStartedAt >= TRACK_DURATION) {
+            const nextChoices = TRACKS.map((_, i) => i).filter(i => i !== trackIdx);
+            trackIdx = nextChoices[Math.floor(Math.random() * nextChoices.length)];
+            trackStartedAt = ctx.currentTime;
+            stepCount = 0;
+            currentTrackName = TRACKS[trackIdx].name;
+            syncMediaLabels();
+          }
+          const track = TRACKS[trackIdx];
+          const stepSec = 60 / track.bpm / 2;
+          if (nextStepTime < ctx.currentTime - 0.1) nextStepTime = ctx.currentTime + 0.05;
+          while (nextStepTime < ctx.currentTime + 0.28) {
+            scheduleStep(nextStepTime, stepCount);
+            nextStepTime += stepSec;
+            stepCount++;
+          }
+        }
+
+        function start(opts = {}) {
+          try {
+            ensureGraph();
+            if (!ctx) return false;
+            musicEnabled = true;
+            currentTrackName = TRACKS[trackIdx].name;
+            syncMediaLabels();
+            if (ctx.state === 'suspended') {
+              ctx.resume().catch(() => {});
+            }
+            const now = ctx.currentTime;
+            const fadeSec = opts.gentleFadeIn ? 8.0 : 0.45;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.001, masterGain.gain.value), now);
+            masterGain.gain.linearRampToValueAtTime(targetMasterGain(), now + fadeSec);
+            if (!running) {
+              running = true;
+              trackStartedAt = now;
+              nextStepTime = now + 0.08;
+              stepCount = 0;
+              if (timer) clearInterval(timer);
+              timer = setInterval(schedulerTick, 120);
+            }
+            return ctx.state === 'running';
+          } catch {
+            return false;
+          }
+        }
+
+        function stop() {
+          musicEnabled = false;
+          syncMediaLabels();
+          if (ctx && masterGain) {
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setTargetAtTime(0.0001, now, 0.2);
+          }
+          running = false;
+          if (timer) { clearInterval(timer); timer = null; }
+        }
+
+        function nextTrack() {
+          trackIdx = (trackIdx + 1) % TRACKS.length;
+          currentTrackName = TRACKS[trackIdx].name;
+          stepCount = 0;
+          if (ctx) {
+            trackStartedAt = ctx.currentTime;
+            nextStepTime = ctx.currentTime + 0.08;
+          }
+          if (!musicEnabled || !running) start({ gentleFadeIn: false });
+          else syncMediaLabels();
+        }
+
+        function stepVolume(delta) {
+          musicVolPct = Math.max(0, Math.min(100, musicVolPct + delta));
+          if (musicVolPct === 0) {
+            stop();
+            return;
+          }
+          if (!musicEnabled || !running) {
+            start({ gentleFadeIn: false });
+          } else if (ctx && masterGain) {
+            masterGain.gain.setTargetAtTime(targetMasterGain(), ctx.currentTime, 0.14);
+          }
+          syncMediaLabels();
+        }
+
+        function armAutoStart() {
+          currentTrackName = TRACKS[trackIdx].name;
+          syncMediaLabels();
+          const immediate = start({ gentleFadeIn: true });
+          if (immediate || unlockArmed) return;
+          unlockArmed = true;
+          const unlock = (e) => {
+            if (!musicEnabled) { detach(); return; }
+            if (e && e.target && e.target.closest && e.target.closest('#music-controls')) return;
+            detach();
+            start({ gentleFadeIn: true });
+          };
+          const events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+          const detach = () => {
+            unlockArmed = false;
+            events.forEach(ev => window.removeEventListener(ev, unlock, true));
+          };
+          events.forEach(ev => window.addEventListener(ev, unlock, { capture: true, passive: true }));
+        }
+
+        return { start, stop, nextTrack, stepVolume, armAutoStart };
+      })();
+
+      document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+        if (musicEnabled) BonesMusicEngine.stop();
+        else BonesMusicEngine.start({ gentleFadeIn: false });
       });
-      document.getElementById('btn-vol-down').addEventListener('click', () => {
-        musicVol = Math.max(0.05, +(musicVol - 0.12).toFixed(2));
-        if (musicPlaying && masterGain) masterGain.gain.setTargetAtTime(musicVol * 0.45, audioCtx.currentTime, 0.15);
-      });
+      document.getElementById('btn-vol-up').addEventListener('click', () => BonesMusicEngine.stepVolume(10));
+      document.getElementById('btn-vol-down').addEventListener('click', () => BonesMusicEngine.stepVolume(-10));
+      const btnTrackNext = document.getElementById('btn-track-next');
+      if (btnTrackNext) btnTrackNext.addEventListener('click', () => BonesMusicEngine.nextTrack());
 
       // ============================================================
       // 9. COMMUNITY PULSE (ABACUS COUNTER + 1x PER PERSON POLL)
@@ -2034,6 +2441,7 @@
       });
 
       applyLang(currentLang);
+      BonesMusicEngine.armAutoStart();
       initCommunityPulse();
     })();
   </script>

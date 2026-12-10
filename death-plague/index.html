@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=3" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=4" />
   <style>
     :root,
     [data-theme="emerald"] {
@@ -153,7 +153,7 @@
     }
 
     .lang-btn { color: #94a3b8; transition: all 0.15s ease; }
-    .lang-btn.is-active { background: var(--t-accent); color: #04120e; font-weight: 800; }
+    .lang-btn.is-active { background: var(--t-accent); color: #ffffff; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
 
     .theme-dot {
       border: 2px solid transparent;
@@ -200,7 +200,7 @@
     }
     .hero-reel-img.is-visible {
       opacity: 1;
-      animation: kenA 16s ease-in-out infinite alternate;
+      animation: kenBurnsA 18s ease-in-out infinite alternate;
     }
     body.motion-off .hero-reel-img.is-visible { animation: none !important; }
     .hud-scan-beam {
@@ -361,19 +361,20 @@
         </div>
 
         <!-- Motion Toggle -->
-        <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden md:flex h-8 items-center gap-1.5 rounded px-2 text-[11px] whitespace-nowrap shrink-0">
+        <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden md:flex h-8 items-center gap-1.5 rounded px-2 text-[11px] whitespace-nowrap shrink-0 cursor-pointer">
           <span id="reel-dot" class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)]"></span>
           <span id="label-reel">MOTION: ON</span>
         </button>
 
-        <!-- Ambient Dark Plague Audio + Volume -->
-        <div class="flex h-8 items-center rounded border border-white/15 bg-black/60 overflow-hidden font-mono-hud text-[11px] shrink-0">
-          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap">
-            <span id="sound-icon">🔇</span>
-            <span id="label-sound" class="hidden sm:inline">MUSIC: OFF</span>
+        <!-- 5-Track Gothic Plague Soundtrack + Volume (Echoes of Skynet Style) -->
+        <div id="music-controls" class="flex h-8 items-center rounded border border-white/15 bg-black/60 overflow-hidden font-mono-hud text-[11px] shrink-0">
+          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap cursor-pointer">
+            <span id="sound-icon">🔊</span>
+            <span id="label-sound" class="hidden sm:inline">MUSIC: ON</span>
           </button>
-          <button id="btn-vol-down" type="button" class="flex h-full items-center border-l border-white/15 px-1.5 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white" aria-label="Volume down">−</button>
-          <button id="btn-vol-up" type="button" class="flex h-full items-center border-l border-white/15 px-1.5 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white" aria-label="Volume up">+</button>
+          <button id="btn-vol-down" type="button" class="flex h-full items-center border-l border-white/15 px-1.5 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer" aria-label="Volume down">−</button>
+          <span id="label-vol-pct" class="hidden md:inline px-1.5 text-[10px] font-bold text-[var(--t-accent-soft)] tabular-nums">75%</span>
+          <button id="btn-vol-up" type="button" class="flex h-full items-center border-l border-white/15 px-1.5 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer" aria-label="Volume up">+</button>
         </div>
 
         <!-- 4 Themes + Rainbow -->
@@ -426,7 +427,14 @@
               <span data-i18n="hero_badge">SEASON 1 • IN PRODUCTION</span>
             </span>
           </div>
-          <span id="hud-clock" class="text-[var(--t-accent-soft)] tabular-nums">00:00:00</span>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button id="btn-track-next" type="button" class="inline-flex items-center gap-1.5 rounded border border-white/15 bg-black/60 px-2 py-0.5 text-[10px] font-bold text-emerald-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Next soundtrack">
+              <span>♪</span>
+              <span id="track-name-display" class="max-w-[130px] sm:max-w-none truncate">BLACK DEATH BELLS</span>
+              <span class="text-slate-400">⏭</span>
+            </button>
+            <span id="hud-clock" class="text-[var(--t-accent-soft)] tabular-nums">00:00:00</span>
+          </div>
         </div>
 
         <!-- Hero Main Copy -->
@@ -1324,13 +1332,21 @@
       });
 
       let motionOn = true;
-      let musicPlaying = false;
+      let musicEnabled = true;
+      let musicVolPct = 75;
+      let currentTrackName = 'BLACK DEATH BELLS';
       function syncMediaLabels() {
         const dict = I18N[currentLang] || I18N.en;
         const lr = document.getElementById('label-reel');
         if (lr) lr.textContent = motionOn ? dict.motion_on : dict.motion_off;
         const ls = document.getElementById('label-sound');
-        if (ls) ls.textContent = musicPlaying ? dict.music_on : dict.music_off;
+        if (ls) ls.textContent = musicEnabled ? dict.music_on : dict.music_off;
+        const si = document.getElementById('sound-icon');
+        if (si) si.textContent = musicEnabled ? '🔊' : '🔇';
+        const vp = document.getElementById('label-vol-pct');
+        if (vp) vp.textContent = `${musicVolPct}%`;
+        const tn = document.getElementById('track-name-display');
+        if (tn) tn.textContent = currentTrackName;
         const ps = document.getElementById('poll-status');
         if (ps && localStorage.getItem('cts_plague_vote_v1')) ps.textContent = `✓ ${dict.voted_msg}`;
       }
@@ -1472,54 +1488,430 @@
         });
       }
 
-      // Dark Plague Web Audio Ambient Synth
-      let audioCtx = null, masterGain = null, musicVol = 0.28;
-      function startPlagueAudio() {
-        if (!audioCtx) {
+      // ============================================================
+      // 8. 5-TRACK GOTHIC PLAGUE HORROR SOUNDTRACK ENGINE (AUTOPLAY)
+      // ============================================================
+      const PlagueMusicEngine = (() => {
+        const TRACKS = [
+          {
+            name: 'BLACK DEATH BELLS',
+            bpm: 64,
+            padCutoff: 390,
+            chimeMode: 'bell',
+            bellSteps: [0, 8],
+            pulseSteps: [0, 2, 8, 10],
+            chords: [
+              // C# Minor — Tolling bronze plague bells & mournful quarantine cello
+              { bass: 69.30, pad: [138.59, 164.81, 207.65, 277.18], chime: [554.37, 659.25, 830.61, 659.25], cello: [415.30, null, 369.99, 329.63] },
+              { bass: 55.00, pad: [110.00, 164.81, 207.65, 277.18], chime: [440.00, 554.37, 659.25, 554.37], cello: [329.63, null, 369.99, 415.30] },
+              { bass: 61.74, pad: [123.47, 164.81, 207.65, 246.94], chime: [493.88, 659.25, 739.99, 659.25], cello: [369.99, 329.63, null, 277.18] },
+              { bass: 51.91, pad: [103.83, 155.56, 207.65, 261.63], chime: [415.30, 523.25, 622.25, 523.25], cello: [311.13, null, 277.18, 311.13] }
+            ]
+          },
+          {
+            name: "CROW'S VIGIL",
+            bpm: 68,
+            padCutoff: 430,
+            chimeMode: 'musicbox',
+            bellSteps: [0],
+            pulseSteps: [0, 2, 12, 14],
+            chords: [
+              // B Minor — Ash rain & eerie music-box chime echoing in the ruins
+              { bass: 61.74, pad: [123.47, 146.83, 185.00, 246.94], chime: [493.88, 587.33, 739.99, 987.77, 739.99, 587.33], cello: [369.99, null, 329.63, 293.66] },
+              { bass: 49.00, pad: [98.00, 146.83, 185.00, 246.94], chime: [392.00, 493.88, 587.33, 783.99, 587.33, 493.88], cello: [293.66, null, 246.94, 293.66] },
+              { bass: 41.20, pad: [82.41, 123.47, 164.81, 196.00], chime: [329.63, 392.00, 493.88, 659.25, 493.88, 392.00], cello: [329.63, 293.66, null, 246.94] },
+              { bass: 46.25, pad: [92.50, 138.59, 185.00, 233.08], chime: [369.99, 466.16, 554.37, 739.99, 554.37, 466.16], cello: [369.99, null, 466.16, 493.88] }
+            ]
+          },
+          {
+            name: 'THE BLACK FORTRESS',
+            bpm: 72,
+            padCutoff: 360,
+            chimeMode: 'bell',
+            bellSteps: [0, 12],
+            pulseSteps: [0, 2, 6, 8, 10],
+            chords: [
+              // G Minor — Iron-gate quarantine tension & dark cello tritone
+              { bass: 49.00, pad: [98.00, 116.54, 146.83, 196.00], chime: [392.00, 466.16, 587.33, 554.37], cello: [293.66, 277.18, null, 233.08] },
+              { bass: 51.91, pad: [103.83, 123.47, 155.56, 207.65], chime: [415.30, 493.88, 622.25, 493.88], cello: [311.13, null, 293.66, 233.08] },
+              { bass: 65.41, pad: [130.81, 155.56, 196.00, 261.63], chime: [523.25, 622.25, 783.99, 622.25], cello: [392.00, 311.13, 293.66, null] },
+              { bass: 73.42, pad: [146.83, 185.00, 220.00, 293.66], chime: [587.33, 554.37, 440.00, 369.99], cello: [369.99, null, 293.66, 392.00] }
+            ]
+          },
+          {
+            name: 'EMERALD ALCHEMY',
+            bpm: 66,
+            padCutoff: 480,
+            chimeMode: 'glass',
+            bellSteps: [0, 10],
+            pulseSteps: [0, 2, 8],
+            chords: [
+              // F Minor — Subterranean apothecary glass echoes
+              { bass: 43.65, pad: [87.31, 103.83, 130.81, 174.61], chime: [523.25, 622.25, 698.46, 830.61, 698.46, 523.25], cello: [349.23, null, 311.13, 261.63] },
+              { bass: 69.30, pad: [138.59, 174.61, 207.65, 261.63], chime: [554.37, 698.46, 830.61, 1046.50, 830.61, 698.46], cello: [415.30, 349.23, null, 311.13] },
+              { bass: 58.27, pad: [116.54, 138.59, 174.61, 233.08], chime: [466.16, 554.37, 698.46, 932.33, 698.46, 554.37], cello: [349.23, null, 277.18, 261.63] },
+              { bass: 65.41, pad: [130.81, 164.81, 196.00, 261.63], chime: [523.25, 659.25, 783.99, 659.25, 523.25, 392.00], cello: [329.63, null, 261.63, 349.23] }
+            ]
+          },
+          {
+            name: 'HER LAST OATH',
+            bpm: 60,
+            padCutoff: 410,
+            chimeMode: 'musicbox',
+            bellSteps: [0, 8],
+            pulseSteps: [0, 2],
+            chords: [
+              // D Minor — Tragic emotional finale for the Woman of the Fortress & the Husky
+              { bass: 73.42, pad: [146.83, 174.61, 220.00, 293.66], chime: [587.33, 698.46, 880.00, 698.46, 587.33, 440.00], cello: [440.00, null, 349.23, 329.63] },
+              { bass: 58.27, pad: [116.54, 146.83, 174.61, 233.08], chime: [466.16, 587.33, 698.46, 587.33, 466.16, 349.23], cello: [349.23, 329.63, null, 293.66] },
+              { bass: 49.00, pad: [98.00, 116.54, 146.83, 196.00], chime: [392.00, 466.16, 587.33, 783.99, 587.33, 466.16], cello: [293.66, null, 349.23, 392.00] },
+              { bass: 55.00, pad: [110.00, 138.59, 164.81, 220.00], chime: [440.00, 554.37, 659.25, 554.37, 440.00, 329.63], cello: [329.63, null, 277.18, 293.66] }
+            ]
+          }
+        ];
+
+        const TRACK_DURATION = 90;
+        let ctx = null, masterGain = null, bgmBus = null, windGain = null;
+        let timer = null, nextStepTime = 0, stepCount = 0;
+        let trackIdx = Math.floor(Math.random() * TRACKS.length);
+        let trackStartedAt = 0;
+        let running = false;
+        let unlockArmed = false;
+
+        function targetMasterGain() {
+          return Math.max(0.0001, (musicVolPct / 100) * 0.44);
+        }
+
+        function ensureGraph() {
+          if (ctx) return;
           const AC = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AC();
-          masterGain = audioCtx.createGain();
+          if (!AC) return;
+          ctx = new AC();
+
+          masterGain = ctx.createGain();
           masterGain.gain.value = 0.0001;
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.value = 220;
-          masterGain.connect(filter);
-          filter.connect(audioCtx.destination);
-          // Haunting C# minor atmospheric drone
-          [69.30, 103.83, 138.59, 164.81].forEach((freq, i) => {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = i % 2 === 0 ? 'triangle' : 'sine';
-            osc.frequency.value = freq;
-            osc.detune.value = (i - 1.5) * 7;
-            g.gain.value = 0.16 / (i + 1);
-            osc.connect(g);
-            g.connect(masterGain);
-            osc.start();
+
+          const comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -17;
+          comp.knee.value = 22;
+          comp.ratio.value = 4;
+
+          const darkTone = ctx.createBiquadFilter();
+          darkTone.type = 'lowpass';
+          darkTone.frequency.value = 1850;
+
+          bgmBus = ctx.createGain();
+          bgmBus.gain.value = 1.0;
+
+          // Long cold quarantine stone cavern delay
+          const delaySend = ctx.createGain();
+          delaySend.gain.value = 0.48;
+
+          const cavernDelay = ctx.createDelay(1.5);
+          cavernDelay.delayTime.value = 0.56;
+          const cavernFb = ctx.createGain();
+          cavernFb.gain.value = 0.46;
+
+          const cavernFilter = ctx.createBiquadFilter();
+          cavernFilter.type = 'lowpass';
+          cavernFilter.frequency.value = 920;
+
+          const wetGain = ctx.createGain();
+          wetGain.gain.value = 0.50;
+
+          bgmBus.connect(darkTone);
+          darkTone.connect(comp);
+          comp.connect(masterGain);
+          masterGain.connect(ctx.destination);
+
+          bgmBus.connect(delaySend);
+          delaySend.connect(cavernDelay);
+          cavernDelay.connect(cavernFilter);
+          cavernFilter.connect(cavernFb);
+          cavernFb.connect(cavernDelay);
+          cavernFilter.connect(wetGain);
+          wetGain.connect(comp);
+
+          // Subtle haunting plague-fog wind bed (bandpass-filtered noise)
+          const bufLen = ctx.sampleRate * 3;
+          const noiseBuf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const data = noiseBuf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
+          const noise = ctx.createBufferSource();
+          noise.buffer = noiseBuf;
+          noise.loop = true;
+          const windFlt = ctx.createBiquadFilter();
+          windFlt.type = 'bandpass';
+          windFlt.frequency.value = 340;
+          windFlt.Q.value = 3.2;
+          windGain = ctx.createGain();
+          windGain.gain.value = 0.018;
+          noise.connect(windFlt);
+          windFlt.connect(windGain);
+          windGain.connect(bgmBus);
+          noise.start();
+        }
+
+        function playFogPad(t, chord, dur, track) {
+          chord.pad.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const flt = ctx.createBiquadFilter();
+            const g = ctx.createGain();
+            osc.type = i === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            osc.detune.setValueAtTime((i - 1.5) * 9, t);
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(track.padCutoff, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.068 / (1 + i * 0.2), t + 1.1);
+            g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.35);
+            osc.connect(flt);
+            flt.connect(g);
+            g.connect(bgmBus);
+            osc.start(t);
+            osc.stop(t + dur + 0.45);
           });
         }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        masterGain.gain.setTargetAtTime(musicVol * 0.48, audioCtx.currentTime, 0.4);
-        musicPlaying = true;
-        document.getElementById('sound-icon').textContent = '🔊';
-        syncMediaLabels();
-      }
-      function stopPlagueAudio() {
-        if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25);
-        musicPlaying = false;
-        document.getElementById('sound-icon').textContent = '🔇';
-        syncMediaLabels();
-      }
-      document.getElementById('btn-sound-toggle').addEventListener('click', () => musicPlaying ? stopPlagueAudio() : startPlagueAudio());
-      document.getElementById('btn-vol-up').addEventListener('click', () => {
-        musicVol = Math.min(1, +(musicVol + 0.12).toFixed(2));
-        if (!musicPlaying) startPlagueAudio();
-        else masterGain.gain.setTargetAtTime(musicVol * 0.48, audioCtx.currentTime, 0.15);
+
+        function playPlagueBell(t, freq) {
+          // Authentic inharmonic metallic bronze bell partials
+          const partials = [
+            { r: 1.0, amp: 0.065, dec: 3.1 },
+            { r: 2.0, amp: 0.026, dec: 2.1 },
+            { r: 2.756, amp: 0.018, dec: 1.65 },
+            { r: 4.07, amp: 0.009, dec: 0.95 }
+          ];
+          partials.forEach(p => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq * p.r, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(p.amp, t + 0.014);
+            g.gain.exponentialRampToValueAtTime(0.0003, t + p.dec);
+            osc.connect(g);
+            g.connect(bgmBus);
+            osc.start(t);
+            osc.stop(t + p.dec + 0.08);
+          });
+        }
+
+        function playChimeOrMusicBox(t, freq, mode) {
+          const osc = ctx.createOscillator();
+          const over = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          over.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          over.frequency.setValueAtTime(freq * (mode === 'glass' ? 2.5 : 2.0), t);
+          const dec = mode === 'glass' ? 0.95 : mode === 'musicbox' ? 0.62 : 0.78;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(mode === 'musicbox' ? 0.048 : 0.038, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0004, t + dec);
+          const overGain = ctx.createGain();
+          overGain.gain.value = 0.22;
+          osc.connect(g);
+          over.connect(overGain);
+          overGain.connect(g);
+          g.connect(bgmBus);
+          osc.start(t);
+          over.start(t);
+          osc.stop(t + dec + 0.06);
+          over.stop(t + dec + 0.06);
+        }
+
+        function playMournfulCello(t, freq, dur) {
+          const osc = ctx.createOscillator();
+          const vib = ctx.createOscillator();
+          const vibGain = ctx.createGain();
+          const flt = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, t);
+          vib.type = 'sine';
+          vib.frequency.setValueAtTime(4.7, t);
+          vibGain.gain.setValueAtTime(3.2, t);
+          vib.connect(vibGain);
+          vibGain.connect(osc.frequency);
+          flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(Math.min(1100, freq * 2.2), t);
+          flt.Q.value = 1.6;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.095, t + 0.42);
+          g.gain.exponentialRampToValueAtTime(0.0007, t + dur);
+          osc.connect(flt);
+          flt.connect(g);
+          g.connect(bgmBus);
+          osc.start(t);
+          vib.start(t);
+          osc.stop(t + dur + 0.12);
+          vib.stop(t + dur + 0.12);
+        }
+
+        function playQuarantinePulse(t, strong) {
+          // Deep muffled heartbeat / iron-gate dread pulse
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(strong ? 64 : 54, t);
+          osc.frequency.exponentialRampToValueAtTime(28, t + 0.24);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(strong ? 0.24 : 0.14, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0006, t + 0.30);
+          osc.connect(g);
+          g.connect(bgmBus);
+          osc.start(t);
+          osc.stop(t + 0.34);
+        }
+
+        function scheduleStep(t, step) {
+          const track = TRACKS[trackIdx];
+          const stepSec = 60 / track.bpm / 2;
+          const barIdx = Math.floor(step / 16) % track.chords.length;
+          const stepInBar = step % 16;
+          const chord = track.chords[barIdx];
+
+          if (stepInBar === 0) {
+            playFogPad(t, chord, stepSec * 16, track);
+          }
+
+          if (track.bellSteps.includes(stepInBar)) {
+            playPlagueBell(t, chord.bass * 4);
+          }
+
+          if (track.pulseSteps.includes(stepInBar)) {
+            playQuarantinePulse(t, stepInBar === 0 || stepInBar === 8);
+          }
+
+          if (stepInBar % 2 === 0 && (stepInBar < 12 || track.chimeMode === 'musicbox')) {
+            const note = chord.chime[(stepInBar / 2) % chord.chime.length];
+            playChimeOrMusicBox(t, note, track.chimeMode);
+          }
+
+          if (stepInBar % 4 === 0) {
+            const cNote = chord.cello[Math.floor(stepInBar / 4) % chord.cello.length];
+            if (cNote) playMournfulCello(t, cNote, stepSec * 4.2);
+          }
+        }
+
+        function schedulerTick() {
+          if (!running || !ctx || ctx.state !== 'running') return;
+          if (ctx.currentTime - trackStartedAt >= TRACK_DURATION) {
+            const nextChoices = TRACKS.map((_, i) => i).filter(i => i !== trackIdx);
+            trackIdx = nextChoices[Math.floor(Math.random() * nextChoices.length)];
+            trackStartedAt = ctx.currentTime;
+            stepCount = 0;
+            currentTrackName = TRACKS[trackIdx].name;
+            syncMediaLabels();
+          }
+          const track = TRACKS[trackIdx];
+          const stepSec = 60 / track.bpm / 2;
+          if (nextStepTime < ctx.currentTime - 0.1) nextStepTime = ctx.currentTime + 0.05;
+          while (nextStepTime < ctx.currentTime + 0.28) {
+            scheduleStep(nextStepTime, stepCount);
+            nextStepTime += stepSec;
+            stepCount++;
+          }
+        }
+
+        function start(opts = {}) {
+          try {
+            ensureGraph();
+            if (!ctx) return false;
+            musicEnabled = true;
+            currentTrackName = TRACKS[trackIdx].name;
+            syncMediaLabels();
+            if (ctx.state === 'suspended') {
+              ctx.resume().catch(() => {});
+            }
+            const now = ctx.currentTime;
+            const fadeSec = opts.gentleFadeIn ? 8.0 : 0.45;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.001, masterGain.gain.value), now);
+            masterGain.gain.linearRampToValueAtTime(targetMasterGain(), now + fadeSec);
+            if (!running) {
+              running = true;
+              trackStartedAt = now;
+              nextStepTime = now + 0.08;
+              stepCount = 0;
+              if (timer) clearInterval(timer);
+              timer = setInterval(schedulerTick, 120);
+            }
+            return ctx.state === 'running';
+          } catch {
+            return false;
+          }
+        }
+
+        function stop() {
+          musicEnabled = false;
+          syncMediaLabels();
+          if (ctx && masterGain) {
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setTargetAtTime(0.0001, now, 0.2);
+          }
+          running = false;
+          if (timer) { clearInterval(timer); timer = null; }
+        }
+
+        function nextTrack() {
+          trackIdx = (trackIdx + 1) % TRACKS.length;
+          currentTrackName = TRACKS[trackIdx].name;
+          stepCount = 0;
+          if (ctx) {
+            trackStartedAt = ctx.currentTime;
+            nextStepTime = ctx.currentTime + 0.08;
+          }
+          if (!musicEnabled || !running) start({ gentleFadeIn: false });
+          else syncMediaLabels();
+        }
+
+        function stepVolume(delta) {
+          musicVolPct = Math.max(0, Math.min(100, musicVolPct + delta));
+          if (musicVolPct === 0) {
+            stop();
+            return;
+          }
+          if (!musicEnabled || !running) {
+            start({ gentleFadeIn: false });
+          } else if (ctx && masterGain) {
+            masterGain.gain.setTargetAtTime(targetMasterGain(), ctx.currentTime, 0.14);
+          }
+          syncMediaLabels();
+        }
+
+        function armAutoStart() {
+          currentTrackName = TRACKS[trackIdx].name;
+          syncMediaLabels();
+          const immediate = start({ gentleFadeIn: true });
+          if (immediate || unlockArmed) return;
+          unlockArmed = true;
+          const unlock = (e) => {
+            if (!musicEnabled) { detach(); return; }
+            if (e && e.target && e.target.closest && e.target.closest('#music-controls')) return;
+            detach();
+            start({ gentleFadeIn: true });
+          };
+          const events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+          const detach = () => {
+            unlockArmed = false;
+            events.forEach(ev => window.removeEventListener(ev, unlock, true));
+          };
+          events.forEach(ev => window.addEventListener(ev, unlock, { capture: true, passive: true }));
+        }
+
+        return { start, stop, nextTrack, stepVolume, armAutoStart };
+      })();
+
+      document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+        if (musicEnabled) PlagueMusicEngine.stop();
+        else PlagueMusicEngine.start({ gentleFadeIn: false });
       });
-      document.getElementById('btn-vol-down').addEventListener('click', () => {
-        musicVol = Math.max(0.05, +(musicVol - 0.12).toFixed(2));
-        if (musicPlaying && masterGain) masterGain.gain.setTargetAtTime(musicVol * 0.48, audioCtx.currentTime, 0.15);
-      });
+      document.getElementById('btn-vol-up').addEventListener('click', () => PlagueMusicEngine.stepVolume(10));
+      document.getElementById('btn-vol-down').addEventListener('click', () => PlagueMusicEngine.stepVolume(-10));
+      const btnTrackNext = document.getElementById('btn-track-next');
+      if (btnTrackNext) btnTrackNext.addEventListener('click', () => PlagueMusicEngine.nextTrack());
 
       // Community Pulse (Dedicated Abacus Namespace)
       const NS = 'clever-tales-death-plague-v1';
@@ -1581,6 +1973,7 @@
       });
 
       applyLang(currentLang);
+      PlagueMusicEngine.armAutoStart();
       initCommunityPulse();
     })();
   </script>

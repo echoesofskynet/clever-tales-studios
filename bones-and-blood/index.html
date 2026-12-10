@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHRONICLES OF BONES &amp; BLOOD — Official Film Portal | Clever Tales Studios</title>
-  <meta name="description" content="Official film portal for Chronicles of Bones & Blood (@BloodChronicles) by Clever Tales Studios — All 19 dark fantasy films in sequence, exclusively on YouTube." />
+  <title>CHRONICLES OF BONES &amp; BLOOD — Official Mural &amp; Film Portal | Clever Tales Studios</title>
+  <meta name="description" content="Official Mural & Film Portal for Chronicles of Bones & Blood (@BloodChronicles) by Clever Tales Studios — All 19 dark fantasy episodes organized in story sequence with real synopses and direct YouTube links." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -58,7 +58,7 @@
     .font-gothic { font-family: 'Cinzel', Georgia, serif; }
     .font-mono-hud { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
-    /* Fullscreen Cinema Reel Backdrop (Ken Burns) */
+    /* Fullscreen Ken Burns Cinema Reel Backdrop */
     #ambient-reel {
       position: fixed;
       inset: 0;
@@ -74,9 +74,9 @@
       opacity: 0;
       transition: opacity 1.8s ease-in-out;
       will-change: transform, opacity;
-      filter: brightness(0.42) contrast(1.1) saturate(0.9);
+      filter: brightness(0.40) contrast(1.1) saturate(0.9);
     }
-    .reel-layer.is-visible { opacity: 0.52; }
+    .reel-layer.is-visible { opacity: 0.50; }
     .reel-layer.ken-a { animation: kenBurnsA 22s ease-in-out infinite alternate; }
     .reel-layer.ken-b { animation: kenBurnsB 24s ease-in-out infinite alternate; }
     body.motion-off .reel-layer { animation: none !important; transform: scale(1.02) !important; }
@@ -97,10 +97,10 @@
       pointer-events: none;
       background:
         radial-gradient(ellipse 80% 55% at 50% 0%, var(--t-bg-glow), transparent 72%),
-        linear-gradient(180deg, rgba(6,5,8,0.78) 0%, rgba(6,5,8,0.88) 55%, rgba(6,5,8,0.97) 100%);
+        linear-gradient(180deg, rgba(6,5,8,0.80) 0%, rgba(6,5,8,0.90) 55%, rgba(6,5,8,0.98) 100%);
     }
 
-    /* Exact Echoes of Skynet HUD Panel & Button Styles */
+    /* Echoes of Skynet HUD Panels & Buttons */
     .hud-frame {
       background: linear-gradient(160deg, rgba(16, 13, 20, 0.92), rgba(8, 7, 11, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -160,7 +160,6 @@
       background: conic-gradient(#ef4444, #f59e0b, #10b981, #38bdf8, #a855f7, #ef4444);
     }
 
-    /* Universe Subtabs (Exact Echoes of Skynet style) */
     .universe-subtab {
       color: #cbd5e1;
       border: 1px solid transparent;
@@ -177,7 +176,29 @@
       box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.25);
     }
 
-    /* Exact Echoes of Skynet Horizontal Row Hover */
+    /* Mural Wall Showcase Styling */
+    .mural-wall {
+      position: relative;
+      background: linear-gradient(170deg, rgba(16, 12, 20, 0.94), rgba(7, 6, 10, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+    .mural-card {
+      background: linear-gradient(165deg, rgba(20, 15, 25, 0.95), rgba(9, 7, 13, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .mural-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(var(--t-accent-soft-rgb), 0.65);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78), 0 0 28px rgba(var(--t-accent-rgb), 0.22);
+    }
+    .mural-step-num {
+      font-family: 'Cinzel', Georgia, serif;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Echoes of Skynet Row Hover */
     .season1-ep-row {
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -209,7 +230,7 @@
   </div>
   <div class="reel-overlay" aria-hidden="true"></div>
 
-  <!-- FIXED TOP NAVIGATION BAR (EXACT ECHOES OF SKYNET STYLE) -->
+  <!-- FIXED TOP NAVIGATION BAR (ECHOES OF SKYNET STYLE) -->
   <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#07050a]/92 backdrop-blur-md shadow-[0_6px_28px_rgba(0,0,0,0.72)]">
     <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-5 py-2.5">
 
@@ -239,11 +260,12 @@
       <!-- Desktop Navigation -->
       <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1 font-mono-hud text-xs whitespace-nowrap">
         <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">HOME</a>
-        <a href="#films" data-nav-section="films" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-black text-white transition">
+        <a href="#mural" data-nav-section="mural" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-black text-white transition">
           <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)] animate-pulse shrink-0"></span>
-          <span data-i18n="nav_films">FILMS &amp; EPISODES</span>
+          <span data-i18n="nav_mural">CHRONICLES MURAL</span>
           <span class="rounded bg-black/40 px-1.5 py-0.5 text-[10px] text-amber-200">19</span>
         </a>
+        <a href="#sequence" data-nav-section="sequence" data-i18n="nav_sequence" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">ROWS LIST</a>
         <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">STUDIO</a>
       </nav>
 
@@ -292,11 +314,12 @@
     <!-- Mobile Navigation Strip -->
     <nav aria-label="Mobile navigation" class="flex lg:hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/10 px-3 py-2 font-mono-hud text-xs">
       <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">HOME</a>
-      <a href="#films" data-nav-section="films" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border text-xs font-black text-white">
+      <a href="#mural" data-nav-section="mural" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border text-xs font-black text-white">
         <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)] animate-pulse"></span>
-        <span data-i18n="nav_films">FILMS &amp; EPISODES</span>
+        <span data-i18n="nav_mural">CHRONICLES MURAL</span>
         <span class="rounded bg-black/40 px-1.5 py-0.5 text-[10px] text-amber-200">19</span>
       </a>
+      <a href="#sequence" data-nav-section="sequence" data-i18n="nav_sequence" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">ROWS LIST</a>
       <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">STUDIO</a>
     </nav>
   </header>
@@ -304,7 +327,7 @@
   <!-- MAIN PORTAL CONTAINER -->
   <main class="relative z-10 flex-1 w-full mx-auto max-w-6xl px-4 pt-[114px] lg:pt-[84px] pb-14 space-y-8">
 
-    <!-- ==================== TAB 1: HOME ==================== -->
+    <!-- ==================== TAB 1: HOME (POSTER + PULSE + COMPLETE SAGA MURAL) ==================== -->
     <section id="tab-home" data-tab-panel="home" class="tab-panel is-active space-y-8">
 
       <!-- HERO SHOWCASE WITH OFFICIAL POSTER -->
@@ -335,7 +358,7 @@
             </h1>
 
             <p data-i18n="hero_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-              Where stories of old are reborn in darkness and fire. Watch all 19 official dark fantasy films in exact chronological sequence — from The Bloodlines &amp; Dracula to King Arthur's war against the Bone Collector, exclusively on YouTube.
+              Where stories of old are reborn in darkness and fire. Explore the official Chronicles Mural below — all 19 dark fantasy films separated by saga in exact story order, with full episode summaries and direct YouTube links.
             </p>
 
             <div class="grid grid-cols-3 gap-3 max-w-lg pt-1">
@@ -345,7 +368,7 @@
               </div>
               <div class="rounded-lg border border-white/10 bg-black/45 px-3 py-2.5">
                 <div class="font-gothic text-xl sm:text-2xl font-black text-[var(--t-accent-soft)]">4</div>
-                <div data-i18n="stat_arcs" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">STORY ARCS</div>
+                <div data-i18n="stat_arcs" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">SAGA MURALS</div>
               </div>
               <div class="rounded-lg border border-white/10 bg-black/45 px-3 py-2.5">
                 <div class="font-gothic text-xl sm:text-2xl font-black text-amber-300">650K+</div>
@@ -358,9 +381,9 @@
                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
                 <span data-i18n="cta_watch_latest">WATCH LATEST ON YOUTUBE ↗</span>
               </a>
-              <button type="button" data-nav-section="films" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer">
-                <span>⚔️</span>
-                <span data-i18n="cta_all_films">ALL 19 FILMS IN SEQUENCE</span>
+              <button type="button" data-nav-section="sequence" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer">
+                <span>☰</span>
+                <span data-i18n="cta_rows_view">ECHOES STYLE ROWS LIST</span>
               </button>
             </div>
           </div>
@@ -421,27 +444,67 @@
         </div>
       </div>
 
-      <!-- COMPLETE SEQUENTIAL FILM LIST RIGHT ON HOME TOO (EXACT ECHOES OF SKYNET ROW STYLE) -->
-      <div class="space-y-4">
+      <!-- OFFICIAL CHRONICLES MURAL RIGHT ON HOME (SEPARATED BY SAGA IN SEQUENCE!) -->
+      <div class="space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="space-y-1">
-            <p data-i18n="home_seq_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// WATCH IN ORDER FROM FIRST TO LAST • YOUTUBE DIRECT LINKS</p>
-            <h2 data-i18n="home_seq_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">CHRONICLES OF BONES &amp; BLOOD — FILM SEQUENCE</h2>
+            <p data-i18n="mural_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// OFFICIAL CHANNEL STORY ARCHIVE • SEPARATED BY SAGA IN SEQUENCE</p>
+            <h2 data-i18n="mural_title" class="font-gothic text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">THE CHRONICLES MURAL</h2>
+            <p data-i18n="mural_subtitle" class="text-sm text-slate-300 max-w-3xl">Every episode analyzed directly from @BloodChronicles, grouped into its true connected saga in chronological sequence — with episode summary and direct YouTube link on every single film.</p>
           </div>
-          <button type="button" data-nav-section="films" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase tracking-wider rounded px-3.5 py-2 cursor-pointer">
-            <span data-i18n="filter_by_saga">FILTER BY SAGA →</span>
-          </button>
+          <!-- Quick Jump Pills -->
+          <div class="flex flex-wrap items-center gap-1.5 font-mono-hud text-[11px]">
+            <a href="#mural-arthur" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">⚔️ ARTHUR (8)</a>
+            <a href="#mural-bloodlines" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🩸 BLOODLINES (5)</a>
+            <a href="#mural-origins" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🕯️ CURSES (5)</a>
+            <a href="#mural-movies" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🎬 MOVIE (1)</a>
+          </div>
         </div>
 
-        <div id="home-sequence-list" class="space-y-3"></div>
+        <div id="home-mural-container" class="space-y-8"></div>
       </div>
 
     </section>
 
-    <!-- ==================== TAB 2: FILMS & EPISODES (EXACT ECHOES OF SKYNET SEASON 1 ROW LAYOUT) ==================== -->
-    <section id="tab-films" data-tab-panel="films" class="tab-panel space-y-5">
+    <!-- ==================== TAB 2: DEDICATED CHRONICLES MURAL WITH SAGA FILTERS ==================== -->
+    <section id="tab-mural" data-tab-panel="mural" class="tab-panel space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <p data-i18n="mural_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// OFFICIAL CHANNEL STORY ARCHIVE • SEPARATED BY SAGA IN SEQUENCE</p>
+          <h2 data-i18n="mural_title" class="font-gothic text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">THE CHRONICLES MURAL</h2>
+        </div>
+        <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span data-i18n="s1_yt_cta">SUBSCRIBE FOR NEW EPISODES ↗</span>
+        </a>
+      </div>
 
-      <!-- Exact Echoes of Skynet Header Block -->
+      <!-- Saga Filter Bar -->
+      <div id="mural-subtabs" class="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-[#070a10]/90 p-1.5 font-mono-hud text-xs">
+        <button type="button" data-mural-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          <span data-i18n="mural_all">ALL 4 MURALS</span>
+          <span class="opacity-75">(19)</span>
+        </button>
+        <button type="button" data-mural-arc="arthur" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          ⚔️ <span data-i18n="arc_arthur">KING ARTHUR SAGA</span> <span class="opacity-75">(8)</span>
+        </button>
+        <button type="button" data-mural-arc="bloodlines" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🩸 <span data-i18n="arc_bloodlines">BLOODLINES &amp; WITCHES</span> <span class="opacity-75">(5)</span>
+        </button>
+        <button type="button" data-mural-arc="origins" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🕯️ <span data-i18n="arc_origins">DRACULA, CURSES &amp; ANUBIS</span> <span class="opacity-75">(5)</span>
+        </button>
+        <button type="button" data-mural-arc="movies" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          🎬 <span data-i18n="arc_movies">FULL MOVIES</span> <span class="opacity-75">(1)</span>
+        </button>
+      </div>
+
+      <div id="tab-mural-container" class="space-y-8"></div>
+    </section>
+
+    <!-- ==================== TAB 3: EXACT ECHOES OF SKYNET HORIZONTAL ROWS LIST (1ST TO 19TH) ==================== -->
+    <section id="tab-sequence" data-tab-panel="sequence" class="tab-panel space-y-5">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2">
@@ -451,73 +514,50 @@
               <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
             </a>
           </div>
-          <h2 data-i18n="films_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">CHRONICLES OF BONES &amp; BLOOD — ALL FILMS</h2>
-          <p data-i18n="films_subtitle" class="text-sm text-slate-300 max-w-3xl">Every film listed in sequential order from first to last — click any row to watch directly on our official YouTube channel.</p>
+          <h2 data-i18n="films_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">ALL 19 FILMS — SEQUENTIAL ROWS (ECHOES STYLE)</h2>
+          <p data-i18n="films_subtitle" class="text-sm text-slate-300 max-w-3xl">Every film listed in horizontal rows from the 1st upload to the latest — click any row to watch directly on YouTube.</p>
         </div>
-
-        <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-          <span data-i18n="s1_yt_cta">SUBSCRIBE FOR NEW EPISODES ↗</span>
-        </a>
       </div>
 
-      <!-- Exact Echoes of Skynet Sub-Navigation Bar -->
-      <div id="universe-subtabs" role="tablist" aria-label="Filter story arc" class="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-[#070a10]/90 p-1.5 font-mono-hud text-xs">
-        <button type="button" data-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+      <!-- Sub-bar Filter -->
+      <div id="rows-subtabs" class="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-[#070a10]/90 p-1.5 font-mono-hud text-xs">
+        <button type="button" data-row-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
           <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-          <span data-i18n="arc_all">ALL IN SEQUENCE</span>
-          <span class="opacity-75">(19)</span>
+          <span data-i18n="arc_all">ALL 19 IN ORDER</span>
         </button>
         <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
-        <button type="button" data-arc="arthur" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          <span data-i18n="arc_arthur">KING ARTHUR SAGA</span>
-          <span class="opacity-75">(8)</span>
+        <button type="button" data-row-arc="arthur" class="universe-subtab rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          <span data-i18n="arc_arthur">KING ARTHUR SAGA</span> (8)
         </button>
         <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
-        <button type="button" data-arc="bloodlines" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          <span data-i18n="arc_bloodlines">BLOODLINES &amp; LITTLE RED</span>
-          <span class="opacity-75">(5)</span>
+        <button type="button" data-row-arc="bloodlines" class="universe-subtab rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          <span data-i18n="arc_bloodlines">BLOODLINES &amp; WITCHES</span> (5)
         </button>
         <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
-        <button type="button" data-arc="origins" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          <span data-i18n="arc_origins">ORIGINS &amp; MYTHS</span>
-          <span class="opacity-75">(5)</span>
+        <button type="button" data-row-arc="origins" class="universe-subtab rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          <span data-i18n="arc_origins">DRACULA, CURSES &amp; ANUBIS</span> (5)
         </button>
         <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
-        <button type="button" data-arc="movies" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          <span data-i18n="arc_movies">FULL MOVIES</span>
-          <span class="opacity-75">(1)</span>
+        <button type="button" data-row-arc="movies" class="universe-subtab rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+          <span data-i18n="arc_movies">FULL MOVIES</span> (1)
         </button>
       </div>
 
-      <!-- Exact Echoes of Skynet Summary & Progress Card -->
+      <!-- Summary & Progress Card -->
       <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 space-y-3">
-        <div class="flex flex-wrap items-center gap-2 font-mono-hud text-xs">
-          <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/60 bg-emerald-500/20 px-2.5 py-1 font-bold uppercase text-emerald-100">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
-            <span data-i18n="s1_schedule_premiere">ALL 19 FILMS — RELEASED ON YOUTUBE</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 rounded-md border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 font-bold uppercase text-amber-100">
-            <span>⚔️</span>
-            <span data-i18n="s1_schedule_order">ORDERED FROM FIRST TO LAST</span>
-          </span>
-        </div>
-
         <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
-          <span id="season1-summary-text" class="text-slate-200 font-bold uppercase">19 RELEASED • 4 STORY ARCS • OFFICIAL YOUTUBE ARCHIVE</span>
-          <span id="season1-pct-badge" class="rounded border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-0.5 text-emerald-300 font-black">100%</span>
+          <span id="season1-summary-text" class="text-slate-200 font-bold uppercase">19 RELEASED ON YOUTUBE • SEQUENTIAL ORDER FROM FIRST TO LAST</span>
+          <span class="rounded border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-0.5 text-emerald-300 font-black">100%</span>
         </div>
         <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
-          <div id="season1-progress-bar" class="h-full bg-emerald-400 transition-all duration-500" style="width: 100%;"></div>
+          <div class="h-full bg-emerald-400" style="width: 100%;"></div>
         </div>
       </div>
 
-      <!-- SEQUENTIAL HORIZONTAL ROWS LIST (EXACT COPY OF ECHOES OF SKYNET SEASON 1) -->
       <div id="season1-episodes-list" class="space-y-3"></div>
-
     </section>
 
-    <!-- ==================== TAB 3: STUDIO ==================== -->
+    <!-- ==================== TAB 4: STUDIO ==================== -->
     <section id="tab-studio" data-tab-panel="studio" class="tab-panel space-y-6">
       <div class="hud-frame rounded-xl p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -530,7 +570,7 @@
         </div>
 
         <p data-i18n="studio_bio" class="text-slate-300 text-sm sm:text-base leading-relaxed">
-          Chronicles of Bones &amp; Blood is an original dark fantasy cinematic universe produced by Clever Tales Studios — reimagining classic folklore, Arthurian legends, vampires, blood witches, and ancient curses exclusively on YouTube.
+          Chronicles of Bones &amp; Blood is an original dark fantasy cinematic universe produced by Clever Tales Studios — connecting Arthurian dark legends, the Bloodborn witch hunters, Dracula, Ancient Egypt curses, and medieval horror exclusively on YouTube.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -579,284 +619,413 @@
   <script>
     (() => {
       // ============================================================
-      // 1. ALL 19 REAL @BloodChronicles FILMS — EXACT SEQUENCE FROM 1ST TO LAST
-      //    EVERY ROW REDIRECTS DIRECTLY TO YOUTUBE (target="_blank")
+      // 1. MEGA-ANALYZED SAGA MURALS (ALL 19 REAL @BloodChronicles EPISODES)
+      //    Real plot synopses extracted from the actual channel episodes.
+      //    EVERY SINGLE CARD & ROW DIRECTS STRAIGHT TO YOUTUBE!
       // ============================================================
-      const EPISODES = [
+      const SAGA_MURALS = [
         {
-          id: 'gdeHxciCK_s',
-          code: 'FILM 01',
-          arc: 'bloodlines',
-          duration: '10:01',
-          views: '81K',
-          thumb: './assets/episodes/ep01_bloodlines_p1.webp',
-          title: 'The Bloodlines - Part I',
-          synopsis: {
-            en: 'Discover the secret origin of the Bloodborns—witch hunters forged from witch blood itself—and the tragedy that begins the hunt.',
-            pt: 'Descubra a origem secreta dos Bloodborns — caçadores forjados com sangue de bruxa — e a tragédia que inicia a caçada.',
-            es: 'Descubre el origen secreto de los Bloodborns, cazadores forjados con sangre de bruja, y la tragedia que inicia la caza.'
+          key: 'arthur',
+          roman: 'MURAL I',
+          icon: '⚔️',
+          accentBorder: 'border-amber-500/40',
+          accentBadge: 'bg-amber-500/20 text-amber-200 border-amber-400/50',
+          accentGlow: 'from-amber-950/55 via-[#0c0910] to-[#08070c]',
+          title: {
+            en: 'KING ARTHUR & THE BONE COLLECTOR SAGA',
+            pt: 'SAGA REI ARTHUR & O COLECIONADOR DE OSSOS',
+            es: 'SAGA REY ARTURO Y EL COLECCIONISTA DE HUESOS'
+          },
+          loreLink: {
+            en: '8 CONNECTED CHAPTERS • ARTHUR, BONE COLLECTOR, DR. FRIEDRICH, DRACULA & EXCALIBUR',
+            pt: '8 CAPÍTULOS CONECTADOS • ARTHUR, COLECIONADOR DE OSSOS, DR. FRIEDRICH, DRÁCULA & EXCALIBUR',
+            es: '8 CAPÍTULOS CONECTADOS • ARTURO, COLECCIONISTA DE HUESOS, DR. FRIEDRICH, DRÁCULA Y EXCALIBUR'
+          },
+          desc: {
+            en: 'From the corruption of the Holy Grail to Arthur’s transformation into the skeletal Bone Collector, his clash and uneasy convergence with Dracula, the awakening of Excalibur, and the apocalyptic secret buried beneath the mountain.',
+            pt: 'Da corrupção do Santo Graal à transformação de Arthur no Colecionador de Ossos, sua jornada com o misterioso Dr. Friedrich, o embate com Drácula, o despertar de Excalibur e o segredo apocalíptico sob a montanha.',
+            es: 'Desde la corrupción del Santo Grial hasta la transformación de Arturo en el Coleccionista de Huesos, su enfrentamiento con Drácula, el despertar de Excalibur y el secreto bajo la montaña.'
           }
         },
         {
-          id: '-i2qHrjb_Ls',
-          code: 'FILM 02',
-          arc: 'bloodlines',
-          duration: '10:02',
-          views: '29K',
-          thumb: './assets/episodes/ep02_blood_witches.webp',
-          title: 'The Blood Witches',
-          synopsis: {
-            en: 'Rival covens clash beneath a frozen moon as forbidden blood magic unleashes a war no mortal kingdom can contain.',
-            pt: 'Clãs rivais de bruxas entram em guerra sob a lua gelada enquanto a magia de sangue foge de qualquer controle mortal.',
-            es: 'Aquelarres rivales chocan bajo una luna helada mientras la magia de sangre desata una guerra imparable.'
+          key: 'bloodlines',
+          roman: 'MURAL II',
+          icon: '🩸',
+          accentBorder: 'border-red-500/40',
+          accentBadge: 'bg-red-500/20 text-red-200 border-red-400/50',
+          accentGlow: 'from-red-950/55 via-[#0c0910] to-[#08070c]',
+          title: {
+            en: 'THE BLOODLINES, BLOOD WITCHES & LITTLE RED',
+            pt: 'THE BLOODLINES, BRUXAS DE SANGUE & LITTLE RED',
+            es: 'THE BLOODLINES, BRUJAS DE SANGRE Y LITTLE RED'
+          },
+          loreLink: {
+            en: '5 CONNECTED CHAPTERS • THOMAS, THE 7 BLOOD WITCHES, LITTLE RED & COMMANDER LUCIUS',
+            pt: '5 CAPÍTULOS CONECTADOS • THOMAS, CONSELHO DAS 7 BRUXAS, LITTLE RED & COMANDANTE LUCIUS',
+            es: '5 CAPÍTULOS CONECTADOS • THOMAS, LAS 7 BRUJAS DE SANGRE, LITTLE RED Y COMANDANTE LUCIUS'
+          },
+          desc: {
+            en: 'The origin of the Bloodborn witch hunters, the fracturing of Queen Snow White’s Council of Seven Blood Witches after Nebula breaks the ancient protocols, Little Red’s savage wolf-blood pact, and the Desert Witch’s vengeance.',
+            pt: 'A origem dos caçadores Bloodborns, o colapso do Conselho das Sete Bruxas da Rainha Branca de Neve após Nebula quebrar os protocolos, o pacto de sangue de lobo de Little Red e a vingança brutal contra o Comandante Lucius.',
+            es: 'El origen de los cazadores Bloodborns, la ruptura del Consejo de las Siete Brujas de Blancanieves, el pacto sangriento de Little Red y la venganza de la Bruja del Desierto.'
           }
         },
         {
-          id: 'doXBKNVOjVU',
-          code: 'FILM 03',
-          arc: 'origins',
-          duration: '10:38',
-          views: '41K',
-          thumb: './assets/episodes/ep03_captain_hook.webp',
-          title: "The Captain Hook's Blood Curse",
-          synopsis: {
-            en: 'Neverland turns to nightmare as Captain Hook strikes an unholy bargain in cursed green flame and blood.',
-            pt: 'A Terra do Nunca vira pesadelo quando o Capitão Gancho faz um pacto profano em chamas verdes e sangue.',
-            es: 'Nunca Jamás se convierte en pesadilla cuando el Capitán Garfio sella un pacto impío en llamas verdes y sangre.'
+          key: 'origins',
+          roman: 'MURAL III',
+          icon: '🕯️',
+          accentBorder: 'border-purple-500/40',
+          accentBadge: 'bg-purple-500/20 text-purple-200 border-purple-400/50',
+          accentGlow: 'from-purple-950/55 via-[#0c0910] to-[#08070c]',
+          title: {
+            en: 'DARK ORIGINS, DRACULA & CURSES OF ANUBIS',
+            pt: 'ORIGENS SOMBRIAS, DRÁCULA & MALDIÇÕES DE ANÚBIS',
+            es: 'ORÍGENES OSCUROS, DRÁCULA Y MALDICIONES DE ANUBIS'
+          },
+          loreLink: {
+            en: '5 DARK LEGENDS • HOOK & NEBULA, VLAD DRACULA, HEADLESS HORSEMAN, SCORPION KING & CLEOPATRA',
+            pt: '5 LENDAS SOMBRIAS • GANCHO & NEBULA, VLAD DRÁCULA, CAVALEIRO SEM CABEÇA, REI ESCORPIÃO & CLEÓPATRA',
+            es: '5 LEYENDAS OSCURAS • GARFIO Y NEBULA, VLAD DRÁCULA, JINETE SIN CABEZA, REY ESCORPIÓN Y CLEOPATRA'
+          },
+          desc: {
+            en: 'The forbidden pacts that birthed the realm’s deadliest icons: Captain Hook hunting Tinker Bell to break Nebula’s curse, Vlad the Impaler’s ritual with the Original Witch, the Headless Horseman’s bond with the Mother of Curses, and Anubis’s desert pacts.',
+            pt: 'Os pactos proibidos que criaram os maiores ícones das trevas: Capitão Gancho caçando Sininho para quebrar o feitiço de Nebula, Vlad o Empalador virando o Deus do Sangue, o Cavaleiro Sem Cabeça sob a Mãe das Maldições e os pactos de Anúbis no Egito.',
+            es: 'Los pactos prohibidos que dieron vida a los íconos más oscuros: Garfio contra la maldición de Nebula, Vlad el Empalador como el Dios de la Sangre, el Jinete Sin Cabeza y los pactos de Anubis.'
           }
         },
         {
-          id: 'A21s-D3A8Zc',
-          code: 'FILM 04',
-          arc: 'origins',
-          duration: '10:06',
-          views: '88K',
-          thumb: './assets/episodes/ep04_dracula_origin.webp',
-          title: 'Dracula Origin - The Blood God',
-          synopsis: {
-            en: 'Before the legends and the castles, witness the terrifying birth of Dracula—the fallen warrior crowned as the Blood God.',
-            pt: 'Antes das lendas e dos castelos, testemunhe o nascimento aterrador de Drácula — o guerreiro coroado como o Deus do Sangue.',
-            es: 'Antes de las leyendas y castillos, presencia el aterrador origen de Drácula, coronado como el Dios de la Sangre.'
-          }
-        },
-        {
-          id: 'rkquXrbk0jo',
-          code: 'FILM 05',
-          arc: 'arthur',
-          duration: '10:08',
-          views: '129K',
-          thumb: './assets/episodes/ep05_arthur_holy_grail.webp',
-          title: 'KING ARTHUR: The Holy Grail Curse',
-          synopsis: {
-            en: 'King Arthur drinks from a corrupted Grail and awakens an ancient curse that binds his crown to the realm of the dead.',
-            pt: 'Rei Arthur bebe de um Cálice corrompido e desperta uma maldição ancestral que prende sua coroa ao reino dos mortos.',
-            es: 'El Rey Arturo bebe de un Grial corrompido y despierta una antigua maldición que ata su corona al reino de los muertos.'
-          }
-        },
-        {
-          id: 'WjEQUX8P41Q',
-          code: 'FILM 06',
-          arc: 'bloodlines',
-          duration: '10:46',
-          views: '17K',
-          thumb: './assets/episodes/ep06_little_red_p2.webp',
-          title: "Little Red's Blood Pact - Part II",
-          synopsis: {
-            en: 'No longer a fairy tale child, Little Red seals a dark blood pact and takes up the hunter’s axe against the beasts of the woods.',
-            pt: 'Longe do conto de fadas, Chapeuzinho Vermelho sela um pacto sombrio e empunha o machado dos caçadores na floresta.',
-            es: 'Lejos del cuento infantil, Caperucita Roja sella un pacto de sangre y toma el hacha de los cazadores.'
-          }
-        },
-        {
-          id: 'T18yk3FsHQ8',
-          code: 'FILM 07',
-          arc: 'bloodlines',
-          duration: '10:51',
-          views: '32K',
-          thumb: './assets/episodes/ep07_little_red_p3.webp',
-          title: 'Little Red First Mission - Part III',
-          synopsis: {
-            en: 'Sent into a cursed village shrouded in mist, Little Red faces her first blood-soaked trial as a true Bloodborn hunter.',
-            pt: 'Enviada a uma vila amaldiçoada coberta por névoa, Little Red enfrenta sua primeira missão real como caçadora Bloodborn.',
-            es: 'Enviada a una aldea maldita entre la niebla, Little Red enfrenta su primera prueba real como cazadora.'
-          }
-        },
-        {
-          id: '6BdcZs37zuI',
-          code: 'FILM 08',
-          arc: 'bloodlines',
-          duration: '13:25',
-          views: '34K',
-          thumb: './assets/episodes/ep08_vengeful_witch.webp',
-          title: 'A Vengeful Witch',
-          synopsis: {
-            en: 'Betrayed and left to burn, a surviving witch summons the wolves of darkness to exact merciless vengeance.',
-            pt: 'Traída e deixada para queimar, uma bruxa sobrevivente invoca as feras das trevas para cobrar uma vingança impiedosa.',
-            es: 'Traicionada y condenada al fuego, una bruja sobreviviente invoca a las bestias de la oscuridad por venganza.'
-          }
-        },
-        {
-          id: '4-jqbVwxwzU',
-          code: 'FILM 09',
-          arc: 'origins',
-          duration: '14:43',
-          views: '26K',
-          thumb: './assets/episodes/ep09_scorpion_king.webp',
-          title: 'Scorpion King: The Curse of Anubis',
-          synopsis: {
-            en: 'In the scorched desert sands, a dying warlord surrenders his soul to Anubis in exchange for an unstoppable army of darkness.',
-            pt: 'Nas areias escaldantes do deserto, um guerreiro entrega sua alma a Anúbis em troca de um exército imparável das trevas.',
-            es: 'En las arenas del desierto, un guerrero entrega su alma a Anubis a cambio de un ejército imparable.'
-          }
-        },
-        {
-          id: 'J-9Lk-yL5XY',
-          code: 'FILM 10',
-          arc: 'origins',
-          duration: '11:20',
-          views: '38K',
-          thumb: './assets/episodes/ep10_headless_horseman.webp',
-          title: 'The Headless Horseman and the Mother of Curses!',
-          synopsis: {
-            en: 'Malifra, the Mother of Curses, binds the dreaded Headless Horseman to ride across a doomed medieval realm.',
-            pt: 'Malifra, a Mãe das Maldições, desperta o temido Cavaleiro Sem Cabeça para cavalgar sobre um reino condenado.',
-            es: 'Malifra, la Madre de las Maldiciones, desata al Jinete Sin Cabeza sobre un reino medieval condenado.'
-          }
-        },
-        {
-          id: 'gt8DdMu5ew8',
-          code: 'FILM 11',
-          arc: 'origins',
-          duration: '12:52',
-          views: '12K',
-          thumb: './assets/episodes/ep11_anubis_cleopatra.webp',
-          title: "ANUBIS & CLEOPATRA: A Creature's Sacrifice",
-          synopsis: {
-            en: 'Sealed tombs, greedy empires, and an ancient Egyptian guardian bound to defend Cleopatra’s final dark secret.',
-            pt: 'Tumbas seladas, impérios gananciosos e um guardião egípcio condenado a proteger o segredo sombrio de Cleópatra.',
-            es: 'Tumbas selladas, imperios codiciosos y un guardián egipcio atado al secreto oscuro de Cleopatra.'
-          }
-        },
-        {
-          id: 'kam6g6jRINY',
-          code: 'FILM 12',
-          arc: 'arthur',
-          duration: '13:51',
-          views: '10K',
-          thumb: './assets/episodes/ep12_arthur_bone_collector_ep5.webp',
-          title: "KING ARTHUR: The Bone Collector's Curse | Ep. 5",
-          synopsis: {
-            en: 'As the curse deepens, the shadow of the Bone Collector rises to claim the fallen king and every soul under his banner.',
-            pt: 'Enquanto a maldição se aprofunda, a sombra do Colecionador de Ossos surge para reivindicar o rei caído e seu reino.',
-            es: 'A medida que la maldición se profundiza, la sombra del Coleccionista de Huesos surge para reclamar al rey caído.'
-          }
-        },
-        {
-          id: 'BHKLjsnxFps',
-          code: 'FILM 13',
-          arc: 'arthur',
-          duration: '12:10',
-          views: '36K',
-          thumb: './assets/episodes/ep13_arthur_undead_ep6.webp',
-          title: "Bone Collector's | Arthur Faces the Master of the Undead | Ep. 6",
-          synopsis: {
-            en: 'Arthur confronts the sovereign of the undead as the immortal war threatens to swallow Camelot in bone and ash.',
-            pt: 'Arthur confronta o mestre dos mortos-vivos enquanto a guerra imortal ameaça engolir Camelot em ossos e cinzas.',
-            es: 'Arturo enfrenta al señor de los no-muertos mientras la guerra inmortal amenaza con devorar Camelot.'
-          }
-        },
-        {
-          id: '9hENglTqZhg',
-          code: 'FILM 14',
-          arc: 'arthur',
-          duration: '11:45',
-          views: '25K',
-          thumb: './assets/episodes/ep14_arthur_cursed_king_ep7.webp',
-          title: 'KING ARTHUR: The Cursed King | Ep. 7',
-          synopsis: {
-            en: 'Returning to a ruined throne, Arthur discovers the curse is not a disease—it is a dark power controlled from the abyss.',
-            pt: 'Retornando a um trono em ruínas, Arthur descobre que a maldição não é uma praga, mas um poder sombrio controlado do abismo.',
-            es: 'Al volver a un trono en ruinas, Arturo descubre que la maldición es un poder oscuro controlado desde el abismo.'
-          }
-        },
-        {
-          id: 'L7uxuDODUJQ',
-          code: 'FILM 15',
-          arc: 'arthur',
-          duration: '11:12',
-          views: '17K',
-          thumb: './assets/episodes/ep15_arthur_dracula_ep8.webp',
-          title: 'KING ARTHUR & DRACULA: One Curse, Two Kings | Ep. 8',
-          synopsis: {
-            en: 'Two immortal sovereigns collide: King Arthur and Dracula stand face to face bound by the same forbidden blood curse.',
-            pt: 'Dois reis imortais colidem: Rei Arthur e Drácula ficam frente a frente ligados pela mesma maldição de sangue.',
-            es: 'Dos reyes inmortales colisionan: el Rey Arturo y Drácula cara a cara unidos por la misma maldición de sangre.'
-          }
-        },
-        {
-          id: 'ZgMNapF3pMc',
-          code: 'FILM 16',
-          arc: 'arthur',
-          duration: '11:04',
-          views: '11K',
-          thumb: './assets/episodes/ep16_arthur_excalibur_ep9.webp',
-          title: "KING ARTHUR: Excalibur's Awakening | Episode 9",
-          synopsis: {
-            en: 'Guided by a spectral queen, the cursed king returns to the sanctuary of light to awaken Excalibur once more.',
-            pt: 'Guiado por uma rainha espectral, o rei amaldiçoado retorna ao santuário para despertar a lendária Excalibur.',
-            es: 'Guiado por una reina espectral, el rey maldito regresa al santuario para despertar de nuevo a Excalibur.'
-          }
-        },
-        {
-          id: '2tKAIc76r9k',
-          code: 'FILM 17',
-          arc: 'arthur',
-          duration: '13:37',
-          views: '10K',
-          thumb: './assets/episodes/ep17_arthur_black_knight_ep10.webp',
-          title: 'KING ARTHUR vs THE BLACK KNIGHT | Ep. 10',
-          synopsis: {
-            en: 'Steel meets lightning in a brutal duel between the awakened King Arthur and the relentless Black Knight.',
-            pt: 'Aço e relâmpagos se chocam em um duelo brutal entre o desperto Rei Arthur e o implacável Cavaleiro Negro.',
-            es: 'Acero y relámpagos chocan en un duelo brutal entre el Rey Arturo y el implacable Caballero Negro.'
-          }
-        },
-        {
-          id: 'HAdLs21ORqY',
-          code: 'FILM 18',
-          arc: 'arthur',
-          duration: '16:52',
-          views: '14K',
-          thumb: './assets/episodes/ep18_arthur_end_of_world.webp',
-          title: 'KING ARTHUR | The End of the World',
-          synopsis: {
-            en: 'Something older than kings and witches stirs beneath the blackened sea—forcing Arthur into the final apocalyptic reckoning.',
-            pt: 'Algo mais antigo que reis e bruxas desperta sob o mar negro — levando Arthur ao confronto apocalíptico final.',
-            es: 'Algo más antiguo que reyes y brujas despierta bajo el mar negro, llevando a Arturo al enfrentamiento final.'
-          }
-        },
-        {
-          id: 'uJV6RTlHOSQ',
-          code: 'FILM 19',
-          arc: 'movies',
-          duration: '14:22',
-          views: '7.1K',
-          thumb: './assets/episodes/ep19_devils_mother_full_movie.webp',
-          title: "DEVIL'S MOTHER | Full Movie",
-          synopsis: {
-            en: "She let them capture her on purpose. They didn't know who her son was—a chilling dark gothic full movie from Clever Tales Studios.",
-            pt: 'Ela deixou que a capturassem de propósito. Eles não sabiam quem era o filho dela — filme completo sombrio da Clever Tales Studios.',
-            es: 'Ella dejó que la capturaran a propósito. No sabían quién era su hijo — película completa gótica de Clever Tales Studios.'
+          key: 'movies',
+          roman: 'MURAL IV',
+          icon: '🎬',
+          accentBorder: 'border-emerald-500/40',
+          accentBadge: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50',
+          accentGlow: 'from-emerald-950/50 via-[#0c0910] to-[#08070c]',
+          title: {
+            en: 'SPECIAL FULL MOVIE — MEDIEVAL HORROR',
+            pt: 'FILME COMPLETO ESPECIAL — TERROR MEDIEVAL',
+            es: 'PELÍCULA COMPLETA ESPECIAL — TERROR MEDIEVAL'
+          },
+          loreLink: {
+            en: 'STANDALONE FEATURE FILM • ENGLAND 1348 • BLACK DEATH ERA',
+            pt: 'LONGA INDEPENDENTE • INGLATERRA, 1348 • ERA DA PESTE NEGRA',
+            es: 'PELÍCULA INDEPENDIENTE • INGLATERRA 1348 • ERA DE LA PESTE NEGRA'
+          },
+          desc: {
+            en: 'A gripping standalone dark medieval horror feature set during the 1348 plague — where a calm, unmarked prisoner turns a castle interrogation into an unforgettable nightmare.',
+            pt: 'Um filme completo sombrio ambientado na Peste Negra de 1348 — onde uma prisioneira imune e serena transforma o interrogatório em uma masmorra no pior pesadelo de seus captores.',
+            es: 'Una película completa ambientada en la Peste Negra de 1348, donde una prisionera ilesa convierte su interrogatorio en una pesadilla.'
           }
         }
       ];
 
-      const ARC_LABELS = {
-        arthur:     { en: 'KING ARTHUR SAGA',        pt: 'SAGA REI ARTHUR',       es: 'SAGA REY ARTURO' },
-        bloodlines: { en: 'BLOODLINES & LITTLE RED', pt: 'BLOODLINES & LITTLE RED', es: 'BLOODLINES Y LITTLE RED' },
-        origins:    { en: 'ORIGINS & MYTHS',         pt: 'ORIGENS & LENDAS',      es: 'ORÍGENES Y MITOS' },
-        movies:     { en: 'FULL MOVIE',              pt: 'FILME COMPLETO',        es: 'PELÍCULA COMPLETA' }
-      };
+      // ALL 19 REAL EPISODES WITH ACCURATE SUMMARIES EXTRACTED FROM @BloodChronicles
+      const EPISODES = [
+        // --- CHRONOLOGICAL CHANNEL ORDER (#01 -> #19) + EXACT SAGA CHAPTER ORDER ---
+        {
+          id: 'gdeHxciCK_s',
+          channelNum: 1,
+          arc: 'bloodlines',
+          arcStep: 1,
+          date: 'MAR 2026',
+          duration: '10:01',
+          views: '81K',
+          thumb: './assets/episodes/ep01_bloodlines_p1.webp',
+          title: 'The Bloodlines - Part I',
+          summary: {
+            en: 'Thomas swears vengeance after losing his brother to the flames of the Blood Witches—only to learn a shattering secret: the witch hunters known as the Bloodborns carry witch blood themselves, and Thomas’s own bloodline marks him as one of them.',
+            pt: 'Thomas jura vingança após perder o irmão nas chamas das Bruxas de Sangue, mas descobre um segredo devastador: os caçadores conhecidos como Bloodborns carregam sangue de bruxa nas veias — e o próprio passado de Thomas o marca para a caçada.',
+            es: 'Thomas jura venganza tras perder a su hermano ante las Brujas de Sangre, pero descubre que los cazadores Bloodborns llevan sangre de bruja en sus venas y que su propio linaje lo marca para la caza.'
+          }
+        },
+        {
+          id: '-i2qHrjb_Ls',
+          channelNum: 2,
+          arc: 'bloodlines',
+          arcStep: 2,
+          date: 'MAR 2026',
+          duration: '10:02',
+          views: '29K',
+          thumb: './assets/episodes/ep02_blood_witches.webp',
+          title: 'The Blood Witches',
+          summary: {
+            en: 'The Council of Seven Blood Witches convenes as Queen Snow White struggles to hold fragile peace over the shadows—from mysterious Rapunzel to ruthless Tiana—while Nebula, the Witch of the Mist, shatters ancient protocols and puts the entire coven in mortal danger.',
+            pt: 'O Conselho das Sete Bruxas de Sangue se reúne enquanto a Rainha Branca de Neve tenta manter a paz com mão de ferro entre bruxas como Rapunzel e a implacável Tiana — até Nebula, a Bruxa da Névoa, quebrar os protocolos antigos e colocar todo o coven em guerra.',
+            es: 'El Consejo de las Siete Brujas de Sangre se reúne bajo el mando helado de Blancanieves mientras Nebula, la Bruja de la Niebla, rompe los protocolos antiguos y desata el caos.'
+          }
+        },
+        {
+          id: 'doXBKNVOjVU',
+          channelNum: 3,
+          arc: 'origins',
+          arcStep: 1,
+          date: 'MAR 2026',
+          duration: '10:38',
+          views: '41K',
+          thumb: './assets/episodes/ep03_captain_hook.webp',
+          title: "The Captain Hook's Blood Curse",
+          summary: {
+            en: 'Consumed by a blood curse cast by Nebula, the Witch of the Mist, Captain Hook is forced to serve as the witches’ hunting dog—until he plots a desperate betrayal to capture Tinker Bell and steal her pure pixie dust to shatter the dark spell.',
+            pt: 'Consumido por uma maldição de sangue lançada por Nebula (a Bruxa da Névoa) e forçado a servir como cão de caça das bruxas, Capitão Gancho arma uma traição desesperada: capturar Sininho e usar seu pó mágico puro para quebrar o feitiço.',
+            es: 'Consumido por la maldición de Nebula, el Capitán Garfio planea una traición desesperada: capturar a Campanita y usar su polvo mágico para romper el hechizo oscuro.'
+          }
+        },
+        {
+          id: 'A21s-D3A8Zc',
+          channelNum: 4,
+          arc: 'origins',
+          arcStep: 2,
+          date: 'MAR 2026',
+          duration: '10:05',
+          views: '88K',
+          thumb: './assets/episodes/ep04_dracula_origin.webp',
+          title: 'Dracula Origin - The Blood God',
+          summary: {
+            en: 'Before the vampire legend, Vlad the Impaler faced betrayal on the battlefield and surrendered his soul in a forbidden ritual with the Original Witch—awakening as the Blood God and forging the deadliest bloodline in the realm.',
+            pt: 'Antes da lenda do vampiro, Vlad o Empalador enfrenta a traição no campo de batalha e entrega sua alma em um ritual proibido com a Bruxa Original — despertando como o Deus do Sangue e dando origem à linhagem mais temida do reino.',
+            es: 'Antes de la leyenda vampírica, Vlad el Empalador sufre traición en batalla y entrega su alma en un ritual prohibido con la Bruja Original, despertando como el Dios de la Sangre.'
+          }
+        },
+        {
+          id: 'rkquXrbk0jo',
+          channelNum: 5,
+          arc: 'arthur',
+          arcStep: 1,
+          date: 'APR 2026',
+          duration: '10:07',
+          views: '129K',
+          thumb: './assets/episodes/ep05_arthur_holy_grail.webp',
+          title: 'KING ARTHUR: The Holy Grail Curse',
+          summary: {
+            en: 'King Arthur reaches the Holy Grail hoping to save Camelot, but its corrupted blood awakens an insatiable curse devouring the souls of his knights. Trapped between his dying kingdom and Merlin’s shadowy schemes, Arthur triggers Camelot’s darkest fall.',
+            pt: 'Rei Arthur encontra o Santo Graal na esperança de salvar Camelot, mas o sangue corrompido no cálice desperta uma maldição que devora as almas de seus cavaleiros. Preso entre seu povo e os planos sombrios de Merlin, Arthur dá início à queda de Camelot.',
+            es: 'El Rey Arturo alcanza el Santo Grial para salvar Camelot, pero su sangre corrupta desata una maldición insaciable mientras Merlín manipula el equilibrio desde las sombras.'
+          }
+        },
+        {
+          id: 'WjEQUX8P41Q',
+          channelNum: 6,
+          arc: 'bloodlines',
+          arcStep: 3,
+          date: 'APR 2026',
+          duration: '10:46',
+          views: '17.5K',
+          thumb: './assets/episodes/ep06_little_red_p2.webp',
+          title: "Little Red's Blood Pact - Part II",
+          summary: {
+            en: 'Her red cloak now hides a trail of blood. After surviving the forest sacrifice, Little Red accepts the Blood Pact and discovers the wolf’s savage blood coursing through her veins—rising within the Bloodborns with a ferocity even the Council never foresaw.',
+            pt: 'A capa vermelha agora esconde um rastro de sangue. Após o sacrifício na floresta, Little Red aceita o Pacto de Sangue e descobre o poder selvagem do lobo correndo em suas veias — ascendendo entre os Bloodborns como a caçadora que o Conselho jamais previu.',
+            es: 'Tras el sacrificio en el bosque, Little Red acepta el Pacto de Sangre y descubre la fuerza salvaje del lobo en sus venas, convirtiendo al depredador en presa.'
+          }
+        },
+        {
+          id: 'T18yk3FsHQ8',
+          channelNum: 7,
+          arc: 'bloodlines',
+          arcStep: 4,
+          date: 'MAY 2026',
+          duration: '10:51',
+          views: '32.7K',
+          thumb: './assets/episodes/ep07_little_red_p3.webp',
+          title: 'Little Red First Mission - Part III',
+          summary: {
+            en: 'Training is over. Sent deep into the Black Forest to recover a stolen artifact from Coven deserters, Little Red fights through deadly ambushes and uncovers buried truths about her own family—forever changing how she sees the Council.',
+            pt: 'O treino acabou. Enviada às profundezas da Floresta Negra para recuperar um artefato roubado por desertores do Coven, Little Red sobrevive a emboscadas mortais e descobre segredos sobre o passado de sua família que mudam tudo o que ela acreditava sobre o Conselho.',
+            es: 'Enviada al Bosque Negro para recuperar un artefacto robado por desertores del Aquelarre, Little Red sobrevive a emboscadas y descubre secretos sobre su propia familia.'
+          }
+        },
+        {
+          id: '6BdcZs37zuI',
+          channelNum: 8,
+          arc: 'bloodlines',
+          arcStep: 5,
+          date: 'MAY 2026',
+          duration: '13:25',
+          views: '34.3K',
+          thumb: './assets/episodes/ep08_vengeful_witch.webp',
+          title: 'A Vengeful Witch',
+          summary: {
+            en: 'Commander Lucius believes himself a holy purifier until he captures the Vengeful Witch and looks into the Desert Witch’s mirror—exposing the monster inside him as a chilling prophecy foretells his golden armor torn apart by black fur.',
+            pt: 'O Comandante Lucius se julgava um purificador sagrado até capturar a Bruxa Vingativa e encarar o espelho da Bruxa do Deserto — revelando o monstro que escondia enquanto uma profecia anuncia sua armadura dourada dilacerada por pelos negros.',
+            es: 'El Comandante Lucius cree ser un purificador sagrado hasta capturar a la Bruja Vengativa y enfrentar una profecía brutal donde su armadura dorada es desgarrada por bestias oscuras.'
+          }
+        },
+        {
+          id: '4-jqbVwxwzU',
+          channelNum: 9,
+          arc: 'origins',
+          arcStep: 3,
+          date: 'MAY 2026',
+          duration: '14:43',
+          views: '26.3K',
+          thumb: './assets/episodes/ep09_scorpion_king.webp',
+          title: 'Scorpion King: The Curse of Anubis',
+          summary: {
+            en: 'Defeated and dying in the scorched desert of Ahm Shere, the Scorpion King cries out to save his people. Anubis answers his plea—granting unstoppable power in exchange for his soul and condemning him to become a monster beneath the sands.',
+            pt: 'Derrotado e à beira da morte no deserto escaldante de Ahm Shere, o Rei Escorpião clama por poder para salvar seu povo. Anúbis atende ao chamado — entregando vitória absoluta ao preço de sua alma, transformando-o em um monstro eterno.',
+            es: 'Derrotado en el desierto de Ahm Shere, el Rey Escorpión clama por poder para salvar a su pueblo; Anubis responde, concediéndole fuerza imparable a cambio de su alma.'
+          }
+        },
+        {
+          id: 'J-9Lk-yL5XY',
+          channelNum: 10,
+          arc: 'origins',
+          arcStep: 4,
+          date: 'JUN 2026',
+          duration: '11:19',
+          views: '38.6K',
+          thumb: './assets/episodes/ep10_headless_horseman.webp',
+          title: 'The Headless Horseman and the Mother of Curses!',
+          summary: {
+            en: 'Through the mist of Sleepy Hollow rides a hunter who was never an accident—he was created. Bound by a blood pact to Malifra, the Mother of Curses, the Headless Horseman hunts not merely for heads, but for an end to his own eternal torment.',
+            pt: 'Nas névoas de Sleepy Hollow, descobre-se que o Cavaleiro Sem Cabeça não foi um acidente, mas uma criação. Ligado por um pacto de sangue a Malifra, a Mãe das Maldições, ele cavalga buscando o fim do próprio tormento eterno.',
+            es: 'En la niebla de Sleepy Hollow se revela que el Jinete Sin Cabeza fue creado mediante un pacto de sangre con Malifra, la Madre de las Maldiciones.'
+          }
+        },
+        {
+          id: 'gt8DdMu5ew8',
+          channelNum: 11,
+          arc: 'origins',
+          arcStep: 5,
+          date: 'JUN 2026',
+          duration: '12:51',
+          views: '12.9K',
+          thumb: './assets/episodes/ep11_anubis_cleopatra.webp',
+          title: "ANUBIS & CLEOPATRA: A Creature's Sacrifice",
+          summary: {
+            en: 'Realizing no amount of gold can save Egypt from encroaching darkness, Cleopatra defies the gods in an act of desperate devotion—forging an eternal sacrifice and hidden pact with Anubis beneath the tombs of the ancient desert.',
+            pt: 'Ao perceber que todo o ouro do Egito não bastará para salvar seu povo das trevas, Cleópatra desafia os deuses em um ato extremo — selando um sacrifício emocionante e um pacto eterno com Anúbis sob as tumbas do deserto.',
+            es: 'Al ver que ningún tesoro salvará a Egipto de la oscuridad, Cleopatra desafía a los dioses y sella un sacrificio y pacto eterno con Anubis bajo las arenas.'
+          }
+        },
+        {
+          id: 'kam6g6jRINY',
+          channelNum: 12,
+          arc: 'arthur',
+          arcStep: 2,
+          date: 'JUL 2026',
+          duration: '13:51',
+          views: '10.9K',
+          thumb: './assets/episodes/ep12_arthur_bone_collector_ep5.webp',
+          title: "KING ARTHUR: The Bone Collector's Curse | Ep. 5",
+          summary: {
+            en: 'Once the noble ruler of Camelot, King Arthur is now a puppet of an ancient skeletal curse. Haunted by the Witch’s voice across a world devoured by plague and shadows, he journeys beside the enigmatic Doctor Friedrich toward an inevitable reckoning.',
+            pt: 'Antes o nobre soberano de Camelot, Rei Arthur agora é prisioneiro da maldição esquelética do Colecionador de Ossos. Assombrado pela voz da Bruxa em um mundo devastado pela praga, ele caminha ao lado do misterioso Doutor Friedrich rumo a um confronto inevitável.',
+            es: 'Antaño noble rey de Camelot, Arturo es ahora marioneta de la maldición del Coleccionista de Huesos, viajando junto al enigmático Doctor Friedrich por un mundo consumido por la peste.'
+          }
+        },
+        {
+          id: 'BHKLjsnxFps',
+          channelNum: 13,
+          arc: 'arthur',
+          arcStep: 3,
+          date: 'JUL 2026',
+          duration: '12:10',
+          views: '36.7K',
+          thumb: './assets/episodes/ep13_arthur_undead_ep6.webp',
+          title: "Bone Collector's | Arthur Faces the Master of the Undead | Ep. 6",
+          summary: {
+            en: 'King Arthur is dead—only the Bone Collector walks the ruined earth. Traveling with Doctor Friedrich through plague-ridden lands, Arthur’s path violently collides with an older, darker sovereign: Dracula, the Master of the Undead.',
+            pt: 'O Rei Arthur morreu — quem caminha pelas ruínas agora responde à Maldição do Colecionador de Ossos. Ao lado do Doutor Friedrich, Arthur atravessa terras devastadas até colidir com um poder ainda mais antigo: Drácula, o Mestre dos Mortos-Vivos.',
+            es: 'El Rey Arturo ha muerto y solo camina el Coleccionista de Huesos. Junto al Doctor Friedrich, su camino choca con un poder aún más antiguo: Drácula, el Señor de los No-Muertos.'
+          }
+        },
+        {
+          id: '9hENglTqZhg',
+          channelNum: 14,
+          arc: 'arthur',
+          arcStep: 4,
+          date: 'AUG 2026',
+          duration: '11:45',
+          views: '25.4K',
+          thumb: './assets/episodes/ep14_arthur_cursed_king_ep7.webp',
+          title: 'KING ARTHUR: The Cursed King | Ep. 7',
+          summary: {
+            en: 'Stripped of his memories and humanity after surviving Dracula’s castle and the Mother of Curses, Arthur walks alone back into Camelot—only to find his kingdom shockingly alive, trapped in an eerie illusion between the living and the dead.',
+            pt: 'Despojado de suas memórias e humanidade após sobreviver ao castelo de Drácula e à Mãe das Maldições, Arthur retorna sozinho a Camelot — e encontra, para seu choque, ruas cheias de vida em uma cidade presa entre os vivos e os mortos.',
+            es: 'Tras sobrevivir al castillo de Drácula y a la Madre de las Maldiciones, Arturo regresa solo a Camelot y descubre su reino atrapado entre los vivos y los muertos.'
+          }
+        },
+        {
+          id: 'L7uxuDODUJQ',
+          channelNum: 15,
+          arc: 'arthur',
+          arcStep: 5,
+          date: 'AUG 2026',
+          duration: '11:12',
+          views: '17.7K',
+          thumb: './assets/episodes/ep15_arthur_dracula_ep8.webp',
+          title: 'KING ARTHUR & DRACULA: One Curse, Two Kings | Ep. 8',
+          summary: {
+            en: 'Arthur finally uncovers the true origin of his curse—revealing his forgotten past as a witch hunter and the impossible bargain that bound his soul—while Dracula crushes a rebellion inside his own legion, reminding his army why no one crosses him twice.',
+            pt: 'Arthur finalmente descobre a origem real de sua maldição e seu passado oculto como caçador de bruxas, enquanto o espírito de um amigo revela o preço de sua liberdade. Do outro lado, Drácula esmaga uma rebelião em seu exército com punho de sangue.',
+            es: 'Arturo descubre el origen real de su maldición y su pasado como cazador de brujas, mientras Drácula aplasta sin piedad una rebelión en su propio ejército.'
+          }
+        },
+        {
+          id: 'ZgMNapF3pMc',
+          channelNum: 16,
+          arc: 'arthur',
+          arcStep: 6,
+          date: 'AUG 2026',
+          duration: '11:03',
+          views: '11.9K',
+          thumb: './assets/episodes/ep16_arthur_excalibur_ep9.webp',
+          title: "KING ARTHUR: Excalibur's Awakening | Episode 9",
+          summary: {
+            en: 'To grow strong enough for the coming war, the Bone Collector hunts a monstrous Plague Dragon twisted by his own curse. Victory fractures the spell inside him—awakening lost memories and guiding him back to Excalibur buried beneath his kingdom.',
+            pt: 'Para ficar forte o bastante para o que está por vir, o Colecionador de Ossos caça um colossal Dragão da Praga corrompido pela mesma maldição. A vitória desperta memórias perdidas e o conduz de volta à lendária Excalibur sob as ruínas de Camelot.',
+            es: 'El Coleccionista de Huesos caza a un Dragón de la Peste corrompido por su propia maldición; la victoria despierta recuerdos perdidos y lo guía hacia Excalibur.'
+          }
+        },
+        {
+          id: '2tKAIc76r9k',
+          channelNum: 17,
+          arc: 'arthur',
+          arcStep: 7,
+          date: 'AUG 2026',
+          duration: '13:37',
+          views: '10.2K',
+          thumb: './assets/episodes/ep17_arthur_black_knight_ep10.webp',
+          title: 'KING ARTHUR vs THE BLACK KNIGHT | Ep. 10',
+          summary: {
+            en: 'Furious that Arthur reclaimed Excalibur, the Witch dispatches her deadliest enforcer: the Black Knight. After a thunderous duel that proves how far the Bone Collector has risen, a shocking twist sends both Arthur and Dracula toward the same cursed mountain.',
+            pt: 'Furiosa por Arthur ter recuperado Excalibur, a Bruxa envia o impiedoso Cavaleiro Negro para caçá-lo. Após um duelo eletrizante que prova o poder do Colecionador de Ossos, uma reviravolta conduz Arthur e Drácula à mesma montanha amaldiçoada.',
+            es: 'La Bruja envía al Caballero Negro contra Arturo por reclamar Excalibur; tras un duelo brutal, un giro inesperado dirige a Arturo y Drácula hacia la misma montaña maldita.'
+          }
+        },
+        {
+          id: 'HAdLs21ORqY',
+          channelNum: 18,
+          arc: 'arthur',
+          arcStep: 8,
+          date: 'SEP 2026',
+          duration: '16:52',
+          views: '14.3K',
+          thumb: './assets/episodes/ep18_arthur_end_of_world.webp',
+          title: 'KING ARTHUR | The End of the World',
+          summary: {
+            en: 'With Excalibur in hand and Dracula closing in on the truth, a savage clash with a three-headed guardian crashes Arthur deep inside the mountain—unveiling an ancient door revealing the Witch’s creation by the Old Gods and awakening a primordial horror.',
+            pt: 'Com Excalibur em mãos e Drácula cada vez mais perto da verdade, uma batalha brutal contra um guardião de três cabeças arremessa Arthur nas entranhas da montanha — revelando uma porta ancestral sobre a origem da Bruxa criada pelos Deuses Antigos e acordando o Fim do Mundo.',
+            es: 'Tras una batalla brutal contra un guardián de tres cabezas, Arturo descubre bajo la montaña una puerta ancestral sobre el origen de la Bruja y despierta un horror primordial.'
+          }
+        },
+        {
+          id: 'uJV6RTlHOSQ',
+          channelNum: 19,
+          arc: 'movies',
+          arcStep: 1,
+          date: 'OCT 2026',
+          duration: '14:22',
+          views: '7.1K',
+          thumb: './assets/episodes/ep19_devils_mother_full_movie.webp',
+          title: "DEVIL'S MOTHER | Full Movie",
+          summary: {
+            en: 'England, 1348. As the Black Plague kills everyone, one unmarked woman walks calmly out of a house of thirty dead and lets the soldiers capture her on purpose. Interrogated by Crécy veteran Aldric in a castle dungeon, they have no idea who her son really is.',
+            pt: 'Inglaterra, 1348. Enquanto a Peste Negra mata a todos, uma mulher sem nenhuma marca sai calmamente de uma casa com trinta mortos e se deixa prender de propósito. Interrogada pelo veterano Aldric na masmorra do castelo, ninguém faz ideia de quem é o filho dela.',
+            es: 'Inglaterra, 1348. Mientras la peste mata a todos, una mujer sin una sola marca sale de una casa con treinta muertos y se deja capturar a propósito por Aldric. Nadie imagina quién es su hijo.'
+          }
+        }
+      ];
 
       const REEL_IMAGES = [
         './assets/reel/reel_01.webp',
@@ -869,38 +1038,40 @@
         en: {
           nav_back: 'BACK',
           nav_home: 'HOME',
-          nav_films: 'FILMS & EPISODES',
+          nav_mural: 'CHRONICLES MURAL',
+          nav_sequence: 'ROWS LIST',
           nav_studio: 'STUDIO',
           hero_badge_live: '19 FILMS ON YOUTUBE',
           hero_eyebrow: '// ORIGINAL DARK FANTASY SERIES • BY @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
-          hero_desc: "Where stories of old are reborn in darkness and fire. Watch all 19 official dark fantasy films in exact chronological sequence — from The Bloodlines & Dracula to King Arthur's war against the Bone Collector, exclusively on YouTube.",
+          hero_desc: 'Where stories of old are reborn in darkness and fire. Explore the official Chronicles Mural below — all 19 dark fantasy films separated by saga in exact story order, with full episode summaries and direct YouTube links.',
           stat_films: 'PUBLISHED FILMS',
-          stat_arcs: 'STORY ARCS',
+          stat_arcs: 'SAGA MURALS',
           stat_views: 'CHANNEL VIEWS',
           cta_watch_latest: 'WATCH LATEST ON YOUTUBE ↗',
-          cta_all_films: 'ALL 19 FILMS IN SEQUENCE',
+          cta_rows_view: 'ECHOES STYLE ROWS LIST',
           pulse_eyebrow: 'REALM TELEMETRY • LIVE PULSE',
           pulse_visitors: 'SOULS ENTERED',
           poll_question: 'CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)',
-          home_seq_eyebrow: '// WATCH IN ORDER FROM FIRST TO LAST • YOUTUBE DIRECT LINKS',
-          home_seq_title: 'CHRONICLES OF BONES & BLOOD — FILM SEQUENCE',
-          filter_by_saga: 'FILTER BY SAGA →',
+          mural_eyebrow: '// OFFICIAL CHANNEL STORY ARCHIVE • SEPARATED BY SAGA IN SEQUENCE',
+          mural_title: 'THE CHRONICLES MURAL',
+          mural_subtitle: 'Every episode analyzed directly from @BloodChronicles, grouped into its true connected saga in chronological sequence — with episode summary and direct YouTube link on every single film.',
+          mural_all: 'ALL 4 MURALS',
           films_eyebrow: '// ORIGINAL DARK FANTASY SERIES • BY @BLOODCHRONICLES',
-          films_title: 'CHRONICLES OF BONES & BLOOD — ALL FILMS',
-          films_subtitle: 'Every film listed in sequential order from first to last — click any row to watch directly on our official YouTube channel.',
+          films_title: 'ALL 19 FILMS — SEQUENTIAL ROWS (ECHOES STYLE)',
+          films_subtitle: 'Every film listed in horizontal rows from the 1st upload to the latest — click any row to watch directly on YouTube.',
           s1_yt_cta: 'SUBSCRIBE FOR NEW EPISODES ↗',
-          arc_all: 'ALL IN SEQUENCE',
+          arc_all: 'ALL 19 IN ORDER',
           arc_arthur: 'KING ARTHUR SAGA',
-          arc_bloodlines: 'BLOODLINES & LITTLE RED',
-          arc_origins: 'ORIGINS & MYTHS',
+          arc_bloodlines: 'BLOODLINES & WITCHES',
+          arc_origins: 'DRACULA, CURSES & ANUBIS',
           arc_movies: 'FULL MOVIES',
-          s1_schedule_premiere: 'ALL 19 FILMS — RELEASED ON YOUTUBE',
-          s1_schedule_order: 'ORDERED FROM FIRST TO LAST',
           s1_status_live: 'RELEASED NOW',
           s1_btn_watch: 'WATCH ON YOUTUBE ↗',
+          chapter_word: 'CHAPTER',
+          summary_label: 'EPISODE SUMMARY',
           studio_tagline: '"Where stories of old are reborn in darkness and fire."',
-          studio_bio: 'Chronicles of Bones & Blood is an original dark fantasy cinematic universe produced by Clever Tales Studios — reimagining classic folklore, Arthurian legends, vampires, blood witches, and ancient curses exclusively on YouTube.',
+          studio_bio: 'Chronicles of Bones & Blood is an original dark fantasy cinematic universe produced by Clever Tales Studios — connecting Arthurian dark legends, the Bloodborn witch hunters, Dracula, Ancient Egypt curses, and medieval horror exclusively on YouTube.',
           studio_other_worlds: '// OTHER CLEVER TALES STUDIOS PORTALS',
           footer_back: '← Back to Studios Hub',
           voted_msg: 'VOTE LOCKED'
@@ -908,38 +1079,40 @@
         pt: {
           nav_back: 'VOLTAR',
           nav_home: 'INÍCIO',
-          nav_films: 'FILMES & EPISÓDIOS',
+          nav_mural: 'MURAL DAS CRÔNICAS',
+          nav_sequence: 'LISTA EM LINHAS',
           nav_studio: 'ESTÚDIO',
           hero_badge_live: '19 FILMES NO YOUTUBE',
           hero_eyebrow: '// SÉRIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO NO YOUTUBE',
-          hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Assista a todos os 19 filmes oficiais na sequência exata do primeiro até o último — de Bloodlines e Drácula até a guerra do Rei Arthur contra o Colecionador de Ossos, direto no YouTube.',
+          hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Explore abaixo o Mural Oficial das Crônicas — todos os 19 filmes separados por saga na sequência exata da história, com resumo completo de cada episódio e link direto para assistir no YouTube.',
           stat_films: 'FILMES PUBLICADOS',
-          stat_arcs: 'ARCOS DE HISTÓRIA',
+          stat_arcs: 'MURAIS DE SAGAS',
           stat_views: 'VIEWS NO CANAL',
           cta_watch_latest: 'ASSISTIR ÚLTIMO NO YOUTUBE ↗',
-          cta_all_films: 'VER SEQUÊNCIA DOS 19 FILMES',
+          cta_rows_view: 'VER LISTA EM LINHAS (ECHOES)',
           pulse_eyebrow: 'TELEMETRIA DO REINO • PULSO AO VIVO',
           pulse_visitors: 'VISITANTES',
           poll_question: 'ESCOLHA SEU LADO NO REINO SOMBRIO (1 VOTO POR PESSOA)',
-          home_seq_eyebrow: '// ASSISTA EM SEQUÊNCIA DO PRIMEIRO AO ÚLTIMO • LINKS DIRETOS NO YOUTUBE',
-          home_seq_title: 'CHRONICLES OF BONES & BLOOD — SEQUÊNCIA DOS FILMES',
-          filter_by_saga: 'FILTRAR POR SAGA →',
+          mural_eyebrow: '// MEGA ANÁLISE DO CANAL • SEPARAÇÃO EM SEQUÊNCIA POR SAGA',
+          mural_title: 'MURAL DAS CRÔNICAS',
+          mural_subtitle: 'Todos os 19 episódios do @BloodChronicles analisados e separados em suas sagas reais na ordem da história — com resumo do episódio e link direto para o YouTube em TODOS os filmes.',
+          mural_all: 'TODOS OS 4 MURAIS',
           films_eyebrow: '// SÉRIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
-          films_title: 'CHRONICLES OF BONES & BLOOD — TODOS OS FILMES',
-          films_subtitle: 'Todos os filmes listados em linhas na ordem exata do primeiro até o último — clique em qualquer filme para assistir diretamente no YouTube.',
+          films_title: 'TODOS OS 19 FILMES — LINHAS EM SEQUÊNCIA (ESTILO ECHOES)',
+          films_subtitle: 'Todos os filmes em linhas horizontais do 1º lançamento até o último — clique em qualquer filme para assistir diretamente no YouTube.',
           s1_yt_cta: 'INSCREVA-SE PARA NOVOS EPISÓDIOS ↗',
-          arc_all: 'TODOS EM SEQUÊNCIA',
+          arc_all: 'TODOS OS 19 EM ORDEM',
           arc_arthur: 'SAGA REI ARTHUR',
-          arc_bloodlines: 'BLOODLINES & LITTLE RED',
-          arc_origins: 'ORIGENS & LENDAS',
+          arc_bloodlines: 'BLOODLINES & BRUXAS',
+          arc_origins: 'DRÁCULA, MALDIÇÕES & ANÚBIS',
           arc_movies: 'FILMES COMPLETOS',
-          s1_schedule_premiere: 'TODOS OS 19 FILMES — LANÇADOS NO YOUTUBE',
-          s1_schedule_order: 'ORDENADOS DO PRIMEIRO AO ÚLTIMO',
-          s1_status_live: 'LANÇADO NO YOUTUBE',
+          s1_status_live: 'NO YOUTUBE',
           s1_btn_watch: 'ASSISTIR NO YOUTUBE ↗',
+          chapter_word: 'CAPÍTULO',
+          summary_label: 'RESUMO DO EPISÓDIO',
           studio_tagline: '"Onde histórias antigas renascem nas trevas e no fogo."',
-          studio_bio: 'Chronicles of Bones & Blood é um universo cinematográfico original de dark fantasy produzido pela Clever Tales Studios — exclusivo no YouTube.',
+          studio_bio: 'Chronicles of Bones & Blood é um universo cinematográfico original de dark fantasy produzido pela Clever Tales Studios — conectando lendas arturianas sombrias, caçadores Bloodborns, Drácula, maldições do Egito Antigo e terror medieval exclusivamente no YouTube.',
           studio_other_worlds: '// OUTROS PORTAIS DA CLEVER TALES STUDIOS',
           footer_back: '← Voltar para Clever Tales Studios',
           voted_msg: 'VOTO REGISTRADO'
@@ -947,36 +1120,38 @@
         es: {
           nav_back: 'VOLVER',
           nav_home: 'INICIO',
-          nav_films: 'PELÍCULAS Y EPISODIOS',
+          nav_mural: 'MURAL DE CRÓNICAS',
+          nav_sequence: 'LISTA EN FILAS',
           nav_studio: 'ESTUDIO',
           hero_badge_live: '19 PELÍCULAS EN YOUTUBE',
           hero_eyebrow: '// SERIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO EN YOUTUBE',
-          hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Mira las 19 películas oficiales en orden exacto del primero al último, directamente en YouTube.',
+          hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Explora el Mural Oficial de Crónicas con las 19 películas separadas por saga en secuencia, con resumen de cada episodio y enlace directo a YouTube.',
           stat_films: 'PELÍCULAS PUBLICADAS',
-          stat_arcs: 'ARCOS DE HISTORIA',
+          stat_arcs: 'MURALES DE SAGAS',
           stat_views: 'VISTAS EN EL CANAL',
           cta_watch_latest: 'VER ÚLTIMA EN YOUTUBE ↗',
-          cta_all_films: 'VER SECUENCIA DE 19 PELÍCULAS',
+          cta_rows_view: 'VER LISTA EN FILAS (ECHOES)',
           pulse_eyebrow: 'TELEMETRÍA DEL REINO • PULSO EN VIVO',
           pulse_visitors: 'VISITANTES',
           poll_question: 'ELIGE TU BANDO EN EL REINO OSCURO (1 VOTO POR PERSONA)',
-          home_seq_eyebrow: '// MIRA EN ORDEN DEL PRIMERO AL ÚLTIMO • ENLACES DIRECTOS A YOUTUBE',
-          home_seq_title: 'CHRONICLES OF BONES & BLOOD — SECUENCIA',
-          filter_by_saga: 'FILTRAR POR SAGA →',
+          mural_eyebrow: '// ARCHIVO OFICIAL DEL CANAL • SEPARADO POR SAGA EN SECUENCIA',
+          mural_title: 'MURAL DE LAS CRÓNICAS',
+          mural_subtitle: 'Todos los 19 episodios de @BloodChronicles organizados en sus sagas conectadas con resumen completo y enlace directo a YouTube en cada película.',
+          mural_all: 'LOS 4 MURALES',
           films_eyebrow: '// SERIE ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
-          films_title: 'CHRONICLES OF BONES & BLOOD — TODAS LAS PELÍCULAS',
-          films_subtitle: 'Todas las películas en filas del primero al último — haz clic para ver directamente en YouTube.',
+          films_title: 'LAS 19 PELÍCULAS — FILAS EN SECUENCIA (ESTILO ECHOES)',
+          films_subtitle: 'Todas las películas en filas horizontales del primero al último — haz clic para ver directamente en YouTube.',
           s1_yt_cta: 'SUSCRÍBETE PARA NUEVOS EPISODIOS ↗',
-          arc_all: 'TODAS EN SECUENCIA',
+          arc_all: 'LAS 19 EN ORDEN',
           arc_arthur: 'SAGA REY ARTURO',
-          arc_bloodlines: 'BLOODLINES Y LITTLE RED',
-          arc_origins: 'ORÍGENES Y MITOS',
+          arc_bloodlines: 'BLOODLINES Y BRUJAS',
+          arc_origins: 'DRÁCULA, MALDICIONES Y ANUBIS',
           arc_movies: 'PELÍCULAS COMPLETAS',
-          s1_schedule_premiere: 'LAS 19 PELÍCULAS — DISPONIBLES EN YOUTUBE',
-          s1_schedule_order: 'ORDENADAS DEL PRIMERO AL ÚLTIMO',
-          s1_status_live: 'ESTRENADO EN YOUTUBE',
+          s1_status_live: 'EN YOUTUBE',
           s1_btn_watch: 'VER EN YOUTUBE ↗',
+          chapter_word: 'CAPÍTULO',
+          summary_label: 'RESUMEN DEL EPISODIO',
           studio_tagline: '"Donde las historias antiguas renacen en oscuridad y fuego."',
           studio_bio: 'Chronicles of Bones & Blood es un universo cinematográfico original de fantasía oscura producido por Clever Tales Studios, exclusivo en YouTube.',
           studio_other_worlds: '// OTROS PORTALES DE CLEVER TALES STUDIOS',
@@ -986,7 +1161,8 @@
       };
 
       let currentLang = localStorage.getItem('cts_lang') || (navigator.language.startsWith('pt') ? 'pt' : navigator.language.startsWith('es') ? 'es' : 'en');
-      let currentArc = 'all';
+      let currentMuralArc = 'all';
+      let currentRowArc = 'all';
 
       const YT_ICON_SVG = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
 
@@ -995,12 +1171,111 @@
       }
 
       // ============================================================
-      // 2. EXACT ECHOES OF SKYNET ROW RENDERER (ALWAYS LINKS TO YOUTUBE!)
+      // 2. RENDER SAGA MURAL (EXHIBITION WALL BY SAGA IN SEQUENCE)
+      //    Every episode displays: Sequence #, Thumbnail, Title, FULL Summary, Direct YouTube CTA!
+      // ============================================================
+      function buildMuralWallsHtml(filterKey = 'all') {
+        const dict = I18N[currentLang] || I18N.en;
+        const walls = filterKey === 'all' ? SAGA_MURALS : SAGA_MURALS.filter(m => m.key === filterKey);
+
+        return walls.map(wall => {
+          const eps = EPISODES
+            .filter(e => e.arc === wall.key)
+            .sort((a, b) => a.arcStep - b.arcStep);
+
+          const gridCols = eps.length === 1
+            ? 'grid-cols-1 max-w-2xl'
+            : 'grid-cols-1 md:grid-cols-2';
+
+          const cardsHtml = eps.map(ep => {
+            const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
+            const stepNum = String(ep.arcStep).padStart(2, '0');
+            const summaryText = (ep.summary && (ep.summary[currentLang] || ep.summary.en)) || '';
+            return `
+              <article class="mural-card rounded-xl overflow-hidden flex flex-col justify-between">
+                <div>
+                  <!-- Clickable Thumbnail -> Direct to YouTube -->
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video w-full overflow-hidden bg-black group">
+                    <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent"></div>
+                    <!-- Top-Left: Sequence Chapter Number -->
+                    <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                      <span class="font-mono-hud text-[10px] font-black uppercase px-2.5 py-1 rounded bg-[var(--t-accent)] text-white shadow-lg">${esc(dict.chapter_word)} ${stepNum}</span>
+                      <span class="font-mono-hud text-[10px] font-bold uppercase px-2 py-1 rounded bg-black/80 border border-amber-400/40 text-amber-200">${esc(ep.views)} VIEWS</span>
+                    </div>
+                    <!-- Top-Right: Duration -->
+                    <span class="font-mono-hud absolute top-2.5 right-2.5 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[10px] font-bold text-white shadow">${esc(ep.duration)}</span>
+                    <!-- Bottom-Left Big Cinematic Watermark Number -->
+                    <div class="mural-step-num absolute bottom-2 left-3 text-3xl sm:text-4xl font-black text-white/90 leading-none pointer-events-none">
+                      ${stepNum}
+                    </div>
+                    <!-- Hover YouTube Play Icon -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-200">
+                      <span class="inline-flex items-center gap-2 rounded-full bg-[#ff0033] px-4 py-2 font-mono-hud text-xs font-black text-white shadow-2xl">
+                        ${YT_ICON_SVG}
+                        <span>YOUTUBE ↗</span>
+                      </span>
+                    </div>
+                  </a>
+
+                  <!-- Episode Title + Real Analyzed Summary -->
+                  <div class="p-4 sm:p-5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 font-mono-hud text-[10px]">
+                      <span class="text-[var(--t-accent-soft)] font-bold uppercase tracking-wider">${esc(dict.summary_label)}</span>
+                      <span class="text-slate-400">${esc(ep.date)} • #${String(ep.channelNum).padStart(2, '0')}</span>
+                    </div>
+                    <h4 class="font-gothic text-base sm:text-lg font-black text-white leading-snug">
+                      <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--t-accent-soft)] transition">${esc(ep.title)}</a>
+                    </h4>
+                    <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">${esc(summaryText)}</p>
+                  </div>
+                </div>
+
+                <!-- Always Direct Link to Watch on YouTube -->
+                <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1">
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="hud-btn-primary w-full font-mono-hud inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-black uppercase tracking-wider">
+                    ${YT_ICON_SVG}
+                    <span>${esc(dict.s1_btn_watch)}</span>
+                  </a>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          return `
+            <div id="mural-${wall.key}" class="mural-wall rounded-2xl overflow-hidden ${wall.accentBorder}">
+              <!-- Mural Wall Banner Header -->
+              <div class="bg-gradient-to-r ${wall.accentGlow} border-b border-white/10 p-5 sm:p-7 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono-hud text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded border ${wall.accentBadge}">${wall.icon} ${wall.roman}</span>
+                    <span class="font-mono-hud text-[10px] font-bold uppercase tracking-wider text-slate-300">${esc(wall.loreLink[currentLang] || wall.loreLink.en)}</span>
+                  </div>
+                  <span class="font-mono-hud text-[11px] font-black uppercase px-3 py-1 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-200">${eps.length} ${eps.length === 1 ? 'FILM' : 'FILMS'} • 100% YOUTUBE</span>
+                </div>
+                <h3 class="font-gothic text-xl sm:text-3xl font-black text-white tracking-wide">${esc(wall.title[currentLang] || wall.title.en)}</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">${esc(wall.desc[currentLang] || wall.desc.en)}</p>
+              </div>
+
+              <!-- Sequential Mural Grid -->
+              <div class="p-4 sm:p-6">
+                <div class="grid ${gridCols} gap-5">
+                  ${cardsHtml}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ============================================================
+      // 3. EXACT ECHOES OF SKYNET HORIZONTAL ROWS LIST (1ST TO 19TH)
       // ============================================================
       function buildEchoesRowHtml(ep) {
         const dict = I18N[currentLang] || I18N.en;
-        const arcText = (ARC_LABELS[ep.arc] && (ARC_LABELS[ep.arc][currentLang] || ARC_LABELS[ep.arc].en)) || '';
-        const descText = (ep.synopsis && (ep.synopsis[currentLang] || ep.synopsis.en)) || '';
+        const wall = SAGA_MURALS.find(w => w.key === ep.arc);
+        const arcTitle = wall ? (wall.title[currentLang] || wall.title.en) : '';
+        const summaryText = (ep.summary && (ep.summary[currentLang] || ep.summary.en)) || '';
         const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
 
         return `
@@ -1013,15 +1288,15 @@
             <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
               <div class="space-y-2 min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
-                  <span class="rounded px-2 py-0.5 text-[10px] font-black shadow bg-[var(--t-accent)] text-white">${esc(ep.code)}</span>
+                  <span class="rounded px-2 py-0.5 text-[10px] font-black shadow bg-[var(--t-accent)] text-white">FILM ${String(ep.channelNum).padStart(2, '0')}</span>
                   <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow bg-emerald-500 text-black border-emerald-400">${esc(dict.s1_status_live)}</span>
-                  <span class="rounded border border-white/20 bg-white/10 text-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(arcText)}</span>
+                  <span class="rounded border border-white/20 bg-white/10 text-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(arcTitle)}</span>
                   <span class="rounded border border-amber-400/40 bg-amber-500/15 text-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(ep.views)} VIEWS</span>
                 </div>
                 <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-soft)] transition">
                   ${esc(ep.title)}
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${esc(descText)}</p>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${esc(summaryText)}</p>
                 <div class="flex items-center gap-2.5 pt-0.5 max-w-xs">
                   <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
                     <div class="h-full bg-emerald-400" style="width: 100%;"></div>
@@ -1041,31 +1316,34 @@
         `;
       }
 
-      function renderLists() {
-        // Home shows the full 19-film sequence in Echoes of Skynet rows
-        const homeList = document.getElementById('home-sequence-list');
-        if (homeList) homeList.innerHTML = EPISODES.map(buildEchoesRowHtml).join('');
+      function renderAllViews() {
+        const homeMural = document.getElementById('home-mural-container');
+        if (homeMural) homeMural.innerHTML = buildMuralWallsHtml('all');
 
-        // Films tab shows filtered sequence in Echoes of Skynet rows
-        const filtered = currentArc === 'all' ? EPISODES : EPISODES.filter(e => e.arc === currentArc);
-        const tabList = document.getElementById('season1-episodes-list');
-        if (tabList) tabList.innerHTML = filtered.map(buildEchoesRowHtml).join('');
+        const tabMural = document.getElementById('tab-mural-container');
+        if (tabMural) tabMural.innerHTML = buildMuralWallsHtml(currentMuralArc);
+
+        const filteredRows = currentRowArc === 'all'
+          ? [...EPISODES].sort((a, b) => a.channelNum - b.channelNum)
+          : EPISODES.filter(e => e.arc === currentRowArc).sort((a, b) => a.arcStep - b.arcStep);
+        const rowsList = document.getElementById('season1-episodes-list');
+        if (rowsList) rowsList.innerHTML = filteredRows.map(buildEchoesRowHtml).join('');
 
         const summary = document.getElementById('season1-summary-text');
         if (summary) {
           summary.textContent = currentLang === 'pt'
-            ? `${filtered.length} LANÇADOS NO YOUTUBE • ORDEM SEQUENCIAL DO 1º AO ÚLTIMO`
+            ? `${filteredRows.length} FILMES NO YOUTUBE • SEQUÊNCIA DO 1º AO ÚLTIMO`
             : currentLang === 'es'
-              ? `${filtered.length} ESTRENADOS EN YOUTUBE • ORDEN SECUENCIAL DEL 1º AL ÚLTIMO`
-              : `${filtered.length} RELEASED ON YOUTUBE • SEQUENTIAL ORDER FROM FIRST TO LAST`;
+              ? `${filteredRows.length} PELÍCULAS EN YOUTUBE • DEL 1º AL ÚLTIMO`
+              : `${filteredRows.length} RELEASED ON YOUTUBE • SEQUENTIAL ORDER FROM FIRST TO LAST`;
         }
       }
 
       // ============================================================
-      // 3. TAB ROUTING & SUBTAB FILTERS
+      // 4. TAB ROUTING & SUBTAB FILTERS
       // ============================================================
       function switchTab(tabName) {
-        const valid = ['home', 'films', 'studio'];
+        const valid = ['home', 'mural', 'sequence', 'studio'];
         const target = valid.includes(tabName) ? tabName : 'home';
         document.querySelectorAll('[data-tab-panel]').forEach(el => el.classList.toggle('is-active', el.dataset.tabPanel === target));
         document.querySelectorAll('[data-nav-section]').forEach(link => link.classList.toggle('is-active', link.dataset.navSection === target));
@@ -1077,16 +1355,24 @@
         if (navBtn) { e.preventDefault(); switchTab(navBtn.dataset.navSection); }
       });
 
-      document.querySelectorAll('#universe-subtabs [data-arc]').forEach(btn => {
+      document.querySelectorAll('#mural-subtabs [data-mural-arc]').forEach(btn => {
         btn.addEventListener('click', () => {
-          currentArc = btn.dataset.arc;
-          document.querySelectorAll('#universe-subtabs [data-arc]').forEach(b => b.classList.toggle('is-active', b.dataset.arc === currentArc));
-          renderLists();
+          currentMuralArc = btn.dataset.muralArc;
+          document.querySelectorAll('#mural-subtabs [data-mural-arc]').forEach(b => b.classList.toggle('is-active', b.dataset.muralArc === currentMuralArc));
+          renderAllViews();
+        });
+      });
+
+      document.querySelectorAll('#rows-subtabs [data-row-arc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentRowArc = btn.dataset.rowArc;
+          document.querySelectorAll('#rows-subtabs [data-row-arc]').forEach(b => b.classList.toggle('is-active', b.dataset.rowArc === currentRowArc));
+          renderAllViews();
         });
       });
 
       // ============================================================
-      // 4. LANGUAGE SWITCHER (EN / PT / ES)
+      // 5. LANGUAGE SWITCHER (EN / PT / ES)
       // ============================================================
       function applyLang(lang) {
         currentLang = I18N[lang] ? lang : 'en';
@@ -1098,12 +1384,12 @@
           if (dict[key]) el.textContent = dict[key];
         });
         document.querySelectorAll('[data-lang-pick]').forEach(b => b.classList.toggle('is-active', b.dataset.langPick === currentLang));
-        renderLists();
+        renderAllViews();
       }
       document.querySelectorAll('[data-lang-pick]').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.langPick)));
 
       // ============================================================
-      // 5. 4 DARK FANTASY THEMES + RAINBOW AUTO-CYCLE
+      // 6. 4 DARK FANTASY THEMES + RAINBOW AUTO-CYCLE
       // ============================================================
       const THEME_LIST = ['crimson', 'gold', 'violet', 'emerald'];
       let rainbowTimer = null;
@@ -1127,7 +1413,7 @@
       applyTheme(localStorage.getItem('cts_bones_theme') || 'crimson');
 
       // ============================================================
-      // 6. FULLSCREEN KEN BURNS CINEMA REEL + MOTION ON/OFF
+      // 7. FULLSCREEN KEN BURNS CINEMA REEL + MOTION ON/OFF
       // ============================================================
       const layerA = document.getElementById('reel-layer-a');
       const layerB = document.getElementById('reel-layer-b');
@@ -1157,7 +1443,7 @@
       });
 
       // ============================================================
-      // 7. WEB AUDIO DARK GOTHIC AMBIENT DRONE + VOLUME CONTROLS
+      // 8. WEB AUDIO DARK GOTHIC AMBIENT DRONE + VOLUME CONTROLS
       // ============================================================
       let audioCtx = null, masterGain = null, musicPlaying = false, musicVol = 0.28;
       function startGothicAudio() {
@@ -1207,7 +1493,7 @@
       });
 
       // ============================================================
-      // 8. COMMUNITY PULSE (ABACUS COUNTER + 1x PER PERSON POLL)
+      // 9. COMMUNITY PULSE (ABACUS COUNTER + 1x PER PERSON POLL)
       // ============================================================
       const NS = 'clever-tales-bones-blood-v1';
       const VOTE_KEY = 'cts_bones_vote_v1';

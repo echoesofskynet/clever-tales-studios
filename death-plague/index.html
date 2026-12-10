@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Death Plague Chronicles — Clever Tales Studios</title>
+  <meta name="description" content="Death Plague Chronicles — Upcoming gothic dark fantasy saga by Clever Tales Studios." />
+  <meta name="theme-color" content="#040807" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(60% 50% at 50% 0%, rgba(16, 185, 129, 0.22), transparent 70%),
+        radial-gradient(45% 45% at 15% 90%, rgba(15, 118, 110, 0.16), transparent 70%),
+        #040706;
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 860px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(8, 14, 12, 0.94);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82), 0 0 36px rgba(16, 185, 129, 0.2);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+    @media (max-width: 720px) {
+      .panel { grid-template-columns: 1fr; max-width: 440px; }
+    }
+    .poster-wrap {
+      background: #020403;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .content {
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .back-link:hover { border-color: #10b981; color: #ffffff; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.18);
+      color: #a7f3d0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #34d399;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    p {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn-primary {
+      background: #10b981;
+      color: #03150e;
+      border: 1px solid #34d399;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.38);
+    }
+    .btn-primary:hover { background: #34d399; transform: translateY(-2px); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .btn-secondary:hover { border-color: #34d399; color: #d1fae5; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="poster-wrap">
+      <img src="../assets/posters/poster_death_plague.webp" alt="Death Plague Chronicles — Official Poster" />
+    </div>
+    <div class="content">
+      <div class="top-bar">
+        <a href="../" class="back-link" data-i18n="back">← CLEVER TALES STUDIOS</a>
+        <span class="pill" data-i18n="status">COMING SOON • IN PRODUCTION</span>
+      </div>
+
+      <div>
+        <div class="eyebrow" data-i18n="eyebrow">// UPCOMING GOTHIC DARK FANTASY SAGA</div>
+        <h1>DEATH PLAGUE CHRONICLES</h1>
+        <p data-i18n="desc">From the shadows of the Black Death rises a new original dark fantasy saga by Clever Tales Studios. This dedicated portal will soon unlock the official trailer, episode roadmap, lore codex, and premiere dates.</p>
+      </div>
+
+      <div class="actions">
+        <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="cta_sub">SUBSCRIBE FOR PREMIERE ↗</a>
+        <a href="../" class="btn btn-secondary" data-i18n="cta_hub">BACK TO STUDIO HUB</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const D = {
+        en: {
+          back: '← CLEVER TALES STUDIOS',
+          status: 'COMING SOON • IN PRODUCTION',
+          eyebrow: '// UPCOMING GOTHIC DARK FANTASY SAGA',
+          desc: 'From the shadows of the Black Death rises a new original dark fantasy saga by Clever Tales Studios. This dedicated portal will soon unlock the official trailer, episode roadmap, lore codex, and premiere dates.',
+          cta_sub: 'SUBSCRIBE FOR PREMIERE ↗',
+          cta_hub: 'BACK TO STUDIO HUB'
+        },
+        pt: {
+          back: '← CLEVER TALES STUDIOS',
+          status: 'EM BREVE • EM PRODUÇÃO',
+          eyebrow: '// PRÓXIMA SAGA DARK FANTASY GÓTICA',
+          desc: 'Das sombras da Peste Negra surge uma nova saga original de dark fantasy da Clever Tales Studios. Em breve este portal dedicado vai abrir o trailer oficial, roadmap de episódios, codex de lore e datas de estreia.',
+          cta_sub: 'INSCREVER-SE PARA ESTREIA ↗',
+          cta_hub: 'VOLTAR AO HUB DO ESTÚDIO'
+        },
+        es: {
+          back: '← CLEVER TALES STUDIOS',
+          status: 'PRÓXIMAMENTE • EN PRODUCCIÓN',
+          eyebrow: '// PRÓXIMA SAGA GÓTICA DE FANTASÍA OSCURA',
+          desc: 'De las sombras de la Peste Negra surge una nueva saga original de fantasía oscura de Clever Tales Studios. Muy pronto este portal dedicado revelará el tráiler oficial, la lista de episodios, el codex y las fechas de estreno.',
+          cta_sub: 'SUSCRIBIRSE PARA EL ESTRENO ↗',
+          cta_hub: 'VOLVER AL HUB DEL ESTUDIO'
+        }
+      };
+      let lang = 'en';
+      try { const s = localStorage.getItem('cts_lang_v1'); if (s && D[s]) lang = s; } catch {}
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const v = D[lang][el.dataset.i18n];
+        if (v) el.textContent = v;
+      });
+    })();
+  </script>
+</body>
+</html>

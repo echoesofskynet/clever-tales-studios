@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronicles of Bones &amp; Blood — Clever Tales Studios</title>
+  <meta name="description" content="Chronicles of Bones & Blood — Official dark fantasy portal by Clever Tales Studios. Full episode archive coming soon." />
+  <meta name="theme-color" content="#080507" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(60% 50% at 50% 0%, rgba(185, 28, 28, 0.25), transparent 70%),
+        radial-gradient(45% 45% at 85% 90%, rgba(217, 119, 6, 0.16), transparent 70%),
+        #060507;
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 860px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(12, 10, 14, 0.94);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 36px rgba(185, 28, 28, 0.22);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+    @media (max-width: 720px) {
+      .panel { grid-template-columns: 1fr; max-width: 440px; }
+    }
+    .poster-wrap {
+      background: #030204;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .content {
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .back-link:hover { border-color: #f59e0b; color: #ffffff; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: rgba(217, 119, 6, 0.2);
+      color: #fde68a;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f59e0b;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    p {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn-primary {
+      background: #b91c1c;
+      color: #ffffff;
+      border: 1px solid #ef4444;
+      box-shadow: 0 0 18px rgba(185, 28, 28, 0.45);
+    }
+    .btn-primary:hover { background: #dc2626; transform: translateY(-2px); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .btn-secondary:hover { border-color: #f59e0b; color: #fef3c7; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="poster-wrap">
+      <img src="../assets/posters/poster_bones_and_blood.webp" alt="Chronicles of Bones & Blood — Official Poster" />
+    </div>
+    <div class="content">
+      <div class="top-bar">
+        <a href="../" class="back-link" data-i18n="back">← CLEVER TALES STUDIOS</a>
+        <span class="pill" data-i18n="status">PORTAL UNDER CONSTRUCTION</span>
+      </div>
+
+      <div>
+        <div class="eyebrow" data-i18n="eyebrow">// DARK FANTASY • 19 VIDEOS LIVE ON YOUTUBE</div>
+        <h1>CHRONICLES OF BONES &amp; BLOOD</h1>
+        <p data-i18n="desc">This dedicated portal is currently being forged — soon featuring the full King Arthur saga, Little Red &amp; the Bloodlines, Dracula, dark fairy tales, Lore Codex, and inline player. In the meantime, watch all 19 published episodes directly on YouTube.</p>
+      </div>
+
+      <div class="actions">
+        <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="cta_en">WATCH ON @BLOODCHRONICLES ↗</a>
+        <a href="https://www.youtube.com/@Sangre_Cronicas" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="cta_es">ESPAÑOL (@SANGRE_CRONICAS) ↗</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const D = {
+        en: {
+          back: '← CLEVER TALES STUDIOS',
+          status: 'PORTAL UNDER CONSTRUCTION',
+          eyebrow: '// DARK FANTASY • 19 VIDEOS LIVE ON YOUTUBE',
+          desc: 'This dedicated portal is currently being forged — soon featuring the full King Arthur saga, Little Red & the Bloodlines, Dracula, dark fairy tales, Lore Codex, and inline player. In the meantime, watch all 19 published episodes directly on YouTube.',
+          cta_en: 'WATCH ON @BLOODCHRONICLES ↗',
+          cta_es: 'ESPAÑOL (@SANGRE_CRONICAS) ↗'
+        },
+        pt: {
+          back: '← CLEVER TALES STUDIOS',
+          status: 'PORTAL EM CONSTRUÇÃO',
+          eyebrow: '// DARK FANTASY • 19 VÍDEOS NO YOUTUBE',
+          desc: 'Este portal dedicado está sendo forjado — em breve com toda a saga do Rei Arthur, Chapeuzinho e as Linhagens de Sangue, Drácula, contos sombrios, Codex de Lore e player integrado. Enquanto isso, assista aos 19 episódios já publicados direto no YouTube.',
+          cta_en: 'ASSISTIR EM @BLOODCHRONICLES ↗',
+          cta_es: 'ESPANHOL (@SANGRE_CRONICAS) ↗'
+        },
+        es: {
+          back: '← CLEVER TALES STUDIOS',
+          status: 'PORTAL EN CONSTRUCCIÓN',
+          eyebrow: '// FANTASÍA OSCURA • 19 VIDEOS EN YOUTUBE',
+          desc: 'Este portal dedicado se está forjando — muy pronto con toda la saga del Rey Arturo, Caperucita y los Linajes de Sangre, Drácula, cuentos oscuros, Codex de Lore y reproductor integrado. Mientras tanto, mira los 19 episodios publicados en YouTube.',
+          cta_en: 'VER EN @BLOODCHRONICLES ↗',
+          cta_es: 'ESPAÑOL (@SANGRE_CRONICAS) ↗'
+        }
+      };
+      let lang = 'en';
+      try { const s = localStorage.getItem('cts_lang_v1'); if (s && D[s]) lang = s; } catch {}
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const v = D[lang][el.dataset.i18n];
+        if (v) el.textContent = v;
+      });
+    })();
+  </script>
+</body>
+</html>

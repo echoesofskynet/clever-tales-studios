@@ -179,6 +179,44 @@
 
     .poll-bar-fill { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
+    /* Guaranteed Dead-Center Desktop Navigation + Clean Mobile Strip */
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .desktop-nav { display: none; }
+    .mobile-nav-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .portal-main { padding-top: 114px; }
+    @media (min-width: 1024px) {
+      .header-inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .header-left { justify-self: start; }
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        justify-self: center;
+        gap: 0.35rem;
+        white-space: nowrap;
+      }
+      .header-right { justify-self: end; }
+      .mobile-nav-strip { display: none !important; }
+      .portal-main { padding-top: 84px; }
+    }
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #040807; }
     ::-webkit-scrollbar-thumb { background: rgba(var(--t-accent-rgb), 0.45); border-radius: 99px; }
@@ -195,10 +233,10 @@
 
   <!-- FIXED TOP NAVIGATION BAR (ECHOES OF SKYNET STYLE) -->
   <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#040908]/92 backdrop-blur-md shadow-[0_6px_28px_rgba(0,0,0,0.72)]">
-    <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-5 py-2.5">
+    <div class="header-inner mx-auto max-w-[1440px] px-3 sm:px-5 py-2.5">
 
       <!-- Top-Left: VOLTAR Button + Crow Plague Doctor Avatar & Brand -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div class="header-left flex items-center gap-2 sm:gap-3 shrink-0">
         <a href="../" id="btn-back-studios" class="hud-btn-steel font-mono-hud inline-flex h-8 items-center gap-1.5 rounded px-2.5 text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0" title="Back to Clever Tales Studios">
           <span>←</span>
           <span data-i18n="nav_back">BACK</span>
@@ -220,8 +258,8 @@
         </a>
       </div>
 
-      <!-- Desktop Navigation -->
-      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1 font-mono-hud text-xs whitespace-nowrap">
+      <!-- Desktop Navigation (Dead-Centered) -->
+      <nav aria-label="Main navigation" class="desktop-nav font-mono-hud text-xs">
         <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">HOME</a>
         <a href="#episodes" data-nav-section="episodes" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-black text-white transition">
           <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)] animate-pulse shrink-0"></span>
@@ -232,7 +270,7 @@
       </nav>
 
       <!-- Top-Right Utility Controls -->
-      <div class="flex items-center gap-1.5 shrink-0">
+      <div class="header-right flex items-center gap-1.5 shrink-0">
         <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hud-btn-steel hidden sm:flex h-8 w-8 items-center justify-center rounded border-[#ff0033]/40 hover:border-[#ff0033] hover:bg-[#ff0033]/15" title="Clever Tales Studios on YouTube" aria-label="YouTube">
           <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
             <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
@@ -273,8 +311,8 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Strip -->
-    <nav aria-label="Mobile navigation" class="flex lg:hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/10 px-3 py-2 font-mono-hud text-xs">
+    <!-- Mobile Navigation Strip (Centered on mobile/tablet, hidden on desktop) -->
+    <nav aria-label="Mobile navigation" class="mobile-nav-strip border-t border-white/10 px-3 py-2 font-mono-hud text-xs">
       <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">HOME</a>
       <a href="#episodes" data-nav-section="episodes" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border text-xs font-black text-white">
         <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)] animate-pulse"></span>
@@ -286,7 +324,7 @@
   </header>
 
   <!-- MAIN PORTAL CONTAINER -->
-  <main class="relative z-10 flex-1 w-full mx-auto max-w-6xl px-4 pt-[114px] lg:pt-[84px] pb-14 space-y-8">
+  <main class="portal-main relative z-10 flex-1 w-full mx-auto max-w-6xl px-4 pb-14 space-y-8">
 
     <!-- ==================== TAB 1: HOME ==================== -->
     <section id="tab-home" data-tab-panel="home" class="tab-panel is-active space-y-8">

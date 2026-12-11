@@ -953,6 +953,12 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    @media (max-width: 640px) {
+      .dp-map-pin { width: 26px; height: 26px; border-width: 1.5px; }
+      .dp-map-pin-icon { font-size: 12px; }
+      .dp-map-pin-num { font-size: 7.5px; padding: 0 3.5px; bottom: -4px; right: -4px; }
+      .dp-map-tooltip { font-size: 8.5px; padding: 2px 6px; bottom: calc(100% + 6px); }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">

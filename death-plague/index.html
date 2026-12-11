@@ -5,66 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DEATH PLAGUE CHRONICLES — Official Saga Portal | Clever Tales Studios</title>
   <link rel="icon" type="image/webp" href="./assets/avatar.webp?v=2" />
-  <meta name="description" content="Official portal for Death Plague Chronicles (Crow — The Plague Doctor) by Clever Tales Studios. Season 1 episodes, official artwork, characters (Crow, Final Episode Woman, Rufus & Husky), and production roadmap." />
+  <meta name="description" content="Official portal for Death Plague Chronicles by Clever Tales Studios (@BloodChronicles). Season 1 (12 interconnected episodes — 3h 32m 20s), Friedrich the Last Plague Doctor, Rufus, Mara, Snow & Bestiary Codex." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Death Plague Chronicles — Official Saga Portal" />
-  <meta property="og:description" content="Crow the Plague Doctor, the Woman of the Fortress, Rufus & the Husky — Season 1 official portal by Clever Tales Studios." />
+  <meta property="og:description" content="Friedrich the Last Plague Doctor, Rufus, Mara & Snow — all 12 Season 1 chapters (3h 32m 20s) on @BloodChronicles." />
   <meta property="og:image" content="https://echoesofskynet.github.io/clever-tales-studios/assets/posters/poster_death_plague.webp?v=2" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#040807" />
+  <meta name="theme-color" content="#080c0d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=9" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=11" />
   <style>
     :root,
     [data-theme="emerald"] {
       --t-accent: #0f9d74;
       --t-accent-rgb: 15, 157, 116;
+      --t-accent-bright: #10b981;
       --t-accent-soft: #5eead4;
       --t-accent-soft-rgb: 94, 234, 212;
       --t-accent-deep: #064e3b;
-      --t-brass: #c2ab78;
-      --t-brass-rgb: 194, 171, 120;
-      --t-parchment: #e5ece6;
-      --t-bg-glow: rgba(15, 157, 116, 0.24);
-      --t-mist-glow: rgba(194, 171, 120, 0.12);
+      --t-brass: #d4aa62;
+      --t-brass-rgb: 212, 170, 98;
+      --t-plague-red: #b91c1c;
+      --t-plague-red-rgb: 185, 28, 28;
+      --t-ice: #38bdf8;
+      --t-ice-rgb: 56, 189, 248;
+      --t-parchment: #ece7da;
+      --t-bg-glow: rgba(16, 165, 122, 0.30);
+      --t-mist-glow: rgba(212, 152, 68, 0.22);
     }
     [data-theme="amber"] {
       --t-accent: #c77710;
       --t-accent-rgb: 199, 119, 16;
-      --t-accent-soft: #fbbf24;
-      --t-accent-soft-rgb: 251, 191, 36;
+      --t-accent-bright: #f59e0b;
+      --t-accent-soft: #fcd34d;
+      --t-accent-soft-rgb: 252, 211, 77;
       --t-accent-deep: #6b3b09;
-      --t-brass: #e4c17a;
-      --t-brass-rgb: 228, 193, 122;
-      --t-parchment: #f0eadc;
-      --t-bg-glow: rgba(199, 119, 16, 0.24);
-      --t-mist-glow: rgba(251, 191, 36, 0.14);
+      --t-brass: #ecc97f;
+      --t-brass-rgb: 236, 201, 127;
+      --t-plague-red: #b91c1c;
+      --t-plague-red-rgb: 185, 28, 28;
+      --t-ice: #7dd3fc;
+      --t-ice-rgb: 125, 211, 252;
+      --t-parchment: #f3ecdd;
+      --t-bg-glow: rgba(217, 119, 6, 0.30);
+      --t-mist-glow: rgba(251, 191, 36, 0.22);
     }
     [data-theme="crimson"] {
       --t-accent: #b91c1c;
       --t-accent-rgb: 185, 28, 28;
-      --t-accent-soft: #f87171;
-      --t-accent-soft-rgb: 248, 113, 113;
+      --t-accent-bright: #dc2626;
+      --t-accent-soft: #fca5a5;
+      --t-accent-soft-rgb: 252, 165, 165;
       --t-accent-deep: #641114;
-      --t-brass: #cbb184;
-      --t-brass-rgb: 203, 177, 132;
-      --t-parchment: #f0e6e4;
-      --t-bg-glow: rgba(185, 28, 28, 0.24);
-      --t-mist-glow: rgba(203, 177, 132, 0.12);
+      --t-brass: #d5b683;
+      --t-brass-rgb: 213, 182, 131;
+      --t-plague-red: #ef4444;
+      --t-plague-red-rgb: 239, 68, 68;
+      --t-ice: #7dd3fc;
+      --t-ice-rgb: 125, 211, 252;
+      --t-parchment: #f2e8e5;
+      --t-bg-glow: rgba(185, 28, 28, 0.30);
+      --t-mist-glow: rgba(213, 182, 131, 0.20);
     }
     [data-theme="slate"] {
       --t-accent: #0284c7;
       --t-accent-rgb: 2, 132, 199;
+      --t-accent-bright: #0ea5e9;
       --t-accent-soft: #7dd3fc;
       --t-accent-soft-rgb: 125, 211, 252;
       --t-accent-deep: #0c4a6e;
-      --t-brass: #b5c3ce;
-      --t-brass-rgb: 181, 195, 206;
-      --t-parchment: #e4edf2;
-      --t-bg-glow: rgba(2, 132, 199, 0.22);
-      --t-mist-glow: rgba(125, 211, 252, 0.12);
+      --t-brass: #c4d1db;
+      --t-brass-rgb: 196, 209, 219;
+      --t-plague-red: #dc2626;
+      --t-plague-red-rgb: 220, 38, 38;
+      --t-ice: #bae6fd;
+      --t-ice-rgb: 186, 230, 253;
+      --t-parchment: #e8f1f6;
+      --t-bg-glow: rgba(14, 165, 233, 0.28);
+      --t-mist-glow: rgba(196, 209, 219, 0.18);
     }
 
     * { box-sizing: border-box; }
@@ -72,17 +92,17 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: #040807;
+      background: #080c0d;
       color: var(--t-parchment);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
 
     .font-gothic { font-family: 'Cinzel', Georgia, serif; }
     .font-display-gothic { font-family: 'Cinzel', Georgia, serif; }
-    .font-chronicle { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .font-chronicle { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
     .font-mono-hud {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       letter-spacing: 0.04em;
     }
 
@@ -102,9 +122,9 @@
       opacity: 0;
       transition: opacity 1.8s ease-in-out;
       will-change: transform, opacity;
-      filter: brightness(0.40) contrast(1.12) saturate(0.82);
+      filter: brightness(0.42) contrast(1.14) saturate(0.92);
     }
-    .reel-layer.is-visible { opacity: 0.54; }
+    .reel-layer.is-visible { opacity: 0.52; }
     .reel-layer.ken-a { animation: kenBurnsA 22s ease-in-out infinite alternate; }
     .reel-layer.ken-b { animation: kenBurnsB 24s ease-in-out infinite alternate; }
     body.motion-off .reel-layer { animation: none !important; transform: scale(1.02) !important; }
@@ -118,16 +138,17 @@
       100% { transform: scale(1.03) translate3d(-1.5%, 1.5%, 0); }
     }
 
+    /* Multi-Tonal Black Death Atmosphere (Alchemical Emerald + Lantern Brass + Quarantine Crimson + Wet Catacomb Slate) */
     .reel-overlay {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, var(--t-bg-glow), transparent 72%),
-        radial-gradient(ellipse 70% 45% at 50% 100%, var(--t-mist-glow), transparent 72%),
-        radial-gradient(circle at 50% 50%, transparent 45%, rgba(2, 6, 5, 0.76) 100%),
-        linear-gradient(180deg, rgba(4,9,8,0.78) 0%, rgba(4,8,7,0.88) 55%, rgba(3,7,6,0.97) 100%);
+        radial-gradient(ellipse 65% 48% at 12% 8%, var(--t-bg-glow), transparent 68%),
+        radial-gradient(ellipse 60% 44% at 88% 90%, var(--t-mist-glow), transparent 66%),
+        radial-gradient(ellipse 48% 36% at 88% 12%, rgba(var(--t-plague-red-rgb), 0.16), transparent 68%),
+        linear-gradient(180deg, rgba(8, 12, 14, 0.74) 0%, rgba(9, 14, 15, 0.85) 55%, rgba(6, 10, 11, 0.96) 100%);
     }
 
     /* Drifting Plague Ash & Alchemical Spores Canvas */
@@ -136,124 +157,228 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      opacity: 0.75;
+      opacity: 0.80;
     }
     body.motion-off #ash-canvas { opacity: 0.15; }
 
-    /* Engraved Plague Silver-Emerald Metallic Title */
+    /* Engraved Vellum-Silver & Emerald Metallic Title */
     .plague-title-metal {
-      background: linear-gradient(180deg, #f3faf6 0%, #c7dcd3 45%, var(--t-accent-soft) 100%);
+      background: linear-gradient(180deg, #faf7ef 0%, #dcd4be 46%, var(--t-accent-soft) 95%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.92));
+      filter: drop-shadow(0 5px 22px rgba(0, 0, 0, 0.92));
+    }
+
+    /* Forged Quarantine Header with Emerald + Brass + Plague-Red Bottom Trim */
+    .dp-header {
+      background: linear-gradient(180deg, rgba(13, 19, 21, 0.96) 0%, rgba(8, 12, 14, 0.95) 100%);
+      border-bottom: 1px solid rgba(var(--t-brass-rgb), 0.34);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.85);
+    }
+    .dp-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 4%, rgba(var(--t-accent-rgb), 0.90) 26%, rgba(var(--t-brass-rgb), 0.95) 50%, rgba(var(--t-plague-red-rgb), 0.80) 74%, transparent 96%);
+      pointer-events: none;
     }
 
     /* Quarantine Stone & Oxidized Brass Codex Panels */
     .hud-panel {
       position: relative;
       background:
-        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(var(--t-accent-rgb), 0.10), transparent 65%),
-        linear-gradient(168deg, rgba(11, 21, 18, 0.94), rgba(5, 10, 9, 0.98));
-      border: 1px solid rgba(var(--t-brass-rgb), 0.28);
+        radial-gradient(ellipse 80% 50% at 0% 0%, rgba(var(--t-accent-rgb), 0.15), transparent 60%),
+        radial-gradient(ellipse 68% 48% at 100% 100%, rgba(var(--t-brass-rgb), 0.11), transparent 60%),
+        linear-gradient(160deg, rgba(17, 25, 27, 0.95) 0%, rgba(10, 15, 16, 0.98) 100%);
+      border: 1px solid rgba(var(--t-brass-rgb), 0.34);
       box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.78),
-        inset 0 1px 0 rgba(var(--t-accent-soft-rgb), 0.16),
-        inset 0 0 0 3px rgba(0, 0, 0, 0.35);
+        0 22px 54px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(235, 248, 240, 0.14),
+        inset 0 0 0 1px rgba(var(--t-accent-rgb), 0.14);
       backdrop-filter: blur(10px);
     }
     .hud-panel::before {
       content: "";
       position: absolute;
       top: -1px;
-      left: 16%;
-      right: 16%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(var(--t-accent-soft-rgb), 0.72), transparent);
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(var(--t-accent-rgb), 0.85), rgba(var(--t-brass-rgb), 0.95), rgba(var(--t-accent-rgb), 0.85), transparent);
       pointer-events: none;
     }
-    .codex-corners::after {
+
+    /* Sculpted Oxidized-Brass Vault Bolts with Alchemical Emerald Rivets */
+    .dp-bolt {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .dp-bolt::before {
       content: "";
       position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(var(--t-brass-rgb), 0.14);
-      border-radius: inherit;
-      pointer-events: none;
+      inset: 0;
+      border-color: var(--t-brass);
+      border-style: solid;
+      border-width: 0;
     }
+    .dp-bolt::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--t-accent-bright);
+      border: 1px solid var(--t-brass);
+      box-shadow: 0 0 9px rgba(var(--t-accent-rgb), 0.95);
+    }
+    .dp-bolt-tl { top: 8px; left: 8px; }
+    .dp-bolt-tl::before { border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 3px; }
+    .dp-bolt-tl::after { top: 4px; left: 4px; }
+    .dp-bolt-tr { top: 8px; right: 8px; }
+    .dp-bolt-tr::before { border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 3px; }
+    .dp-bolt-tr::after { top: 4px; right: 4px; }
+    .dp-bolt-bl { bottom: 8px; left: 8px; }
+    .dp-bolt-bl::before { border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 3px; }
+    .dp-bolt-bl::after { bottom: 4px; left: 4px; }
+    .dp-bolt-br { bottom: 8px; right: 8px; }
+    .dp-bolt-br::before { border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 3px; }
+    .dp-bolt-br::after { bottom: 4px; right: 4px; }
+
+    /* Black Death Quarantine Crest Divider (Emerald -> Brass + Plague Cross Emblem) */
+    .dp-plague-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+    }
+    .dp-plague-divider::before,
+    .dp-plague-divider::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(var(--t-accent-rgb), 0.8) 35%, rgba(var(--t-brass-rgb), 0.9) 85%, transparent);
+    }
+    .dp-plague-divider::after {
+      background: linear-gradient(270deg, transparent, rgba(var(--t-accent-rgb), 0.8) 35%, rgba(var(--t-brass-rgb), 0.9) 85%, transparent);
+    }
+    .dp-plague-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.22rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--t-brass-rgb), 0.60);
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.30), rgba(14, 21, 22, 0.96));
+      color: var(--t-brass);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.26);
+    }
+    .dp-cross {
+      color: #ef4444;
+      text-shadow: 0 0 8px rgba(220, 38, 38, 0.75);
+      font-weight: 900;
+    }
+
     .plague-divider {
       display: flex;
       align-items: center;
       gap: 0.75rem;
       color: var(--t-brass);
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.18em;
     }
     .plague-divider::before,
     .plague-divider::after {
       content: "";
       flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(var(--t-accent-soft-rgb), 0.5), transparent);
+      height: 2px;
+      background: linear-gradient(90deg, rgba(var(--t-accent-rgb), 0.9), rgba(var(--t-brass-rgb), 0.85), transparent);
+    }
+    .plague-divider::before {
+      background: linear-gradient(270deg, rgba(var(--t-accent-rgb), 0.9), rgba(var(--t-brass-rgb), 0.85), transparent);
+    }
+
+    /* Two-Tone Quarantine Ledger (Warm Lantern Brass Plaque vs Deep Alchemical Emerald Poll) */
+    .dp-ledger-left {
+      background: linear-gradient(135deg, rgba(var(--t-brass-rgb), 0.18) 0%, rgba(22, 22, 18, 0.90) 100%);
+      border-bottom: 1px solid rgba(var(--t-brass-rgb), 0.28);
+    }
+    @media (min-width: 768px) {
+      .dp-ledger-left {
+        border-bottom: none;
+        border-right: 2px solid rgba(var(--t-brass-rgb), 0.36);
+      }
+    }
+    .dp-ledger-right {
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.15) 0%, rgba(12, 19, 20, 0.94) 100%);
     }
 
     .hud-btn-steel {
-      background: linear-gradient(180deg, rgba(14, 26, 22, 0.92), rgba(7, 14, 12, 0.96));
-      border: 1px solid rgba(var(--t-brass-rgb), 0.30);
-      color: #dce7e0;
-      box-shadow: inset 0 1px 0 rgba(210, 245, 232, 0.08), 0 4px 14px rgba(0, 0, 0, 0.48);
+      background: linear-gradient(180deg, rgba(22, 33, 35, 0.94), rgba(11, 18, 19, 0.97));
+      border: 1px solid rgba(var(--t-brass-rgb), 0.38);
+      color: #e6efe9;
+      box-shadow: inset 0 1px 0 rgba(220, 248, 236, 0.12), 0 4px 14px rgba(0, 0, 0, 0.48);
       transition: all 0.22s ease;
     }
     .hud-btn-steel:hover {
-      border-color: rgba(var(--t-accent-soft-rgb), 0.8);
-      background: linear-gradient(180deg, rgba(var(--t-accent-rgb), 0.28), rgba(8, 17, 14, 0.96));
+      border-color: var(--t-accent-soft);
+      background: linear-gradient(180deg, rgba(var(--t-accent-rgb), 0.32), rgba(12, 22, 21, 0.96));
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.22);
+      box-shadow: 0 0 20px rgba(var(--t-accent-rgb), 0.28);
     }
     .btn-primary-accent {
-      background: linear-gradient(160deg, var(--t-accent) 0%, var(--t-accent-deep) 100%);
-      border: 1px solid rgba(var(--t-brass-rgb), 0.65);
-      color: #f4fbf7;
+      background: linear-gradient(160deg, var(--t-accent-bright) 0%, var(--t-accent) 48%, var(--t-accent-deep) 100%);
+      border: 1px solid rgba(var(--t-brass-rgb), 0.78);
+      color: #f6fdf9;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-      box-shadow: 0 10px 28px rgba(var(--t-accent-rgb), 0.38), inset 0 1px 0 rgba(209, 250, 229, 0.28);
+      box-shadow: 0 10px 28px rgba(var(--t-accent-rgb), 0.42), inset 0 1px 0 rgba(209, 250, 229, 0.34);
       transition: all 0.22s ease;
     }
     .btn-primary-accent:hover {
-      filter: brightness(1.14);
+      filter: brightness(1.12);
       transform: translateY(-1px);
-      border-color: var(--t-accent-soft);
-      box-shadow: 0 14px 36px rgba(var(--t-accent-rgb), 0.52);
+      border-color: #fef3c7;
+      box-shadow: 0 14px 36px rgba(var(--t-accent-rgb), 0.58), 0 0 22px rgba(var(--t-brass-rgb), 0.28);
     }
 
-    .nav-section-link { color: #c4d5cc; }
-    .nav-section-link:hover { color: #f2fbf6; background: rgba(var(--t-accent-rgb), 0.12); }
+    .nav-section-link { color: #cbdcd4; }
+    .nav-section-link:hover { color: #f6fdf9; background: rgba(var(--t-accent-rgb), 0.14); }
     .nav-section-link.is-active {
       color: #ffffff;
-      background: rgba(var(--t-accent-rgb), 0.24);
-      border-color: rgba(var(--t-brass-rgb), 0.62);
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.32), rgba(16, 26, 26, 0.92));
+      border-color: rgba(var(--t-brass-rgb), 0.72);
     }
     .nav-featured {
-      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.34), rgba(var(--t-accent-deep), 0.62));
-      border-color: rgba(var(--t-brass-rgb), 0.72);
-      box-shadow: 0 0 20px rgba(var(--t-accent-rgb), 0.26);
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.44), rgba(6, 78, 59, 0.76));
+      border-color: rgba(var(--t-brass-rgb), 0.82);
+      box-shadow: 0 0 22px rgba(var(--t-accent-rgb), 0.30);
     }
     .nav-featured:hover, .nav-featured.is-active {
-      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.52), rgba(var(--t-accent-deep), 0.78));
-      border-color: var(--t-accent-soft);
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.62), rgba(6, 78, 59, 0.90));
+      border-color: #a7f3d0;
     }
 
-    .lang-btn { color: #9ab0a5; transition: all 0.15s ease; }
+    .lang-btn { color: #9fb5ac; transition: all 0.15s ease; }
     .lang-btn.is-active {
-      background: linear-gradient(135deg, var(--t-accent), var(--t-accent-deep));
+      background: linear-gradient(135deg, var(--t-accent-bright), var(--t-accent-deep));
       color: #ffffff;
       font-weight: 800;
-      box-shadow: inset 0 0 0 1px rgba(var(--t-brass-rgb), 0.65);
+      box-shadow: inset 0 0 0 1px rgba(var(--t-brass-rgb), 0.72);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
     }
 
     .theme-dot {
-      border: 2px solid rgba(var(--t-brass-rgb), 0.35);
+      border: 2px solid rgba(var(--t-brass-rgb), 0.40);
       transition: transform 0.18s ease, border-color 0.18s ease;
       cursor: pointer;
     }
@@ -263,17 +388,134 @@
       background: conic-gradient(#0f9d74, #c77710, #b91c1c, #0284c7, #0f9d74);
     }
 
+    /* Home Featured & Cast Cards — Multi-Tonal Catacomb Stone + Brass Trim */
     .ep-card {
-      background: linear-gradient(170deg, rgba(13, 24, 21, 0.95), rgba(6, 12, 10, 0.98));
-      border: 1px solid rgba(var(--t-brass-rgb), 0.25);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      position: relative;
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 100%, rgba(var(--t-brass-rgb), 0.11), transparent 70%),
+        linear-gradient(175deg, rgba(18, 27, 29, 0.96) 0%, rgba(10, 16, 17, 0.98) 100%);
+      border: 1px solid rgba(var(--t-brass-rgb), 0.34);
+      border-top: 3px solid var(--t-accent-bright);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(220, 248, 236, 0.12);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .ep-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(var(--t-accent-soft-rgb), 0.75);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8), 0 0 28px rgba(var(--t-accent-rgb), 0.22);
+      border-color: var(--t-accent-soft);
+      border-top-color: var(--t-brass);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.84), 0 0 30px rgba(var(--t-accent-rgb), 0.30);
     }
+    .ep-card-bestiary { border-top-color: #dc2626; }
+    .ep-card-companions { border-top-color: #f59e0b; }
+
+    /* Oxidized-Brass & Alchemical Emerald Apothecary Medallion */
+    .dp-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 900;
+      font-size: 12px;
+      color: #f4fdf9;
+      background: radial-gradient(circle at 32% 28%, #34d399 0%, var(--t-accent) 52%, #05382a 100%);
+      border: 2px solid var(--t-brass);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.85),
+        0 0 14px rgba(var(--t-accent-rgb), 0.55),
+        inset 0 1px 2px rgba(220, 255, 240, 0.45);
+    }
+    .dp-seal-north {
+      background: radial-gradient(circle at 32% 28%, #7dd3fc 0%, #0284c7 52%, #082f49 100%);
+      border-color: #bae6fd;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), 0 0 16px rgba(56, 189, 248, 0.55);
+    }
+
+    /* Quarantine Codex Chronicle Spine (Ep I-X Outbreak Emerald -> Ep XI-XII Northern Ice) */
+    .dp-codex-list {
+      position: relative;
+    }
+    @media (min-width: 768px) {
+      .dp-codex-list {
+        padding-left: 26px;
+      }
+      .dp-codex-list::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 22px;
+        bottom: 22px;
+        width: 2px;
+        background: linear-gradient(180deg, var(--t-brass) 0%, var(--t-accent-bright) 18%, rgba(var(--t-brass-rgb), 0.65) 55%, var(--t-accent-bright) 78%, var(--t-ice) 100%);
+        box-shadow: 0 0 10px rgba(var(--t-accent-rgb), 0.45);
+      }
+    }
+
+    .dp-ep-wrap {
+      position: relative;
+    }
+    @media (min-width: 768px) {
+      .dp-ep-wrap::before {
+        content: "";
+        position: absolute;
+        left: -23px;
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+        width: 11px;
+        height: 11px;
+        background: var(--t-accent-bright);
+        border: 2px solid var(--t-brass);
+        box-shadow: 0 0 12px rgba(var(--t-accent-rgb), 0.85);
+        z-index: 2;
+      }
+      .dp-ep-wrap::after {
+        content: "";
+        position: absolute;
+        left: -12px;
+        top: 50%;
+        width: 12px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--t-brass), rgba(var(--t-accent-rgb), 0.85));
+      }
+      .dp-ep-wrap-north::before {
+        background: #38bdf8;
+        border-color: #e0f2fe;
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.9);
+      }
+      .dp-ep-wrap-north::after {
+        background: linear-gradient(90deg, #bae6fd, #0284c7);
+      }
+    }
+
+    .dp-ep-row {
+      position: relative;
+      background:
+        linear-gradient(100deg, rgba(11, 16, 18, 0.98) 0%, rgba(17, 27, 27, 0.96) 46%, rgba(24, 24, 19, 0.94) 100%);
+      border: 1px solid rgba(var(--t-brass-rgb), 0.34);
+      border-left: 4px solid var(--t-accent-bright);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(235, 248, 240, 0.12);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .dp-ep-row:hover {
+      transform: translateX(3px) translateY(-2px);
+      border-color: var(--t-accent-soft) !important;
+      border-left-color: var(--t-brass) !important;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.82), 0 0 28px rgba(var(--t-accent-rgb), 0.30);
+    }
+    .dp-ep-row-north {
+      background:
+        linear-gradient(100deg, rgba(10, 15, 22, 0.98) 0%, rgba(14, 24, 34, 0.96) 48%, rgba(19, 30, 40, 0.94) 100%);
+      border-color: rgba(125, 211, 252, 0.34);
+      border-left: 4px solid #38bdf8;
+    }
+    .dp-ep-row-north:hover {
+      border-color: #7dd3fc !important;
+      border-left-color: #e0f2fe !important;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.82), 0 0 28px rgba(56, 189, 248, 0.30);
+    }
+
     .plague-roman-num {
       font-family: 'Cinzel', Georgia, serif;
       background: linear-gradient(180deg, #effaf4 0%, var(--t-accent-soft) 100%);
@@ -319,8 +561,8 @@
     .reel-seg {
       height: 5px;
       border-radius: 2px;
-      background: rgba(var(--t-brass-rgb), 0.20);
-      border: 1px solid rgba(var(--t-brass-rgb), 0.18);
+      background: rgba(var(--t-brass-rgb), 0.22);
+      border: 1px solid rgba(var(--t-brass-rgb), 0.20);
       overflow: hidden;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -334,20 +576,20 @@
 
     /* Season 1 / Season 2 Sub-Navigation Bar */
     .universe-subtab {
-      color: #bcd0c6;
+      color: #c5d8cf;
       border: 1px solid transparent;
       transition: all 0.2s ease;
     }
     .universe-subtab:hover {
       color: #ffffff;
-      background: rgba(var(--t-accent-rgb), 0.12);
-      border-color: rgba(var(--t-brass-rgb), 0.30);
+      background: rgba(var(--t-accent-rgb), 0.14);
+      border-color: rgba(var(--t-brass-rgb), 0.32);
     }
     .universe-subtab.is-active {
       color: #ffffff;
-      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.36), rgba(var(--t-accent-deep), 0.65));
-      border-color: rgba(var(--t-brass-rgb), 0.75);
-      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.28);
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.40), rgba(var(--t-accent-deep), 0.70));
+      border-color: rgba(var(--t-brass-rgb), 0.80);
+      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.30);
     }
 
     /* Guaranteed Dead-Center Desktop Navigation + Clean Mobile Strip */
@@ -389,7 +631,7 @@
     }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #040807; }
+    ::-webkit-scrollbar-track { background: #070b0c; }
     ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--t-brass), var(--t-accent)); border-radius: 99px; }
   </style>
 </head>
@@ -404,11 +646,11 @@
   <!-- Drifting Plague Ash & Alchemical Spores -->
   <canvas id="ash-canvas" aria-hidden="true"></canvas>
 
-  <!-- FIXED TOP NAVIGATION BAR (GOTHIC PLAGUE CODEX) -->
-  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-emerald-400/20 bg-[#050a08]/[0.94] backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.82)]">
+  <!-- FIXED TOP NAVIGATION BAR (14TH-CENTURY BLACK DEATH FORGED HEADER) -->
+  <header id="main-header" class="dp-header fixed top-0 left-0 right-0 z-40 backdrop-blur-md">
     <div class="header-inner mx-auto max-w-[1440px] px-3 sm:px-5 py-2.5">
 
-      <!-- Top-Left: VOLTAR Button + Crow Plague Doctor Avatar & Brand -->
+      <!-- Top-Left: VOLTAR Button + Plague Doctor Avatar & Brand -->
       <div class="header-left flex items-center gap-2 sm:gap-3 shrink-0">
         <a href="../" id="btn-back-studios" class="hud-btn-steel font-mono-hud inline-flex h-8 items-center gap-1.5 rounded px-2.5 text-[11px] font-bold tracking-wider whitespace-nowrap shrink-0" title="Back to Clever Tales Studios">
           <span>←</span>
@@ -416,15 +658,15 @@
         </a>
 
         <a href="#home" data-nav-section="home" class="flex items-center gap-2 shrink-0 group">
-          <div class="relative h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden rounded-full border-2 border-[var(--t-brass)] bg-black shadow-[0_0_14px_rgba(var(--t-accent-rgb),0.4)]">
-            <img src="./assets/avatar.webp?v=2" alt="Death Plague Chronicles Crow emblem" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+          <div class="relative h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden rounded-full border-2 border-[var(--t-brass)] bg-black shadow-[0_0_16px_rgba(var(--t-accent-rgb),0.5)]">
+            <img src="./assets/avatar.webp?v=2" alt="Death Plague Chronicles emblem" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
           </div>
           <div class="shrink-0">
             <div class="font-gothic whitespace-nowrap text-[11px] sm:text-xs xl:text-[13px] font-black uppercase tracking-wider text-emerald-50 group-hover:text-white">
               DEATH PLAGUE
             </div>
-            <div class="font-chronicle hidden sm:flex items-center gap-1.5 text-xs italic text-emerald-200/75 whitespace-nowrap">
-              <span class="text-[var(--t-brass)]">🕯️</span>
+            <div class="font-chronicle hidden sm:flex items-center gap-1.5 text-[11px] text-amber-200/80 whitespace-nowrap">
+              <span class="dp-cross">✝</span>
               <span>@BloodChronicles</span>
             </div>
           </div>
@@ -435,7 +677,7 @@
       <nav aria-label="Main navigation" class="desktop-nav font-mono-hud text-[11px] font-bold">
         <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent transition">HOME</a>
         <a href="#episodes" data-nav-section="episodes" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded border text-[11px] font-black text-emerald-50 transition">
-          <span class="text-[var(--t-brass)] text-xs leading-none">✦</span>
+          <span class="dp-cross text-xs leading-none">✝</span>
           <span data-i18n="nav_episodes">DEATH CHRONICLES UNIVERSE</span>
         </a>
         <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">CHARACTERS</a>
@@ -451,7 +693,7 @@
         </a>
 
         <!-- Language Switcher -->
-        <div id="lang-switcher" class="flex h-8 items-center gap-0.5 rounded border border-emerald-400/25 bg-[#07110e]/90 p-0.5 font-mono-hud text-[10px] sm:text-[11px] font-bold shrink-0">
+        <div id="lang-switcher" class="flex h-8 items-center gap-0.5 rounded border border-amber-500/30 bg-[#0d1617]/90 p-0.5 font-mono-hud text-[10px] sm:text-[11px] font-bold shrink-0">
           <button type="button" data-lang-pick="en" class="lang-btn is-active rounded px-1.5 sm:px-2 py-1">EN</button>
           <button type="button" data-lang-pick="pt" class="lang-btn rounded px-1.5 sm:px-2 py-1">PT</button>
           <button type="button" data-lang-pick="es" class="lang-btn rounded px-1.5 sm:px-2 py-1">ES</button>
@@ -464,32 +706,32 @@
         </button>
 
         <!-- 5-Track Gothic Plague Soundtrack + Volume -->
-        <div id="music-controls" class="flex h-8 items-center rounded border border-emerald-400/25 bg-[#07110e]/90 overflow-hidden font-mono-hud text-[10px] font-bold shrink-0">
+        <div id="music-controls" class="flex h-8 items-center rounded border border-amber-500/30 bg-[#0d1617]/90 overflow-hidden font-mono-hud text-[10px] font-bold shrink-0">
           <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-emerald-50 hover:bg-emerald-500/15 hover:text-white transition whitespace-nowrap cursor-pointer" title="Toggle soundtrack">
             <span id="sound-icon">🔊</span>
             <span id="label-sound" class="hidden sm:inline">MUSIC: ON</span>
           </button>
-          <button id="btn-vol-down" type="button" class="flex h-full items-center justify-center border-l border-emerald-400/20 px-2 text-sm font-black leading-none text-emerald-100 hover:bg-emerald-500/20 hover:text-white active:bg-emerald-500/30 transition cursor-pointer select-none" title="Volume -10%" aria-label="Decrease volume">−</button>
+          <button id="btn-vol-down" type="button" class="flex h-full items-center justify-center border-l border-amber-500/20 px-2 text-sm font-black leading-none text-emerald-100 hover:bg-emerald-500/20 hover:text-white active:bg-emerald-500/30 transition cursor-pointer select-none" title="Volume -10%" aria-label="Decrease volume">−</button>
           <span id="label-vol-pct" class="inline-flex items-center justify-center min-w-[36px] px-1 text-[10px] font-bold text-[var(--t-accent-soft)] tabular-nums select-none">60%</span>
-          <button id="btn-vol-up" type="button" class="flex h-full items-center justify-center border-l border-emerald-400/20 px-2 text-sm font-black leading-none text-emerald-100 hover:bg-emerald-500/20 hover:text-white active:bg-emerald-500/30 transition cursor-pointer select-none" title="Volume +10%" aria-label="Increase volume">+</button>
+          <button id="btn-vol-up" type="button" class="flex h-full items-center justify-center border-l border-amber-500/20 px-2 text-sm font-black leading-none text-emerald-100 hover:bg-emerald-500/20 hover:text-white active:bg-emerald-500/30 transition cursor-pointer select-none" title="Volume +10%" aria-label="Increase volume">+</button>
         </div>
 
         <!-- 4 Gothic Plague Themes + Rainbow -->
-        <div class="flex h-8 items-center gap-1.5 rounded border border-emerald-400/25 bg-[#07110e]/90 px-2 shrink-0">
+        <div class="flex h-8 items-center gap-1.5 rounded border border-amber-500/30 bg-[#0d1617]/90 px-2 shrink-0">
           <button type="button" data-theme-pick="emerald" class="theme-dot is-active hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#0f9d74]" title="Plague Emerald"></button>
           <button type="button" data-theme-pick="amber" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#c77710]" title="Lantern Amber"></button>
           <button type="button" data-theme-pick="crimson" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#b91c1c]" title="Blood Plague"></button>
-          <button type="button" data-theme-pick="slate" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#0284c7]" title="Storm Steel"></button>
+          <button type="button" data-theme-pick="slate" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#0284c7]" title="Northern Ice"></button>
           <button type="button" data-theme-pick="rainbow" class="theme-dot theme-dot-rainbow h-3.5 w-3.5 rounded-full" title="Auto Cycle Realms"></button>
         </div>
       </div>
     </div>
 
     <!-- Mobile Navigation Strip (Centered on mobile/tablet, hidden on desktop) -->
-    <nav aria-label="Mobile navigation" class="mobile-nav-strip border-t border-emerald-400/20 px-3 py-2 font-mono-hud text-[11px] font-bold">
+    <nav aria-label="Mobile navigation" class="mobile-nav-strip border-t border-amber-500/20 px-3 py-2 font-mono-hud text-[11px] font-bold">
       <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-emerald-500/5">HOME</a>
       <a href="#episodes" data-nav-section="episodes" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border text-[11px] font-black text-emerald-50">
-        <span class="text-[var(--t-brass)]">✦</span>
+        <span class="dp-cross">✝</span>
         <span data-i18n="nav_episodes">DEATH CHRONICLES UNIVERSE</span>
       </a>
       <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-emerald-500/5">CHARACTERS</a>
@@ -503,29 +745,35 @@
     <!-- ==================== TAB 1: HOME ==================== -->
     <section id="tab-home" data-tab-panel="home" class="tab-panel is-active space-y-8">
 
-      <!-- SECTION 1: GOTHIC PLAGUE CODEX HERO STAGE -->
-      <div id="hero-reel-card" class="hud-panel codex-corners relative overflow-hidden rounded-xl">
+      <!-- SECTION 1: 14TH-CENTURY BLACK DEATH QUARANTINE HERO STAGE -->
+      <div id="hero-reel-card" class="hud-panel relative overflow-hidden rounded-xl">
+        <!-- Sculpted Oxidized-Brass Vault Corner Bolts -->
+        <span class="dp-bolt dp-bolt-tl" aria-hidden="true"></span>
+        <span class="dp-bolt dp-bolt-tr" aria-hidden="true"></span>
+        <span class="dp-bolt dp-bolt-bl" aria-hidden="true"></span>
+        <span class="dp-bolt dp-bolt-br" aria-hidden="true"></span>
+
         <!-- Double-Buffered Live Chronicle Stage -->
         <div id="hero-reel-stage" class="absolute inset-0 overflow-hidden bg-black">
           <img id="hero-reel-a" src="./assets/reel/reel_01.webp" alt="Death Plague Chronicles gothic showcase" class="hero-reel-img is-visible" />
           <img id="hero-reel-b" src="./assets/reel/reel_02.webp" alt="" class="hero-reel-img" />
-          <div class="absolute inset-0 bg-gradient-to-r from-[#040907]/[0.95] via-[#06100d]/[0.76] to-[#040907]/25"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#040807]/[0.96] via-transparent to-[#040807]/55"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#090e10]/[0.96] via-[#0c1a18]/[0.78] to-[#080d0e]/30"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#080c0d]/[0.96] via-transparent to-[#090e10]/55"></div>
         </div>
 
         <!-- Top Quarantine Codex Crest Bar -->
-        <div class="relative z-10 flex items-center justify-between gap-2 border-b border-emerald-400/20 bg-[#050b09]/75 backdrop-blur-sm px-5 py-2.5 font-mono-hud text-[11px] text-emerald-100/85">
+        <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-500/30 bg-[#0b1315]/80 backdrop-blur-sm px-6 py-2.5 font-mono-hud text-[11px] text-emerald-100/90">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-[var(--t-brass)] font-bold">🕯️ QUARANTINE CODEX</span>
-            <span class="hidden sm:inline text-emerald-200/50">•</span>
-            <span class="hidden sm:inline font-chronicle italic text-sm text-emerald-100/80 tracking-normal">@BloodChronicles</span>
-            <span class="hidden md:inline-flex items-center gap-1.5 rounded border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200">
-              <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
+            <span class="text-[var(--t-brass)] font-bold"><span class="dp-cross">✝</span> 1346 • 1352 • 1361</span>
+            <span class="hidden sm:inline text-emerald-200/45">•</span>
+            <span class="hidden sm:inline text-xs text-emerald-100/80">@BloodChronicles</span>
+            <span class="hidden md:inline-flex items-center gap-1.5 rounded border border-emerald-400/45 bg-emerald-950/65 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200">
+              <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
               <span data-i18n="hero_badge">SEASON 1 • 12 EPISODES • 3H 32M</span>
             </span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button id="btn-track-next" type="button" class="inline-flex items-center gap-1.5 rounded border border-emerald-400/35 bg-[#07120f]/85 px-2.5 py-1 text-[10px] font-bold text-emerald-200 hover:border-[var(--t-accent-soft)] hover:bg-emerald-500/15 hover:text-white transition cursor-pointer" title="Next soundtrack">
+            <button id="btn-track-next" type="button" class="inline-flex items-center gap-1.5 rounded border border-amber-500/45 bg-[#101a1c]/90 px-2.5 py-1 text-[10px] font-bold text-amber-200 hover:border-[var(--t-accent-soft)] hover:bg-emerald-500/15 hover:text-white transition cursor-pointer" title="Next soundtrack">
               <span class="text-[var(--t-brass)]">♪</span>
               <span id="track-name-display" class="max-w-[135px] sm:max-w-none truncate">BLACK DEATH BELLS</span>
               <span class="text-emerald-300/70">⏭</span>
@@ -535,30 +783,30 @@
 
         <!-- Hero Main Copy -->
         <div class="relative z-10 px-6 py-11 sm:px-10 sm:py-16 max-w-2xl space-y-5">
-          <div class="inline-flex items-center gap-2 font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-brass)]">
+          <div class="inline-flex items-center gap-2 font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">
             <span data-i18n="hero_eyebrow">✦ 14TH-CENTURY EUROPE • YEAR 10 AFTER THE OUTBREAK</span>
           </div>
 
-          <h1 class="font-display-gothic text-3xl sm:text-5xl font-black uppercase tracking-wide leading-[1.08] plague-title-metal">
+          <h1 class="font-display-gothic text-3xl sm:text-5xl font-black uppercase tracking-wide leading-[1.1] plague-title-metal">
             DEATH PLAGUE <span class="block sm:inline">CHRONICLES</span>
           </h1>
 
           <div class="plague-divider max-w-sm">
-            <span>🕯️</span>
+            <span><span class="dp-cross">✝</span> 🕯️ <span class="dp-cross">✝</span></span>
           </div>
 
-          <p data-i18n="hero_desc" class="font-chronicle text-lg sm:text-xl leading-relaxed text-[#dbe8e0] max-w-xl">
+          <p data-i18n="hero_desc" class="font-chronicle text-base sm:text-lg leading-relaxed text-[#e6ece6] max-w-xl">
             Ten years after the Black Death mutated beyond human comprehension and swallowed Europe, the last surviving Plague Doctor and his loyal wolfhound venture through cursed marshes, subterranean crypts, burning cities, and haunted seas in search of a cure — only to uncover a terrifying truth: the plague was never an accident. Far to the north, a lone armored knight and a white wolf-pup fight to survive the winter ruins left in its wake.
           </p>
 
           <!-- Season 1 Runtime & Completion Bar -->
           <div class="space-y-1.5 max-w-md">
             <div class="flex items-center justify-between font-mono-hud text-[10px] font-bold">
-              <span data-i18n="prod_label" class="text-emerald-100/80 uppercase">SEASON 1 COMPLETE • 12 INTERCONNECTED CHAPTERS</span>
-              <span data-i18n="prod_pct_label" class="text-[var(--t-accent-soft)]">3H 32M 20S</span>
+              <span data-i18n="prod_label" class="text-emerald-100/85 uppercase">SEASON 1 COMPLETE • 12 INTERCONNECTED CHAPTERS</span>
+              <span data-i18n="prod_pct_label" class="text-[var(--t-brass)]">3H 32M 20S</span>
             </div>
-            <div class="h-2 w-full rounded-full bg-black/60 overflow-hidden border border-emerald-400/25">
-              <div class="h-full rounded-full bg-gradient-to-r from-[var(--t-accent-deep)] via-[var(--t-accent)] to-[var(--t-brass)]" style="width:100%"></div>
+            <div class="h-2 w-full rounded-full bg-black/60 overflow-hidden border border-amber-500/30">
+              <div class="h-full rounded-full bg-gradient-to-r from-[var(--t-accent-deep)] via-[var(--t-accent-bright)] to-[var(--t-brass)]" style="width:100%"></div>
             </div>
           </div>
 
@@ -577,20 +825,20 @@
         </div>
 
         <!-- Bottom Chronicle Scene Bar + 8-Vial Scrubber -->
-        <div class="relative z-10 border-t border-emerald-400/20 bg-[#050b09]/80 backdrop-blur-sm px-5 py-3 space-y-2.5">
+        <div class="relative z-10 border-t border-amber-500/30 bg-[#0b1315]/85 backdrop-blur-sm px-6 py-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="inline-flex items-center gap-1.5 rounded bg-[rgba(var(--t-accent-rgb),0.24)] border border-emerald-400/40 px-2.5 py-0.5 text-[10px] text-emerald-200 font-bold shrink-0">
-                <span id="hero-rec-dot" class="lantern-pulse text-[var(--t-brass)]">✦</span>
+              <span class="inline-flex items-center gap-1.5 rounded bg-emerald-950/75 border border-amber-500/45 px-2.5 py-0.5 text-[10px] text-emerald-200 font-bold shrink-0">
+                <span id="hero-rec-dot" class="lantern-pulse dp-cross">✝</span>
                 <span>CODEX</span>
               </span>
               <span id="reel-scene-label" class="truncate text-emerald-50 font-bold uppercase tracking-wider">CHAPTER I — THE RUINS</span>
             </div>
 
             <div class="flex items-center gap-1.5">
-              <button id="btn-reel-prev" type="button" class="rounded border border-emerald-400/30 bg-[#081410] px-2.5 py-0.5 text-emerald-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Previous scene">◂</button>
-              <button id="btn-reel-playpause" type="button" class="rounded border border-emerald-400/30 bg-[#081410] px-3 py-0.5 text-[10px] font-bold text-emerald-100 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer">PAUSE</button>
-              <button id="btn-reel-next" type="button" class="rounded border border-emerald-400/30 bg-[#081410] px-2.5 py-0.5 text-emerald-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Next scene">▸</button>
+              <button id="btn-reel-prev" type="button" class="rounded border border-amber-500/35 bg-[#111c1e] px-2.5 py-0.5 text-emerald-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Previous scene">◂</button>
+              <button id="btn-reel-playpause" type="button" class="rounded border border-amber-500/35 bg-[#111c1e] px-3 py-0.5 text-[10px] font-bold text-emerald-100 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer">PAUSE</button>
+              <button id="btn-reel-next" type="button" class="rounded border border-amber-500/35 bg-[#111c1e] px-2.5 py-0.5 text-emerald-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Next scene">▸</button>
             </div>
           </div>
 
@@ -598,53 +846,53 @@
         </div>
       </div>
 
-      <!-- QUARANTINE LEDGER: VISITOR COUNTER + CHARACTER HYPE POLL -->
-      <div class="hud-panel rounded-xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-        <div class="md:col-span-4 flex md:flex-col items-center md:items-start justify-between gap-2 md:border-r md:border-emerald-400/20 md:pr-5">
+      <!-- TWO-TONE QUARANTINE LEDGER (WARM LANTERN BRASS VISITORS PLAQUE + DEEP EMERALD POLL) -->
+      <div class="hud-panel rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
+        <div class="dp-ledger-left md:col-span-4 p-4 sm:p-5 flex md:flex-col items-center md:items-start justify-between gap-2">
           <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-[var(--t-brass)] font-bold">
-            <span class="lantern-pulse inline-block h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span class="lantern-pulse inline-block h-2 w-2 rounded-full bg-amber-400 shrink-0"></span>
             <span data-i18n="pulse_eyebrow">SITE VISITORS</span>
           </div>
           <div class="flex items-baseline gap-2.5">
-            <span id="visit-counter" class="font-display-gothic text-2xl sm:text-3xl font-black tracking-tight text-emerald-50 tabular-nums">---</span>
-            <span data-i18n="pulse_visitors" class="font-mono-hud text-[10px] uppercase tracking-wider text-emerald-200/70">SURVIVORS ENTERED</span>
+            <span id="visit-counter" class="font-display-gothic text-2xl sm:text-3xl font-black tracking-tight text-[#faf6ec] tabular-nums">---</span>
+            <span data-i18n="pulse_visitors" class="font-mono-hud text-[10px] uppercase tracking-wider text-amber-200/80">SURVIVORS ENTERED</span>
           </div>
         </div>
 
-        <div class="md:col-span-8 space-y-2.5">
+        <div class="dp-ledger-right md:col-span-8 p-4 sm:p-5 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-emerald-50 font-bold">
-              <span class="text-[var(--t-brass)]">🕯️</span>
+              <span class="dp-cross">✝</span>
               <span data-i18n="poll_question">WHOSE JOURNEY CAPTURES YOU MOST? (1 VOTE PER VISITOR)</span>
             </div>
             <div id="poll-status" class="font-mono-hud text-[10px] font-bold uppercase text-[var(--t-brass)]"></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <button type="button" data-vote="crow" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
+            <button type="button" data-vote="crow" class="poll-choice hud-btn-steel border-emerald-400/50 rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
               <div class="flex items-center justify-between font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_crow">🕯️ FRIEDRICH (PLAGUE DOC)</span>
-                <span id="pct-crow" class="font-mono-hud text-[var(--t-accent-soft)] tabular-nums">—</span>
+                <span id="pct-crow" class="font-mono-hud text-emerald-300 tabular-nums">—</span>
               </div>
-              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-emerald-400/20 overflow-hidden">
+              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-emerald-400/30 overflow-hidden">
                 <div id="bar-crow" class="poll-bar-fill h-full bg-emerald-400" style="width:0%"></div>
               </div>
             </button>
-            <button type="button" data-vote="woman" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
+            <button type="button" data-vote="woman" class="poll-choice hud-btn-steel border-sky-400/50 rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
               <div class="flex items-center justify-between font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_woman">🗡️ MARA (LONE KNIGHT)</span>
-                <span id="pct-woman" class="font-mono-hud text-amber-300 tabular-nums">—</span>
+                <span id="pct-woman" class="font-mono-hud text-sky-300 tabular-nums">—</span>
               </div>
-              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-emerald-400/20 overflow-hidden">
-                <div id="bar-woman" class="poll-bar-fill h-full bg-amber-400" style="width:0%"></div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-sky-400/30 overflow-hidden">
+                <div id="bar-woman" class="poll-bar-fill h-full bg-sky-400" style="width:0%"></div>
               </div>
             </button>
-            <button type="button" data-vote="pack" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
+            <button type="button" data-vote="pack" class="poll-choice hud-btn-steel border-amber-400/50 rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
               <div class="flex items-center justify-between font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_pack">🐺 RUFUS &amp; SNOW</span>
-                <span id="pct-pack" class="font-mono-hud text-teal-200 tabular-nums">—</span>
+                <span id="pct-pack" class="font-mono-hud text-amber-300 tabular-nums">—</span>
               </div>
-              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-emerald-400/20 overflow-hidden">
-                <div id="bar-pack" class="poll-bar-fill h-full bg-teal-300" style="width:0%"></div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-amber-400/30 overflow-hidden">
+                <div id="bar-pack" class="poll-bar-fill h-full bg-amber-400" style="width:0%"></div>
               </div>
             </button>
           </div>
@@ -653,14 +901,19 @@
 
       <!-- OFFICIAL FEATURED CHAPTERS GALLERY -->
       <div class="space-y-4 pt-1">
-        <div class="flex items-end justify-between gap-4 border-b border-emerald-400/20 pb-4">
-          <div>
-            <div data-i18n="gallery_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-brass)]">✦ SEASON 1 KEY CHAPTERS • 3H 32M 20S</div>
-            <h2 data-i18n="gallery_title" class="font-display-gothic text-2xl sm:text-3xl font-black plague-title-metal mt-0.5">INSIDE THE PLAGUE REALM</h2>
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div data-i18n="gallery_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">✦ SEASON 1 KEY CHAPTERS • 3H 32M 20S</div>
+              <h2 data-i18n="gallery_title" class="font-display-gothic text-2xl sm:text-3xl font-black plague-title-metal mt-0.5">INSIDE THE PLAGUE REALM</h2>
+            </div>
+            <button type="button" data-nav-section="episodes" class="btn-primary-accent font-mono-hud text-[11px] font-bold uppercase tracking-wider rounded px-4 py-2 cursor-pointer">
+              <span data-i18n="see_episodes">ALL 12 CHAPTERS →</span>
+            </button>
           </div>
-          <button type="button" data-nav-section="episodes" class="hud-btn-steel font-mono-hud text-[11px] font-bold uppercase tracking-wider rounded px-3.5 py-2 cursor-pointer">
-            <span data-i18n="see_episodes">ALL 12 CHAPTERS →</span>
-          </button>
+          <div class="dp-plague-divider" aria-hidden="true">
+            <span class="dp-plague-emblem"><span class="dp-cross">✝</span> 1346 • 1352 • 1361 <span class="dp-cross">✝</span></span>
+          </div>
         </div>
 
         <div id="home-stills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
@@ -669,37 +922,42 @@
     </section>
 
     <!-- ==================== TAB 2: DEATH CHRONICLES UNIVERSE — SEASON 1 (12 EPISODES) ==================== -->
-    <section id="tab-episodes" data-tab-panel="episodes" class="tab-panel space-y-5">
+    <section id="tab-episodes" data-tab-panel="episodes" class="tab-panel space-y-6">
 
-      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-emerald-400/20 pb-5">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <p data-i18n="ep_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-brass)]">✦ SEASON 1 COMPLETE • 12 CHAPTERS • 3H 32M 20S</p>
-            <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-50 hover:bg-[#ff0033] transition">
-              <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-              <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
-            </a>
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <p data-i18n="ep_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">✦ SEASON 1 COMPLETE • 12 CHAPTERS • 3H 32M 20S</p>
+              <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-50 hover:bg-[#ff0033] transition">
+                <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
+              </a>
+            </div>
+            <h2 data-i18n="ep_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">DEATH CHRONICLES UNIVERSE</h2>
+            <p data-i18n="ep_subtitle" class="font-chronicle text-base sm:text-lg text-[#dfe9e2] max-w-3xl">All 12 interconnected chapters of Season 1 in chronological order — Year 10 After the Outbreak (I–X) &amp; The Northern Reach (XI–XII). Every episode links straight to YouTube.</p>
           </div>
-          <h2 data-i18n="ep_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">DEATH CHRONICLES UNIVERSE</h2>
-          <p data-i18n="ep_subtitle" class="font-chronicle text-base sm:text-lg text-[#d2e2d8] max-w-3xl">All 12 interconnected chapters of Season 1 in chronological order — Year 10 After the Outbreak (I–X) &amp; The Northern Reach (XI–XII). Every episode links straight to YouTube.</p>
+          <a href="https://www.youtube.com/watch?v=DMvDw6V8xSk&list=PLWtXzY6VyJws" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            <span data-i18n="yt_playlist_btn">SEASON 1 PLAYLIST ↗</span>
+          </a>
         </div>
-        <a href="https://www.youtube.com/watch?v=DMvDw6V8xSk&list=PLWtXzY6VyJws" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-          <span data-i18n="yt_playlist_btn">SEASON 1 PLAYLIST ↗</span>
-        </a>
+        <div class="dp-plague-divider" aria-hidden="true">
+          <span class="dp-plague-emblem"><span class="dp-cross">✝</span> DEATH PLAGUE CHRONICLES • QUARANTINE CODEX <span class="dp-cross">✝</span></span>
+        </div>
       </div>
 
       <!-- Season Sub-Navigation Bar: Season 1 (12 Episodes) › Season 2 (Coming Soon) -->
-      <div id="death-season-subtabs" role="tablist" aria-label="Death Plague Chronicles Seasons" class="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#07110e]/92 p-2 font-mono-hud text-[11px]">
+      <div id="death-season-subtabs" role="tablist" aria-label="Death Plague Chronicles Seasons" class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-[#0d1618]/90 p-2 font-mono-hud text-[11px]">
         <button type="button" role="tab" aria-selected="true" data-season-tab="season1" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          <span class="text-[var(--t-brass)]">✦</span>
+          <span class="dp-cross">✝</span>
           <span data-i18n="season_tab_1">SEASON 1</span>
-          <span class="rounded border border-emerald-400/40 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-200">12</span>
+          <span class="rounded border border-emerald-400/45 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-200">12</span>
         </button>
-        <span aria-hidden="true" class="hidden sm:inline text-emerald-300/40 font-bold select-none">›</span>
+        <span aria-hidden="true" class="hidden sm:inline text-amber-300/45 font-bold select-none">›</span>
         <button type="button" role="tab" aria-selected="false" data-season-tab="season2" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
           <span data-i18n="season_tab_2">SEASON 2</span>
-          <span class="rounded border border-emerald-400/25 bg-black/45 px-1.5 py-0.5 text-[10px] font-bold text-emerald-100/75" data-i18n="season_coming_soon">COMING SOON</span>
+          <span class="rounded border border-amber-400/30 bg-black/45 px-1.5 py-0.5 text-[10px] font-bold text-amber-200/80" data-i18n="season_coming_soon">COMING SOON</span>
         </button>
       </div>
 
@@ -711,28 +969,35 @@
               <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
               <span data-i18n="s1_banner_status">SEASON 1 COMPLETE • 12 CHAPTERS • 3H 32M 20S</span>
             </span>
-            <span class="rounded border border-emerald-400/45 bg-emerald-500/15 px-2.5 py-0.5 text-emerald-200 font-black">I – X (OUTBREAK) • XI – XII (THE NORTH)</span>
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-black">
+              <span class="rounded border border-emerald-400/50 bg-emerald-950/60 px-2.5 py-0.5 text-emerald-200">I – X • OUTBREAK</span>
+              <span class="rounded border border-sky-400/50 bg-sky-950/60 px-2.5 py-0.5 text-sky-200">XI – XII • THE NORTH</span>
+            </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[11px]">
-            <span data-i18n="s1_summary_line" class="text-emerald-100/85 font-bold uppercase">12 OFFICIAL YOUTUBE CHAPTERS • FRIEDRICH &amp; RUFUS (I–X) • MARA &amp; SNOW (XI–XII)</span>
+            <span data-i18n="s1_summary_line" class="text-amber-100/85 font-bold uppercase">12 OFFICIAL YOUTUBE CHAPTERS • FRIEDRICH &amp; RUFUS (I–X) • MARA &amp; SNOW (XI–XII)</span>
           </div>
-          <div class="h-2 w-full overflow-hidden rounded-full bg-black/60 border border-emerald-400/20">
-            <div class="h-full bg-gradient-to-r from-[var(--t-accent-deep)] via-[var(--t-accent)] to-[var(--t-brass)] transition-all duration-500" style="width: 100%;"></div>
+          <div class="h-2 w-full overflow-hidden rounded-full bg-black/60 border border-amber-500/25">
+            <div class="h-full bg-gradient-to-r from-[var(--t-accent-deep)] via-[var(--t-accent-bright)] via-75% to-sky-400 transition-all duration-500" style="width: 100%;"></div>
           </div>
         </div>
 
-        <div id="episodes-grid" class="space-y-3.5"></div>
+        <div id="episodes-grid" class="dp-codex-list space-y-4"></div>
       </div>
 
       <!-- SUB-PANEL 2: SEASON 2 (COMING SOON) -->
       <div id="death-panel-season2" class="hidden">
-        <div class="hud-panel codex-corners rounded-xl p-6 sm:p-10 text-center space-y-4">
+        <div class="hud-panel relative rounded-xl p-6 sm:p-10 text-center space-y-4">
+          <span class="dp-bolt dp-bolt-tl" aria-hidden="true"></span>
+          <span class="dp-bolt dp-bolt-tr" aria-hidden="true"></span>
+          <span class="dp-bolt dp-bolt-bl" aria-hidden="true"></span>
+          <span class="dp-bolt dp-bolt-br" aria-hidden="true"></span>
           <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/55 bg-amber-500/15 px-3.5 py-1 font-mono-hud text-xs font-bold uppercase tracking-wider text-amber-200">
             <span class="lantern-pulse h-2 w-2 rounded-full bg-amber-300"></span>
             <span data-i18n="s2_badge">IN PRE-PRODUCTION • COMING SOON</span>
           </span>
           <h3 data-i18n="s2_title" class="font-display-gothic text-2xl sm:text-3xl font-black uppercase tracking-wide plague-title-metal">DEATH PLAGUE CHRONICLES — SEASON 2</h3>
-          <p data-i18n="s2_desc" class="mx-auto max-w-2xl font-chronicle text-lg text-[#d2e2d8] leading-relaxed">
+          <p data-i18n="s2_desc" class="mx-auto max-w-2xl font-chronicle text-base sm:text-lg text-[#dfe9e2] leading-relaxed">
             After Chapter Twelve ends on a knife-edge across the frozen lake, Season 2 points directly toward the convergence of Friedrich &amp; Rufus with Mara &amp; Snow — exclusively on YouTube.
           </p>
           <div class="pt-2">
@@ -747,19 +1012,24 @@
 
     <!-- ==================== TAB 3: CHARACTERS, COMPANIONS & BESTIARY (14 ENTRIES) ==================== -->
     <section id="tab-characters" data-tab-panel="characters" class="tab-panel space-y-6">
-      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-emerald-400/20 pb-4">
-        <div>
-          <div data-i18n="char_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-brass)]">✦ OFFICIAL CAST, COMPANIONS &amp; BESTIARY CODEX • 14 ENTRIES</div>
-          <h2 data-i18n="char_title" class="font-display-gothic text-2xl sm:text-4xl font-black plague-title-metal mt-0.5">CHARACTERS &amp; BESTIARY</h2>
-          <p data-i18n="char_subtitle" class="font-chronicle text-base sm:text-lg text-[#d2e2d8] mt-1">Survivors, loyal hounds, and mutated horrors of 14th-century Europe across all 12 Season 1 chapters.</p>
-        </div>
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div data-i18n="char_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">✦ OFFICIAL CAST, COMPANIONS &amp; BESTIARY CODEX • 14 ENTRIES</div>
+            <h2 data-i18n="char_title" class="font-display-gothic text-2xl sm:text-4xl font-black plague-title-metal mt-0.5">CHARACTERS &amp; BESTIARY</h2>
+            <p data-i18n="char_subtitle" class="font-chronicle text-base sm:text-lg text-[#dfe9e2] mt-1">Survivors, loyal hounds, and mutated horrors of 14th-century Europe across all 12 Season 1 chapters.</p>
+          </div>
 
-        <!-- Category Filter Bar -->
-        <div id="char-filter-bar" class="flex flex-wrap items-center gap-1.5 rounded-xl border border-emerald-400/25 bg-[#07110e]/90 p-1.5 font-mono-hud text-[10px] font-bold">
-          <button type="button" data-char-filter="all" class="universe-subtab is-active rounded px-3 py-1.5 uppercase tracking-wider cursor-pointer" data-i18n="filter_all">ALL (14)</button>
-          <button type="button" data-char-filter="cast" class="universe-subtab rounded px-3 py-1.5 uppercase tracking-wider cursor-pointer" data-i18n="filter_cast">SURVIVORS &amp; COVEN (5)</button>
-          <button type="button" data-char-filter="companions" class="universe-subtab rounded px-3 py-1.5 uppercase tracking-wider cursor-pointer" data-i18n="filter_companions">HOUNDS (2)</button>
-          <button type="button" data-char-filter="bestiary" class="universe-subtab rounded px-3 py-1.5 uppercase tracking-wider cursor-pointer" data-i18n="filter_bestiary">BESTIARY (7)</button>
+          <!-- Category Filter Bar -->
+          <div id="char-filter-bar" class="flex flex-wrap items-center gap-1.5 rounded-xl border border-amber-500/30 bg-[#0d1618]/90 p-1.5 font-mono-hud text-[10px] font-bold">
+            <button type="button" data-char-filter="all" class="universe-subtab is-active rounded px-3 py-1.5 uppercase tracking-wider cursor-pointer" data-i18n="filter_all">ALL (14)</button>
+            <button type="button" data-char-filter="cast" class="universe-subtab rounded px-3 py-1.5 uppercase tracking-wider cursor-pointer" data-i18n="filter_cast">SURVIVORS &amp; COVEN (5)</button>
+            <button type="button" data-char-filter="companions" class="universe-subtab rounded px-3 py-1.5 uppercase tracking-wider cursor-pointer" data-i18n="filter_companions">HOUNDS (2)</button>
+            <button type="button" data-char-filter="bestiary" class="universe-subtab rounded px-3 py-1.5 uppercase tracking-wider cursor-pointer" data-i18n="filter_bestiary">BESTIARY (7)</button>
+          </div>
+        </div>
+        <div class="dp-plague-divider" aria-hidden="true">
+          <span class="dp-plague-emblem"><span class="dp-cross">✝</span> CAST • HOUNDS • BESTIARY <span class="dp-cross">✝</span></span>
         </div>
       </div>
 
@@ -768,9 +1038,14 @@
 
     <!-- ==================== TAB 4: WHO I AM (GOTHIC PLAGUE CODEX + TV-TO-PHONE QR CODES) ==================== -->
     <section id="tab-studio" data-tab-panel="studio" class="tab-panel space-y-6">
-      <div class="border-b border-emerald-400/20 pb-4">
-        <p data-i18n="about_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-brass)]">✦ BEHIND THE CHANNEL</p>
-        <h2 data-i18n="about_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">WHO I AM</h2>
+      <div class="space-y-3">
+        <div>
+          <p data-i18n="about_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">✦ BEHIND THE CHANNEL</p>
+          <h2 data-i18n="about_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">WHO I AM</h2>
+        </div>
+        <div class="dp-plague-divider" aria-hidden="true">
+          <span class="dp-plague-emblem"><span class="dp-cross">✝</span> 🕯️ <span class="dp-cross">✝</span></span>
+        </div>
       </div>
 
       <div class="hud-panel rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
@@ -784,7 +1059,7 @@
         </div>
 
         <!-- Creator Bio -->
-        <div class="md:col-span-8 p-6 sm:p-8 space-y-4 bg-[#081310]/92">
+        <div class="md:col-span-8 p-6 sm:p-8 space-y-4 bg-[#081310]/90">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2.5">
               <h3 class="font-display-gothic text-xl sm:text-2xl font-black uppercase tracking-wide text-emerald-50">RAFAEL ✦ CLEVER TALES STUDIOS</h3>
@@ -1704,26 +1979,37 @@
       function renderCharacters() {
         const list = currentCharFilter === 'all' ? CHARACTERS : CHARACTERS.filter(c => c.category === currentCharFilter);
         document.getElementById('characters-grid').innerHTML = list.map((c) => {
-          const catTone = c.category === 'bestiary'
-            ? 'border-red-400/50 bg-red-950/75 text-red-200'
+          const cardAccent = c.category === 'bestiary'
+            ? 'ep-card-bestiary'
             : c.category === 'companions'
-              ? 'border-amber-400/50 bg-amber-950/75 text-amber-200'
-              : 'border-emerald-400/45 bg-[#06100d]/85 text-emerald-200';
+              ? 'ep-card-companions'
+              : '';
+          const catTone = c.category === 'bestiary'
+            ? 'border-red-400/55 bg-red-950/80 text-red-200'
+            : c.category === 'companions'
+              ? 'border-amber-400/55 bg-amber-950/80 text-amber-200'
+              : 'border-emerald-400/50 bg-[#071412]/90 text-emerald-200';
+          const lineTone = c.category === 'bestiary'
+            ? 'from-red-500/85 via-amber-400/60 to-transparent'
+            : c.category === 'companions'
+              ? 'from-amber-400/85 via-yellow-200/55 to-transparent'
+              : 'from-[var(--t-accent-bright)] via-[var(--t-brass)] to-transparent';
           const gearHtml = c.gear
-            ? `<div class="rounded-lg border border-emerald-400/20 bg-black/40 px-3 py-2 font-mono-hud text-[10px] text-emerald-100/80 leading-relaxed"><span class="text-[var(--t-brass)] font-bold">⚔ GEAR:</span> ${loc(c.gear)}</div>`
+            ? `<div class="rounded-lg border border-[var(--t-brass)]/30 bg-[#070d0e]/80 px-3 py-2 font-mono-hud text-[10px] text-[#dfe9e2] leading-relaxed"><span class="text-[var(--t-brass)] font-bold">⚔ GEAR:</span> ${loc(c.gear)}</div>`
             : '';
           return `
-            <article class="ep-card rounded-xl overflow-hidden flex flex-col">
-              <button type="button" data-char-id="${c.id}" class="relative aspect-video w-full overflow-hidden bg-black group cursor-pointer block border-b border-emerald-400/20">
+            <article class="ep-card ${cardAccent} rounded-xl overflow-hidden flex flex-col">
+              <button type="button" data-char-id="${c.id}" class="relative aspect-video w-full overflow-hidden bg-black group cursor-pointer block border-b border-[var(--t-brass)]/25">
                 <img src="${c.img}" alt="${loc(c.name)}" loading="lazy" decoding="async" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#040a08]/90 via-transparent to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#070c0d]/90 via-transparent to-transparent"></div>
                 <span class="absolute top-2.5 left-2.5 font-mono-hud text-[10px] font-bold uppercase px-2.5 py-0.5 rounded border ${catTone}">✦ ${loc(c.role)}</span>
-                <span class="absolute top-2.5 right-2.5 font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-[#06100d]/85 border border-emerald-400/35 text-emerald-100">${c.episodes}</span>
+                <span class="absolute top-2.5 right-2.5 font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-[#070d0e]/90 border border-[var(--t-brass)]/40 text-[#faf6ec]">${c.episodes}</span>
               </button>
               <div class="p-5 space-y-2.5 flex-1 flex flex-col">
-                <h3 class="font-display-gothic text-lg font-black text-emerald-50 leading-snug">${loc(c.name)}</h3>
+                <div class="h-[2px] w-10 rounded-full bg-gradient-to-r ${lineTone}"></div>
+                <h3 class="font-display-gothic text-lg font-black text-[#faf6ec] leading-snug">${loc(c.name)}</h3>
                 ${gearHtml}
-                <p class="font-chronicle text-base text-[#d2e2d8] leading-relaxed">${loc(c.bio)}</p>
+                <p class="font-chronicle text-sm sm:text-[15px] text-[#dfe9e2] leading-relaxed">${loc(c.bio)}</p>
               </div>
             </article>
           `;
@@ -1737,20 +2023,22 @@
         // Home 4 Featured Chapters (EP. 03 Marsh, EP. 04 Crypt, EP. 05 Ashes, EP. 12 Finale)
         const featuredStills = [EPISODES[2], EPISODES[3], EPISODES[4], EPISODES[11]].filter(Boolean);
         document.getElementById('home-stills-grid').innerHTML = featuredStills.map((ep) => {
+          const isNorth = ep.arc === 'north';
           const href = ep.youtubeId ? `https://youtu.be/${ep.youtubeId}` : YT_SUB_URL;
           const titleText = loc(ep.title);
           return `
-            <a href="${href}" target="_blank" rel="noopener noreferrer" class="ep-card rounded-xl overflow-hidden text-left group flex flex-col">
-              <div class="relative aspect-video w-full overflow-hidden bg-black border-b border-emerald-400/20">
+            <a href="${href}" target="_blank" rel="noopener noreferrer" class="ep-card rounded-xl overflow-hidden text-left group flex flex-col ${isNorth ? 'border-t-sky-400' : ''}">
+              <div class="relative aspect-video w-full overflow-hidden bg-black border-b ${isNorth ? 'border-sky-300/30' : 'border-[var(--t-brass)]/30'}">
                 <img src="${ep.thumb}" alt="${titleText}" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#040a08]/90 via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-[#06100d]/85 border border-emerald-400/40 text-emerald-200">${loc(ep.code)}</span>
-                <span class="absolute top-2 right-2 font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-black/80 border border-emerald-400/30 text-emerald-100">${ep.duration}</span>
-                <span class="plague-roman-num absolute bottom-1.5 left-2.5 text-2xl font-black leading-none">${ep.roman}</span>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#070c0d]/90 via-transparent to-transparent"></div>
+                <span class="absolute top-2 left-2 font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-[#070d0e]/90 border ${isNorth ? 'border-sky-400/50 text-sky-200' : 'border-[var(--t-brass)]/45 text-[var(--t-brass)]'}">${loc(ep.code)}</span>
+                <span class="absolute top-2 right-2 font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-black/85 border border-emerald-400/30 text-[#faf6ec]">${ep.duration}</span>
+                <span class="dp-seal ${isNorth ? 'dp-seal-north' : ''} absolute bottom-2.5 left-2.5">${ep.roman}</span>
               </div>
-              <div class="p-3.5 space-y-1">
-                <div class="font-gothic text-sm font-bold text-emerald-50 leading-snug group-hover:text-[var(--t-accent-soft)] transition">${titleText}</div>
-                <div class="font-mono-hud text-[10px] text-[var(--t-brass)]">${loc(ep.status)}</div>
+              <div class="p-3.5 space-y-1.5">
+                <div class="h-[2px] w-10 rounded-full bg-gradient-to-r ${isNorth ? 'from-sky-400 via-sky-200/75 to-transparent' : 'from-[var(--t-accent-bright)] via-[var(--t-brass)] to-transparent'}"></div>
+                <div class="font-gothic text-sm font-bold text-[#faf6ec] leading-snug group-hover:text-[var(--t-accent-soft)] transition">${titleText}</div>
+                <div class="font-mono-hud text-[10px] ${isNorth ? 'text-sky-300' : 'text-[var(--t-brass)]'}">${loc(ep.status)}</div>
               </div>
             </a>
           `;
@@ -1758,38 +2046,45 @@
 
         // Season 1 — All 12 Official Interconnected Chapters (EP. 01 -> EP. 12)
         document.getElementById('episodes-grid').innerHTML = EPISODES.map((ep) => {
+          const isNorth = ep.arc === 'north';
           const hasYt = Boolean(ep.youtubeId && ep.youtubeId.trim());
           const href = hasYt ? `https://youtu.be/${ep.youtubeId}` : YT_SUB_URL;
           const titleText = loc(ep.title);
-          const arcBadgeClass = ep.arc === 'north'
-            ? 'bg-sky-500/20 text-sky-200 border-sky-400/50'
-            : 'bg-emerald-500/20 text-emerald-100 border-emerald-300/55';
+          const arcBadgeClass = isNorth
+            ? 'bg-sky-950/75 text-sky-200 border-sky-400/50'
+            : 'bg-emerald-950/75 text-emerald-100 border-emerald-400/50';
+          const codeBadgeClass = isNorth
+            ? 'bg-sky-700 border-sky-200/45 text-white'
+            : 'bg-[var(--t-accent)] border-[var(--t-brass)]/50 text-white';
           return `
-            <a href="${href}" target="_blank" rel="noopener noreferrer" class="hud-panel group rounded-xl overflow-hidden flex flex-col sm:flex-row transition hover:border-emerald-300/75">
-              <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black sm:border-r border-emerald-400/20">
-                <img src="${ep.thumb}" alt="${titleText}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#040a08]/85 via-transparent to-transparent"></div>
-                <span class="plague-roman-num absolute bottom-2 left-3 text-2xl sm:text-3xl font-black leading-none">${ep.roman}</span>
-                <span class="font-mono-hud absolute top-2 right-2 rounded bg-[#06100d]/90 border border-emerald-400/40 px-2 py-0.5 text-[10px] font-bold text-emerald-100">${ep.duration} • ${String(ep.num).padStart(2, '0')}/12</span>
-              </div>
-              <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
-                <div class="space-y-2 min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
-                    <span class="rounded px-2 py-0.5 text-[10px] font-black bg-[var(--t-accent)] border border-emerald-200/40 text-white">${loc(ep.code)}</span>
-                    <span class="rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${arcBadgeClass}">✦ ${loc(ep.status)}</span>
-                    <span class="rounded border border-emerald-400/30 bg-black/50 px-2 py-0.5 text-[10px] font-bold text-[var(--t-brass)]">⏱ ${ep.duration}</span>
+            <div class="dp-ep-wrap ${isNorth ? 'dp-ep-wrap-north' : ''}">
+              <a href="${href}" target="_blank" rel="noopener noreferrer" class="dp-ep-row ${isNorth ? 'dp-ep-row-north' : ''} group rounded-xl overflow-hidden flex flex-col sm:flex-row transition">
+                <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black sm:border-r-2 ${isNorth ? 'border-sky-300/35' : 'border-[var(--t-brass)]/35'}">
+                  <img src="${ep.thumb}" alt="${titleText}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#070c0d]/90 via-transparent to-transparent"></div>
+                  <span class="dp-seal ${isNorth ? 'dp-seal-north' : ''} absolute bottom-2.5 left-3">${ep.roman}</span>
+                  <span class="font-mono-hud absolute top-2 right-2 rounded bg-[#070d0e]/90 border ${isNorth ? 'border-sky-400/45' : 'border-[var(--t-brass)]/45'} px-2 py-0.5 text-[10px] font-bold text-[#faf6ec]">${ep.duration} • ${String(ep.num).padStart(2, '0')}/12</span>
+                </div>
+                <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+                  <div class="space-y-2 min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
+                      <span class="rounded px-2 py-0.5 text-[10px] font-black border ${codeBadgeClass}">${loc(ep.code)}</span>
+                      <span class="rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${arcBadgeClass}">✦ ${loc(ep.status)}</span>
+                      <span class="rounded border border-[var(--t-brass)]/35 bg-[#070d0e]/70 px-2 py-0.5 text-[10px] font-bold text-[var(--t-brass)]">⏱ ${ep.duration}</span>
+                    </div>
+                    <div class="h-[2px] w-14 rounded-full bg-gradient-to-r ${isNorth ? 'from-sky-400 via-sky-200/75 to-transparent' : 'from-[var(--t-accent-bright)] via-[var(--t-brass)] to-transparent'}"></div>
+                    <h3 class="font-gothic text-base sm:text-lg font-black text-[#faf6ec] leading-snug group-hover:text-[var(--t-accent-soft)] transition">${titleText}</h3>
+                    <p class="text-xs sm:text-sm text-[#dfe9e2] leading-relaxed">${loc(ep.synopsis)}</p>
                   </div>
-                  <h3 class="font-gothic text-base sm:text-lg font-black text-emerald-50 leading-snug group-hover:text-[var(--t-accent-soft)] transition">${titleText}</h3>
-                  <p class="text-xs sm:text-sm text-[#cde0d5] leading-relaxed">${loc(ep.synopsis)}</p>
+                  <div class="shrink-0">
+                    <span class="${hasYt ? 'btn-primary-accent' : 'hud-btn-steel border-[#ff0033]/45'} font-mono-hud inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+                      <span class="${hasYt ? '' : 'text-[#ff0033]'}">${YT_ICON_SVG}</span>
+                      <span>${hasYt ? watchLabel : soonLabel}</span>
+                    </span>
+                  </div>
                 </div>
-                <div class="shrink-0">
-                  <span class="${hasYt ? 'btn-primary-accent' : 'hud-btn-steel border-[#ff0033]/45'} font-mono-hud inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
-                    <span class="${hasYt ? '' : 'text-[#ff0033]'}">${YT_ICON_SVG}</span>
-                    <span>${hasYt ? watchLabel : soonLabel}</span>
-                  </span>
-                </div>
-              </div>
-            </a>
+              </a>
+            </div>
           `;
         }).join('');
 

@@ -784,6 +784,21 @@
       backdrop-filter: blur(2px);
       transition: opacity 0.25s ease;
     }
+    @media (max-width: 640px) {
+      .bb-map-region-lbl {
+        font-size: 6px;
+        letter-spacing: 0.08em;
+        padding: 1px 5px;
+      }
+      #bb-realm-filters .bb-realm-pills-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        width: 100%;
+        padding-bottom: 2px;
+      }
+      #bb-realm-filters .bb-realm-pills-row::-webkit-scrollbar { display: none; }
+    }
 
     /* Map Pins (4 Realm Color Tones + Compact Sizing for 19 Episodes) */
     .bb-map-pin {
@@ -1013,8 +1028,8 @@
           <span data-i18n="nav_back">BACK</span>
         </a>
 
-        <a href="#home" data-nav-section="home" class="flex items-center gap-2 shrink-0 group">
-          <div class="relative h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden rounded-full border-2 border-[var(--t-gold)] bg-black shadow-[0_0_16px_rgba(var(--t-accent-rgb),0.5)]">
+        <a href="#home" data-nav-section="home" class="flex items-center gap-2 shrink-0 min-w-0 group">
+          <div class="hidden sm:block relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-[var(--t-gold)] bg-black shadow-[0_0_16px_rgba(var(--t-accent-rgb),0.5)]">
             <img src="./assets/avatar.webp" alt="Chronicles of Bones & Blood official logo" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
           </div>
           <div class="shrink-0">
@@ -1304,7 +1319,7 @@
       <div class="hud-frame rounded-xl p-3 sm:p-4 space-y-3.5">
         <!-- Interactive Realm Division Filter Bar -->
         <div id="bb-realm-filters" class="flex flex-wrap items-center justify-between gap-2 font-mono-hud px-0.5">
-          <div class="flex flex-wrap items-center gap-1.5">
+          <div class="bb-realm-pills-row flex flex-wrap items-center gap-1.5">
             <button type="button" data-realm-filter="all" class="bb-realm-pill is-active">
               <span>🗺️</span>
               <span data-i18n="map_filter_all">ALL REALMS (19)</span>
@@ -2507,8 +2522,8 @@
           const regionItems = [
             { text: regionNames.sea, realm: 'legends', x: 19, y: 63, cls: 'text-red-200/85' },
             { text: regionNames.camelot, realm: 'arthur', x: 48, y: 19, cls: 'text-amber-200/90' },
-            { text: regionNames.forest, realm: 'bloodlines', x: 80, y: 5.5, cls: 'text-purple-200/90' },
-            { text: regionNames.desert, realm: 'anubis', x: 83, y: 92, cls: 'text-yellow-200/95' }
+            { text: regionNames.forest, realm: 'bloodlines', x: 76, y: 5.5, cls: 'text-purple-200/90' },
+            { text: regionNames.desert, realm: 'anubis', x: 81, y: 92, cls: 'text-yellow-200/95' }
           ];
           regionsEl.innerHTML = regionItems.map(r => {
             const dim = currentRealmFilter !== 'all' && currentRealmFilter !== r.realm;

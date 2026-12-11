@@ -137,38 +137,97 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .lang-group {
+    .lang-dropdown {
+      position: relative;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .lang-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(12, 14, 22, 0.88);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .lang-trigger:hover,
+    .lang-dropdown.is-open .lang-trigger {
+      border-color: rgba(251, 191, 36, 0.78);
+      background: rgba(217, 119, 6, 0.22);
+      box-shadow: 0 0 14px rgba(217, 119, 6, 0.25);
+    }
+
+    .lang-caret {
+      font-size: 9px;
+      color: #fbbf24;
+      transition: transform 0.18s ease;
+    }
+
+    .lang-dropdown.is-open .lang-caret {
+      transform: rotate(180deg);
+    }
+
+    .lang-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 154px;
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      background: rgba(9, 11, 18, 0.98);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85);
+      z-index: 80;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .lang-dropdown.is-open .lang-menu {
+      display: flex;
+    }
+
+    .lang-option {
       display: flex;
       align-items: center;
-      gap: 2px;
-      padding: 3px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(0, 0, 0, 0.55);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .lang-btn {
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
       border: 0;
       background: transparent;
-      color: #94a3b8;
-      padding: 5px 9px;
-      border-radius: 6px;
+      color: #cbd5e1;
+      padding: 8px 10px;
+      border-radius: 7px;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
       font-family: inherit;
-      font-size: inherit;
-      font-weight: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .lang-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
-    .lang-btn.is-active {
+    .lang-option:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .lang-option.is-active {
       background: rgba(217, 119, 6, 0.28);
       color: #fef3c7;
       box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.55);
@@ -177,8 +236,10 @@
     .bmac-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
-      padding: 7px 12px;
+      height: 34px;
+      padding: 0 12px;
       border-radius: 8px;
       border: 1px solid rgba(251, 191, 36, 0.5);
       background: rgba(251, 191, 36, 0.12);
@@ -266,7 +327,13 @@
         margin: 0 auto;
         width: 100%;
       }
+      .header-inner { padding: 10px 12px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand-emblem { width: 32px; height: 32px; font-size: 13px; border-radius: 8px; }
+      .brand-title { font-size: 12px; letter-spacing: 0.06em; overflow: hidden; text-overflow: ellipsis; }
       .brand-sub, .bmac-label { display: none; }
+      .bmac-pill { width: 34px; padding: 0; }
+      .lang-trigger { padding: 0 9px; font-size: 10.5px; }
     }
 
     .poster-card {
@@ -562,10 +629,17 @@
         </a>
 
         <div class="header-actions">
-          <div class="lang-group" role="group" aria-label="Language selector">
-            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
-            <button type="button" class="lang-btn" data-lang="pt">PT</button>
-            <button type="button" class="lang-btn" data-lang="es">ES</button>
+          <div class="lang-dropdown" id="lang-switcher">
+            <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+              <span aria-hidden="true">🌐</span>
+              <span id="lang-current">EN</span>
+              <span class="lang-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Language options">
+              <button type="button" class="lang-option is-active" role="option" data-lang="en"><span>🇺🇸 English</span><span>EN</span></button>
+              <button type="button" class="lang-option" role="option" data-lang="pt"><span>🇧🇷 Português</span><span>PT</span></button>
+              <button type="button" class="lang-option" role="option" data-lang="es"><span>🇪🇸 Español</span><span>ES</span></button>
+            </div>
           </div>
 
           <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="bmac-pill" title="Support Clever Tales Studios">
@@ -795,6 +869,16 @@
         }
       } catch {}
 
+      const langSwitcher = document.getElementById('lang-switcher');
+      const langTrigger = document.getElementById('lang-trigger');
+      const langCurrent = document.getElementById('lang-current');
+
+      function setLangMenuOpen(open) {
+        if (!langSwitcher || !langTrigger) return;
+        langSwitcher.classList.toggle('is-open', open);
+        langTrigger.setAttribute('aria-expanded', String(open));
+      }
+
       function applyLang(lang) {
         if (!I18N[lang]) lang = 'en';
         currentLang = lang;
@@ -808,13 +892,31 @@
           const key = el.dataset.i18n;
           if (dict[key]) el.textContent = dict[key];
         });
+        if (langCurrent) langCurrent.textContent = lang.toUpperCase();
         document.querySelectorAll('[data-lang]').forEach((btn) => {
-          btn.classList.toggle('is-active', btn.dataset.lang === lang);
+          const active = btn.dataset.lang === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        setLangMenuOpen(false);
+      }
+
+      if (langTrigger) {
+        langTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setLangMenuOpen(!langSwitcher.classList.contains('is-open'));
         });
       }
 
       document.querySelectorAll('[data-lang]').forEach((btn) => {
         btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (langSwitcher && !langSwitcher.contains(e.target)) setLangMenuOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setLangMenuOpen(false);
       });
 
       // Dynamic background aura shift when hovering or focusing each poster

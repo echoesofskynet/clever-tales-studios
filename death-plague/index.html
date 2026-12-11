@@ -368,8 +368,59 @@
       border-color: #a7f3d0;
     }
 
-    .lang-btn { color: #9fb5ac; transition: all 0.15s ease; }
-    .lang-btn.is-active {
+    .lang-dropdown { position: relative; }
+    .lang-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(var(--t-brass-rgb), 0.36);
+      background: rgba(13, 22, 23, 0.92);
+      color: #edf5ef;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .lang-trigger:hover, .lang-dropdown.is-open .lang-trigger {
+      border-color: rgba(var(--t-brass-rgb), 0.85);
+      background: rgba(var(--t-accent-rgb), 0.25);
+    }
+    .lang-caret { font-size: 9px; color: var(--t-brass); transition: transform 0.16s ease; }
+    .lang-dropdown.is-open .lang-caret { transform: rotate(180deg); }
+    .lang-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 150px;
+      padding: 5px;
+      border-radius: 9px;
+      border: 1px solid rgba(var(--t-brass-rgb), 0.45);
+      background: rgba(9, 15, 16, 0.98);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88);
+      z-index: 80;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .lang-dropdown.is-open .lang-menu { display: flex; }
+    .lang-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      color: #cfe0d6;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .lang-option:hover { background: rgba(var(--t-accent-rgb), 0.18); color: #ffffff; }
+    .lang-option.is-active {
       background: linear-gradient(135deg, var(--t-accent-bright), var(--t-accent-deep));
       color: #ffffff;
       font-weight: 800;
@@ -692,11 +743,18 @@
           </svg>
         </a>
 
-        <!-- Language Switcher -->
-        <div id="lang-switcher" class="flex h-8 items-center gap-0.5 rounded border border-amber-500/30 bg-[#0d1617]/90 p-0.5 font-mono-hud text-[10px] sm:text-[11px] font-bold shrink-0">
-          <button type="button" data-lang-pick="en" class="lang-btn is-active rounded px-1.5 sm:px-2 py-1">EN</button>
-          <button type="button" data-lang-pick="pt" class="lang-btn rounded px-1.5 sm:px-2 py-1">PT</button>
-          <button type="button" data-lang-pick="es" class="lang-btn rounded px-1.5 sm:px-2 py-1">ES</button>
+        <!-- Language Switcher (1-Click Dropdown) -->
+        <div id="lang-switcher" class="lang-dropdown font-mono-hud text-[10px] sm:text-[11px] font-bold shrink-0">
+          <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+            <span aria-hidden="true">🌐</span>
+            <span id="lang-current">EN</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Language options">
+            <button type="button" data-lang-pick="en" role="option" class="lang-option is-active"><span>🇺🇸 English</span><span>EN</span></button>
+            <button type="button" data-lang-pick="pt" role="option" class="lang-option"><span>🇧🇷 Português</span><span>PT</span></button>
+            <button type="button" data-lang-pick="es" role="option" class="lang-option"><span>🇪🇸 Español</span><span>ES</span></button>
+          </div>
         </div>
 
         <!-- Motion Toggle -->
@@ -1117,10 +1175,10 @@
 
             <div class="rounded-lg border border-emerald-400/30 bg-[#06100d]/85 p-3 flex flex-col items-center gap-2 text-center">
               <div class="bg-white p-2 rounded-md shadow-lg">
-                <img src="./assets/qr_site.svg" alt="QR Code to open Death Plague Chronicles on your phone" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
+                <img src="./assets/qr_site.svg?v=2" alt="QR Code to open Clever Tales Studios main hub on your phone" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
               </div>
               <div data-i18n="qr_phone_title" class="font-mono-hud text-[11px] font-bold text-amber-200 uppercase">OPEN ON PHONE</div>
-              <div data-i18n="qr_phone_sub" class="font-chronicle italic text-sm text-emerald-200/75">Season 1 &amp; Support</div>
+              <div data-i18n="qr_phone_sub" class="font-chronicle italic text-sm text-emerald-200/75">Clever Tales Studios Hub</div>
             </div>
           </div>
         </div>
@@ -1711,7 +1769,7 @@
           qr_desc: 'Point your phone camera at the TV screen to subscribe on YouTube or open this portal on your phone in 1 second.',
           qr_yt_title: 'YOUTUBE CHANNEL',
           qr_phone_title: 'OPEN ON PHONE',
-          qr_phone_sub: 'Season 1 & Support',
+          qr_phone_sub: 'Clever Tales Studios Hub',
           studio_tagline: '"The plague was never an accident."',
           studio_bio: 'Death Plague Chronicles is a grimdark medieval horror & post-apocalyptic survival series by Clever Tales Studios — 12 interconnected Season 1 chapters (3h 32m 20s) released exclusively on YouTube.',
           studio_yt_label: 'YOUTUBE CHANNEL',
@@ -1796,7 +1854,7 @@
           qr_desc: 'Aponte a câmera do seu celular para a tela da TV para se inscrever no YouTube ou abrir este portal no celular em 1 segundo.',
           qr_yt_title: 'CANAL NO YOUTUBE',
           qr_phone_title: 'ABRIR NO CELULAR',
-          qr_phone_sub: 'Temporada 1 e Apoio',
+          qr_phone_sub: 'Hub Clever Tales Studios',
           studio_tagline: '"A praga nunca foi um acidente."',
           studio_bio: 'Death Plague Chronicles é a série de terror medieval sombrio e sobrevivência pós-apocalíptica da Clever Tales Studios — 12 capítulos interligados (3h 32m 20s) exclusivos no YouTube.',
           studio_yt_label: 'CANAL NO YOUTUBE',
@@ -1881,7 +1939,7 @@
           qr_desc: 'Apunta la cámara de tu teléfono a la pantalla del televisor para suscribirte en YouTube o abrir este portal en 1 segundo.',
           qr_yt_title: 'CANAL DE YOUTUBE',
           qr_phone_title: 'ABRIR EN MÓVIL',
-          qr_phone_sub: 'Temporada 1 y Apoyo',
+          qr_phone_sub: 'Hub Clever Tales Studios',
           studio_tagline: '"La peste nunca fue un accidente."',
           studio_bio: 'Death Plague Chronicles es la serie de terror medieval y supervivencia de Clever Tales Studios — 12 capítulos interconectados (3h 32m 20s) exclusivos en YouTube.',
           studio_yt_label: 'CANAL DE YOUTUBE',
@@ -2143,6 +2201,15 @@
         if (ps && localStorage.getItem('cts_plague_vote_v1')) ps.textContent = `✓ ${dict.voted_msg}`;
       }
 
+      const langSwitcher = document.getElementById('lang-switcher');
+      const langTrigger = document.getElementById('lang-trigger');
+      const langCurrent = document.getElementById('lang-current');
+      function setLangMenuOpen(open) {
+        if (!langSwitcher || !langTrigger) return;
+        langSwitcher.classList.toggle('is-open', open);
+        langTrigger.setAttribute('aria-expanded', String(open));
+      }
+
       function applyLang(lang) {
         currentLang = I18N[lang] ? lang : 'en';
         try {
@@ -2155,12 +2222,30 @@
           const key = el.dataset.i18n;
           if (dict[key]) el.textContent = dict[key];
         });
-        document.querySelectorAll('[data-lang-pick]').forEach(b => b.classList.toggle('is-active', b.dataset.langPick === currentLang));
+        if (langCurrent) langCurrent.textContent = currentLang.toUpperCase();
+        document.querySelectorAll('[data-lang-pick]').forEach(b => {
+          const active = b.dataset.langPick === currentLang;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        setLangMenuOpen(false);
         syncMediaLabels();
         if (typeof updateReelSceneText === 'function') updateReelSceneText();
         renderAll();
       }
+      if (langTrigger) {
+        langTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setLangMenuOpen(!langSwitcher.classList.contains('is-open'));
+        });
+      }
       document.querySelectorAll('[data-lang-pick]').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.langPick)));
+      document.addEventListener('click', (e) => {
+        if (langSwitcher && !langSwitcher.contains(e.target)) setLangMenuOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setLangMenuOpen(false);
+      });
 
       // 4 Themes + Rainbow
       const THEME_LIST = ['emerald', 'amber', 'crimson', 'slate'];

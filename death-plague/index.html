@@ -2090,7 +2090,7 @@
           map_tour: 'AUTO TOUR',
           map_leg_premiere: '🔥 01 • PREMIERES TODAY',
           map_leg_outbreak: '✝ 01 → 10 • FRIEDRICH & RUFUS (TO LIGHTHOUSE)',
-          map_leg_north: '❄️ 12 → 11 → 10 • MARA & SNOW (TO LIGHTHOUSE)',
+          map_leg_north: '❄️ 11 → 12 → 10 • MARA & SNOW (TO LIGHTHOUSE)',
           s1_banner_status: 'EP. 01 PREMIERES TODAY • EP. 02–12 IN PROGRESS',
           s1_summary_line: '12 OFFICIAL YOUTUBE CHAPTERS • FRIEDRICH & RUFUS (I–X) • MARA & SNOW (XI–XII)',
           s2_badge: 'IN PRE-PRODUCTION • COMING SOON',
@@ -2187,7 +2187,7 @@
           map_tour: 'TOUR AUTO',
           map_leg_premiere: '🔥 01 • ESTREIA HOJE',
           map_leg_outbreak: '✝ 01 → 10 • FRIEDRICH E RUFUS (ATÉ O FAROL)',
-          map_leg_north: '❄️ 12 → 11 → 10 • MARA E SNOW (ATÉ O FAROL)',
+          map_leg_north: '❄️ 11 → 12 → 10 • MARA E SNOW (ATÉ O FAROL)',
           s1_banner_status: 'EP. 01 ESTREIA HOJE • EP. 02–12 EM ANDAMENTO',
           s1_summary_line: '12 CAPÍTULOS OFICIAIS NO YOUTUBE • FRIEDRICH & RUFUS (I–X) • MARA & SNOW (XI–XII)',
           s2_badge: 'EM PRÉ-PRODUÇÃO • EM BREVE',
@@ -2284,7 +2284,7 @@
           map_tour: 'TOUR AUTO',
           map_leg_premiere: '🔥 01 • ESTRENO HOY',
           map_leg_outbreak: '✝ 01 → 10 • FRIEDRICH Y RUFUS (AL FARO)',
-          map_leg_north: '❄️ 12 → 11 → 10 • MARA Y SNOW (AL FARO)',
+          map_leg_north: '❄️ 11 → 12 → 10 • MARA Y SNOW (AL FARO)',
           s1_banner_status: 'EP. 01 ESTRENO HOY • EP. 02–12 EN PROGRESO',
           s1_summary_line: '12 CAPÍTULOS OFICIALES EN YOUTUBE • FRIEDRICH Y RUFUS (I–X) • MARA Y SNOW (XI–XII)',
           s2_badge: 'EN PRE-PRODUCCIÓN • PRÓXIMAMENTE',
@@ -2392,7 +2392,7 @@
         { num: 8,  x: 83, y: 56, icon: '✝',  place: { en: 'Village of the Blood Crosses', pt: 'Vila das Cruzes de Sangue', es: 'Aldea de las Cruces de Sangre' } },
         { num: 9,  x: 72, y: 46, icon: '🌾', place: { en: 'The Silent Dawn Barn', pt: 'O Celeiro Silencioso', es: 'El Granero Silencioso' } },
         { num: 10, x: 49, y: 27, icon: LIGHTHOUSE_ICON_SVG, place: { en: 'Lighthouse Island • Storm Sea', pt: 'Ilha do Farol • Mar Tempestuoso', es: 'Isla del Faro • Mar Tempestuoso' } },
-        { num: 11, x: 74, y: 23, icon: '🐺', place: { en: 'The Northern Reach (Mara & Snow)', pt: 'O Norte Congelado (Mara e Snow)', es: 'El Norte Helado (Mara y Snow)' } },
+        { num: 11, x: 87, y: 45, icon: '🐺', place: { en: 'Northern Castle Ruins (Mara & Snow)', pt: 'Castelo do Norte (Mara e Snow)', es: 'Castillo del Norte (Mara y Snow)' } },
         { num: 12, x: 86, y: 17, icon: '❄️', place: { en: 'The Splintering Frozen Lake', pt: 'O Lago Congelado Rachando', es: 'El Lago Helado Quebrándose' } }
       ];
 
@@ -2528,9 +2528,10 @@
 
         // 1. Draw glowing dashed SVG routes CONVERGING at Pin 10 (Lighthouse Island):
         //    - Gold/Emerald: 01 -> ... -> 09 -> 10 (Friedrich & Rufus)
-        //    - Northern Ice: 12 -> 11 -> 10 (Mara & Snow heading to meet Friedrich at the Lighthouse)
+        //    - Northern Ice: 11 (Castle) -> 12 (Frozen Lake) -> 10 (Lighthouse Island) (Mara & Snow)
+        const p9 = MAP_POINTS[8], p10 = MAP_POINTS[9], p11 = MAP_POINTS[10], p12 = MAP_POINTS[11];
         const outbreakPts = MAP_POINTS.slice(0, 10).map(p => `${p.x},${p.y}`).join(' ');
-        const northPts = MAP_POINTS.slice(9).slice().reverse().map(p => `${p.x},${p.y}`).join(' ');
+        const northPts = [p11, p12, p10].map(p => `${p.x},${p.y}`).join(' ');
         const makeArrow = (fromPt, toPt, fill, t = 0.58) => {
           const dx = (toPt.x - fromPt.x) * 16;
           const dy = (toPt.y - fromPt.y) * 9;
@@ -2544,11 +2545,10 @@
           const b2x = tx - (ux * L + px * W) / 16, b2y = ty - (uy * L + py * W) / 9;
           return `<polygon points="${tx.toFixed(2)},${ty.toFixed(2)} ${b1x.toFixed(2)},${b1y.toFixed(2)} ${b2x.toFixed(2)},${b2y.toFixed(2)}" fill="${fill}" stroke="#071012" stroke-width="0.22" />`;
         };
-        const p9 = MAP_POINTS[8], p10 = MAP_POINTS[9], p11 = MAP_POINTS[10], p12 = MAP_POINTS[11];
         const arrowsSvg = [
           makeArrow(p9, p10, '#fbbf24', 0.56),
-          makeArrow(p12, p11, '#7dd3fc', 0.52),
-          makeArrow(p11, p10, '#7dd3fc', 0.56)
+          makeArrow(p11, p12, '#7dd3fc', 0.54),
+          makeArrow(p12, p10, '#7dd3fc', 0.56)
         ].join('');
         svgEl.innerHTML = `
           <defs>

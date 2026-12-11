@@ -924,26 +924,6 @@
         </div>
       </div>
 
-      <!-- FEATURED EPISODES ON HOME (CLEAN 4-CARD PREVIEW) -->
-      <div class="space-y-4 pt-1">
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p data-i18n="home_feat_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-gold)]">✦ FEATURED EPISODES • @BLOODCHRONICLES</p>
-              <h2 data-i18n="home_feat_title" class="font-display-gothic text-2xl sm:text-3xl font-black uppercase tracking-wide gothic-title-metal mt-0.5">MOST WATCHED &amp; LATEST</h2>
-            </div>
-            <button type="button" data-nav-section="mural" class="hud-btn-primary font-mono-hud text-[11px] font-bold uppercase tracking-wider rounded px-4 py-2 cursor-pointer">
-              <span data-i18n="see_all_19">ALL 19 EPISODES →</span>
-            </button>
-          </div>
-          <div class="bb-crest-divider" aria-hidden="true">
-            <span class="bb-crest-emblem">⚔️ 🩸 ⚔️</span>
-          </div>
-        </div>
-
-        <div id="home-mural-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-      </div>
-
     </section>
 
     <!-- ==================== TAB 2: BLOOD CHRONICLES UNIVERSE (CLEAN 19-EPISODE CHRONICLE SPINE) ==================== -->
@@ -1817,30 +1797,6 @@
 
       function renderAllViews() {
         const ordered = getOrderedEpisodes();
-
-        // Home: 4 Clean Featured Highlights (Holy Grail, Bloodlines Pt 1, Devil's Mother, Bone Collector)
-        const homeIds = ['rkquXrbk0jo', 'gdeHxciCK_s', 'uJV6RTlHOSQ', 'BHKLjsnxFps'];
-        const featured = homeIds.map(id => EPISODES.find(e => e.id === id)).filter(Boolean);
-        const homeGrid = document.getElementById('home-mural-container');
-        if (homeGrid) {
-          homeGrid.innerHTML = featured.map((ep, i) => {
-            const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
-            return `
-              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="mural-card rounded-xl overflow-hidden text-left group flex flex-col">
-                <div class="relative aspect-video w-full overflow-hidden bg-black border-b border-amber-500/30">
-                  <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#0d0910]/90 via-transparent to-transparent"></div>
-                  <span class="bb-wax-seal absolute bottom-2 left-2.5">${ROMAN_NUMS[i + 1]}</span>
-                  <span class="font-mono-hud absolute top-2 right-2 rounded bg-[#110c15]/90 border border-amber-400/50 px-2 py-0.5 text-[10px] font-bold text-amber-100">${esc(ep.duration)}</span>
-                </div>
-                <div class="p-3.5 space-y-1.5">
-                  <div class="h-[2px] w-8 bg-gradient-to-r from-red-500 to-amber-400 rounded-full"></div>
-                  <div class="font-gothic text-sm font-bold text-[#fff7e8] leading-snug group-hover:text-[var(--t-gold)] transition">${esc(ep.title)}</div>
-                </div>
-              </a>
-            `;
-          }).join('');
-        }
 
         // Blood Chronicles Universe: Clean 19-Episode Chronicle Spine List
         const tabList = document.getElementById('tab-mural-container');

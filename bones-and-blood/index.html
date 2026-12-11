@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=13" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=14" />
   <style>
     :root,
     [data-theme="crimson"] {
@@ -634,10 +634,15 @@
     .mobile-nav-strip {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 0.375rem;
       overflow-x: auto;
       white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .mobile-nav-strip::-webkit-scrollbar { display: none; }
+    @media (min-width: 640px) {
+      .mobile-nav-strip { justify-content: center; }
     }
     .portal-main { padding-top: 114px; }
     @media (min-width: 1024px) {
@@ -664,6 +669,326 @@
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0a0606; }
     ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--t-gold), var(--t-accent)); border-radius: 99px; }
+
+    /* === INTERACTIVE DARK FANTASY WORLD MAP (GRAND WIDESCREEN) === */
+    main.portal-main.is-wide-map {
+      max-width: min(1560px, 97vw) !important;
+    }
+    .bb-realm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--t-gold-rgb), 0.32);
+      background: rgba(18, 14, 22, 0.9);
+      color: #dfd2be;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .bb-realm-pill:hover {
+      border-color: var(--t-gold);
+      color: #fffaf0;
+      background: rgba(var(--t-accent-rgb), 0.24);
+    }
+    .bb-realm-pill.is-active {
+      color: #fffaf0;
+      border-color: var(--t-gold);
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.78), rgba(92, 13, 18, 0.92));
+      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.42), inset 0 1px 0 rgba(255, 236, 196, 0.3);
+    }
+    .bb-realm-pill[data-realm-filter="bloodlines"].is-active {
+      border-color: #d8b4fe;
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.8), rgba(59, 15, 99, 0.95));
+      box-shadow: 0 0 18px rgba(147, 51, 234, 0.42);
+    }
+    .bb-realm-pill[data-realm-filter="anubis"].is-active {
+      border-color: #fde047;
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.85), rgba(92, 42, 6, 0.96));
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+    }
+    .bb-realm-pill[data-realm-filter="legends"].is-active {
+      border-color: #fca5a5;
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.85), rgba(38, 12, 18, 0.96));
+      box-shadow: 0 0 18px rgba(220, 38, 38, 0.45);
+    }
+
+    .bb-map-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #09070c;
+      border: 2px solid rgba(var(--t-gold-rgb), 0.62);
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(var(--t-accent-rgb), 0.2),
+        inset 0 0 60px rgba(0, 0, 0, 0.65);
+    }
+    .bb-map-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.06) brightness(0.94);
+      user-select: none;
+      pointer-events: none;
+    }
+    .bb-map-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 84% 80% at 52% 52%, transparent 56%, rgba(8, 5, 10, 0.56) 100%);
+    }
+    .bb-map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .bb-route-line {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1.4 1.1;
+      animation: bbRouteDash 24s linear infinite;
+    }
+    @keyframes bbRouteDash {
+      from { stroke-dashoffset: 40; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .bb-map-region-lbl {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(7.5px, 0.95vw, 13px);
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98), 0 0 4px rgba(0, 0, 0, 0.95);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(9, 6, 12, 0.42);
+      border: 1px solid rgba(var(--t-gold-rgb), 0.22);
+      backdrop-filter: blur(2px);
+      transition: opacity 0.25s ease;
+    }
+
+    /* Map Pins (4 Realm Color Tones + Compact Sizing for 19 Episodes) */
+    .bb-map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid var(--t-gold);
+      background: radial-gradient(circle at 32% 28%, rgba(120, 18, 24, 0.96) 0%, rgba(28, 8, 14, 0.96) 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.9), 0 0 14px rgba(var(--t-accent-rgb), 0.52);
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, opacity 0.25s ease, filter 0.25s ease;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .bb-map-pin { width: 38px; height: 38px; }
+    }
+    @media (min-width: 1024px) {
+      .bb-map-pin { width: 44px; height: 44px; border-width: 2.2px; }
+    }
+    .bb-map-pin-icon {
+      font-size: 13px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+    }
+    @media (min-width: 640px) {
+      .bb-map-pin-icon { font-size: 17px; }
+    }
+    @media (min-width: 1024px) {
+      .bb-map-pin-icon { font-size: 20px; }
+    }
+    .bb-map-pin-num {
+      position: absolute;
+      bottom: -5px;
+      right: -5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 3.5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 8.5px;
+      font-weight: 900;
+      color: #ffffff;
+      background: #b91c1c;
+      border: 1.5px solid #fde68a;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+    @media (min-width: 1024px) {
+      .bb-map-pin-num { min-width: 19px; height: 19px; font-size: 9.5px; bottom: -5px; right: -5px; }
+    }
+
+    /* Realm 1: King Arthur & Bone Collector (Crimson & Gold) */
+    .bb-pin-arthur {
+      border-color: #f59e0b;
+      background: radial-gradient(circle at 32% 28%, rgba(153, 27, 27, 0.97) 0%, rgba(36, 9, 14, 0.97) 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.9), 0 0 16px rgba(245, 158, 11, 0.55);
+    }
+    .bb-pin-arthur .bb-map-pin-num { background: #b91c1c; border-color: #fde68a; }
+
+    /* Realm 2: Bloodlines & Witches (Necro-Violet) */
+    .bb-pin-bloodlines {
+      border-color: #d8b4fe;
+      background: radial-gradient(circle at 32% 28%, rgba(107, 33, 168, 0.97) 0%, rgba(28, 10, 46, 0.97) 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.9), 0 0 16px rgba(168, 85, 247, 0.58);
+    }
+    .bb-pin-bloodlines .bb-map-pin-num { background: #7e22ce; border-color: #f3e8ff; }
+
+    /* Realm 3: Desert of Anubis (Pharaoh Gold) */
+    .bb-pin-anubis {
+      border-color: #fde047;
+      background: radial-gradient(circle at 32% 28%, rgba(180, 83, 9, 0.97) 0%, rgba(45, 21, 5, 0.97) 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.9), 0 0 18px rgba(250, 204, 21, 0.62);
+    }
+    .bb-pin-anubis .bb-map-pin-num { background: #b45309; border-color: #fef08a; }
+
+    /* Realm 4: Standalone Legends & Full Movie (Blood-Steel) */
+    .bb-pin-legends {
+      border-color: #fca5a5;
+      background: radial-gradient(circle at 32% 28%, rgba(76, 18, 28, 0.97) 0%, rgba(15, 10, 18, 0.97) 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.9), 0 0 16px rgba(239, 68, 68, 0.55);
+    }
+    .bb-pin-legends .bb-map-pin-num { background: #991b1b; border-color: #fecaca; }
+
+    .bb-map-pin.is-dimmed {
+      opacity: 0.16;
+      filter: grayscale(0.8);
+      pointer-events: none;
+    }
+    .bb-map-pin:hover,
+    .bb-map-pin:focus-visible {
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 25;
+      border-color: #ffffff;
+      outline: none;
+    }
+    .bb-map-pin.is-active {
+      transform: translate(-50%, -50%) scale(1.24);
+      z-index: 30;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(var(--t-gold-rgb), 0.35), 0 0 28px rgba(220, 38, 38, 0.88);
+    }
+    .bb-pin-bloodlines.is-active {
+      box-shadow: 0 0 0 4px rgba(216, 180, 254, 0.35), 0 0 28px rgba(168, 85, 247, 0.92);
+    }
+    .bb-pin-anubis.is-active {
+      box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.38), 0 0 28px rgba(245, 158, 11, 0.95);
+    }
+    .bb-map-pin.is-active::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 999px;
+      border: 2px solid currentColor;
+      color: var(--t-gold);
+      animation: bbMapBeacon 1.9s ease-out infinite;
+      pointer-events: none;
+    }
+    .bb-pin-bloodlines.is-active::before { color: #d8b4fe; }
+    .bb-pin-anubis.is-active::before { color: #fde047; }
+    .bb-pin-legends.is-active::before { color: #fca5a5; }
+    @keyframes bbMapBeacon {
+      0%   { transform: scale(0.88); opacity: 0.9; }
+      100% { transform: scale(1.52); opacity: 0; }
+    }
+
+    .bb-map-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(12, 8, 14, 0.96);
+      border: 1px solid rgba(var(--t-gold-rgb), 0.72);
+      color: #fff8eb;
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
+    }
+    .bb-map-pin:hover .bb-map-tooltip,
+    .bb-map-pin.is-active .bb-map-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .bb-map-pin-left .bb-map-tooltip { left: -6px; transform: translateX(0) translateY(4px); }
+    .bb-map-pin-left:hover .bb-map-tooltip,
+    .bb-map-pin-left.is-active .bb-map-tooltip { transform: translateX(0) translateY(0); }
+    .bb-map-pin-right .bb-map-tooltip { left: auto; right: -6px; transform: translateX(0) translateY(4px); }
+    .bb-map-pin-right:hover .bb-map-tooltip,
+    .bb-map-pin-right.is-active .bb-map-tooltip { transform: translateX(0) translateY(0); }
+
+    @media (max-width: 640px) {
+      .bb-map-pin { width: 22px; height: 22px; border-width: 1.5px; }
+      .bb-map-pin-icon { font-size: 10px; }
+      .bb-map-pin-num { min-width: 13px; height: 13px; font-size: 7px; padding: 0 2.5px; bottom: -4px; right: -4px; }
+      .bb-map-tooltip { font-size: 8px; padding: 2px 6px; bottom: calc(100% + 5px); }
+    }
+
+    /* Pinned Top-Left Episode HUD Card (inside open Top-Left Dark Ocean quadrant) */
+    .bb-map-overlay-card {
+      position: absolute;
+      top: 2.5%;
+      left: 2%;
+      width: min(340px, 28.5%);
+      z-index: 40;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(20, 14, 24, 0.96) 0%, rgba(11, 8, 14, 0.97) 100%);
+      border: 1.5px solid rgba(var(--t-gold-rgb), 0.76);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.94), 0 0 0 1px rgba(var(--t-accent-rgb), 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: bbMapCardIn 0.2s ease-out;
+    }
+    .bb-map-overlay-card.is-bloodlines {
+      border-color: rgba(216, 180, 254, 0.78);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.94), 0 0 24px rgba(147, 51, 234, 0.26);
+    }
+    .bb-map-overlay-card.is-anubis {
+      border-color: rgba(253, 224, 71, 0.8);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.94), 0 0 24px rgba(245, 158, 11, 0.28);
+    }
+    .bb-map-overlay-card.is-legends {
+      border-color: rgba(252, 165, 165, 0.76);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.94), 0 0 24px rgba(220, 38, 38, 0.28);
+    }
+    @keyframes bbMapCardIn {
+      from { opacity: 0.55; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -710,6 +1035,10 @@
         <a href="#mural" data-nav-section="mural" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded border text-[11px] font-black text-amber-50 transition">
           <span class="text-[var(--t-gold)] text-xs leading-none">⚔</span>
           <span data-i18n="nav_mural">BLOOD CHRONICLES UNIVERSE</span>
+        </a>
+        <a href="#map" data-nav-section="map" class="nav-section-link inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-transparent transition">
+          <span aria-hidden="true">🗺️</span>
+          <span data-i18n="nav_map">MAP</span>
         </a>
         <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">WHO I AM</a>
       </nav>
@@ -764,14 +1093,18 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Strip (Centered on mobile/tablet, hidden on desktop) -->
+    <!-- Mobile Navigation Strip (Scrollable on mobile, centered on tablet, hidden on desktop) -->
     <nav aria-label="Mobile navigation" class="mobile-nav-strip border-t border-amber-500/20 px-3 py-2 font-mono-hud text-[11px] font-bold">
-      <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-amber-500/5">HOME</a>
-      <a href="#mural" data-nav-section="mural" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border text-[11px] font-black text-amber-50">
+      <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-amber-500/5 shrink-0">HOME</a>
+      <a href="#mural" data-nav-section="mural" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border text-[11px] font-black text-amber-50 shrink-0">
         <span class="text-[var(--t-gold)]">⚔</span>
         <span data-i18n="nav_mural">BLOOD CHRONICLES UNIVERSE</span>
       </a>
-      <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-amber-500/5">WHO I AM</a>
+      <a href="#map" data-nav-section="map" class="nav-section-link inline-flex items-center gap-1 px-3 py-1.5 rounded border border-transparent bg-amber-500/5 shrink-0">
+        <span aria-hidden="true">🗺️</span>
+        <span data-i18n="nav_map">MAP</span>
+      </a>
+      <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-amber-500/5 shrink-0">WHO I AM</a>
     </nav>
   </header>
 
@@ -839,6 +1172,10 @@
             <button type="button" data-nav-section="mural" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
               <span>⚔️</span>
               <span data-i18n="hero_cta_universe">ENTER BLOOD CHRONICLES UNIVERSE</span>
+            </button>
+            <button type="button" data-nav-section="map" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
+              <span>🗺️</span>
+              <span data-i18n="hero_cta_map">WORLD MAP</span>
             </button>
             <a href="https://www.youtube.com/watch?v=uJV6RTlHOSQ" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
               <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
@@ -948,7 +1285,70 @@
       <div id="tab-mural-container" class="bb-chronicle-list space-y-4"></div>
     </section>
 
-    <!-- ==================== TAB 3: WHO I AM (CHRONICLES OF BONES & BLOOD + TV-TO-PHONE QR CODES) ==================== -->
+    <!-- ==================== TAB 3: INTERACTIVE DARK FANTASY WORLD MAP (GRAND WIDESCREEN) ==================== -->
+    <section id="tab-map" data-tab-panel="map" class="tab-panel space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <div data-i18n="map_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-gold)]">🗺️ 4 DIVIDED REALMS • 19 CHRONICLES ON YOUTUBE</div>
+          <h2 data-i18n="map_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide gothic-title-metal">DARK REALM WORLD MAP</h2>
+          <p data-i18n="map_hint" class="text-xs sm:text-sm text-[#e7dcc7]">Hover or click any location icon on the map to pin the episode card &amp; watch directly on YouTube.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold">
+          <button type="button" id="btn-map-prev" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer">← <span data-i18n="map_prev">PREV</span></button>
+          <button type="button" id="btn-map-tour" class="hud-btn-primary rounded px-4 py-2 uppercase cursor-pointer">▶ <span id="label-map-tour" data-i18n="map_tour">AUTO TOUR</span></button>
+          <button type="button" id="btn-map-next" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer"><span data-i18n="map_next">NEXT</span> →</button>
+        </div>
+      </div>
+
+      <!-- Grand Widescreen Dark Fantasy War-Table -->
+      <div class="hud-frame rounded-xl p-3 sm:p-4 space-y-3.5">
+        <!-- Interactive Realm Division Filter Bar -->
+        <div id="bb-realm-filters" class="flex flex-wrap items-center justify-between gap-2 font-mono-hud px-0.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-realm-filter="all" class="bb-realm-pill is-active">
+              <span>🗺️</span>
+              <span data-i18n="map_filter_all">ALL REALMS (19)</span>
+            </button>
+            <button type="button" data-realm-filter="arthur" class="bb-realm-pill">
+              <span>👑</span>
+              <span data-i18n="map_filter_arthur">KING ARTHUR SAGA (8)</span>
+            </button>
+            <button type="button" data-realm-filter="bloodlines" class="bb-realm-pill">
+              <span>🐺</span>
+              <span data-i18n="map_filter_bloodlines">BLOODLINES &amp; WITCHES (5)</span>
+            </button>
+            <button type="button" data-realm-filter="anubis" class="bb-realm-pill">
+              <span>🦂</span>
+              <span data-i18n="map_filter_anubis">DESERT OF ANUBIS (2)</span>
+            </button>
+            <button type="button" data-realm-filter="legends" class="bb-realm-pill">
+              <span>🧛</span>
+              <span data-i18n="map_filter_legends">LEGENDS &amp; MOVIE (4)</span>
+            </button>
+          </div>
+          <span class="hidden xl:inline text-[10px] font-bold text-[var(--t-gold)]/85 tracking-widest uppercase" data-i18n="map_conn_note">⚔️ DASHED LINES = CONNECTED SAGAS • SINGLE PINS = STANDALONE</span>
+        </div>
+
+        <!-- 16:9 Interactive World Map Stage -->
+        <div id="bb-map-stage" class="bb-map-stage">
+          <img src="./assets/bb_world_map.webp" alt="Chronicles of Bones & Blood Interactive Dark Fantasy World Map" class="bb-map-img" />
+          <div class="bb-map-vignette" aria-hidden="true"></div>
+          <svg id="bb-map-svg" class="bb-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="bb-map-regions" class="absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
+          <div id="bb-map-pins" class="absolute inset-0 z-10"></div>
+          <!-- Pinned Top-Left Episode HUD Card (Desktop/Tablet inside open dark ocean quadrant) -->
+          <div id="bb-map-overlay-card" class="hidden md:block"></div>
+        </div>
+
+        <!-- Quick 19-Chronicle Icon Strip -->
+        <div id="bb-map-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[11px] font-bold"></div>
+      </div>
+
+      <!-- Mobile (<768px) Full Selected Episode Card below map -->
+      <div id="bb-map-detail" class="md:hidden"></div>
+    </section>
+
+    <!-- ==================== TAB 4: WHO I AM (CHRONICLES OF BONES & BLOOD + TV-TO-PHONE QR CODES) ==================== -->
     <section id="tab-studio" data-tab-panel="studio" class="tab-panel space-y-6">
       <div class="space-y-3">
         <div>
@@ -1560,13 +1960,27 @@
           nav_back: 'BACK',
           nav_home: 'HOME',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
+          nav_map: 'MAP',
           nav_studio: 'WHO I AM',
           hero_badge_live: '19 FILMS ON YOUTUBE',
           hero_eyebrow: '✦ DARK FANTASY ANTHOLOGY • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
           hero_desc: 'Where stories of old are reborn in darkness and fire. Original dark fantasy films with short summaries and direct links to watch on YouTube.',
           hero_cta_universe: 'ENTER BLOOD CHRONICLES UNIVERSE',
+          hero_cta_map: 'WORLD MAP',
           cta_watch_latest: 'WATCH LATEST ON YOUTUBE ↗',
+          map_eyebrow: '🗺️ 4 DIVIDED REALMS • 19 CHRONICLES ON YOUTUBE',
+          map_title: 'DARK REALM WORLD MAP',
+          map_hint: 'Hover or click any location icon on the map to pin the episode card & watch directly on YouTube.',
+          map_prev: 'PREV',
+          map_next: 'NEXT',
+          map_tour: 'AUTO TOUR',
+          map_filter_all: 'ALL REALMS (19)',
+          map_filter_arthur: 'KING ARTHUR SAGA (8)',
+          map_filter_bloodlines: 'BLOODLINES & WITCHES (5)',
+          map_filter_anubis: 'DESERT OF ANUBIS (2)',
+          map_filter_legends: 'LEGENDS & MOVIE (4)',
+          map_conn_note: '⚔️ DASHED LINES = CONNECTED SAGAS • SINGLE PINS = STANDALONE',
           pulse_eyebrow: 'SITE VISITORS',
           pulse_visitors: 'SOULS ENTERED',
           poll_question: 'CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)',
@@ -1618,13 +2032,27 @@
           nav_back: 'VOLTAR',
           nav_home: 'INÍCIO',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
+          nav_map: 'MAPA',
           nav_studio: 'QUEM SOU EU',
           hero_badge_live: '19 FILMES NO YOUTUBE',
           hero_eyebrow: '✦ ANTOLOGIA DARK FANTASY • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO NO YOUTUBE',
           hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Filmes originais de dark fantasy com pequena descrição e link direto para assistir no YouTube.',
           hero_cta_universe: 'ENTRAR NO BLOOD CHRONICLES UNIVERSE',
+          hero_cta_map: 'MAPA DO MUNDO',
           cta_watch_latest: 'ASSISTIR ÚLTIMO NO YOUTUBE ↗',
+          map_eyebrow: '🗺️ 4 REINOS DIVIDIDOS • 19 CRÔNICAS NO YOUTUBE',
+          map_title: 'MAPA DO MUNDO SOMBRIO',
+          map_hint: 'Passe o mouse ou clique em qualquer ícone no mapa para fixar o episódio e assistir direto no YouTube.',
+          map_prev: 'ANTERIOR',
+          map_next: 'PRÓXIMO',
+          map_tour: 'TOUR AUTO',
+          map_filter_all: 'TODOS OS REINOS (19)',
+          map_filter_arthur: 'SAGA REI ARTHUR (8)',
+          map_filter_bloodlines: 'BLOODLINES & BRUXAS (5)',
+          map_filter_anubis: 'DESERTO DE ANÚBIS (2)',
+          map_filter_legends: 'LENDAS & FILME (4)',
+          map_conn_note: '⚔️ LINHAS TRACEJADAS = SAGAS CONECTADAS • PINOS SOLTOS = INDEPENDENTES',
           pulse_eyebrow: 'VISITANTES DO SITE',
           pulse_visitors: 'ACESSOS GLOBAIS',
           poll_question: 'ESCOLHA SEU LADO NO REINO SOMBRIO (1 VOTO POR PESSOA)',
@@ -1676,13 +2104,27 @@
           nav_back: 'VOLVER',
           nav_home: 'INICIO',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
+          nav_map: 'MAPA',
           nav_studio: 'QUIÉN SOY',
           hero_badge_live: '19 PELÍCULAS EN YOUTUBE',
           hero_eyebrow: '✦ ANTOLOGÍA DARK FANTASY • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO EN YOUTUBE',
           hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Películas originales de fantasía oscura con breve descripción y enlace directo a YouTube.',
           hero_cta_universe: 'ENTRAR A BLOOD CHRONICLES UNIVERSE',
+          hero_cta_map: 'MAPA DEL MUNDO',
           cta_watch_latest: 'VER ÚLTIMA EN YOUTUBE ↗',
+          map_eyebrow: '🗺️ 4 REINOS DIVIDIDOS • 19 CRÓNICAS EN YOUTUBE',
+          map_title: 'MAPA DEL MUNDO OSCURO',
+          map_hint: 'Pasa el cursor o haz clic en cualquier icono del mapa para fijar el episodio y verlo en YouTube.',
+          map_prev: 'ANTERIOR',
+          map_next: 'SIGUIENTE',
+          map_tour: 'TOUR AUTO',
+          map_filter_all: 'TODOS LOS REINOS (19)',
+          map_filter_arthur: 'SAGA REY ARTURO (8)',
+          map_filter_bloodlines: 'BLOODLINES Y BRUJAS (5)',
+          map_filter_anubis: 'DESIERTO DE ANUBIS (2)',
+          map_filter_legends: 'LEYENDAS Y PELÍCULA (4)',
+          map_conn_note: '⚔️ LÍNEAS PUNTEADAS = SAGAS CONECTADAS • PINES SUELTOS = INDEPENDIENTES',
           pulse_eyebrow: 'VISITANTES DEL SITIO',
           pulse_visitors: 'ACCESOS GLOBALES',
           poll_question: 'ELIGE TU BANDO EN EL REINO OSCURO (1 VOTO POR PERSONA)',
@@ -1803,16 +2245,398 @@
         if (tabList) {
           tabList.innerHTML = ordered.map((ep, idx) => buildCleanEpisodeRow(ep, idx)).join('');
         }
+
+        // Interactive Dark Fantasy World Map
+        renderWorldMap();
       }
 
       // ============================================================
-      // 3. TAB ROUTING (HOME • BLOOD CHRONICLES UNIVERSE • WHO I AM)
+      // 2B. INTERACTIVE DARK FANTASY WORLD MAP (19 EPISODES • 4 REALMS)
+      //     Selective connected routes (Arthur 8, Bloodlines 3, Anubis 2)
+      //     + 6 standalone landmarks • Hover-to-pin top-left card
+      // ============================================================
+      const WORLD_MAP_POINTS = [
+        // Realm 1: King Arthur & Bone Collector (8 connected: 01 -> 08)
+        { epId: 'rkquXrbk0jo', realm: 'arthur', connected: 'arthur', icon: '👑', x: 43, y: 33, place: { en: 'Camelot Citadel', pt: 'Cidadela de Camelot', es: 'Ciudadela de Camelot' } },
+        { epId: 'kam6g6jRINY', realm: 'arthur', connected: 'arthur', icon: '💀', x: 55, y: 31, place: { en: 'Cursed Moorlands', pt: 'Terras Amaldiçoadas', es: 'Páramos Malditos' } },
+        { epId: 'BHKLjsnxFps', realm: 'arthur', connected: 'arthur', icon: '☠️', x: 66, y: 25, place: { en: 'Undead Border Pass', pt: 'Passagem dos Mortos-Vivos', es: 'Paso de los No-Muertos' } },
+        { epId: '9hENglTqZhg', realm: 'arthur', connected: 'arthur', icon: '👁️', x: 60, y: 40, place: { en: 'Phantom Shrine', pt: 'Santuário Fantasma', es: 'Santuario Fantasma' } },
+        { epId: 'L7uxuDODUJQ', realm: 'arthur', connected: 'arthur', icon: '🩸', x: 64, y: 52, place: { en: 'Twin-Kings Keep', pt: 'Fortaleza dos Dois Reis', es: 'Fortaleza Dos Reyes' } },
+        { epId: 'ZgMNapF3pMc', realm: 'arthur', connected: 'arthur', icon: '⚔️', x: 51, y: 45, place: { en: 'Lake of Excalibur', pt: 'Lago de Excalibur', es: 'Lago de Excalibur' } },
+        { epId: '2tKAIc76r9k', realm: 'arthur', connected: 'arthur', icon: '🛡️', x: 44, y: 63, place: { en: 'Black Knight Bridge', pt: 'Ponte do Cavaleiro Negro', es: 'Puente Caballero Negro' } },
+        { epId: 'HAdLs21ORqY', realm: 'arthur', connected: 'arthur', icon: '🌋', x: 53, y: 81, place: { en: 'Rift of the Old Gods', pt: 'Fenda dos Deuses Antigos', es: 'Grieta Dioses Antiguos' } },
+
+        // Realm 2: Bloodlines & Witches (09 -> 11 connected; 12 & 13 standalone)
+        { epId: 'gdeHxciCK_s', realm: 'bloodlines', connected: 'bloodlines', icon: '🔥', x: 72, y: 14, place: { en: 'Northern Pine Ridge', pt: 'Serra dos Pinheiros', es: 'Sierra de los Pinos' } },
+        { epId: 'WjEQUX8P41Q', realm: 'bloodlines', connected: 'bloodlines', icon: '🐺', x: 76, y: 29, place: { en: 'Black Forest Crossroads', pt: 'Encruzilhada da Floresta', es: 'Cruce del Bosque Negro' } },
+        { epId: 'T18yk3FsHQ8', realm: 'bloodlines', connected: 'bloodlines', icon: '🏹', x: 76, y: 44, place: { en: 'Deep Black Forest', pt: 'Coração da Floresta Negra', es: 'Bosque Negro Profundo' } },
+        { epId: '-i2qHrjb_Ls', realm: 'bloodlines', connected: null, icon: '🧙‍♀️', x: 86, y: 37, place: { en: 'Obsidian Witch Spire', pt: 'Torre das Bruxas', es: 'Torre de las Brujas' } },
+        { epId: '6BdcZs37zuI', realm: 'bloodlines', connected: null, icon: '🔮', x: 74, y: 65, place: { en: 'Desert Witch Shrine', pt: 'Espelho da Bruxa do Deserto', es: 'Espejo Bruja del Desierto' } },
+
+        // Realm 4: Standalone Legends & Full Movie (unconnected)
+        { epId: 'doXBKNVOjVU', realm: 'legends', connected: null, icon: '🏴‍☠️', x: 31, y: 78, place: { en: 'Cursed Pirate Cove', pt: 'Enseada Pirata Maldita', es: 'Cala Pirata Maldita' } },
+        { epId: 'A21s-D3A8Zc', realm: 'legends', connected: null, icon: '🧛', x: 84, y: 15, place: { en: 'Carpathian Blood Castle', pt: 'Castelo de Drácula', es: 'Castillo de Drácula' } },
+        { epId: 'J-9Lk-yL5XY', realm: 'legends', connected: null, icon: '🎃', x: 53, y: 61, place: { en: 'Sleepy Hollow Ruins', pt: 'Ruínas de Sleepy Hollow', es: 'Ruinas Sleepy Hollow' } },
+
+        // Realm 3: Desert of Anubis (17 -> 18 connected)
+        { epId: '4-jqbVwxwzU', realm: 'anubis', connected: 'anubis', icon: '🦂', x: 72, y: 80, place: { en: 'Pyramids of Ahm Shere', pt: 'Pirâmides de Ahm Shere', es: 'Pirámides de Ahm Shere' } },
+        { epId: 'gt8DdMu5ew8', realm: 'anubis', connected: 'anubis', icon: '🏺', x: 90, y: 66, place: { en: 'Grand Nile Temple', pt: 'Templo do Nilo', es: 'Templo del Nilo' } },
+
+        // Realm 4 (continued): Special Full Movie 1348 (unconnected)
+        { epId: 'uJV6RTlHOSQ', realm: 'legends', connected: null, icon: '⛓️', x: 39, y: 52, place: { en: '1348 Castle Dungeon', pt: 'Masmorra de 1348', es: 'Mazmorra de 1348' } }
+      ];
+
+      const REALM_META = {
+        arthur: {
+          label: { en: 'KING ARTHUR SAGA', pt: 'SAGA REI ARTHUR', es: 'SAGA REY ARTURO' },
+          badgeCls: 'bg-red-800 border border-amber-400/60 text-amber-100',
+          pinCls: 'bb-pin-arthur',
+          cardCls: ''
+        },
+        bloodlines: {
+          label: { en: 'BLOODLINES & WITCHES', pt: 'BLOODLINES & BRUXAS', es: 'BLOODLINES Y BRUJAS' },
+          badgeCls: 'bg-purple-800 border border-purple-300/60 text-purple-100',
+          pinCls: 'bb-pin-bloodlines',
+          cardCls: 'is-bloodlines'
+        },
+        anubis: {
+          label: { en: 'DESERT OF ANUBIS', pt: 'DESERTO DE ANÚBIS', es: 'DESIERTO DE ANUBIS' },
+          badgeCls: 'bg-amber-700 border border-yellow-300/65 text-amber-50',
+          pinCls: 'bb-pin-anubis',
+          cardCls: 'is-anubis'
+        },
+        legends: {
+          label: { en: 'DARK LEGEND', pt: 'LENDA SOMBRIA', es: 'LEYENDA OSCURA' },
+          badgeCls: 'bg-red-950 border border-red-400/60 text-red-100',
+          pinCls: 'bb-pin-legends',
+          cardCls: 'is-legends'
+        }
+      };
+
+      const EPISODE_BY_ID = Object.fromEntries(EPISODES.map(e => [e.id, e]));
+      let activeMapIdx = 0; // 0..18 index into WORLD_MAP_POINTS
+      let currentRealmFilter = 'all';
+      let mapTourTimer = null;
+
+      function locObj(o) {
+        if (!o) return '';
+        if (typeof o === 'string') return o;
+        return o[currentLang] || o.en || '';
+      }
+
+      function stopMapTour() {
+        if (mapTourTimer) {
+          clearInterval(mapTourTimer);
+          mapTourTimer = null;
+        }
+        const dict = I18N[currentLang] || I18N.en;
+        const lbl = document.getElementById('label-map-tour');
+        const btn = document.getElementById('btn-map-tour');
+        if (lbl) lbl.textContent = dict.map_tour;
+        if (btn && btn.firstChild && btn.firstChild.nodeType === 3) btn.firstChild.textContent = '▶ ';
+      }
+
+      function getFilteredMapIndices() {
+        return WORLD_MAP_POINTS.map((pt, i) => ({ pt, i }))
+          .filter(item => currentRealmFilter === 'all' || item.pt.realm === currentRealmFilter)
+          .map(item => item.i);
+      }
+
+      function updateWorldMapCard() {
+        const pinsEl = document.getElementById('bb-map-pins');
+        const stripEl = document.getElementById('bb-map-strip');
+        const overlayEl = document.getElementById('bb-map-overlay-card');
+        const detailEl = document.getElementById('bb-map-detail');
+
+        if (pinsEl) {
+          pinsEl.querySelectorAll('[data-map-idx]').forEach(btn => {
+            const idx = Number(btn.dataset.mapIdx);
+            const pt = WORLD_MAP_POINTS[idx];
+            const dimmed = currentRealmFilter !== 'all' && pt.realm !== currentRealmFilter;
+            btn.classList.toggle('is-active', idx === activeMapIdx);
+            btn.classList.toggle('is-dimmed', dimmed);
+          });
+        }
+
+        if (stripEl) {
+          stripEl.querySelectorAll('[data-map-idx]').forEach(btn => {
+            const idx = Number(btn.dataset.mapIdx);
+            const pt = WORLD_MAP_POINTS[idx];
+            const active = idx === activeMapIdx;
+            const dimmed = currentRealmFilter !== 'all' && pt.realm !== currentRealmFilter;
+            btn.className = `inline-flex items-center justify-center gap-1 rounded-md border px-2.5 py-1.5 shrink-0 transition cursor-pointer ${
+              active
+                ? 'border-[var(--t-gold)] bg-red-900/75 text-white shadow-[0_0_14px_rgba(220,38,38,0.45)]'
+                : dimmed
+                  ? 'border-white/10 bg-[#0d0a12]/50 text-amber-100/25'
+                  : 'border-amber-500/25 bg-[#120d17]/90 text-amber-100/80 hover:border-[var(--t-gold)]/70 hover:text-white'
+            }`;
+          });
+        }
+
+        const pt = WORLD_MAP_POINTS[activeMapIdx] || WORLD_MAP_POINTS[0];
+        const ep = EPISODE_BY_ID[pt.epId];
+        if (!ep) return;
+
+        const meta = REALM_META[pt.realm] || REALM_META.arthur;
+        const numStr = String(activeMapIdx + 1).padStart(2, '0');
+        const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
+        const summaryText = locObj(ep.summary);
+        const liveLabel = currentLang === 'pt' ? '● NO YOUTUBE' : currentLang === 'es' ? '● EN YOUTUBE' : '● LIVE ON YOUTUBE';
+        const watchBtn = currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗';
+        const connTag = pt.connected
+          ? (currentLang === 'pt' ? 'SAGA CONECTADA' : currentLang === 'es' ? 'SAGA CONECTADA' : 'CONNECTED SAGA')
+          : (currentLang === 'pt' ? 'INDEPENDENTE' : currentLang === 'es' ? 'INDEPENDIENTE' : 'STANDALONE');
+
+        // 1. Desktop & Tablet: Pinned Episode HUD Card inside Top-Left Dark Ocean Quadrant
+        if (overlayEl) {
+          overlayEl.innerHTML = `
+            <div class="bb-map-overlay-card ${meta.cardCls}">
+              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video w-full overflow-hidden bg-black group border-b border-amber-500/35">
+                <img src="${ep.thumb}" alt="${esc(ep.title)}" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
+                <span class="font-mono-hud absolute top-2 left-2 rounded bg-black/85 border border-amber-400/40 px-2 py-0.5 text-[10px] font-bold text-amber-100">${pt.icon} ${numStr}/19</span>
+                <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-white">${esc(ep.duration)}</span>
+              </a>
+              <div class="p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
+                  <span class="rounded px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${meta.badgeCls}">${esc(locObj(meta.label))}</span>
+                  <span class="rounded bg-emerald-400 text-[#04120c] px-2 py-0.5 text-[9px] font-black uppercase tracking-wider">${liveLabel}</span>
+                </div>
+                <h3 class="font-gothic text-sm font-black text-[#fff8eb] leading-snug line-clamp-2">${esc(ep.title)}</h3>
+                <div class="flex items-center justify-between gap-2 font-mono-hud text-[10px] font-bold uppercase text-[var(--t-gold)]">
+                  <span class="truncate">${pt.icon} ${esc(locObj(pt.place))}</span>
+                  <span class="text-[9px] text-amber-200/70 shrink-0">${connTag}</span>
+                </div>
+                <p class="text-[11px] text-[#e4d8c3] leading-snug line-clamp-3">${esc(summaryText)}</p>
+                <div class="pt-1">
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#ff0033] hover:bg-[#e0002d] text-white border border-[#ff4d6d]/60 shadow-[0_6px_20px_rgba(255,0,51,0.35)] font-mono-hud w-full inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[11px] font-bold uppercase tracking-wider transition">
+                    ${YT_ICON_SVG}
+                    <span>${watchBtn}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. Mobile (<768px): Full Selected Episode Card below map
+        if (detailEl) {
+          detailEl.innerHTML = `
+            <div class="season1-ep-row rounded-xl overflow-hidden flex flex-col">
+              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="relative w-full aspect-video shrink-0 overflow-hidden bg-black group border-b border-amber-500/35">
+                <img src="${ep.thumb}" alt="${esc(ep.title)}" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
+                <span class="font-mono-hud absolute top-2 left-2 rounded bg-black/85 border border-amber-400/40 px-2 py-0.5 text-[11px] font-bold text-amber-100">${pt.icon} ${numStr}/19</span>
+                <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white">${esc(ep.duration)}</span>
+              </a>
+              <div class="p-4 flex flex-col gap-2.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 font-mono-hud">
+                  <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${meta.badgeCls}">${esc(locObj(meta.label))}</span>
+                  <span class="rounded bg-emerald-400 text-[#04120c] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider">${liveLabel}</span>
+                  <span class="rounded border border-amber-500/40 bg-black/50 px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--t-gold)]">${pt.icon} ${esc(locObj(pt.place))}</span>
+                </div>
+                <h3 class="font-gothic text-lg font-black text-[#fff8eb] leading-snug">${esc(ep.title)}</h3>
+                <p class="text-xs text-[#e4d8c3] leading-relaxed">${esc(summaryText)}</p>
+                <div class="pt-1">
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#ff0033] hover:bg-[#e0002d] text-white border border-[#ff4d6d]/60 font-mono-hud w-full inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition">
+                    ${YT_ICON_SVG}
+                    <span>${watchBtn}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function renderWorldMap() {
+        const svgEl = document.getElementById('bb-map-svg');
+        const pinsEl = document.getElementById('bb-map-pins');
+        const stripEl = document.getElementById('bb-map-strip');
+        if (!svgEl || !pinsEl) return;
+
+        // Aspect-corrected directional arrowhead builder (for 16:9 viewBox 0..100)
+        const makeArrow = (fromPt, toPt, fill, t = 0.56) => {
+          const dx = (toPt.x - fromPt.x) * 16;
+          const dy = (toPt.y - fromPt.y) * 9;
+          const len = Math.hypot(dx, dy) || 1;
+          const ux = dx / len, uy = dy / len;
+          const px = -uy, py = ux;
+          const tx = fromPt.x + (toPt.x - fromPt.x) * t;
+          const ty = fromPt.y + (toPt.y - fromPt.y) * t;
+          const L = 16, W = 9;
+          const b1x = tx - (ux * L - px * W) / 16, b1y = ty - (uy * L - py * W) / 9;
+          const b2x = tx - (ux * L + px * W) / 16, b2y = ty - (uy * L + py * W) / 9;
+          return `<polygon points="${tx.toFixed(2)},${ty.toFixed(2)} ${b1x.toFixed(2)},${b1y.toFixed(2)} ${b2x.toFixed(2)},${b2y.toFixed(2)}" fill="${fill}" stroke="#0a060c" stroke-width="0.22" />`;
+        };
+
+        const buildRoute = (chainPts, glowStroke, mainStroke, arrowFill, groupRealm) => {
+          const dimmed = currentRealmFilter !== 'all' && currentRealmFilter !== groupRealm;
+          const op = dimmed ? '0.12' : '1';
+          const coords = chainPts.map(p => `${p.x},${p.y}`).join(' ');
+          const arrows = [];
+          for (let i = 0; i < chainPts.length - 1; i++) {
+            arrows.push(makeArrow(chainPts[i], chainPts[i + 1], arrowFill, 0.55));
+          }
+          return `
+            <g opacity="${op}" style="transition: opacity 0.25s ease;">
+              <polyline points="${coords}" class="bb-route-line" stroke="${glowStroke}" stroke-width="1.35" />
+              <polyline points="${coords}" class="bb-route-line" stroke="${mainStroke}" stroke-width="0.52" />
+              ${arrows.join('')}
+            </g>
+          `;
+        };
+
+        const arthurChain = WORLD_MAP_POINTS.filter(p => p.connected === 'arthur');
+        const bloodChain = WORLD_MAP_POINTS.filter(p => p.connected === 'bloodlines');
+        const anubisChain = WORLD_MAP_POINTS.filter(p => p.connected === 'anubis');
+
+        const regionNames = currentLang === 'pt'
+          ? { sea: 'MAR AMALDIÇOADO', camelot: 'CAMELOT & REINOS SOMBRIOS', forest: 'CÁRPATOS & FLORESTA NEGRA', desert: 'DESERTO DE ANÚBIS' }
+          : currentLang === 'es'
+            ? { sea: 'MAR MALDITO', camelot: 'CAMELOT Y REINOS OSCUROS', forest: 'CÁRPATOS Y BOSQUE NEGRO', desert: 'DESIERTO DE ANUBIS' }
+            : { sea: 'CURSED SEA', camelot: 'CAMELOT & CURSED KINGDOMS', forest: 'CARPATHIA & BLACK FOREST', desert: 'DESERT OF ANUBIS' };
+
+        svgEl.innerHTML = `
+          ${buildRoute(arthurChain, 'rgba(220, 38, 38, 0.35)', '#f59e0b', '#fbbf24', 'arthur')}
+          ${buildRoute(bloodChain, 'rgba(147, 51, 234, 0.36)', '#d8b4fe', '#e9d5ff', 'bloodlines')}
+          ${buildRoute(anubisChain, 'rgba(245, 158, 11, 0.38)', '#fde047', '#fef08a', 'anubis')}
+        `;
+
+        const regionsEl = document.getElementById('bb-map-regions');
+        if (regionsEl) {
+          const regionItems = [
+            { text: regionNames.sea, realm: 'legends', x: 19, y: 63, cls: 'text-red-200/85' },
+            { text: regionNames.camelot, realm: 'arthur', x: 48, y: 19, cls: 'text-amber-200/90' },
+            { text: regionNames.forest, realm: 'bloodlines', x: 80, y: 5.5, cls: 'text-purple-200/90' },
+            { text: regionNames.desert, realm: 'anubis', x: 83, y: 92, cls: 'text-yellow-200/95' }
+          ];
+          regionsEl.innerHTML = regionItems.map(r => {
+            const dim = currentRealmFilter !== 'all' && currentRealmFilter !== r.realm;
+            return `<span class="bb-map-region-lbl ${r.cls}" style="left:${r.x}%;top:${r.y}%;opacity:${dim ? '0.2' : '0.92'};">${esc(r.text)}</span>`;
+          }).join('');
+        }
+
+        // 2. Render all 19 interactive episode icon pins directly on the map
+        pinsEl.innerHTML = WORLD_MAP_POINTS.map((pt, idx) => {
+          const meta = REALM_META[pt.realm] || REALM_META.arthur;
+          const isActive = idx === activeMapIdx;
+          const dimmed = currentRealmFilter !== 'all' && pt.realm !== currentRealmFilter;
+          const edgeCls = pt.x <= 25 ? 'bb-map-pin-left' : pt.x >= 78 ? 'bb-map-pin-right' : '';
+          const numStr = String(idx + 1).padStart(2, '0');
+          return `
+            <button type="button" data-map-idx="${idx}" style="left:${pt.x}%;top:${pt.y}%;" class="bb-map-pin ${meta.pinCls} ${edgeCls} ${isActive ? 'is-active' : ''} ${dimmed ? 'is-dimmed' : ''}" aria-label="#${numStr} — ${esc(locObj(pt.place))}">
+              <span class="bb-map-pin-icon" aria-hidden="true">${pt.icon}</span>
+              <span class="bb-map-pin-num">${numStr}</span>
+              <span class="bb-map-tooltip">#${numStr} • ${esc(locObj(pt.place))}</span>
+            </button>
+          `;
+        }).join('');
+
+        // 3. Quick 19-episode icon strip below map
+        if (stripEl) {
+          stripEl.innerHTML = WORLD_MAP_POINTS.map((pt, idx) => {
+            const numStr = String(idx + 1).padStart(2, '0');
+            return `<button type="button" data-map-idx="${idx}" title="${esc(locObj(pt.place))}"><span>${pt.icon}</span><span>${numStr}</span></button>`;
+          }).join('');
+        }
+
+        // 4. Sync active highlight & pinned Episode HUD Card
+        updateWorldMapCard();
+      }
+
+      function selectWorldMapPin(idx) {
+        const total = WORLD_MAP_POINTS.length;
+        const nextIdx = ((idx % total) + total) % total;
+        if (nextIdx === activeMapIdx && document.querySelector('#bb-map-overlay-card .bb-map-overlay-card')) return;
+        activeMapIdx = nextIdx;
+        updateWorldMapCard();
+      }
+
+      function stepWorldMap(dir) {
+        const pool = getFilteredMapIndices();
+        if (!pool.length) return;
+        const pos = pool.indexOf(activeMapIdx);
+        const nextPos = pos === -1 ? 0 : (pos + dir + pool.length) % pool.length;
+        selectWorldMapPin(pool[nextPos]);
+      }
+
+      // Hover over any map location icon immediately selects AND pins it in the top-left card
+      const bbMapPinsEl = document.getElementById('bb-map-pins');
+      if (bbMapPinsEl) {
+        bbMapPinsEl.addEventListener('mouseover', (e) => {
+          const pin = e.target.closest('[data-map-idx]');
+          if (pin && !pin.classList.contains('is-dimmed')) {
+            stopMapTour();
+            selectWorldMapPin(Number(pin.dataset.mapIdx));
+          }
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        const pin = e.target.closest('[data-map-idx]');
+        if (pin) {
+          stopMapTour();
+          const idx = Number(pin.dataset.mapIdx);
+          const pt = WORLD_MAP_POINTS[idx];
+          // If clicking a dimmed pin from the strip below, auto-switch filter to ALL so it highlights cleanly
+          if (pt && currentRealmFilter !== 'all' && pt.realm !== currentRealmFilter) {
+            currentRealmFilter = 'all';
+            document.querySelectorAll('#bb-realm-filters [data-realm-filter]').forEach(b => {
+              b.classList.toggle('is-active', b.dataset.realmFilter === 'all');
+            });
+            activeMapIdx = idx;
+            renderWorldMap();
+            return;
+          }
+          selectWorldMapPin(idx);
+        }
+      });
+
+      document.querySelectorAll('#bb-realm-filters [data-realm-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopMapTour();
+          currentRealmFilter = btn.dataset.realmFilter || 'all';
+          document.querySelectorAll('#bb-realm-filters [data-realm-filter]').forEach(b => {
+            b.classList.toggle('is-active', b.dataset.realmFilter === currentRealmFilter);
+          });
+          const pool = getFilteredMapIndices();
+          if (pool.length && !pool.includes(activeMapIdx)) {
+            activeMapIdx = pool[0];
+          }
+          renderWorldMap();
+        });
+      });
+
+      const btnMapPrev = document.getElementById('btn-map-prev');
+      const btnMapNext = document.getElementById('btn-map-next');
+      const btnMapTour = document.getElementById('btn-map-tour');
+      if (btnMapPrev) btnMapPrev.addEventListener('click', () => { stopMapTour(); stepWorldMap(-1); });
+      if (btnMapNext) btnMapNext.addEventListener('click', () => { stopMapTour(); stepWorldMap(1); });
+      if (btnMapTour) {
+        btnMapTour.addEventListener('click', () => {
+          if (mapTourTimer) {
+            stopMapTour();
+          } else {
+            const lbl = document.getElementById('label-map-tour');
+            if (lbl) lbl.textContent = currentLang === 'pt' ? 'PARAR TOUR' : currentLang === 'es' ? 'PARAR TOUR' : 'STOP TOUR';
+            if (btnMapTour.firstChild && btnMapTour.firstChild.nodeType === 3) btnMapTour.firstChild.textContent = '⏸ ';
+            mapTourTimer = setInterval(() => stepWorldMap(1), 3500);
+          }
+        });
+      }
+
+      // ============================================================
+      // 3. TAB ROUTING (HOME • BLOOD CHRONICLES UNIVERSE • MAP • WHO I AM)
       // ============================================================
       function switchTab(tabName) {
-        const valid = ['home', 'mural', 'studio'];
+        const valid = ['home', 'mural', 'map', 'studio'];
         const target = valid.includes(tabName) ? tabName : 'home';
+        if (target !== 'map') stopMapTour();
         document.querySelectorAll('[data-tab-panel]').forEach(el => el.classList.toggle('is-active', el.dataset.tabPanel === target));
         document.querySelectorAll('[data-nav-section]').forEach(link => link.classList.toggle('is-active', link.dataset.navSection === target));
+        const mainEl = document.querySelector('main.portal-main');
+        if (mainEl) mainEl.classList.toggle('is-wide-map', target === 'map');
+        if (target === 'map') renderWorldMap();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -2613,6 +3437,8 @@
       });
 
       applyLang(currentLang);
+      const initHash = (location.hash || '').replace('#', '').toLowerCase();
+      if (['mural', 'map', 'studio'].includes(initHash)) switchTab(initHash);
       BonesMusicEngine.armAutoStart();
       initCommunityPulse();
     })();

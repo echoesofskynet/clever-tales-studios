@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=18" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=19" />
   <style>
     :root,
     [data-theme="emerald"] {
@@ -1809,9 +1809,9 @@
             es: 'Capítulo X: El Mar (The Sea)'
           },
           synopsis: {
-            en: 'Harbor Docks • Tall Ship • Night Storm — Friedrich finale (24:57). Blood-streaked hands erupt from the hold at sea.',
-            pt: 'Cais • Navio Abandonado • Tempestade — Final de Friedrich (24:57). Mãos ensanguentadas rompem o porão em alto-mar.',
-            es: 'Muelle • Barco Abandonado • Tormenta — Final de Friedrich (24:57). Manos ensangrentadas irrumpen desde la bodega en el mar.'
+            en: 'Storm Sea • Tall Ship • Lighthouse Island — Friedrich finale (24:57). Surviving the storm at sea, Friedrich and Rufus reach a lone island lighthouse.',
+            pt: 'Mar Tempestuoso • Navio • Ilha do Farol — Final de Friedrich (24:57). Após a tempestade em alto-mar, Friedrich e Rufus chegam a uma ilha com um farol.',
+            es: 'Mar Tempestuoso • Barco • Isla del Faro — Final de Friedrich (24:57). Tras la tormenta en alta mar, Friedrich y Rufus llegan a una isla con un faro.'
           }
         },
         {
@@ -2380,6 +2380,7 @@
       // ============================================================
       // INTERACTIVE 14TH-CENTURY PLAGUE JOURNEY MAP (12 EPISODE PINS)
       // ============================================================
+      const LIGHTHOUSE_ICON_SVG = '<svg class="inline-block w-[1.15em] h-[1.15em] align-[-0.18em]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L9.2 6h5.6L12 2.5z" fill="#d4aa62"/><rect x="9.6" y="6" width="4.8" height="3.2" rx="0.5" fill="#fde047"/><path d="M1 5.2L9.2 7.1v1.4L1 10.2zM23 5.2l-8.2 1.9v1.4L23 10.2z" fill="#fde047" fill-opacity="0.48"/><path d="M9.4 9.2h5.2l1.4 9.8H8l1.4-9.8z" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/><path d="M9.1 12.6h5.8M8.6 15.8h6.8" stroke="#475569" stroke-width="1.1"/><path d="M4.5 21.5c1.8-2.4 4.2-3 7.5-3s5.7.6 7.5 3H4.5z" fill="#64748b" stroke="#0f172a" stroke-width="0.9"/></svg>';
       const MAP_POINTS = [
         { num: 1,  x: 15, y: 81, icon: '🏚️', place: { en: 'Southern Ruins & Dead Forest', pt: 'Ruínas do Sul e Floresta Morta', es: 'Ruinas del Sur y Bosque Muerto' } },
         { num: 2,  x: 56, y: 70, icon: '🏰', place: { en: 'Fortified Citadel & Coven Sanctum', pt: 'Cidadela Fortificada e Coven', es: 'Ciudadela Fortificada y Aquelarre' } },
@@ -2390,7 +2391,7 @@
         { num: 7,  x: 74, y: 65, icon: '💎', place: { en: 'Sapphire Cavern & Flame Temple', pt: 'Caverna Safira e Templo em Chamas', es: 'Caverna Zafiro y Templo en Llamas' } },
         { num: 8,  x: 83, y: 56, icon: '✝',  place: { en: 'Village of the Blood Crosses', pt: 'Vila das Cruzes de Sangue', es: 'Aldea de las Cruces de Sangre' } },
         { num: 9,  x: 72, y: 46, icon: '🌾', place: { en: 'The Silent Dawn Barn', pt: 'O Celeiro Silencioso', es: 'El Granero Silencioso' } },
-        { num: 10, x: 56, y: 28, icon: '⛵', place: { en: 'Harbor Docks & Storm Sea', pt: 'Cais e Mar Tempestuoso', es: 'Muelle y Mar Tempestuoso' } },
+        { num: 10, x: 49, y: 27, icon: LIGHTHOUSE_ICON_SVG, place: { en: 'Lighthouse Island • Storm Sea', pt: 'Ilha do Farol • Mar Tempestuoso', es: 'Isla del Faro • Mar Tempestuoso' } },
         { num: 11, x: 74, y: 23, icon: '🐺', place: { en: 'The Northern Reach (Mara & Snow)', pt: 'O Norte Congelado (Mara e Snow)', es: 'El Norte Helado (Mara y Snow)' } },
         { num: 12, x: 86, y: 17, icon: '❄️', place: { en: 'The Splintering Frozen Lake', pt: 'O Lago Congelado Rachando', es: 'El Lago Helado Quebrándose' } }
       ];
@@ -2525,10 +2526,20 @@
         const stripEl = document.getElementById('plague-map-strip');
         if (!svgEl || !pinsEl) return;
 
-        // 1. Draw glowing dashed SVG route (Ep. 1->10 Outbreak Emerald-Gold, Ep. 10->12 Northern Ice)
+        // 1. Draw glowing dashed SVG route (Ep. 1->10 Outbreak Emerald-Gold, Ep. 10->12 Northern Ice) + Lighthouse Island beacon at Ep. 10
         const outbreakPts = MAP_POINTS.slice(0, 10).map(p => `${p.x},${p.y}`).join(' ');
         const northPts = MAP_POINTS.slice(9).map(p => `${p.x},${p.y}`).join(' ');
         svgEl.innerHTML = `
+          <defs>
+            <radialGradient id="dpLighthouseGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.55" />
+              <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="49" cy="28.8" rx="4.2" ry="2.2" fill="rgba(18, 28, 29, 0.9)" stroke="rgba(212, 170, 98, 0.55)" stroke-width="0.35" />
+          <ellipse cx="49" cy="28.3" rx="2.7" ry="1.2" fill="rgba(54, 68, 62, 0.85)" />
+          <circle cx="49" cy="27" r="6.8" fill="url(#dpLighthouseGlow)" />
           <polyline points="${outbreakPts}" class="dp-route-line" stroke="rgba(16, 185, 129, 0.28)" stroke-width="1.4" />
           <polyline points="${outbreakPts}" class="dp-route-line" stroke="#f59e0b" stroke-width="0.55" />
           <polyline points="${northPts}" class="dp-route-line" stroke="rgba(56, 189, 248, 0.32)" stroke-width="1.4" />

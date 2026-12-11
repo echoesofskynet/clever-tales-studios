@@ -1033,6 +1033,21 @@
       border-color: rgba(252, 165, 165, 0.76);
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.94), 0 0 24px rgba(220, 38, 38, 0.28);
     }
+    .bb-map-threat-card {
+      position: absolute;
+      top: 2.5%;
+      left: calc(2% + min(340px, 28.5%) + 12px);
+      width: min(198px, 15.2%);
+      z-index: 39;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(26, 12, 18, 0.95) 0%, rgba(11, 8, 14, 0.97) 100%);
+      border: 1.5px solid rgba(239, 68, 68, 0.65);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.92), 0 0 22px rgba(220, 38, 38, 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: bbMapCardIn 0.22s ease-out;
+    }
     @keyframes bbMapCardIn {
       from { opacity: 0.55; transform: translateY(4px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -2421,6 +2436,22 @@
       //     Selective connected routes (Arthur 8, Bloodlines 3, Anubis 2)
       //     + 6 standalone landmarks • Hover-to-pin top-left card
       // ============================================================
+      // Confirmed Episode Character + Threat Codex Mapping (ONLY verified Codex matches; unverified episodes stay blank!)
+      const BB_MAP_THREATS = {
+        'kam6g6jRINY': { heroId: 1,  threatId: 2,  danger: { en: 'Skeletal Curse Consuming Arthur', pt: 'Maldição Esquelética de Arthur', es: 'Maldición Esquelética de Arturo' } },
+        'BHKLjsnxFps': { heroId: 2,  threatId: 9,  danger: { en: 'Clash vs Master of the Undead', pt: 'Duelo vs Mestre dos Mortos-Vivos', es: 'Duelo vs Señor de No-Muertos' } },
+        '9hENglTqZhg': { heroId: 2,  threatId: 6,  danger: { en: 'Illusion of the Mother of Curses', pt: 'Ilusão da Mãe das Maldições', es: 'Ilusión de la Madre de Maldiciones' } },
+        'L7uxuDODUJQ': { heroId: 2,  threatId: 9,  danger: { en: 'One Curse, Two Cursed Kings', pt: 'Uma Maldição, Dois Reis', es: 'Una Maldición, Dos Reyes' } },
+        '2tKAIc76r9k': { heroId: 2,  threatId: 10, danger: { en: 'Thunderous Duel for Excalibur', pt: 'Duelo Mortal por Excalibur', es: 'Duelo Mortal por Excalibur' } },
+        'gdeHxciCK_s': { heroId: 4,  threatId: 5,  danger: { en: 'Flames of the Blood Witches', pt: 'Chamas das Bruxas de Sangue', es: 'Llamas de las Brujas de Sangre' } },
+        '6BdcZs37zuI': { heroId: null, threatId: 7, danger: { en: 'Desert Mirror Prophecy & Wrath', pt: 'Profecia do Espelho & Vingança', es: 'Profecía del Espejo y Venganza' } },
+        'A21s-D3A8Zc': { heroId: 9,  threatId: 6,  danger: { en: 'Forbidden Ritual of the Blood God', pt: 'Ritual Proibido do Deus do Sangue', es: 'Ritual Prohibido del Dios Sangre' } },
+        'J-9Lk-yL5XY': { heroId: 12, threatId: 6,  danger: { en: 'Blood Pact with Mother of Curses', pt: 'Pacto com a Mãe das Maldições', es: 'Pacto con Madre de Maldiciones' } },
+        '4-jqbVwxwzU': { heroId: 13, threatId: 14, danger: { en: 'Curse of Anubis Beneath the Sands', pt: 'Maldição de Anúbis nas Areias', es: 'Maldición de Anubis en la Arena' } },
+        'gt8DdMu5ew8': { heroId: null, threatId: 14, danger: { en: 'Eternal Pact Beneath the Tombs', pt: 'Pacto Eterno sob as Tumbas', es: 'Pacto Eterno bajo las Tumbas' } },
+        'uJV6RTlHOSQ': { heroId: null, threatId: 8,  danger: { en: '1348 Dungeon • Son of Darkness', pt: 'Masmorra 1348 • Filho das Trevas', es: 'Mazmorra 1348 • Hijo Oscuro' } }
+      };
+
       const WORLD_MAP_POINTS = [
         // Realm 1: King Arthur & Bone Collector (8 connected: 01 -> 08)
         { epId: 'rkquXrbk0jo', realm: 'arthur', connected: 'arthur', icon: '👑', x: 43, y: 33, place: { en: 'Camelot Citadel', pt: 'Cidadela de Camelot', es: 'Ciudadela de Camelot' } },
@@ -2554,7 +2585,52 @@
           ? (currentLang === 'pt' ? 'SAGA CONECTADA' : currentLang === 'es' ? 'SAGA CONECTADA' : 'CONNECTED SAGA')
           : (currentLang === 'pt' ? 'INDEPENDENTE' : currentLang === 'es' ? 'INDEPENDIENTE' : 'STANDALONE');
 
-        // 1. Desktop & Tablet: Pinned Episode HUD Card inside Top-Left Dark Ocean Quadrant
+        const tMeta = BB_MAP_THREATS[ep.id] || null;
+        const heroChar = (tMeta && tMeta.heroId) ? CHARACTERS.find(c => c.id === tMeta.heroId) : null;
+        const threatChar = tMeta ? CHARACTERS.find(c => c.id === tMeta.threatId) : null;
+        const threatBadgeLbl = currentLang === 'pt' ? '☠️ PERIGO' : currentLang === 'es' ? '☠️ PELIGRO' : '☠️ THREAT';
+        const charLbl = currentLang === 'pt' ? 'PERSONAGEM' : currentLang === 'es' ? 'PERSONAJE' : 'CHARACTER';
+
+        const bbThreatCardHtml = (tMeta && threatChar) ? `
+          <div class="bb-map-threat-card">
+            ${heroChar ? `
+              <button type="button" data-map-char-id="${heroChar.id}" class="w-full flex items-center gap-2 px-2.5 py-2 bg-[#140d18]/95 border-b border-amber-500/25 hover:bg-red-950/50 transition text-left cursor-pointer">
+                <img src="${heroChar.img}" alt="${esc(locObj(heroChar.name))}" class="h-7 w-7 rounded-full object-cover object-top border border-[var(--t-gold)]/70 shrink-0" />
+                <div class="min-w-0 leading-tight">
+                  <div class="font-mono-hud text-[8px] font-bold uppercase tracking-widest text-[var(--t-gold)]">${charLbl}</div>
+                  <div class="font-gothic text-[11px] font-bold text-amber-50 truncate">${esc(locObj(heroChar.name))}</div>
+                </div>
+              </button>
+            ` : ''}
+            <button type="button" data-map-char-id="${threatChar.id}" class="relative block aspect-video w-full overflow-hidden bg-black group border-b border-red-500/35 cursor-pointer text-left">
+              <img src="${threatChar.img}" alt="${esc(locObj(threatChar.name))}" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+              <span class="font-mono-hud absolute top-1.5 left-1.5 rounded bg-red-600/95 border border-red-300/60 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-white shadow">${threatBadgeLbl}</span>
+            </button>
+            <div class="p-2.5 space-y-1">
+              <div class="font-gothic text-xs font-black text-[#fff4e0] leading-tight">${esc(locObj(threatChar.name))}</div>
+              <p class="text-[10px] text-red-200/85 leading-snug">${esc(locObj(tMeta.danger))}</p>
+            </div>
+          </div>
+        ` : '';
+
+        const bbMobileThreatHtml = (tMeta && threatChar) ? `
+          <div class="mt-1 flex items-center gap-3 rounded-lg border border-red-500/45 bg-red-950/35 p-2.5">
+            <button type="button" data-map-char-id="${threatChar.id}" class="relative h-14 w-24 shrink-0 overflow-hidden rounded border border-red-400/50 bg-black cursor-pointer">
+              <img src="${threatChar.img}" alt="${esc(locObj(threatChar.name))}" class="h-full w-full object-cover object-top" />
+            </button>
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex flex-wrap items-center gap-1.5 font-mono-hud text-[9px] font-black uppercase">
+                <span class="rounded bg-red-600 px-1.5 py-0.5 text-white">${threatBadgeLbl}</span>
+                ${heroChar ? `<span class="text-[var(--t-gold)] truncate">${esc(locObj(heroChar.name))}</span>` : ''}
+              </div>
+              <div class="font-gothic text-xs font-black text-white truncate">${esc(locObj(threatChar.name))}</div>
+              <div class="text-[10px] text-red-200/85 truncate">${esc(locObj(tMeta.danger))}</div>
+            </div>
+          </div>
+        ` : '';
+
+        // 1. Desktop & Tablet: Pinned Episode HUD Card + Companion Threat Card (when confirmed in Codex)
         if (overlayEl) {
           overlayEl.innerHTML = `
             <div class="bb-map-overlay-card ${meta.cardCls}">
@@ -2582,6 +2658,7 @@
                 </div>
               </div>
             </div>
+            ${bbThreatCardHtml}
           `;
         }
 
@@ -2602,6 +2679,7 @@
                 </div>
                 <h3 class="font-gothic text-lg font-black text-[#fff8eb] leading-snug">${esc(ep.title)}</h3>
                 <p class="text-xs text-[#e4d8c3] leading-relaxed">${esc(summaryText)}</p>
+                ${bbMobileThreatHtml}
                 <div class="pt-1">
                   <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#ff0033] hover:bg-[#e0002d] text-white border border-[#ff4d6d]/60 font-mono-hud w-full inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition">
                     ${YT_ICON_SVG}
@@ -2693,7 +2771,7 @@
             <button type="button" data-map-idx="${idx}" style="left:${pt.x}%;top:${pt.y}%;" class="bb-map-pin ${meta.pinCls} ${edgeCls} ${isActive ? 'is-active' : ''} ${dimmed ? 'is-dimmed' : ''}" aria-label="#${numStr} — ${esc(locObj(pt.place))}">
               <span class="bb-map-pin-icon" aria-hidden="true">${pt.icon}</span>
               <span class="bb-map-pin-num">${numStr}</span>
-              <span class="bb-map-tooltip">#${numStr} • ${esc(locObj(pt.place))}</span>
+              <span class="bb-map-tooltip">#${numStr} • ${esc(locObj(pt.place))}${(() => { const tm = BB_MAP_THREATS[pt.epId]; const tc = tm ? CHARACTERS.find(c => c.id === tm.threatId) : null; const hc = (tm && tm.heroId) ? CHARACTERS.find(c => c.id === tm.heroId) : null; return tc ? ` • ${hc ? esc(locObj(hc.name)) + ' vs ' : ''}☠️ ${esc(locObj(tc.name))}` : ''; })()}</span>
             </button>
           `;
         }).join('');
@@ -3213,6 +3291,12 @@
       });
 
       document.addEventListener('click', (e) => {
+        const mapCharBtn = e.target.closest('[data-map-char-id]');
+        if (mapCharBtn) {
+          const c = CHARACTERS.find(ch => ch.id === Number(mapCharBtn.dataset.mapCharId));
+          if (c && typeof openCharModal === 'function') openCharModal(c);
+          return;
+        }
         const navBtn = e.target.closest('[data-nav-section]');
         if (navBtn) { e.preventDefault(); switchTab(navBtn.dataset.navSection); }
       });

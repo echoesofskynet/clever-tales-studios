@@ -578,8 +578,13 @@
 
     .tab-panel { display: none; }
     .tab-panel.is-active { display: block; animation: fadeIn 0.28s ease; }
+    .tab-panel.is-active.is-enter-up { animation: fadeInFromTop 0.28s ease; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInFromTop {
+      from { opacity: 0; transform: translateY(-10px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
@@ -2395,17 +2400,110 @@
         return val || '';
       }
 
-      function switchTab(tabName) {
-        const valid = ['home', 'episodes', 'map', 'characters', 'studio'];
-        const target = valid.includes(tabName) ? tabName : 'home';
-        document.querySelectorAll('[data-tab-panel]').forEach(el => el.classList.toggle('is-active', el.dataset.tabPanel === target));
-        document.querySelectorAll('[data-nav-section]').forEach(link => link.classList.toggle('is-active', link.dataset.navSection === target));
+      const TAB_ORDER = ['home', 'episodes', 'map', 'characters', 'studio'];
+      let currentTab = 'home';
+      let wheelLockUntil = 0;
+      let wheelDelta = 0;
+      let wheelResetTimer = null;
+      let lastScrollChangeAt = 0;
+      let lastScrollY = window.scrollY;
+
+      function switchTab(tabName, { updateHash = true, direction = 'down' } = {}) {
+        const target = TAB_ORDER.includes(tabName) ? tabName : 'home';
+        currentTab = target;
+        document.querySelectorAll('[data-tab-panel]').forEach(el => {
+          const active = el.dataset.tabPanel === target;
+          el.classList.remove('is-enter-up');
+          el.classList.toggle('is-active', active);
+          if (active) {
+            void el.offsetWidth;
+            if (direction === 'up') el.classList.add('is-enter-up');
+          }
+        });
+        document.querySelectorAll('[data-nav-section]').forEach(link => {
+          const active = link.dataset.navSection === target;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        const mobileNav = document.getElementById('mobile-nav-strip');
+        if (mobileNav && mobileNav.offsetParent !== null) {
+          const activeMobile = mobileNav.querySelector(`.nav-section-link[data-nav-section="${target}"]`);
+          if (activeMobile) {
+            const targetLeft = activeMobile.offsetLeft - (mobileNav.clientWidth / 2) + (activeMobile.clientWidth / 2);
+            mobileNav.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+          }
+        }
         const mainEl = document.querySelector('main.portal-main');
         if (mainEl) mainEl.classList.toggle('is-wide-map', target === 'map');
         document.body.classList.toggle('is-map-view', target === 'map');
         if (target !== 'map' && typeof stopMapTour === 'function') stopMapTour();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        lastScrollY = 0;
+        if (updateHash) {
+          try { history.replaceState(null, '', '#' + target); } catch {}
+        }
       }
+
+      window.addEventListener('scroll', () => {
+        if (Math.abs(window.scrollY - lastScrollY) > 1) {
+          lastScrollY = window.scrollY;
+          lastScrollChangeAt = Date.now();
+        }
+      }, { passive: true });
+
+      window.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || Math.abs(e.deltaY) < 4) return;
+        if (e.target && e.target.closest && e.target.closest('#mobile-nav-strip')) return;
+        if (document.querySelector('[role="dialog"]:not(.hidden), #still-modal:not(.hidden), #char-modal:not(.hidden)')) return;
+
+        const now = Date.now();
+        if (now < wheelLockUntil) return;
+
+        const docEl = document.documentElement;
+        const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+        const atTop = window.scrollY <= 4;
+        const atBottom = maxScroll <= 4 || window.scrollY >= maxScroll - 4;
+        const goingDown = e.deltaY > 0;
+        const goingUp = e.deltaY < 0;
+
+        if ((goingDown && !atBottom) || (goingUp && !atTop)) {
+          wheelDelta = 0;
+          return;
+        }
+        if (maxScroll > 4 && now - lastScrollChangeAt < 220) {
+          wheelDelta = 0;
+          return;
+        }
+        if ((goingDown && wheelDelta < 0) || (goingUp && wheelDelta > 0)) {
+          wheelDelta = 0;
+        }
+
+        wheelDelta += e.deltaY;
+        clearTimeout(wheelResetTimer);
+        wheelResetTimer = setTimeout(() => { wheelDelta = 0; }, 280);
+
+        const threshold = 55;
+        const idx = TAB_ORDER.indexOf(currentTab);
+        if (idx < 0) return;
+
+        if (wheelDelta >= threshold && idx < TAB_ORDER.length - 1) {
+          wheelDelta = 0;
+          wheelLockUntil = now + 680;
+          switchTab(TAB_ORDER[idx + 1], { updateHash: true, direction: 'down' });
+        } else if (wheelDelta <= -threshold && idx > 0) {
+          wheelDelta = 0;
+          wheelLockUntil = now + 680;
+          switchTab(TAB_ORDER[idx - 1], { updateHash: true, direction: 'up' });
+        }
+      }, { passive: true });
+
+      window.addEventListener('hashchange', () => {
+        const hash = (window.location.hash || '').slice(1);
+        if (TAB_ORDER.includes(hash) && hash !== currentTab) {
+          switchTab(hash, { updateHash: false });
+        }
+      });
 
       function switchSeasonSubtab(s) {
         document.querySelectorAll('#death-season-subtabs [data-season-tab]').forEach(b => {

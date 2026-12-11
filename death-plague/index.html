@@ -816,10 +816,10 @@
         <span class="dp-bolt dp-bolt-bl" aria-hidden="true"></span>
         <span class="dp-bolt dp-bolt-br" aria-hidden="true"></span>
 
-        <!-- Double-Buffered Live Chronicle Stage -->
+        <!-- Double-Buffered Live Chronicle Stage (20 Textless Cinematic Scenes) -->
         <div id="hero-reel-stage" class="absolute inset-0 overflow-hidden bg-black">
-          <img id="hero-reel-a" src="./assets/reel/reel_01.webp" alt="Death Plague Chronicles gothic showcase" class="hero-reel-img is-visible" />
-          <img id="hero-reel-b" src="./assets/reel/reel_02.webp" alt="" class="hero-reel-img" />
+          <img id="hero-reel-a" src="./assets/reel/dp_reel_01.webp" alt="Death Plague Chronicles atmospheric scene" class="hero-reel-img is-visible" />
+          <img id="hero-reel-b" src="./assets/reel/dp_reel_02.webp" alt="" class="hero-reel-img" />
           <div class="absolute inset-0 bg-gradient-to-r from-[#090e10]/[0.96] via-[#0c1a18]/[0.78] to-[#080d0e]/30"></div>
           <div class="absolute inset-0 bg-gradient-to-t from-[#080c0d]/[0.96] via-transparent to-[#090e10]/55"></div>
         </div>
@@ -905,7 +905,7 @@
             </div>
           </div>
 
-          <div id="reel-scrubber" class="grid grid-cols-8 gap-2" aria-hidden="true"></div>
+          <div id="reel-scrubber" class="flex items-center gap-1" aria-hidden="true"></div>
         </div>
       </div>
 
@@ -1670,17 +1670,6 @@
         }
       ];
 
-      const REEL_IMAGES = [
-        './assets/reel/reel_01.webp',
-        './assets/reel/reel_02.webp',
-        './assets/reel/reel_03.webp',
-        './assets/reel/reel_04.webp',
-        './assets/reel/reel_05.webp',
-        './assets/reel/reel_06.webp',
-        './assets/reel/reel_07.webp',
-        './assets/reel/reel_08.webp'
-      ];
-
       const I18N = {
         en: {
           nav_back: 'BACK',
@@ -2252,17 +2241,35 @@
       document.querySelectorAll('[data-theme-pick]').forEach(btn => btn.addEventListener('click', () => applyTheme(btn.dataset.themePick)));
       applyTheme(localStorage.getItem('cts_plague_theme') || 'emerald');
 
-      // Live 8-Scene Gothic Plague Hero Motion Reel + Drifting Ash & Alchemical Spores
+      // Live 20-Scene Textless Gothic Plague Hero Motion Reel (Randomized on Load) + Drifting Ash & Spores
       const HERO_SCENES = [
-        { img: './assets/reel/reel_01.webp', label: { en: 'CHAPTER I — THE RUINS (FRIEDRICH & RUFUS)', pt: 'CAPÍTULO I — AS RUÍNAS (FRIEDRICH E RUFUS)', es: 'CAPÍTULO I — LAS RUINAS (FRIEDRICH Y RUFUS)' } },
-        { img: './assets/episodes/ep03_official.webp', label: { en: 'CHAPTER III — HUNT OF THE PLAGUE BEAR', pt: 'CAPÍTULO III — A CAÇA AO URSO DA PRAGA', es: 'CAPÍTULO III — LA CAZA DEL OSO DE LA PESTE' } },
-        { img: './assets/episodes/ep04_official.webp', label: { en: 'CHAPTER IV — THE FIRST EXPERIMENT (1346 • 1352)', pt: 'CAPÍTULO IV — O PRIMEIRO EXPERIMENTO (1346 • 1352)', es: 'CAPÍTULO IV — EL PRIMER EXPERIMENTO (1346 • 1352)' } },
-        { img: './assets/episodes/ep05_official.webp', label: { en: 'CHAPTER V — THE DEAD CITY IN ASHES', pt: 'CAPÍTULO V — A CIDADE MORTA EM CINZAS', es: 'CAPÍTULO V — LA CIUDAD MUERTA EN CENIZAS' } },
-        { img: './assets/reel/reel_04.webp', label: { en: 'CHAPTER VII — THE CAVERN & THE CURE', pt: 'CAPÍTULO VII — A CAVERNA E A CURA', es: 'CAPÍTULO VII — LA CAVERNA Y LA CURA' } },
-        { img: './assets/reel/reel_05.webp', label: { en: 'CHAPTER XI — MARA & SNOW IN THE NORTH', pt: 'CAPÍTULO XI — MARA E SNOW NO NORTE', es: 'CAPÍTULO XI — MARA Y SNOW EN EL NORTE' } },
-        { img: './assets/reel/reel_06.webp', label: { en: 'CHAPTER XII — THE ICE (SEASON 1 FINALE)', pt: 'CAPÍTULO XII — O GELO (FINAL TEMPORADA 1)', es: 'CAPÍTULO XII — EL HIELO (FINAL TEMPORADA 1)' } },
-        { img: './assets/reel/reel_08.webp', label: { en: 'SEASON 1 COMPLETE — 12 CHAPTERS (3H 32M)', pt: 'TEMPORADA 1 COMPLETA — 12 CAPÍTULOS (3H 32M)', es: 'TEMPORADA 1 COMPLETA — 12 CAPÍTULOS (3H 32M)' } }
+        { img: './assets/reel/dp_reel_01.webp', label: { en: 'RAIN-SOAKED ALLEYS — FRIEDRICH & RUFUS', pt: 'VIELAS NA CHUVA — FRIEDRICH E RUFUS', es: 'CALLEJONES BAJO LLUVIA — FRIEDRICH Y RUFUS' } },
+        { img: './assets/reel/dp_reel_02.webp', label: { en: 'THE DEAD FOREST — RELIC OF FALLEN DOCTORS', pt: 'A FLORESTA MORTA — RELÍQUIA DOS MÉDICOS', es: 'EL BOSQUE MUERTO — RELIQUIA DE MÉDICOS' } },
+        { img: './assets/reel/dp_reel_03.webp', label: { en: 'GATES OF THE FORTIFIED CITADEL', pt: 'PORTÕES DA CIDADELA FORTIFICADA', es: 'PUERTAS DE LA CIUDADELA FORTIFICADA' } },
+        { img: './assets/reel/dp_reel_04.webp', label: { en: 'SUBTERRANEAN ALCHEMY SANCTUM', pt: 'SANTUÁRIO SUBTERRÂNEO DE ALQUIMIA', es: 'SANTUARIO SUBTERRÁNEO DE ALQUIMIA' } },
+        { img: './assets/reel/dp_reel_05.webp', label: { en: 'THE CURSED EMERALD MARSH', pt: 'O PÂNTANO ESMERALDA AMALDIÇOADO', es: 'EL PANTANO ESMERALDA MALDITO' } },
+        { img: './assets/reel/dp_reel_06.webp', label: { en: 'TERRITORY OF THE PLAGUE BEAR', pt: 'TERRITÓRIO DO URSO DA PRAGA', es: 'TERRITORIO DEL OSO DE LA PESTE' } },
+        { img: './assets/reel/dp_reel_07.webp', label: { en: 'FLOODED CATACOMBS BENEATH THE CITY', pt: 'CATACUMBAS INUNDADAS SOB A CIDADE', es: 'CATACUMBAS INUNDADAS BAJO LA CIUDAD' } },
+        { img: './assets/reel/dp_reel_08.webp', label: { en: 'THE SECRET VAULT — FIRST EXPERIMENT', pt: 'O COFRE SECRETO — PRIMEIRO EXPERIMENTO', es: 'LA BÓVEDA SECRETA — PRIMER EXPERIMENTO' } },
+        { img: './assets/reel/dp_reel_09.webp', label: { en: 'THE BURNING MEDIEVAL CAPITAL', pt: 'A CAPITAL MEDIEVAL EM CHAMAS', es: 'LA CAPITAL MEDIEVAL EN LLAMAS' } },
+        { img: './assets/reel/dp_reel_10.webp', label: { en: 'THE GOTHIC FORTRESS IN RED MIST', pt: 'A FORTALEZA GÓTICA NA NÉVOA RUBRA', es: 'LA FORTALEZA GÓTICA EN NIEBLA ROJA' } },
+        { img: './assets/reel/dp_reel_11.webp', label: { en: 'PITCH-BLACK FLOODED SEWERS', pt: 'ESGOTOS INUNDADOS SOB A FORTALEZA', es: 'CLOACAS INUNDADAS BAJO LA FORTALEZA' } },
+        { img: './assets/reel/dp_reel_12.webp', label: { en: 'CAVERN OF THE SAPPHIRE BLOSSOMS', pt: 'CAVERNA DAS FLORES AZUL-SAFIRA', es: 'CAVERNA DE LAS FLORES ZAFIRO' } },
+        { img: './assets/reel/dp_reel_13.webp', label: { en: 'THE FLAME-LIT SKULL TEMPLE', pt: 'O TEMPLO SUBTERRÂNEO EM CHAMAS', es: 'EL TEMPLO SUBTERRÁNEO EN LLAMAS' } },
+        { img: './assets/reel/dp_reel_14.webp', label: { en: 'VILLAGE OF THE BLOOD CROSSES', pt: 'VILA DAS CRUZES DE SANGUE', es: 'ALDEA DE LAS CRUCES DE SANGRE' } },
+        { img: './assets/reel/dp_reel_15.webp', label: { en: 'WALL OF WILDFIRE AT TWILIGHT', pt: 'PAREDÃO DE FOGO AO CREPÚSCULO', es: 'MURO DE FUEGO AL ANOCHECER' } },
+        { img: './assets/reel/dp_reel_16.webp', label: { en: 'THE SILENT DAWN BARN', pt: 'O CELEIRO SILENCIOSO AO AMANHECER', es: 'EL GRANERO SILENCIOSO AL ALBA' } },
+        { img: './assets/reel/dp_reel_17.webp', label: { en: 'FOG-SHROUDED HARBOR DOCKS', pt: 'CAIS ENVOLTO EM NÉVOA AO PÔR DO SOL', es: 'MUELLES ENVUELTOS EN NIEBLA' } },
+        { img: './assets/reel/dp_reel_18.webp', label: { en: 'NIGHT STORM ACROSS THE DARK SEA', pt: 'TEMPESTADE NOTURNA EM ALTO-MAR', es: 'TORMENTA NOCTURNA EN ALTA MAR' } },
+        { img: './assets/reel/dp_reel_19.webp', label: { en: 'THE NORTHERN REACH — MARA & SNOW', pt: 'O NORTE CONGELADO — MARA E SNOW', es: 'EL NORTE HELADO — MARA Y SNOW' } },
+        { img: './assets/reel/dp_reel_20.webp', label: { en: 'ACROSS THE SPLINTERING FROZEN LAKE', pt: 'SOBRE O LAGO CONGELADO RACHANDO', es: 'SOBRE EL LAGO HELADO QUEBRÁNDOSE' } }
       ];
+
+      // Shuffle the 20 atmospheric scenes randomly on every page visit
+      for (let i = HERO_SCENES.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [HERO_SCENES[i], HERO_SCENES[j]] = [HERO_SCENES[j], HERO_SCENES[i]];
+      }
 
       const layerA = document.getElementById('reel-layer-a');
       const layerB = document.getElementById('reel-layer-b');
@@ -2340,7 +2347,7 @@
 
       function renderScrubber() {
         if (!scrubberEl) return;
-        scrubberEl.innerHTML = HERO_SCENES.map((_, i) => `<button type="button" data-scene-idx="${i}" class="reel-seg ${i === reelIdx ? 'is-active' : ''}" aria-label="Scene ${i + 1}"></button>`).join('');
+        scrubberEl.innerHTML = HERO_SCENES.map((_, i) => `<button type="button" data-scene-idx="${i}" class="reel-seg flex-1 ${i === reelIdx ? 'is-active' : ''}" aria-label="Scene ${i + 1}"></button>`).join('');
       }
 
       function updateReelSceneText() {
@@ -2371,6 +2378,8 @@
 
       layerA.style.backgroundImage = `url('${HERO_SCENES[0].img}')`;
       layerB.style.backgroundImage = `url('${HERO_SCENES[1].img}')`;
+      if (heroA) heroA.src = HERO_SCENES[0].img;
+      if (heroB) heroB.src = HERO_SCENES[1].img;
       renderScrubber();
       updateReelSceneText();
 

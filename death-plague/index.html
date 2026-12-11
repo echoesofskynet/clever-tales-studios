@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=16" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=17" />
   <style>
     :root,
     [data-theme="emerald"] {
@@ -782,6 +782,9 @@
     /* === END EXPERIMENTAL: BACKGROUND MONSTER ENCOUNTERS === */
 
     /* === INTERACTIVE 14TH-CENTURY PLAGUE JOURNEY MAP === */
+    main.portal-main.is-wide-map {
+      max-width: min(1540px, 97vw) !important;
+    }
     .dp-map-stage {
       position: relative;
       width: 100%;
@@ -789,8 +792,8 @@
       border-radius: 14px;
       overflow: hidden;
       background: #070b0c;
-      border: 2px solid rgba(var(--t-brass-rgb), 0.55);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85), inset 0 0 60px rgba(0, 0, 0, 0.72);
+      border: 2px solid rgba(var(--t-brass-rgb), 0.62);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(var(--t-accent-soft-rgb), 0.14), inset 0 0 60px rgba(0, 0, 0, 0.68);
     }
     .dp-map-img {
       position: absolute;
@@ -798,7 +801,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: contrast(1.06) brightness(0.92);
+      filter: contrast(1.07) brightness(0.95);
       user-select: none;
       pointer-events: none;
     }
@@ -806,7 +809,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(ellipse 80% 76% at 50% 50%, transparent 55%, rgba(4, 8, 9, 0.62) 100%);
+      background: radial-gradient(ellipse 82% 78% at 50% 50%, transparent 56%, rgba(4, 8, 9, 0.58) 100%);
     }
     .dp-map-svg {
       position: absolute;
@@ -847,6 +850,9 @@
     @media (min-width: 640px) {
       .dp-map-pin { width: 42px; height: 42px; }
     }
+    @media (min-width: 1024px) {
+      .dp-map-pin { width: 50px; height: 50px; border-width: 2.5px; }
+    }
     .dp-map-pin-icon {
       font-size: 15px;
       line-height: 1;
@@ -854,6 +860,9 @@
     }
     @media (min-width: 640px) {
       .dp-map-pin-icon { font-size: 19px; }
+    }
+    @media (min-width: 1024px) {
+      .dp-map-pin-icon { font-size: 23px; }
     }
     .dp-map-pin-num {
       position: absolute;
@@ -873,6 +882,9 @@
       background: var(--t-accent);
       border: 1.5px solid #f7e6c4;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+    @media (min-width: 1024px) {
+      .dp-map-pin-num { min-width: 21px; height: 21px; font-size: 10px; bottom: -6px; right: -6px; }
     }
     .dp-map-pin-premiere {
       border-color: #fbbf24;
@@ -936,11 +948,11 @@
       border: 1px solid rgba(var(--t-brass-rgb), 0.7);
       color: #faf6ec;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 3px 9px;
+      padding: 4px 11px;
       border-radius: 6px;
       white-space: nowrap;
       pointer-events: none;
@@ -1008,6 +1020,10 @@
           <span class="dp-cross text-xs leading-none">✝</span>
           <span data-i18n="nav_episodes">DEATH CHRONICLES UNIVERSE</span>
         </a>
+        <a href="#map" data-nav-section="map" class="nav-section-link inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-transparent transition">
+          <span aria-hidden="true">🗺️</span>
+          <span data-i18n="nav_map">MAP</span>
+        </a>
         <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">CHARACTERS</a>
         <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">WHO I AM</a>
       </nav>
@@ -1068,6 +1084,10 @@
       <a href="#episodes" data-nav-section="episodes" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border text-[11px] font-black text-emerald-50">
         <span class="dp-cross">✝</span>
         <span data-i18n="nav_episodes">DEATH CHRONICLES UNIVERSE</span>
+      </a>
+      <a href="#map" data-nav-section="map" class="nav-section-link inline-flex items-center gap-1 px-3 py-1.5 rounded border border-transparent bg-emerald-500/5">
+        <span aria-hidden="true">🗺️</span>
+        <span data-i18n="nav_map">MAP</span>
       </a>
       <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-emerald-500/5">CHARACTERS</a>
       <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-emerald-500/5">WHO I AM</a>
@@ -1266,18 +1286,12 @@
         </div>
       </div>
 
-      <!-- Season Sub-Navigation Bar: Season 1 (12 Episodes) › Journey Map (12 Locations) › Season 2 (Coming Soon) -->
+      <!-- Season Sub-Navigation Bar: Season 1 (12 Episodes) › Season 2 (Coming Soon) -->
       <div id="death-season-subtabs" role="tablist" aria-label="Death Plague Chronicles Seasons" class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-[#0d1618]/90 p-2 font-mono-hud text-[11px]">
         <button type="button" role="tab" aria-selected="true" data-season-tab="season1" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
           <span class="dp-cross">✝</span>
           <span data-i18n="season_tab_1">SEASON 1</span>
           <span class="rounded border border-emerald-400/45 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-200">12</span>
-        </button>
-        <span aria-hidden="true" class="hidden sm:inline text-amber-300/45 font-bold select-none">›</span>
-        <button type="button" role="tab" aria-selected="false" data-season-tab="map" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          <span>🗺️</span>
-          <span data-i18n="season_tab_map">JOURNEY MAP</span>
-          <span class="rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-200">12</span>
         </button>
         <span aria-hidden="true" class="hidden sm:inline text-amber-300/45 font-bold select-none">›</span>
         <button type="button" role="tab" aria-selected="false" data-season-tab="season2" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
@@ -1310,44 +1324,7 @@
         <div id="episodes-grid" class="dp-codex-list space-y-4"></div>
       </div>
 
-      <!-- SUB-PANEL 2: INTERACTIVE 14TH-CENTURY PLAGUE JOURNEY MAP (12 LOCATIONS) -->
-      <div id="death-panel-map" class="hidden space-y-5">
-        <div class="hud-panel rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="space-y-1">
-              <div data-i18n="map_eyebrow" class="font-mono-hud text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">🗺️ 14TH-CENTURY EUROPE • INTERACTIVE CHRONICLE ROUTE</div>
-              <p data-i18n="map_hint" class="text-xs sm:text-sm text-[#d4e2da]">Click any episode icon on the map to explore its location, keywords &amp; direct YouTube link.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[10px] font-bold">
-              <button type="button" id="btn-map-prev" class="hud-btn-steel rounded px-2.5 py-1.5 uppercase cursor-pointer">← <span data-i18n="map_prev">PREV</span></button>
-              <button type="button" id="btn-map-tour" class="btn-primary-accent rounded px-3 py-1.5 uppercase cursor-pointer">▶ <span id="label-map-tour" data-i18n="map_tour">AUTO TOUR</span></button>
-              <button type="button" id="btn-map-next" class="hud-btn-steel rounded px-2.5 py-1.5 uppercase cursor-pointer"><span data-i18n="map_next">NEXT</span> →</button>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 font-mono-hud text-[10px] font-bold">
-            <span data-i18n="map_leg_premiere" class="inline-flex items-center gap-1.5 rounded border border-amber-400/50 bg-amber-950/60 px-2.5 py-0.5 text-amber-200">🔥 01 • PREMIERES TODAY</span>
-            <span data-i18n="map_leg_outbreak" class="inline-flex items-center gap-1.5 rounded border border-emerald-400/50 bg-emerald-950/60 px-2.5 py-0.5 text-emerald-200">✝ 02–10 • FRIEDRICH &amp; RUFUS</span>
-            <span data-i18n="map_leg_north" class="inline-flex items-center gap-1.5 rounded border border-sky-400/50 bg-sky-950/60 px-2.5 py-0.5 text-sky-200">❄️ 11–12 • MARA &amp; SNOW (THE NORTH)</span>
-          </div>
-
-          <!-- Interactive Cartography Stage -->
-          <div id="plague-map-stage" class="dp-map-stage">
-            <img src="./assets/dp_plague_map.webp" alt="Interactive 14th-Century Plague Journey Map" class="dp-map-img" loading="lazy" decoding="async" />
-            <div class="dp-map-vignette" aria-hidden="true"></div>
-            <svg id="plague-map-svg" class="dp-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-            <div id="plague-map-pins" class="absolute inset-0 z-10"></div>
-          </div>
-
-          <!-- Quick Episode Icon Strip (Mobile-Friendly Direct Jump) -->
-          <div id="plague-map-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[10px] font-bold"></div>
-        </div>
-
-        <!-- Selected Location Live Episode Dossier Card -->
-        <div id="plague-map-detail"></div>
-      </div>
-
-      <!-- SUB-PANEL 3: SEASON 2 (COMING SOON) -->
+      <!-- SUB-PANEL 2: SEASON 2 (COMING SOON) -->
       <div id="death-panel-season2" class="hidden">
         <div class="hud-panel relative rounded-xl p-6 sm:p-10 text-center space-y-4">
           <span class="dp-bolt dp-bolt-tl" aria-hidden="true"></span>
@@ -1372,7 +1349,49 @@
 
     </section>
 
-    <!-- ==================== TAB 3: CHARACTERS, COMPANIONS & BESTIARY (14 ENTRIES) ==================== -->
+    <!-- ==================== TAB 3: INTERACTIVE 14TH-CENTURY PLAGUE MAP (FULL WIDESCREEN) ==================== -->
+    <section id="tab-map" data-tab-panel="map" class="tab-panel space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <div data-i18n="map_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">🗺️ 14TH-CENTURY EUROPE • INTERACTIVE CHRONICLE ROUTE</div>
+          <h2 data-i18n="map_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">PLAGUE JOURNEY MAP</h2>
+          <p data-i18n="map_hint" class="text-xs sm:text-sm text-[#d4e2da]">Click any episode icon on the map to explore its location, keywords &amp; direct YouTube link.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold">
+          <button type="button" id="btn-map-prev" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer">← <span data-i18n="map_prev">PREV</span></button>
+          <button type="button" id="btn-map-tour" class="btn-primary-accent rounded px-4 py-2 uppercase cursor-pointer">▶ <span id="label-map-tour" data-i18n="map_tour">AUTO TOUR</span></button>
+          <button type="button" id="btn-map-next" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer"><span data-i18n="map_next">NEXT</span> →</button>
+        </div>
+      </div>
+
+      <!-- Grand Widescreen Cartography War-Table -->
+      <div class="hud-panel rounded-xl p-3 sm:p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[10px] font-bold px-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span data-i18n="map_leg_premiere" class="inline-flex items-center gap-1.5 rounded border border-amber-400/50 bg-amber-950/60 px-2.5 py-0.5 text-amber-200">🔥 01 • PREMIERES TODAY</span>
+            <span data-i18n="map_leg_outbreak" class="inline-flex items-center gap-1.5 rounded border border-emerald-400/50 bg-emerald-950/60 px-2.5 py-0.5 text-emerald-200">✝ 02–10 • FRIEDRICH &amp; RUFUS</span>
+            <span data-i18n="map_leg_north" class="inline-flex items-center gap-1.5 rounded border border-sky-400/50 bg-sky-950/60 px-2.5 py-0.5 text-sky-200">❄️ 11–12 • MARA &amp; SNOW (THE NORTH)</span>
+          </div>
+          <span class="hidden md:inline text-[var(--t-brass)]/80 tracking-widest uppercase">✝ 1346 • 1352 • 1361 ✝</span>
+        </div>
+
+        <!-- Full-Width 16:9 Interactive Cartography Stage -->
+        <div id="plague-map-stage" class="dp-map-stage">
+          <img src="./assets/dp_plague_map.webp" alt="Interactive 14th-Century Plague Journey Map" class="dp-map-img" loading="lazy" decoding="async" />
+          <div class="dp-map-vignette" aria-hidden="true"></div>
+          <svg id="plague-map-svg" class="dp-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="plague-map-pins" class="absolute inset-0 z-10"></div>
+        </div>
+
+        <!-- Quick Episode Icon Strip (Edge-to-Edge on Desktop, Scrollable on Mobile) -->
+        <div id="plague-map-strip" class="flex lg:grid lg:grid-cols-12 items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[11px] font-bold"></div>
+      </div>
+
+      <!-- Selected Location Live Episode Dossier Card -->
+      <div id="plague-map-detail" class="mx-auto max-w-6xl"></div>
+    </section>
+
+    <!-- ==================== TAB 4: CHARACTERS, COMPANIONS & BESTIARY (14 ENTRIES) ==================== -->
     <section id="tab-characters" data-tab-panel="characters" class="tab-panel space-y-6">
       <div class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-4">
@@ -1995,6 +2014,7 @@
           brand_sub: 'SEASON 1 • 12 CHAPTERS',
           nav_home: 'HOME',
           nav_episodes: 'DEATH CHRONICLES UNIVERSE',
+          nav_map: 'MAP',
           nav_characters: 'CHARACTERS',
           nav_studio: 'WHO I AM',
           hero_badge: 'EP. 01 PREMIERES TODAY • 12 SCHEDULED',
@@ -2026,6 +2046,7 @@
           season_tab_2: 'SEASON 2',
           season_coming_soon: 'COMING SOON',
           map_eyebrow: '🗺️ 14TH-CENTURY EUROPE • INTERACTIVE CHRONICLE ROUTE',
+          map_title: 'PLAGUE JOURNEY MAP',
           map_hint: 'Click any episode icon on the map to explore its location, keywords & direct YouTube link.',
           map_prev: 'PREV',
           map_next: 'NEXT',
@@ -2090,6 +2111,7 @@
           brand_sub: 'TEMPORADA 1 • 12 CAPÍTULOS',
           nav_home: 'INÍCIO',
           nav_episodes: 'DEATH CHRONICLES UNIVERSE',
+          nav_map: 'MAPA',
           nav_characters: 'PERSONAGENS',
           nav_studio: 'QUEM SOU EU',
           hero_badge: 'EP. 01 ESTREIA HOJE • 12 PROGRAMADOS',
@@ -2121,6 +2143,7 @@
           season_tab_2: 'TEMPORADA 2',
           season_coming_soon: 'EM BREVE',
           map_eyebrow: '🗺️ EUROPA DO SÉCULO XIV • ROTA INTERATIVA DA SAGA',
+          map_title: 'MAPA DA JORNADA DA PRAGA',
           map_hint: 'Clique em qualquer ícone de episódio no mapa para explorar o local, palavras-chave e link direto no YouTube.',
           map_prev: 'ANTERIOR',
           map_next: 'PRÓXIMO',
@@ -2185,6 +2208,7 @@
           brand_sub: 'TEMPORADA 1 • 12 CAPÍTULOS',
           nav_home: 'INICIO',
           nav_episodes: 'DEATH CHRONICLES UNIVERSE',
+          nav_map: 'MAPA',
           nav_characters: 'PERSONAJES',
           nav_studio: 'QUIÉN SOY',
           hero_badge: 'EP. 01 ESTRENO HOY • 12 PROGRAMADOS',
@@ -2216,6 +2240,7 @@
           season_tab_2: 'TEMPORADA 2',
           season_coming_soon: 'PRÓXIMAMENTE',
           map_eyebrow: '🗺️ EUROPA DEL SIGLO XIV • RUTA INTERACTIVA DE LA SAGA',
+          map_title: 'MAPA DEL VIAJE DE LA PESTE',
           map_hint: 'Haz clic en cualquier ícono de episodio en el mapa para explorar su ubicación, palabras clave y enlace a YouTube.',
           map_prev: 'ANTERIOR',
           map_next: 'SIGUIENTE',
@@ -2285,10 +2310,13 @@
       }
 
       function switchTab(tabName) {
-        const valid = ['home', 'episodes', 'characters', 'studio'];
+        const valid = ['home', 'episodes', 'map', 'characters', 'studio'];
         const target = valid.includes(tabName) ? tabName : 'home';
         document.querySelectorAll('[data-tab-panel]').forEach(el => el.classList.toggle('is-active', el.dataset.tabPanel === target));
         document.querySelectorAll('[data-nav-section]').forEach(link => link.classList.toggle('is-active', link.dataset.navSection === target));
+        const mainEl = document.querySelector('main.portal-main');
+        if (mainEl) mainEl.classList.toggle('is-wide-map', target === 'map');
+        if (target !== 'map' && typeof stopMapTour === 'function') stopMapTour();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -2299,9 +2327,7 @@
           b.setAttribute('aria-selected', String(active));
         });
         document.getElementById('death-panel-season1').classList.toggle('hidden', s !== 'season1');
-        document.getElementById('death-panel-map').classList.toggle('hidden', s !== 'map');
         document.getElementById('death-panel-season2').classList.toggle('hidden', s !== 'season2');
-        if (s !== 'map') stopMapTour();
       }
 
       document.querySelectorAll('#death-season-subtabs [data-season-tab]').forEach(btn => {
@@ -2310,10 +2336,7 @@
 
       const btnHeroOpenMap = document.getElementById('btn-hero-open-map');
       if (btnHeroOpenMap) {
-        btnHeroOpenMap.addEventListener('click', () => {
-          switchTab('episodes');
-          switchSeasonSubtab('map');
-        });
+        btnHeroOpenMap.addEventListener('click', () => switchTab('map'));
       }
 
       // ============================================================
@@ -2390,7 +2413,7 @@
             const cls = isActive
               ? (isNorth ? 'border-sky-300 bg-sky-600 text-white' : pt.num === 1 ? 'border-amber-300 bg-amber-600 text-white' : 'border-emerald-300 bg-[var(--t-accent)] text-white')
               : 'border-amber-500/25 bg-[#0b1315]/85 text-[#cfe0d6] hover:border-emerald-400/50 hover:text-white';
-            return `<button type="button" data-map-ep="${pt.num}" class="inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 shrink-0 transition cursor-pointer ${cls}"><span>${pt.icon}</span><span>${String(pt.num).padStart(2, '0')}</span></button>`;
+            return `<button type="button" data-map-ep="${pt.num}" class="inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-2 shrink-0 transition cursor-pointer ${cls}"><span>${pt.icon}</span><span>${String(pt.num).padStart(2, '0')}</span></button>`;
           }).join('');
         }
 

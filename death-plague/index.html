@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=15" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=16" />
   <style>
     :root,
     [data-theme="emerald"] {
@@ -780,6 +780,179 @@
       50% { transform: scale(1.045) translateY(-4px); }
     }
     /* === END EXPERIMENTAL: BACKGROUND MONSTER ENCOUNTERS === */
+
+    /* === INTERACTIVE 14TH-CENTURY PLAGUE JOURNEY MAP === */
+    .dp-map-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #070b0c;
+      border: 2px solid rgba(var(--t-brass-rgb), 0.55);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85), inset 0 0 60px rgba(0, 0, 0, 0.72);
+    }
+    .dp-map-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.06) brightness(0.92);
+      user-select: none;
+      pointer-events: none;
+    }
+    .dp-map-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 80% 76% at 50% 50%, transparent 55%, rgba(4, 8, 9, 0.62) 100%);
+    }
+    .dp-map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .dp-route-line {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1.4 1.1;
+      animation: routeDash 24s linear infinite;
+    }
+    @keyframes routeDash {
+      from { stroke-dashoffset: 40; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .dp-map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid var(--t-brass);
+      background: radial-gradient(circle at 32% 28%, rgba(22, 68, 54, 0.96) 0%, rgba(8, 22, 20, 0.96) 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88), 0 0 14px rgba(var(--t-accent-rgb), 0.48);
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .dp-map-pin { width: 42px; height: 42px; }
+    }
+    .dp-map-pin-icon {
+      font-size: 15px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+    }
+    @media (min-width: 640px) {
+      .dp-map-pin-icon { font-size: 19px; }
+    }
+    .dp-map-pin-num {
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 900;
+      color: #ffffff;
+      background: var(--t-accent);
+      border: 1.5px solid #f7e6c4;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+    .dp-map-pin-premiere {
+      border-color: #fbbf24;
+      background: radial-gradient(circle at 32% 28%, rgba(120, 62, 10, 0.96) 0%, rgba(28, 16, 6, 0.96) 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88), 0 0 18px rgba(251, 191, 36, 0.65);
+    }
+    .dp-map-pin-premiere .dp-map-pin-num {
+      background: #d97706;
+      border-color: #fef3c7;
+    }
+    .dp-map-pin-north {
+      border-color: #7dd3fc;
+      background: radial-gradient(circle at 32% 28%, rgba(12, 74, 110, 0.96) 0%, rgba(7, 22, 36, 0.96) 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88), 0 0 16px rgba(56, 189, 248, 0.58);
+    }
+    .dp-map-pin-north .dp-map-pin-num {
+      background: #0284c7;
+      border-color: #e0f2fe;
+    }
+    .dp-map-pin:hover,
+    .dp-map-pin:focus-visible {
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 25;
+      border-color: #ffffff;
+      outline: none;
+    }
+    .dp-map-pin.is-active {
+      transform: translate(-50%, -50%) scale(1.24);
+      z-index: 30;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(var(--t-accent-soft-rgb), 0.32), 0 0 28px rgba(var(--t-accent-soft-rgb), 0.85);
+    }
+    .dp-map-pin.dp-map-pin-north.is-active {
+      box-shadow: 0 0 0 4px rgba(125, 211, 252, 0.35), 0 0 28px rgba(56, 189, 248, 0.9);
+    }
+    .dp-map-pin.dp-map-pin-premiere.is-active {
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.38), 0 0 30px rgba(251, 191, 36, 0.92);
+    }
+    .dp-map-pin.is-active::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 999px;
+      border: 2px solid currentColor;
+      color: var(--t-accent-soft);
+      animation: mapBeacon 1.9s ease-out infinite;
+      pointer-events: none;
+    }
+    .dp-map-pin-north.is-active::before { color: #7dd3fc; }
+    .dp-map-pin-premiere.is-active::before { color: #fbbf24; }
+    @keyframes mapBeacon {
+      0%   { transform: scale(0.88); opacity: 0.9; }
+      100% { transform: scale(1.52); opacity: 0; }
+    }
+    .dp-map-tooltip {
+      position: absolute;
+      bottom: calc(100% + 9px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(7, 13, 15, 0.96);
+      border: 1px solid rgba(var(--t-brass-rgb), 0.7);
+      color: #faf6ec;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.88);
+    }
+    .dp-map-pin:hover .dp-map-tooltip,
+    .dp-map-pin.is-active .dp-map-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -971,6 +1144,10 @@
               <span>🕯️</span>
               <span data-i18n="cta_episodes">WATCH SEASON 1 (12 EPISODES)</span>
             </button>
+            <button type="button" id="btn-hero-open-map" class="hud-btn-steel border-[var(--t-brass)]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer">
+              <span>🗺️</span>
+              <span data-i18n="cta_map">PLAGUE MAP</span>
+            </button>
             <a href="https://www.youtube.com/watch?v=DMvDw6V8xSk&list=PLWtXzY6VyJws" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase">
               <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
@@ -1083,12 +1260,18 @@
         </div>
       </div>
 
-      <!-- Season Sub-Navigation Bar: Season 1 (12 Episodes) › Season 2 (Coming Soon) -->
+      <!-- Season Sub-Navigation Bar: Season 1 (12 Episodes) › Journey Map (12 Locations) › Season 2 (Coming Soon) -->
       <div id="death-season-subtabs" role="tablist" aria-label="Death Plague Chronicles Seasons" class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-[#0d1618]/90 p-2 font-mono-hud text-[11px]">
         <button type="button" role="tab" aria-selected="true" data-season-tab="season1" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
           <span class="dp-cross">✝</span>
           <span data-i18n="season_tab_1">SEASON 1</span>
           <span class="rounded border border-emerald-400/45 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-200">12</span>
+        </button>
+        <span aria-hidden="true" class="hidden sm:inline text-amber-300/45 font-bold select-none">›</span>
+        <button type="button" role="tab" aria-selected="false" data-season-tab="map" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
+          <span>🗺️</span>
+          <span data-i18n="season_tab_map">JOURNEY MAP</span>
+          <span class="rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-200">12</span>
         </button>
         <span aria-hidden="true" class="hidden sm:inline text-amber-300/45 font-bold select-none">›</span>
         <button type="button" role="tab" aria-selected="false" data-season-tab="season2" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
@@ -1121,7 +1304,44 @@
         <div id="episodes-grid" class="dp-codex-list space-y-4"></div>
       </div>
 
-      <!-- SUB-PANEL 2: SEASON 2 (COMING SOON) -->
+      <!-- SUB-PANEL 2: INTERACTIVE 14TH-CENTURY PLAGUE JOURNEY MAP (12 LOCATIONS) -->
+      <div id="death-panel-map" class="hidden space-y-5">
+        <div class="hud-panel rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div data-i18n="map_eyebrow" class="font-mono-hud text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">🗺️ 14TH-CENTURY EUROPE • INTERACTIVE CHRONICLE ROUTE</div>
+              <p data-i18n="map_hint" class="text-xs sm:text-sm text-[#d4e2da]">Click any episode icon on the map to explore its location, keywords &amp; direct YouTube link.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[10px] font-bold">
+              <button type="button" id="btn-map-prev" class="hud-btn-steel rounded px-2.5 py-1.5 uppercase cursor-pointer">← <span data-i18n="map_prev">PREV</span></button>
+              <button type="button" id="btn-map-tour" class="btn-primary-accent rounded px-3 py-1.5 uppercase cursor-pointer">▶ <span id="label-map-tour" data-i18n="map_tour">AUTO TOUR</span></button>
+              <button type="button" id="btn-map-next" class="hud-btn-steel rounded px-2.5 py-1.5 uppercase cursor-pointer"><span data-i18n="map_next">NEXT</span> →</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 font-mono-hud text-[10px] font-bold">
+            <span data-i18n="map_leg_premiere" class="inline-flex items-center gap-1.5 rounded border border-amber-400/50 bg-amber-950/60 px-2.5 py-0.5 text-amber-200">🔥 01 • PREMIERES TODAY</span>
+            <span data-i18n="map_leg_outbreak" class="inline-flex items-center gap-1.5 rounded border border-emerald-400/50 bg-emerald-950/60 px-2.5 py-0.5 text-emerald-200">✝ 02–10 • FRIEDRICH &amp; RUFUS</span>
+            <span data-i18n="map_leg_north" class="inline-flex items-center gap-1.5 rounded border border-sky-400/50 bg-sky-950/60 px-2.5 py-0.5 text-sky-200">❄️ 11–12 • MARA &amp; SNOW (THE NORTH)</span>
+          </div>
+
+          <!-- Interactive Cartography Stage -->
+          <div id="plague-map-stage" class="dp-map-stage">
+            <img src="./assets/dp_plague_map.webp" alt="Interactive 14th-Century Plague Journey Map" class="dp-map-img" loading="lazy" decoding="async" />
+            <div class="dp-map-vignette" aria-hidden="true"></div>
+            <svg id="plague-map-svg" class="dp-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="plague-map-pins" class="absolute inset-0 z-10"></div>
+          </div>
+
+          <!-- Quick Episode Icon Strip (Mobile-Friendly Direct Jump) -->
+          <div id="plague-map-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[10px] font-bold"></div>
+        </div>
+
+        <!-- Selected Location Live Episode Dossier Card -->
+        <div id="plague-map-detail"></div>
+      </div>
+
+      <!-- SUB-PANEL 3: SEASON 2 (COMING SOON) -->
       <div id="death-panel-season2" class="hidden">
         <div class="hud-panel relative rounded-xl p-6 sm:p-10 text-center space-y-4">
           <span class="dp-bolt dp-bolt-tl" aria-hidden="true"></span>
@@ -1777,6 +1997,7 @@
           prod_label: 'SEASON 1 COMPLETE • 12 INTERCONNECTED CHAPTERS',
           prod_pct_label: '3H 32M 20S',
           cta_episodes: 'WATCH SEASON 1 (12 EPISODES)',
+          cta_map: 'PLAGUE MAP',
           yt_playlist_btn: 'SEASON 1 PLAYLIST ↗',
           cta_characters: 'CHARACTERS & BESTIARY',
           pulse_eyebrow: 'SITE VISITORS',
@@ -1795,8 +2016,17 @@
           ep_subtitle: 'All 12 interconnected chapters of Season 1 in chronological order — Year 10 After the Outbreak (I–X) & The Northern Reach (XI–XII). Every episode links straight to YouTube.',
           ep_badge_ready: 'YOUTUBE LINKS LIVE',
           season_tab_1: 'SEASON 1',
+          season_tab_map: 'JOURNEY MAP',
           season_tab_2: 'SEASON 2',
           season_coming_soon: 'COMING SOON',
+          map_eyebrow: '🗺️ 14TH-CENTURY EUROPE • INTERACTIVE CHRONICLE ROUTE',
+          map_hint: 'Click any episode icon on the map to explore its location, keywords & direct YouTube link.',
+          map_prev: 'PREV',
+          map_next: 'NEXT',
+          map_tour: 'AUTO TOUR',
+          map_leg_premiere: '🔥 01 • PREMIERES TODAY',
+          map_leg_outbreak: '✝ 02–10 • FRIEDRICH & RUFUS',
+          map_leg_north: '❄️ 11–12 • MARA & SNOW (THE NORTH)',
           s1_banner_status: 'EP. 01 PREMIERES TODAY • EP. 02–12 SCHEDULED',
           s1_summary_line: '12 OFFICIAL YOUTUBE CHAPTERS • FRIEDRICH & RUFUS (I–X) • MARA & SNOW (XI–XII)',
           s2_badge: 'IN PRE-PRODUCTION • COMING SOON',
@@ -1862,6 +2092,7 @@
           prod_label: 'TEMPORADA 1 COMPLETA • 12 CAPÍTULOS INTERLIGADOS',
           prod_pct_label: '3H 32M 20S',
           cta_episodes: 'ASSISTIR TEMPORADA 1 (12 EPISÓDIOS)',
+          cta_map: 'MAPA DA PRAGA',
           yt_playlist_btn: 'PLAYLIST TEMPORADA 1 ↗',
           cta_characters: 'PERSONAGENS E BESTIÁRIO',
           pulse_eyebrow: 'VISITANTES DO SITE',
@@ -1880,8 +2111,17 @@
           ep_subtitle: 'Todos os 12 capítulos interligados da Temporada 1 em ordem cronológica — Ano 10 Após o Surto (I–X) e O Norte (XI–XII). Todos com link direto para o YouTube.',
           ep_badge_ready: 'LINKS YOUTUBE ATIVOS',
           season_tab_1: 'TEMPORADA 1',
+          season_tab_map: 'MAPA DA JORNADA',
           season_tab_2: 'TEMPORADA 2',
           season_coming_soon: 'EM BREVE',
+          map_eyebrow: '🗺️ EUROPA DO SÉCULO XIV • ROTA INTERATIVA DA SAGA',
+          map_hint: 'Clique em qualquer ícone de episódio no mapa para explorar o local, palavras-chave e link direto no YouTube.',
+          map_prev: 'ANTERIOR',
+          map_next: 'PRÓXIMO',
+          map_tour: 'TOUR AUTO',
+          map_leg_premiere: '🔥 01 • ESTREIA HOJE',
+          map_leg_outbreak: '✝ 02–10 • FRIEDRICH E RUFUS',
+          map_leg_north: '❄️ 11–12 • MARA E SNOW (O NORTE)',
           s1_banner_status: 'EP. 01 ESTREIA HOJE • EP. 02–12 PROGRAMADOS',
           s1_summary_line: '12 CAPÍTULOS OFICIAIS NO YOUTUBE • FRIEDRICH & RUFUS (I–X) • MARA & SNOW (XI–XII)',
           s2_badge: 'EM PRÉ-PRODUÇÃO • EM BREVE',
@@ -1947,6 +2187,7 @@
           prod_label: 'TEMPORADA 1 COMPLETA • 12 CAPÍTULOS INTERCONECTADOS',
           prod_pct_label: '3H 32M 20S',
           cta_episodes: 'VER TEMPORADA 1 (12 EPISODIOS)',
+          cta_map: 'MAPA DE LA PESTE',
           yt_playlist_btn: 'PLAYLIST TEMPORADA 1 ↗',
           cta_characters: 'PERSONAJES Y BESTIARIO',
           pulse_eyebrow: 'VISITANTES DEL SITIO',
@@ -1965,8 +2206,17 @@
           ep_subtitle: 'Los 12 capítulos interconectados de la Temporada 1 en orden cronológico — Año 10 Tras el Brote (I–X) y El Norte (XI–XII). Todos enlazan directo a YouTube.',
           ep_badge_ready: 'ENLACES LISTOS',
           season_tab_1: 'TEMPORADA 1',
+          season_tab_map: 'MAPA DEL VIAJE',
           season_tab_2: 'TEMPORADA 2',
           season_coming_soon: 'PRÓXIMAMENTE',
+          map_eyebrow: '🗺️ EUROPA DEL SIGLO XIV • RUTA INTERACTIVA DE LA SAGA',
+          map_hint: 'Haz clic en cualquier ícono de episodio en el mapa para explorar su ubicación, palabras clave y enlace a YouTube.',
+          map_prev: 'ANTERIOR',
+          map_next: 'SIGUIENTE',
+          map_tour: 'TOUR AUTO',
+          map_leg_premiere: '🔥 01 • ESTRENO HOY',
+          map_leg_outbreak: '✝ 02–10 • FRIEDRICH Y RUFUS',
+          map_leg_north: '❄️ 11–12 • MARA Y SNOW (EL NORTE)',
           s1_banner_status: 'EP. 01 ESTRENO HOY • EP. 02–12 PROGRAMADOS',
           s1_summary_line: '12 CAPÍTULOS OFICIALES EN YOUTUBE • FRIEDRICH Y RUFUS (I–X) • MARA Y SNOW (XI–XII)',
           s2_badge: 'EN PRE-PRODUCCIÓN • PRÓXIMAMENTE',
@@ -2036,18 +2286,189 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      document.querySelectorAll('#death-season-subtabs [data-season-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const s = btn.dataset.seasonTab;
-          document.querySelectorAll('#death-season-subtabs [data-season-tab]').forEach(b => {
-            const active = b.dataset.seasonTab === s;
-            b.classList.toggle('is-active', active);
-            b.setAttribute('aria-selected', String(active));
-          });
-          document.getElementById('death-panel-season1').classList.toggle('hidden', s !== 'season1');
-          document.getElementById('death-panel-season2').classList.toggle('hidden', s !== 'season2');
+      function switchSeasonSubtab(s) {
+        document.querySelectorAll('#death-season-subtabs [data-season-tab]').forEach(b => {
+          const active = b.dataset.seasonTab === s;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
         });
+        document.getElementById('death-panel-season1').classList.toggle('hidden', s !== 'season1');
+        document.getElementById('death-panel-map').classList.toggle('hidden', s !== 'map');
+        document.getElementById('death-panel-season2').classList.toggle('hidden', s !== 'season2');
+        if (s !== 'map') stopMapTour();
+      }
+
+      document.querySelectorAll('#death-season-subtabs [data-season-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchSeasonSubtab(btn.dataset.seasonTab));
       });
+
+      const btnHeroOpenMap = document.getElementById('btn-hero-open-map');
+      if (btnHeroOpenMap) {
+        btnHeroOpenMap.addEventListener('click', () => {
+          switchTab('episodes');
+          switchSeasonSubtab('map');
+        });
+      }
+
+      // ============================================================
+      // INTERACTIVE 14TH-CENTURY PLAGUE JOURNEY MAP (12 EPISODE PINS)
+      // ============================================================
+      const MAP_POINTS = [
+        { num: 1,  x: 15, y: 81, icon: '🏚️', place: { en: 'Southern Ruins & Dead Forest', pt: 'Ruínas do Sul e Floresta Morta', es: 'Ruinas del Sur y Bosque Muerto' } },
+        { num: 2,  x: 56, y: 70, icon: '🏰', place: { en: 'Fortified Citadel & Coven Sanctum', pt: 'Cidadela Fortificada e Coven', es: 'Ciudadela Fortificada y Aquelarre' } },
+        { num: 3,  x: 41, y: 82, icon: '🐻', place: { en: 'Cursed Emerald Marsh', pt: 'Pântano Esmeralda Amaldiçoado', es: 'Pantano Esmeralda Maldito' } },
+        { num: 4,  x: 33, y: 66, icon: '💀', place: { en: 'Subterranean Crypt (1346–1361)', pt: 'Cripta Subterrânea (1346–1361)', es: 'Cripta Subterránea (1346–1361)' } },
+        { num: 5,  x: 45, y: 49, icon: '🔥', place: { en: 'The Burning Capital', pt: 'A Capital em Chamas', es: 'La Capital en Llamas' } },
+        { num: 6,  x: 54, y: 57, icon: '☣️', place: { en: 'Flooded Fortress Sewers', pt: 'Esgotos Inundados da Fortaleza', es: 'Cloacas Inundadas de la Fortaleza' } },
+        { num: 7,  x: 74, y: 65, icon: '💎', place: { en: 'Sapphire Cavern & Flame Temple', pt: 'Caverna Safira e Templo em Chamas', es: 'Caverna Zafiro y Templo en Llamas' } },
+        { num: 8,  x: 83, y: 56, icon: '✝',  place: { en: 'Village of the Blood Crosses', pt: 'Vila das Cruzes de Sangue', es: 'Aldea de las Cruces de Sangre' } },
+        { num: 9,  x: 72, y: 46, icon: '🌾', place: { en: 'The Silent Dawn Barn', pt: 'O Celeiro Silencioso', es: 'El Granero Silencioso' } },
+        { num: 10, x: 56, y: 28, icon: '⛵', place: { en: 'Harbor Docks & Storm Sea', pt: 'Cais e Mar Tempestuoso', es: 'Muelle y Mar Tempestuoso' } },
+        { num: 11, x: 74, y: 23, icon: '🐺', place: { en: 'The Northern Reach (Mara & Snow)', pt: 'O Norte Congelado (Mara e Snow)', es: 'El Norte Helado (Mara y Snow)' } },
+        { num: 12, x: 86, y: 17, icon: '❄️', place: { en: 'The Splintering Frozen Lake', pt: 'O Lago Congelado Rachando', es: 'El Lago Helado Quebrándose' } }
+      ];
+
+      let activeMapEp = 1;
+      let mapTourTimer = null;
+
+      function stopMapTour() {
+        if (mapTourTimer) {
+          clearInterval(mapTourTimer);
+          mapTourTimer = null;
+        }
+        const lbl = document.getElementById('label-map-tour');
+        const btn = document.getElementById('btn-map-tour');
+        if (lbl) lbl.textContent = currentLang === 'pt' ? 'TOUR AUTO' : currentLang === 'es' ? 'TOUR AUTO' : 'AUTO TOUR';
+        if (btn) btn.firstChild.textContent = '▶ ';
+      }
+
+      function renderPlagueMap() {
+        const svgEl = document.getElementById('plague-map-svg');
+        const pinsEl = document.getElementById('plague-map-pins');
+        const stripEl = document.getElementById('plague-map-strip');
+        const detailEl = document.getElementById('plague-map-detail');
+        if (!svgEl || !pinsEl || !detailEl) return;
+
+        // 1. Draw glowing dashed SVG route (Ep. 1->10 Outbreak Emerald-Gold, Ep. 10->12 Northern Ice)
+        const outbreakPts = MAP_POINTS.slice(0, 10).map(p => `${p.x},${p.y}`).join(' ');
+        const northPts = MAP_POINTS.slice(9).map(p => `${p.x},${p.y}`).join(' ');
+        svgEl.innerHTML = `
+          <polyline points="${outbreakPts}" class="dp-route-line" stroke="rgba(16, 185, 129, 0.28)" stroke-width="1.4" />
+          <polyline points="${outbreakPts}" class="dp-route-line" stroke="#f59e0b" stroke-width="0.55" />
+          <polyline points="${northPts}" class="dp-route-line" stroke="rgba(56, 189, 248, 0.32)" stroke-width="1.4" />
+          <polyline points="${northPts}" class="dp-route-line" stroke="#7dd3fc" stroke-width="0.6" />
+        `;
+
+        // 2. Render 12 interactive episode icon pins directly on the map
+        pinsEl.innerHTML = MAP_POINTS.map(pt => {
+          const ep = EPISODES.find(e => e.num === pt.num);
+          const isPremiere = pt.num === 1;
+          const isNorth = pt.num >= 11;
+          const isActive = pt.num === activeMapEp;
+          const toneCls = isPremiere ? 'dp-map-pin-premiere' : isNorth ? 'dp-map-pin-north' : '';
+          const numStr = String(pt.num).padStart(2, '0');
+          return `
+            <button type="button" data-map-ep="${pt.num}" style="left:${pt.x}%;top:${pt.y}%;" class="dp-map-pin ${toneCls} ${isActive ? 'is-active' : ''}" aria-label="EP. ${numStr} — ${loc(pt.place)}">
+              <span class="dp-map-pin-icon" aria-hidden="true">${pt.icon}</span>
+              <span class="dp-map-pin-num">${numStr}</span>
+              <span class="dp-map-tooltip">EP.${numStr} • ${loc(pt.place)}</span>
+            </button>
+          `;
+        }).join('');
+
+        // 3. Quick icon strip below map for instant mobile/desktop jumping
+        if (stripEl) {
+          stripEl.innerHTML = MAP_POINTS.map(pt => {
+            const isActive = pt.num === activeMapEp;
+            const isNorth = pt.num >= 11;
+            const cls = isActive
+              ? (isNorth ? 'border-sky-300 bg-sky-600 text-white' : pt.num === 1 ? 'border-amber-300 bg-amber-600 text-white' : 'border-emerald-300 bg-[var(--t-accent)] text-white')
+              : 'border-amber-500/25 bg-[#0b1315]/85 text-[#cfe0d6] hover:border-emerald-400/50 hover:text-white';
+            return `<button type="button" data-map-ep="${pt.num}" class="inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 shrink-0 transition cursor-pointer ${cls}"><span>${pt.icon}</span><span>${String(pt.num).padStart(2, '0')}</span></button>`;
+          }).join('');
+        }
+
+        // 4. Render Live Selected Location Episode Dossier Card
+        const pt = MAP_POINTS.find(p => p.num === activeMapEp) || MAP_POINTS[0];
+        const ep = EPISODES.find(e => e.num === pt.num) || EPISODES[0];
+        const isPremiere = ep.num === 1;
+        const isNorth = ep.arc === 'north';
+        const href = ep.youtubeId ? `https://youtu.be/${ep.youtubeId}` : YT_SUB_URL;
+        const cleanTitle = loc(ep.title).replace(':', ' —');
+        const rawSyn = loc(ep.synopsis);
+        const synParts = rawSyn.split(' — ');
+        const synHtml = synParts.length === 2
+          ? `<span class="font-semibold ${isNorth ? 'text-sky-200' : 'text-[#f6e8c8]'}">${synParts[0]}</span> <span class="text-white/45">—</span> ${synParts[1]}`
+          : rawSyn;
+        const chapterPrefix = currentLang === 'pt' ? 'CAPÍTULO' : currentLang === 'es' ? 'CAPÍTULO' : 'CHAPTER';
+        const statusText = isPremiere
+          ? (currentLang === 'pt' ? '🔥 ESTREIA HOJE' : currentLang === 'es' ? '🔥 ESTRENO HOY' : '🔥 PREMIERES TODAY')
+          : (currentLang === 'pt' ? '✓ PRONTO • PROGRAMADO' : currentLang === 'es' ? '✓ LISTO • PROGRAMADO' : '✓ READY • SCHEDULED');
+        const ctaText = isPremiere
+          ? (currentLang === 'pt' ? 'ESTREIA HOJE NO YOUTUBE ↗' : currentLang === 'es' ? 'ESTRENO HOY EN YOUTUBE ↗' : 'PREMIERES TODAY ON YOUTUBE ↗')
+          : (currentLang === 'pt' ? 'PROGRAMADO NO YOUTUBE ↗' : currentLang === 'es' ? 'PROGRAMADO EN YOUTUBE ↗' : 'SCHEDULED ON YOUTUBE ↗');
+        const statusCls = isPremiere
+          ? 'bg-amber-400 text-[#0c0802]'
+          : isNorth
+            ? 'bg-sky-400 text-[#041019]'
+            : 'bg-emerald-400 text-[#04120c]';
+
+        detailEl.innerHTML = `
+          <div class="dp-ep-row ${isNorth ? 'dp-ep-row-north' : ''} rounded-xl overflow-hidden flex flex-col sm:flex-row sm:items-center">
+            <a href="${href}" target="_blank" rel="noopener noreferrer" class="relative w-full sm:w-80 md:w-[360px] aspect-video shrink-0 sm:self-center overflow-hidden bg-black group sm:border-r-2 ${isNorth ? 'border-sky-300/35' : 'border-[var(--t-brass)]/35'}">
+              <img src="${ep.thumb}" alt="${loc(ep.title)}" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
+              <span class="font-mono-hud absolute top-2 left-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white">${pt.icon} ${String(ep.num).padStart(2, '0')}/12</span>
+              <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white">${ep.duration}</span>
+            </a>
+            <div class="flex-1 p-5 flex flex-col justify-center gap-2.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 font-mono-hud">
+                <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${isPremiere ? 'bg-amber-600' : isNorth ? 'bg-sky-600' : 'bg-[var(--t-accent)]'} text-white">${chapterPrefix} ${ep.num}</span>
+                <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusCls}">${statusText}</span>
+                <span class="rounded border border-[var(--t-brass)]/45 bg-[#070d0e]/80 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[var(--t-brass)]">${pt.icon} ${loc(pt.place)}</span>
+              </div>
+              <h3 class="font-gothic text-lg sm:text-xl font-black text-[#faf6ec] leading-snug">DEATH PLAGUE: ${cleanTitle}</h3>
+              <p class="text-xs sm:text-sm text-[#d4e2da] leading-relaxed">${synHtml}</p>
+              <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                <a href="${href}" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold uppercase tracking-wider">
+                  ${YT_ICON_SVG}
+                  <span>${ctaText}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function selectMapEpisode(num) {
+        activeMapEp = ((num - 1 + 12) % 12) + 1;
+        renderPlagueMap();
+      }
+
+      document.addEventListener('click', (e) => {
+        const pin = e.target.closest('[data-map-ep]');
+        if (pin) {
+          stopMapTour();
+          selectMapEpisode(Number(pin.dataset.mapEp));
+        }
+      });
+
+      const btnMapPrev = document.getElementById('btn-map-prev');
+      const btnMapNext = document.getElementById('btn-map-next');
+      const btnMapTour = document.getElementById('btn-map-tour');
+      if (btnMapPrev) btnMapPrev.addEventListener('click', () => { stopMapTour(); selectMapEpisode(activeMapEp - 1); });
+      if (btnMapNext) btnMapNext.addEventListener('click', () => { stopMapTour(); selectMapEpisode(activeMapEp + 1); });
+      if (btnMapTour) {
+        btnMapTour.addEventListener('click', () => {
+          if (mapTourTimer) {
+            stopMapTour();
+          } else {
+            const lbl = document.getElementById('label-map-tour');
+            if (lbl) lbl.textContent = currentLang === 'pt' ? 'PARAR TOUR' : currentLang === 'es' ? 'PARAR TOUR' : 'STOP TOUR';
+            btnMapTour.firstChild.textContent = '⏸ ';
+            mapTourTimer = setInterval(() => selectMapEpisode(activeMapEp + 1), 3500);
+          }
+        });
+      }
 
       document.querySelectorAll('#char-filter-bar [data-char-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2213,6 +2634,9 @@
 
         // Characters, Companions & Bestiary (14 Entries)
         renderCharacters();
+
+        // Interactive 14th-Century Plague Journey Map (12 Episode Pins)
+        renderPlagueMap();
       }
 
       document.addEventListener('click', (e) => {

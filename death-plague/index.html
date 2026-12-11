@@ -1130,10 +1130,10 @@
   </header>
 
   <!-- MAIN PORTAL CONTAINER -->
-  <main class="portal-main relative z-10 flex-1 w-full mx-auto max-w-6xl px-4 pb-14 space-y-8">
+  <main class="portal-main relative z-10 flex-1 w-full mx-auto max-w-6xl px-4 pb-8 space-y-5">
 
     <!-- ==================== TAB 1: HOME ==================== -->
-    <section id="tab-home" data-tab-panel="home" class="tab-panel is-active space-y-8">
+    <section id="tab-home" data-tab-panel="home" class="tab-panel is-active space-y-4">
 
       <!-- SECTION 1: 14TH-CENTURY BLACK DEATH QUARANTINE HERO STAGE -->
       <div id="hero-reel-card" class="hud-panel relative overflow-hidden rounded-xl">
@@ -1152,7 +1152,7 @@
         </div>
 
         <!-- Top Quarantine Codex Crest Bar -->
-        <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-500/30 bg-[#0b1315]/80 backdrop-blur-sm px-6 py-2.5 font-mono-hud text-[11px] text-emerald-100/90">
+        <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-500/30 bg-[#0b1315]/80 backdrop-blur-sm px-6 py-2 font-mono-hud text-[11px] text-emerald-100/90">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="text-[var(--t-brass)] font-bold"><span class="dp-cross">✝</span> 1346 • 1352 • 1361</span>
             <span class="hidden sm:inline text-emerald-200/45">•</span>
@@ -1172,7 +1172,7 @@
         </div>
 
         <!-- Hero Main Copy -->
-        <div class="relative z-10 px-6 py-11 sm:px-10 sm:py-16 max-w-2xl space-y-5">
+        <div class="relative z-10 px-6 py-6 sm:px-9 sm:py-8 max-w-3xl space-y-3.5">
           <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">
             <span data-i18n="hero_eyebrow">✦ 14TH-CENTURY EUROPE • YEAR 10 AFTER THE OUTBREAK</span>
             <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-950/55 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200">
@@ -1181,39 +1181,39 @@
             </span>
           </div>
 
-          <h1 class="font-display-gothic text-3xl sm:text-5xl font-black uppercase tracking-wide leading-[1.1] plague-title-metal">
+          <h1 class="font-display-gothic text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-wide leading-[1.06] plague-title-metal">
             DEATH PLAGUE <span class="block sm:inline">CHRONICLES</span>
           </h1>
 
-          <div class="plague-divider max-w-sm">
+          <div class="plague-divider max-w-xs">
             <span><span class="dp-cross">✝</span> 🕯️ <span class="dp-cross">✝</span></span>
           </div>
 
-          <p data-i18n="hero_desc" class="font-chronicle text-base sm:text-lg leading-relaxed text-[#e6ece6] max-w-xl">
-            Ten years after the Black Death mutated beyond human comprehension and swallowed Europe, the last surviving Plague Doctor and his loyal wolfhound venture through cursed marshes, subterranean crypts, burning cities, and haunted seas in search of a cure — only to uncover a terrifying truth: the plague was never an accident. Far to the north, a lone armored knight and a white wolf-pup fight to survive the winter ruins left in its wake.
+          <p data-i18n="hero_desc" class="font-chronicle text-sm sm:text-base leading-relaxed text-[#e6ece6] max-w-2xl">
+            Ten years after the Black Death mutated, the last Plague Doctor and his wolfhound hunt a cure across Europe — while a lone knight fights to survive the frozen north.
           </p>
 
           <!-- Season 1 Runtime & Status Bar -->
-          <div class="space-y-1.5 max-w-md">
+          <div class="space-y-1 max-w-md">
             <div class="flex items-center justify-between font-mono-hud text-[10px] font-bold">
               <span data-i18n="prod_label" class="text-emerald-100/85 uppercase">SEASON 1 • EP. 01 LIVE NOW • EP. 02–12 IN PROGRESS</span>
-              <span data-i18n="prod_pct_label" class="text-[var(--t-brass)]">3H 32M 20S</span>
+              <span data-i18n="prod_pct_label" class="text-[var(--t-brass)]">3H 32M 32S</span>
             </div>
-            <div class="h-2 w-full rounded-full bg-black/60 overflow-hidden border border-amber-500/30">
+            <div class="h-1.5 w-full rounded-full bg-black/60 overflow-hidden border border-amber-500/30">
               <div class="h-full rounded-full bg-gradient-to-r from-[var(--t-accent-deep)] via-[var(--t-accent-bright)] to-[var(--t-brass)]" style="width:100%"></div>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button type="button" data-nav-section="episodes" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer">
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="button" data-nav-section="episodes" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold tracking-wider uppercase cursor-pointer">
               <span>🕯️</span>
               <span data-i18n="cta_episodes">WATCH SEASON 1 (12 EPISODES)</span>
             </button>
-            <button type="button" id="btn-hero-open-map" class="hud-btn-steel border-[var(--t-brass)]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer">
+            <button type="button" id="btn-hero-open-map" class="hud-btn-steel border-[var(--t-brass)]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold tracking-wider uppercase cursor-pointer">
               <span>🗺️</span>
               <span data-i18n="cta_map">PLAGUE MAP</span>
             </button>
-            <a href="https://youtu.be/CDR7asrXe2Q" target="_blank" rel="noopener noreferrer" class="hud-btn-steel border-[#ff0033]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase">
+            <a href="https://youtu.be/CDR7asrXe2Q" target="_blank" rel="noopener noreferrer" class="hud-btn-steel border-[#ff0033]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold tracking-wider uppercase">
               <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
               </svg>
@@ -1223,7 +1223,7 @@
         </div>
 
         <!-- Bottom Chronicle Scene Bar + 8-Vial Scrubber -->
-        <div class="relative z-10 border-t border-amber-500/30 bg-[#0b1315]/85 backdrop-blur-sm px-6 py-3 space-y-2.5">
+        <div class="relative z-10 border-t border-amber-500/30 bg-[#0b1315]/85 backdrop-blur-sm px-6 py-2.5 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="inline-flex items-center gap-1.5 rounded bg-emerald-950/75 border border-amber-500/45 px-2.5 py-0.5 text-[10px] text-emerald-200 font-bold shrink-0">
@@ -1246,7 +1246,7 @@
 
       <!-- TWO-TONE QUARANTINE LEDGER (WARM LANTERN BRASS VISITORS PLAQUE + DEEP EMERALD POLL) -->
       <div class="hud-panel rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
-        <div class="dp-ledger-left md:col-span-4 p-4 sm:p-5 flex md:flex-col items-center md:items-start justify-between gap-2">
+        <div class="dp-ledger-left md:col-span-4 p-3.5 sm:p-4 flex md:flex-col items-center md:items-start justify-between gap-1.5">
           <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-[var(--t-brass)] font-bold">
             <span class="lantern-pulse inline-block h-2 w-2 rounded-full bg-amber-400 shrink-0"></span>
             <span data-i18n="pulse_eyebrow">SITE VISITORS</span>
@@ -1257,7 +1257,7 @@
           </div>
         </div>
 
-        <div class="dp-ledger-right md:col-span-8 p-4 sm:p-5 space-y-2.5">
+        <div class="dp-ledger-right md:col-span-8 p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-emerald-50 font-bold">
               <span class="dp-cross">✝</span>
@@ -2099,7 +2099,7 @@
           nav_studio: 'WHO I AM',
           hero_badge: 'EP. 01 LIVE NOW • EP. 02–12 SCHEDULED (DEC 12 – FEB 2)',
           hero_eyebrow: '✦ 14TH-CENTURY EUROPE • YEAR 10 AFTER THE OUTBREAK',
-          hero_desc: 'Ten years after the Black Death mutated beyond human comprehension and swallowed Europe, the last surviving Plague Doctor and his loyal wolfhound venture through cursed marshes, subterranean crypts, burning cities, and haunted seas in search of a cure — only to uncover a terrifying truth: the plague was never an accident. Far to the north, a lone armored knight and a white wolf-pup fight to survive the winter ruins left in its wake.',
+          hero_desc: 'Ten years after the Black Death mutated, the last Plague Doctor and his wolfhound hunt a cure across Europe — while a lone knight fights to survive the frozen north.',
           prod_label: 'SEASON 1 SCHEDULE • DEC 11, 2026 – FEB 2, 2027',
           prod_pct_label: '3H 32M 32S',
           cta_episodes: 'WATCH SEASON 1 (12 EPISODES)',
@@ -2198,7 +2198,7 @@
           nav_studio: 'QUEM SOU EU',
           hero_badge: 'EP. 01 NO AR • EP. 02–12 PROGRAMADOS (12 DEZ – 2 FEV)',
           hero_eyebrow: '✦ EUROPA DO SÉCULO XIV • ANO 10 APÓS O SURTO',
-          hero_desc: 'Dez anos após a Peste Negra sofrer mutações além da compreensão humana e engolir a Europa, o último Médico da Praga sobrevivente e seu fiel wolfhound atravessam pântanos amaldiçoados, criptas subterrâneas, cidades em chamas e mares assombrados em busca de uma cura — apenas para descobrir uma verdade aterradora: a praga nunca foi um acidente. Muito ao norte, uma cavaleira solitária de armadura e um filhote de lobo branco lutam para sobreviver às ruínas de inverno deixadas para trás.',
+          hero_desc: 'Dez anos após a Peste Negra sofrer mutações, o último Médico da Praga e seu wolfhound buscam a cura pela Europa — enquanto uma cavaleira solitária sobrevive no norte congelado.',
           prod_label: 'CALENDÁRIO TEMPORADA 1 • 11 DEZ 2026 – 2 FEV 2027',
           prod_pct_label: '3H 32M 32S',
           cta_episodes: 'ASSISTIR TEMPORADA 1 (12 EPISÓDIOS)',
@@ -2297,7 +2297,7 @@
           nav_studio: 'QUIÉN SOY',
           hero_badge: 'EP. 01 EN VIVO • EP. 02–12 PROGRAMADOS (12 DIC – 2 FEB)',
           hero_eyebrow: '✦ EUROPA DEL SIGLO XIV • AÑO 10 TRAS EL BROTE',
-          hero_desc: 'Diez años después de que la Peste Negra mutara más allá de la comprensión humana y devorara Europa, el último Médico de la Peste sobreviviente y su fiel sabueso cruzan pantanos malditos, criptas subterráneas, ciudades en llamas y mares embrujados en busca de una cura — solo para descubrir una verdad aterradora: la peste nunca fue un accidente. Muy al norte, una caballera solitaria y un cachorro de lobo blanco luchan por sobrevivir a las ruinas invernales.',
+          hero_desc: 'Diez años después de que la Peste Negra mutara, el último Médico de la Peste y su sabueso buscan la cura por Europa — mientras una caballera sobrevive en el norte helado.',
           prod_label: 'CALENDARIO TEMPORADA 1 • 11 DIC 2026 – 2 FEB 2027',
           prod_pct_label: '3H 32M 32S',
           cta_episodes: 'VER TEMPORADA 1 (12 EPISODIOS)',

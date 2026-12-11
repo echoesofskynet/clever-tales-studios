@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=17" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=18" />
   <style>
     :root,
     [data-theme="emerald"] {
@@ -978,6 +978,34 @@
       .dp-map-pin-num { font-size: 7.5px; padding: 0 3.5px; bottom: -4px; right: -4px; }
       .dp-map-tooltip { font-size: 8.5px; padding: 2px 6px; bottom: calc(100% + 6px); }
     }
+    /* Pinned Top-Left Episode HUD Card (inside open North Atlantic ocean quadrant) */
+    .dp-map-overlay-card {
+      position: absolute;
+      top: 2.8%;
+      left: 2.2%;
+      width: min(355px, 31.5%);
+      z-index: 40;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(10, 18, 20, 0.95) 0%, rgba(6, 11, 13, 0.96) 100%);
+      border: 1.5px solid rgba(var(--t-brass-rgb), 0.72);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(var(--t-accent-soft-rgb), 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: mapCardIn 0.22s ease-out;
+    }
+    .dp-map-overlay-card.is-north {
+      border-color: rgba(125, 211, 252, 0.7);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92), 0 0 24px rgba(56, 189, 248, 0.22);
+    }
+    .dp-map-overlay-card.is-premiere {
+      border-color: rgba(251, 191, 36, 0.78);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92), 0 0 26px rgba(251, 191, 36, 0.22);
+    }
+    @keyframes mapCardIn {
+      from { opacity: 0.55; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1388,14 +1416,16 @@
           <div class="dp-map-vignette" aria-hidden="true"></div>
           <svg id="plague-map-svg" class="dp-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
           <div id="plague-map-pins" class="absolute inset-0 z-10"></div>
+          <!-- Pinned Episode HUD Card inside Top-Left Ocean Quadrant (Desktop & Tablet) -->
+          <div id="plague-map-overlay-card" class="hidden md:block"></div>
         </div>
 
         <!-- Quick Episode Icon Strip (Edge-to-Edge on Desktop, Scrollable on Mobile) -->
         <div id="plague-map-strip" class="flex lg:grid lg:grid-cols-12 items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[11px] font-bold"></div>
       </div>
 
-      <!-- Selected Location Live Episode Dossier Card -->
-      <div id="plague-map-detail" class="mx-auto max-w-6xl"></div>
+      <!-- Mobile Selected Location Episode Card (below map on <768px screens) -->
+      <div id="plague-map-detail" class="md:hidden"></div>
     </section>
 
     <!-- ==================== TAB 4: CHARACTERS, COMPANIONS & BESTIARY (14 ENTRIES) ==================== -->
@@ -2024,10 +2054,10 @@
           nav_map: 'MAP',
           nav_characters: 'CHARACTERS',
           nav_studio: 'WHO I AM',
-          hero_badge: 'EP. 01 PREMIERES TODAY • 12 SCHEDULED',
+          hero_badge: 'EP. 01 PREMIERES TODAY • EP. 02–12 IN PROGRESS',
           hero_eyebrow: '✦ 14TH-CENTURY EUROPE • YEAR 10 AFTER THE OUTBREAK',
           hero_desc: 'Ten years after the Black Death mutated beyond human comprehension and swallowed Europe, the last surviving Plague Doctor and his loyal wolfhound venture through cursed marshes, subterranean crypts, burning cities, and haunted seas in search of a cure — only to uncover a terrifying truth: the plague was never an accident. Far to the north, a lone armored knight and a white wolf-pup fight to survive the winter ruins left in its wake.',
-          prod_label: 'SEASON 1 COMPLETE • 12 INTERCONNECTED CHAPTERS',
+          prod_label: 'SEASON 1 • EP. 01 PREMIERES TODAY • EP. 02–12 IN PROGRESS',
           prod_pct_label: '3H 32M 20S',
           cta_episodes: 'WATCH SEASON 1 (12 EPISODES)',
           cta_map: 'PLAGUE MAP',
@@ -2042,7 +2072,7 @@
           gallery_eyebrow: '✦ SEASON 1 KEY CHAPTERS • 3H 32M 20S',
           gallery_title: 'INSIDE THE PLAGUE REALM',
           see_episodes: 'ALL 12 CHAPTERS →',
-          ep_eyebrow: '✦ EP. 01 PREMIERES TODAY • 12 CHAPTERS SCHEDULED',
+          ep_eyebrow: '✦ EP. 01 PREMIERES TODAY • EP. 02–12 IN PROGRESS',
           yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
           yt_channel_btn: 'YOUTUBE CHANNEL ↗',
           ep_title: 'DEATH CHRONICLES UNIVERSE',
@@ -2054,14 +2084,14 @@
           season_coming_soon: 'COMING SOON',
           map_eyebrow: '🗺️ 14TH-CENTURY EUROPE • INTERACTIVE CHRONICLE ROUTE',
           map_title: 'PLAGUE JOURNEY MAP',
-          map_hint: 'Click any episode icon on the map to explore its location, keywords & direct YouTube link.',
+          map_hint: 'Hover or click any location icon on the map to pin the episode card & its YouTube button.',
           map_prev: 'PREV',
           map_next: 'NEXT',
           map_tour: 'AUTO TOUR',
           map_leg_premiere: '🔥 01 • PREMIERES TODAY',
-          map_leg_outbreak: '✝ 02–10 • FRIEDRICH & RUFUS',
-          map_leg_north: '❄️ 11–12 • MARA & SNOW (THE NORTH)',
-          s1_banner_status: 'EP. 01 PREMIERES TODAY • EP. 02–12 SCHEDULED',
+          map_leg_outbreak: '✝ 02–10 • FRIEDRICH & RUFUS (IN PROGRESS)',
+          map_leg_north: '❄️ 11–12 • MARA & SNOW (IN PROGRESS)',
+          s1_banner_status: 'EP. 01 PREMIERES TODAY • EP. 02–12 IN PROGRESS',
           s1_summary_line: '12 OFFICIAL YOUTUBE CHAPTERS • FRIEDRICH & RUFUS (I–X) • MARA & SNOW (XI–XII)',
           s2_badge: 'IN PRE-PRODUCTION • COMING SOON',
           s2_title: 'DEATH PLAGUE CHRONICLES — SEASON 2',
@@ -2121,10 +2151,10 @@
           nav_map: 'MAPA',
           nav_characters: 'PERSONAGENS',
           nav_studio: 'QUEM SOU EU',
-          hero_badge: 'EP. 01 ESTREIA HOJE • 12 PROGRAMADOS',
+          hero_badge: 'EP. 01 ESTREIA HOJE • EP. 02–12 EM ANDAMENTO',
           hero_eyebrow: '✦ EUROPA DO SÉCULO XIV • ANO 10 APÓS O SURTO',
           hero_desc: 'Dez anos após a Peste Negra sofrer mutações além da compreensão humana e engolir a Europa, o último Médico da Praga sobrevivente e seu fiel wolfhound atravessam pântanos amaldiçoados, criptas subterrâneas, cidades em chamas e mares assombrados em busca de uma cura — apenas para descobrir uma verdade aterradora: a praga nunca foi um acidente. Muito ao norte, uma cavaleira solitária de armadura e um filhote de lobo branco lutam para sobreviver às ruínas de inverno deixadas para trás.',
-          prod_label: 'TEMPORADA 1 COMPLETA • 12 CAPÍTULOS INTERLIGADOS',
+          prod_label: 'TEMPORADA 1 • EP. 01 ESTREIA HOJE • EP. 02–12 EM ANDAMENTO',
           prod_pct_label: '3H 32M 20S',
           cta_episodes: 'ASSISTIR TEMPORADA 1 (12 EPISÓDIOS)',
           cta_map: 'MAPA DA PRAGA',
@@ -2139,7 +2169,7 @@
           gallery_eyebrow: '✦ CAPÍTULOS-CHAVE DA TEMPORADA 1 • 3H 32M 20S',
           gallery_title: 'POR DENTRO DO REINO DA PRAGA',
           see_episodes: 'TODOS OS 12 CAPÍTULOS →',
-          ep_eyebrow: '✦ EP. 01 ESTREIA HOJE • 12 CAPÍTULOS PROGRAMADOS',
+          ep_eyebrow: '✦ EP. 01 ESTREIA HOJE • EP. 02–12 EM ANDAMENTO',
           yt_exclusive_badge: 'EXCLUSIVO NO YOUTUBE',
           yt_channel_btn: 'CANAL NO YOUTUBE ↗',
           ep_title: 'DEATH CHRONICLES UNIVERSE',
@@ -2151,14 +2181,14 @@
           season_coming_soon: 'EM BREVE',
           map_eyebrow: '🗺️ EUROPA DO SÉCULO XIV • ROTA INTERATIVA DA SAGA',
           map_title: 'MAPA DA JORNADA DA PRAGA',
-          map_hint: 'Clique em qualquer ícone de episódio no mapa para explorar o local, palavras-chave e link direto no YouTube.',
+          map_hint: 'Passe o mouse ou clique em qualquer local no mapa para fixar o episódio no canto esquerdo com o botão do YouTube.',
           map_prev: 'ANTERIOR',
           map_next: 'PRÓXIMO',
           map_tour: 'TOUR AUTO',
           map_leg_premiere: '🔥 01 • ESTREIA HOJE',
-          map_leg_outbreak: '✝ 02–10 • FRIEDRICH E RUFUS',
-          map_leg_north: '❄️ 11–12 • MARA E SNOW (O NORTE)',
-          s1_banner_status: 'EP. 01 ESTREIA HOJE • EP. 02–12 PROGRAMADOS',
+          map_leg_outbreak: '✝ 02–10 • FRIEDRICH E RUFUS (EM ANDAMENTO)',
+          map_leg_north: '❄️ 11–12 • MARA E SNOW (EM ANDAMENTO)',
+          s1_banner_status: 'EP. 01 ESTREIA HOJE • EP. 02–12 EM ANDAMENTO',
           s1_summary_line: '12 CAPÍTULOS OFICIAIS NO YOUTUBE • FRIEDRICH & RUFUS (I–X) • MARA & SNOW (XI–XII)',
           s2_badge: 'EM PRÉ-PRODUÇÃO • EM BREVE',
           s2_title: 'DEATH PLAGUE CHRONICLES — TEMPORADA 2',
@@ -2218,10 +2248,10 @@
           nav_map: 'MAPA',
           nav_characters: 'PERSONAJES',
           nav_studio: 'QUIÉN SOY',
-          hero_badge: 'EP. 01 ESTRENO HOY • 12 PROGRAMADOS',
+          hero_badge: 'EP. 01 ESTRENO HOY • EP. 02–12 EN PROGRESO',
           hero_eyebrow: '✦ EUROPA DEL SIGLO XIV • AÑO 10 TRAS EL BROTE',
           hero_desc: 'Diez años después de que la Peste Negra mutara más allá de la comprensión humana y devorara Europa, el último Médico de la Peste sobreviviente y su fiel sabueso cruzan pantanos malditos, criptas subterráneas, ciudades en llamas y mares embrujados en busca de una cura — solo para descubrir una verdad aterradora: la peste nunca fue un accidente. Muy al norte, una caballera solitaria y un cachorro de lobo blanco luchan por sobrevivir a las ruinas invernales.',
-          prod_label: 'TEMPORADA 1 COMPLETA • 12 CAPÍTULOS INTERCONECTADOS',
+          prod_label: 'TEMPORADA 1 • EP. 01 ESTRENO HOY • EP. 02–12 EN PROGRESO',
           prod_pct_label: '3H 32M 20S',
           cta_episodes: 'VER TEMPORADA 1 (12 EPISODIOS)',
           cta_map: 'MAPA DE LA PESTE',
@@ -2236,7 +2266,7 @@
           gallery_eyebrow: '✦ CAPÍTULOS CLAVE TEMPORADA 1 • 3H 32M 20S',
           gallery_title: 'DENTRO DEL REINO DE LA PESTE',
           see_episodes: 'LOS 12 CAPÍTULOS →',
-          ep_eyebrow: '✦ EP. 01 ESTRENO HOY • 12 CAPÍTULOS PROGRAMADOS',
+          ep_eyebrow: '✦ EP. 01 ESTRENO HOY • EP. 02–12 EN PROGRESO',
           yt_exclusive_badge: 'EXCLUSIVO EN YOUTUBE',
           yt_channel_btn: 'CANAL DE YOUTUBE ↗',
           ep_title: 'DEATH CHRONICLES UNIVERSE',
@@ -2248,14 +2278,14 @@
           season_coming_soon: 'PRÓXIMAMENTE',
           map_eyebrow: '🗺️ EUROPA DEL SIGLO XIV • RUTA INTERACTIVA DE LA SAGA',
           map_title: 'MAPA DEL VIAJE DE LA PESTE',
-          map_hint: 'Haz clic en cualquier ícono de episodio en el mapa para explorar su ubicación, palabras clave y enlace a YouTube.',
+          map_hint: 'Pasa el cursor o haz clic en cualquier ubicación del mapa para fijar el episodio arriba a la izquierda con su botón de YouTube.',
           map_prev: 'ANTERIOR',
           map_next: 'SIGUIENTE',
           map_tour: 'TOUR AUTO',
           map_leg_premiere: '🔥 01 • ESTRENO HOY',
-          map_leg_outbreak: '✝ 02–10 • FRIEDRICH Y RUFUS',
-          map_leg_north: '❄️ 11–12 • MARA Y SNOW (EL NORTE)',
-          s1_banner_status: 'EP. 01 ESTRENO HOY • EP. 02–12 PROGRAMADOS',
+          map_leg_outbreak: '✝ 02–10 • FRIEDRICH Y RUFUS (EN PROGRESO)',
+          map_leg_north: '❄️ 11–12 • MARA Y SNOW (EN PROGRESO)',
+          s1_banner_status: 'EP. 01 ESTRENO HOY • EP. 02–12 EN PROGRESO',
           s1_summary_line: '12 CAPÍTULOS OFICIALES EN YOUTUBE • FRIEDRICH Y RUFUS (I–X) • MARA Y SNOW (XI–XII)',
           s2_badge: 'EN PRE-PRODUCCIÓN • PRÓXIMAMENTE',
           s2_title: 'DEATH PLAGUE CHRONICLES — TEMPORADA 2',
@@ -2379,12 +2409,121 @@
         if (btn) btn.firstChild.textContent = '▶ ';
       }
 
+      function updatePlagueMapCard() {
+        const pinsEl = document.getElementById('plague-map-pins');
+        const stripEl = document.getElementById('plague-map-strip');
+        const overlayEl = document.getElementById('plague-map-overlay-card');
+        const detailEl = document.getElementById('plague-map-detail');
+
+        // Update active state in-place (zero DOM rebuild, zero hover flicker)
+        if (pinsEl) {
+          pinsEl.querySelectorAll('[data-map-ep]').forEach(btn => {
+            btn.classList.toggle('is-active', Number(btn.dataset.mapEp) === activeMapEp);
+          });
+        }
+        if (stripEl) {
+          stripEl.querySelectorAll('[data-map-ep]').forEach(btn => {
+            const n = Number(btn.dataset.mapEp);
+            const isActive = n === activeMapEp;
+            const isNorth = n >= 11;
+            const activeCls = isNorth
+              ? 'border-sky-300 bg-sky-600 text-white'
+              : n === 1
+                ? 'border-amber-300 bg-amber-600 text-white'
+                : 'border-emerald-300 bg-[var(--t-accent)] text-white';
+            const idleCls = 'border-amber-500/25 bg-[#0b1315]/85 text-[#cfe0d6] hover:border-emerald-400/50 hover:text-white';
+            btn.className = `inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-2 shrink-0 transition cursor-pointer ${isActive ? activeCls : idleCls}`;
+          });
+        }
+
+        const pt = MAP_POINTS.find(p => p.num === activeMapEp) || MAP_POINTS[0];
+        const ep = EPISODES.find(e => e.num === pt.num) || EPISODES[0];
+        const isPremiere = ep.num === 1;
+        const isNorth = ep.arc === 'north';
+        const href = ep.youtubeId ? `https://youtu.be/${ep.youtubeId}` : YT_SUB_URL;
+        const cleanTitle = loc(ep.title).replace(':', ' —');
+        const rawSyn = loc(ep.synopsis);
+        const synParts = rawSyn.split(' — ');
+        const synHtml = synParts.length === 2
+          ? `<span class="font-semibold ${isNorth ? 'text-sky-200' : 'text-[#f6e8c8]'}">${synParts[0]}</span> <span class="text-white/45">—</span> ${synParts[1]}`
+          : rawSyn;
+        const chapterPrefix = currentLang === 'pt' ? 'CAPÍTULO' : currentLang === 'es' ? 'CAPÍTULO' : 'CHAPTER';
+        const statusText = isPremiere
+          ? (currentLang === 'pt' ? '🔥 ESTREIA HOJE' : currentLang === 'es' ? '🔥 ESTRENO HOY' : '🔥 PREMIERES TODAY')
+          : (currentLang === 'pt' ? '⏳ EM ANDAMENTO' : currentLang === 'es' ? '⏳ EN PROGRESO' : '⏳ IN PROGRESS');
+        const ytBtnText = isPremiere
+          ? (currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗')
+          : (currentLang === 'pt' ? 'YOUTUBE • EM BREVE ↗' : currentLang === 'es' ? 'YOUTUBE • PRONTO ↗' : 'YOUTUBE • COMING SOON ↗');
+        const statusCls = isPremiere
+          ? 'bg-amber-400 text-[#0c0802]'
+          : 'border border-amber-400/55 bg-amber-950/85 text-amber-200';
+        const ytBtnCls = isPremiere
+          ? 'bg-[#ff0033] hover:bg-[#e0002d] text-white border border-[#ff4d6d]/60 shadow-[0_6px_20px_rgba(255,0,51,0.35)]'
+          : 'bg-[#ff0033]/20 hover:bg-[#ff0033] text-white border border-[#ff0033]/65';
+        const overlayTone = isPremiere ? 'is-premiere' : isNorth ? 'is-north' : '';
+
+        // 1. Desktop & Tablet: Pinned Episode HUD Card inside Top-Left Ocean Quadrant
+        if (overlayEl) {
+          overlayEl.innerHTML = `
+            <div class="dp-map-overlay-card ${overlayTone}">
+              <a href="${href}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video w-full overflow-hidden bg-black group border-b border-[var(--t-brass)]/35">
+                <img src="${ep.thumb}" alt="${loc(ep.title)}" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
+                <span class="font-mono-hud absolute top-2 left-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-white">${pt.icon} EP. ${String(ep.num).padStart(2, '0')}/12</span>
+                <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-white">${ep.duration}</span>
+              </a>
+              <div class="p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
+                  <span class="rounded px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${isPremiere ? 'bg-amber-600' : isNorth ? 'bg-sky-600' : 'bg-[var(--t-accent)]'} text-white">${chapterPrefix} ${ep.num}</span>
+                  <span class="rounded px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${statusCls}">${statusText}</span>
+                </div>
+                <h3 class="font-gothic text-sm lg:text-base font-black text-[#faf6ec] leading-snug">DEATH PLAGUE: ${cleanTitle}</h3>
+                <div class="font-mono-hud text-[10px] font-bold uppercase text-[var(--t-brass)] truncate">${pt.icon} ${loc(pt.place)}</div>
+                <p class="text-[11px] text-[#d4e2da] leading-snug">${synHtml}</p>
+                <div class="pt-1">
+                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="${ytBtnCls} font-mono-hud w-full inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[11px] font-bold uppercase tracking-wider transition">
+                    ${YT_ICON_SVG}
+                    <span>${ytBtnText}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. Mobile (<768px): Full Selected Episode Card below map
+        if (detailEl) {
+          detailEl.innerHTML = `
+            <div class="dp-ep-row ${isNorth ? 'dp-ep-row-north' : ''} rounded-xl overflow-hidden flex flex-col">
+              <a href="${href}" target="_blank" rel="noopener noreferrer" class="relative w-full aspect-video shrink-0 overflow-hidden bg-black group border-b border-[var(--t-brass)]/35">
+                <img src="${ep.thumb}" alt="${loc(ep.title)}" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
+                <span class="font-mono-hud absolute top-2 left-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white">${pt.icon} ${String(ep.num).padStart(2, '0')}/12</span>
+                <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white">${ep.duration}</span>
+              </a>
+              <div class="flex-1 p-4 flex flex-col justify-center gap-2.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 font-mono-hud">
+                  <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${isPremiere ? 'bg-amber-600' : isNorth ? 'bg-sky-600' : 'bg-[var(--t-accent)]'} text-white">${chapterPrefix} ${ep.num}</span>
+                  <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusCls}">${statusText}</span>
+                  <span class="rounded border border-[var(--t-brass)]/45 bg-[#070d0e]/80 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[var(--t-brass)]">${pt.icon} ${loc(pt.place)}</span>
+                </div>
+                <h3 class="font-gothic text-lg font-black text-[#faf6ec] leading-snug">DEATH PLAGUE: ${cleanTitle}</h3>
+                <p class="text-xs text-[#d4e2da] leading-relaxed">${synHtml}</p>
+                <div class="pt-1">
+                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="${ytBtnCls} font-mono-hud w-full inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition">
+                    ${YT_ICON_SVG}
+                    <span>${ytBtnText}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
       function renderPlagueMap() {
         const svgEl = document.getElementById('plague-map-svg');
         const pinsEl = document.getElementById('plague-map-pins');
         const stripEl = document.getElementById('plague-map-strip');
-        const detailEl = document.getElementById('plague-map-detail');
-        if (!svgEl || !pinsEl || !detailEl) return;
+        if (!svgEl || !pinsEl) return;
 
         // 1. Draw glowing dashed SVG route (Ep. 1->10 Outbreak Emerald-Gold, Ep. 10->12 Northern Ice)
         const outbreakPts = MAP_POINTS.slice(0, 10).map(p => `${p.x},${p.y}`).join(' ');
@@ -2398,7 +2537,6 @@
 
         // 2. Render 12 interactive episode icon pins directly on the map
         pinsEl.innerHTML = MAP_POINTS.map(pt => {
-          const ep = EPISODES.find(e => e.num === pt.num);
           const isPremiere = pt.num === 1;
           const isNorth = pt.num >= 11;
           const isActive = pt.num === activeMapEp;
@@ -2417,69 +2555,31 @@
         // 3. Quick icon strip below map for instant mobile/desktop jumping
         if (stripEl) {
           stripEl.innerHTML = MAP_POINTS.map(pt => {
-            const isActive = pt.num === activeMapEp;
-            const isNorth = pt.num >= 11;
-            const cls = isActive
-              ? (isNorth ? 'border-sky-300 bg-sky-600 text-white' : pt.num === 1 ? 'border-amber-300 bg-amber-600 text-white' : 'border-emerald-300 bg-[var(--t-accent)] text-white')
-              : 'border-amber-500/25 bg-[#0b1315]/85 text-[#cfe0d6] hover:border-emerald-400/50 hover:text-white';
-            return `<button type="button" data-map-ep="${pt.num}" class="inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-2 shrink-0 transition cursor-pointer ${cls}"><span>${pt.icon}</span><span>${String(pt.num).padStart(2, '0')}</span></button>`;
+            return `<button type="button" data-map-ep="${pt.num}" class="inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-2 shrink-0 transition cursor-pointer"><span>${pt.icon}</span><span>${String(pt.num).padStart(2, '0')}</span></button>`;
           }).join('');
         }
 
-        // 4. Render Live Selected Location Episode Dossier Card
-        const pt = MAP_POINTS.find(p => p.num === activeMapEp) || MAP_POINTS[0];
-        const ep = EPISODES.find(e => e.num === pt.num) || EPISODES[0];
-        const isPremiere = ep.num === 1;
-        const isNorth = ep.arc === 'north';
-        const href = ep.youtubeId ? `https://youtu.be/${ep.youtubeId}` : YT_SUB_URL;
-        const cleanTitle = loc(ep.title).replace(':', ' —');
-        const rawSyn = loc(ep.synopsis);
-        const synParts = rawSyn.split(' — ');
-        const synHtml = synParts.length === 2
-          ? `<span class="font-semibold ${isNorth ? 'text-sky-200' : 'text-[#f6e8c8]'}">${synParts[0]}</span> <span class="text-white/45">—</span> ${synParts[1]}`
-          : rawSyn;
-        const chapterPrefix = currentLang === 'pt' ? 'CAPÍTULO' : currentLang === 'es' ? 'CAPÍTULO' : 'CHAPTER';
-        const statusText = isPremiere
-          ? (currentLang === 'pt' ? '🔥 ESTREIA HOJE' : currentLang === 'es' ? '🔥 ESTRENO HOY' : '🔥 PREMIERES TODAY')
-          : (currentLang === 'pt' ? '✓ PRONTO • PROGRAMADO' : currentLang === 'es' ? '✓ LISTO • PROGRAMADO' : '✓ READY • SCHEDULED');
-        const ctaText = isPremiere
-          ? (currentLang === 'pt' ? 'ESTREIA HOJE NO YOUTUBE ↗' : currentLang === 'es' ? 'ESTRENO HOY EN YOUTUBE ↗' : 'PREMIERES TODAY ON YOUTUBE ↗')
-          : (currentLang === 'pt' ? 'PROGRAMADO NO YOUTUBE ↗' : currentLang === 'es' ? 'PROGRAMADO EN YOUTUBE ↗' : 'SCHEDULED ON YOUTUBE ↗');
-        const statusCls = isPremiere
-          ? 'bg-amber-400 text-[#0c0802]'
-          : isNorth
-            ? 'bg-sky-400 text-[#041019]'
-            : 'bg-emerald-400 text-[#04120c]';
-
-        detailEl.innerHTML = `
-          <div class="dp-ep-row ${isNorth ? 'dp-ep-row-north' : ''} rounded-xl overflow-hidden flex flex-col sm:flex-row sm:items-center">
-            <a href="${href}" target="_blank" rel="noopener noreferrer" class="relative w-full sm:w-80 md:w-[360px] aspect-video shrink-0 sm:self-center overflow-hidden bg-black group sm:border-r-2 ${isNorth ? 'border-sky-300/35' : 'border-[var(--t-brass)]/35'}">
-              <img src="${ep.thumb}" alt="${loc(ep.title)}" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
-              <span class="font-mono-hud absolute top-2 left-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white">${pt.icon} ${String(ep.num).padStart(2, '0')}/12</span>
-              <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white">${ep.duration}</span>
-            </a>
-            <div class="flex-1 p-5 flex flex-col justify-center gap-2.5 min-w-0">
-              <div class="flex flex-wrap items-center gap-2 font-mono-hud">
-                <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${isPremiere ? 'bg-amber-600' : isNorth ? 'bg-sky-600' : 'bg-[var(--t-accent)]'} text-white">${chapterPrefix} ${ep.num}</span>
-                <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusCls}">${statusText}</span>
-                <span class="rounded border border-[var(--t-brass)]/45 bg-[#070d0e]/80 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[var(--t-brass)]">${pt.icon} ${loc(pt.place)}</span>
-              </div>
-              <h3 class="font-gothic text-lg sm:text-xl font-black text-[#faf6ec] leading-snug">DEATH PLAGUE: ${cleanTitle}</h3>
-              <p class="text-xs sm:text-sm text-[#d4e2da] leading-relaxed">${synHtml}</p>
-              <div class="pt-1 flex flex-wrap items-center gap-2.5">
-                <a href="${href}" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold uppercase tracking-wider">
-                  ${YT_ICON_SVG}
-                  <span>${ctaText}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        `;
+        // 4. Sync active highlight & pinned Episode HUD Card
+        updatePlagueMapCard();
       }
 
       function selectMapEpisode(num) {
-        activeMapEp = ((num - 1 + 12) % 12) + 1;
-        renderPlagueMap();
+        const nextEp = ((num - 1 + 12) % 12) + 1;
+        if (nextEp === activeMapEp && document.querySelector('#plague-map-overlay-card .dp-map-overlay-card')) return;
+        activeMapEp = nextEp;
+        updatePlagueMapCard();
+      }
+
+      // Hover over any map location icon immediately selects AND pins it in the top-left card
+      const mapPinsContainer = document.getElementById('plague-map-pins');
+      if (mapPinsContainer) {
+        mapPinsContainer.addEventListener('mouseover', (e) => {
+          const pin = e.target.closest('[data-map-ep]');
+          if (pin) {
+            stopMapTour();
+            selectMapEpisode(Number(pin.dataset.mapEp));
+          }
+        });
       }
 
       document.addEventListener('click', (e) => {
@@ -2599,13 +2699,14 @@
         const watchLabel = currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗';
         const soonLabel = currentLang === 'pt' ? 'EM BREVE NO YOUTUBE ↗' : currentLang === 'es' ? 'PRONTO EN YOUTUBE ↗' : 'COMING SOON ON YOUTUBE ↗';
 
-        // Season 1 — All 12 Official Interconnected Chapters (EP. 01 Premieres Today, EP. 02-12 Ready & Scheduled)
+        // Season 1 — All 12 Official Interconnected Chapters (EP. 01 Premieres Today, EP. 02-12 In Progress)
         const premiereTodayLabel = currentLang === 'pt' ? '🔥 ESTREIA HOJE' : currentLang === 'es' ? '🔥 ESTRENO HOY' : '🔥 PREMIERES TODAY';
-        const readyLabel = currentLang === 'pt' ? '✓ PRONTO' : currentLang === 'es' ? '✓ LISTO' : '✓ READY';
-        const ep1SubBadge = currentLang === 'pt' ? 'PROGRAMADO NO YOUTUBE ↗' : currentLang === 'es' ? 'PROGRAMADO EN YOUTUBE ↗' : 'SCHEDULED ON YOUTUBE ↗';
-        const scheduledSubBadge = currentLang === 'pt' ? 'PROGRAMADO • EM BREVE' : currentLang === 'es' ? 'PROGRAMADO • PRÓXIMAMENTE' : 'SCHEDULED • COMING SOON';
-        const premiereCta = currentLang === 'pt' ? 'ESTREIA HOJE NO YOUTUBE ↗' : currentLang === 'es' ? 'ESTRENO HOY EN YOUTUBE ↗' : 'PREMIERES TODAY ↗';
-        const scheduledCta = currentLang === 'pt' ? 'PROGRAMADO NO YOUTUBE ↗' : currentLang === 'es' ? 'PROGRAMADO EN YOUTUBE ↗' : 'SCHEDULED ON YOUTUBE ↗';
+        const inProgressLabel = currentLang === 'pt' ? '⏳ EM ANDAMENTO' : currentLang === 'es' ? '⏳ EN PROGRESO' : '⏳ IN PROGRESS';
+        const ep1SubBadge = currentLang === 'pt' ? 'DISPONÍVEL HOJE NO YOUTUBE ↗' : currentLang === 'es' ? 'ESTRENO HOY EN YOUTUBE ↗' : 'PREMIERES TODAY ON YOUTUBE ↗';
+        const scheduledSubBadge = currentLang === 'pt' ? 'EM BREVE • YOUTUBE' : currentLang === 'es' ? 'PRÓXIMAMENTE • YOUTUBE' : 'COMING SOON • YOUTUBE';
+        const premiereCta = currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗';
+        const scheduledCta = currentLang === 'pt' ? 'YOUTUBE • EM BREVE ↗' : currentLang === 'es' ? 'YOUTUBE • PRONTO ↗' : 'YOUTUBE • COMING SOON ↗';
+        const progressShortLabel = currentLang === 'pt' ? 'EM ANDAMENTO' : currentLang === 'es' ? 'EN PROGRESO' : 'IN PROGRESS';
         const chapterPrefix = currentLang === 'pt' ? 'CAPÍTULO' : currentLang === 'es' ? 'CAPÍTULO' : 'CHAPTER';
         document.getElementById('episodes-grid').innerHTML = EPISODES.map((ep) => {
           const isPremiere = ep.num === 1;
@@ -2626,9 +2727,7 @@
               : 'bg-[var(--t-accent)] text-white';
           const statusPillClass = isPremiere
             ? 'bg-amber-400 text-[#0c0802]'
-            : isNorth
-              ? 'bg-sky-400 text-[#041019]'
-              : 'bg-emerald-400 text-[#04120c]';
+            : 'border border-amber-400/55 bg-amber-950/85 text-amber-200';
           const schedulePillClass = isPremiere
             ? 'border-amber-400/60 bg-amber-950/65 text-amber-200'
             : isNorth
@@ -2637,8 +2736,9 @@
           const barGradient = isPremiere
             ? 'from-amber-400 via-yellow-300 to-emerald-400'
             : isNorth
-              ? 'from-sky-400 via-cyan-300 to-sky-200'
-              : 'from-emerald-400 via-emerald-300 to-[var(--t-brass)]';
+              ? 'from-sky-400 via-cyan-300 to-amber-300'
+              : 'from-amber-500 via-amber-300 to-emerald-400';
+          const barWidth = isPremiere ? 'w-full' : 'w-3/5';
           return `
             <div class="dp-ep-wrap ${isNorth ? 'dp-ep-wrap-north' : ''}">
               <a href="${href}" target="_blank" rel="noopener noreferrer" class="dp-ep-row ${isNorth ? 'dp-ep-row-north' : ''} group rounded-xl overflow-hidden flex flex-col sm:flex-row sm:items-center transition">
@@ -2649,17 +2749,17 @@
                 <div class="flex-1 p-4 sm:px-6 sm:py-5 flex flex-col justify-center gap-2.5 min-w-0">
                   <div class="flex flex-wrap items-center gap-2 font-mono-hud">
                     <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${chapterBadgeClass}">${chapterPrefix} ${ep.num}</span>
-                    <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusPillClass}">${isPremiere ? premiereTodayLabel : readyLabel}</span>
+                    <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusPillClass}">${isPremiere ? premiereTodayLabel : inProgressLabel}</span>
                     <span class="rounded border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${schedulePillClass}">${isPremiere ? ep1SubBadge : scheduledSubBadge}</span>
                   </div>
                   <h3 class="font-gothic text-lg sm:text-xl font-black text-[#faf6ec] leading-snug tracking-wide group-hover:text-[var(--t-accent-soft)] transition">DEATH PLAGUE: ${cleanTitle}</h3>
                   <p class="text-xs sm:text-sm text-[#d4e2da] leading-relaxed">${synHtml}</p>
                   <div class="flex items-center gap-3 pt-1">
                     <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden max-w-md">
-                      <div class="h-full w-full rounded-full bg-gradient-to-r ${barGradient}"></div>
+                      <div class="h-full ${barWidth} rounded-full bg-gradient-to-r ${barGradient}"></div>
                     </div>
-                    <span class="font-mono-hud text-[11px] font-bold ${isPremiere ? 'text-amber-200' : isNorth ? 'text-sky-200' : 'text-emerald-200'}">100%</span>
-                    <span class="${isPremiere ? 'btn-primary-accent' : 'hud-btn-steel border-[var(--t-brass)]/45'} font-mono-hud ml-auto hidden md:inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider shrink-0">
+                    <span class="font-mono-hud text-[10px] font-bold uppercase ${isPremiere ? 'text-amber-200' : 'text-amber-300/90'}">${isPremiere ? '100%' : progressShortLabel}</span>
+                    <span class="${isPremiere ? 'bg-[#ff0033] text-white border border-[#ff4d6d]/60' : 'bg-[#ff0033]/20 hover:bg-[#ff0033] text-white border border-[#ff0033]/65'} font-mono-hud ml-auto hidden md:inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider shrink-0 transition">
                       ${YT_ICON_SVG}
                       <span>${isPremiere ? premiereCta : scheduledCta}</span>
                     </span>

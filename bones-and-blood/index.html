@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=15" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=16" />
   <style>
     :root,
     [data-theme="crimson"] {
@@ -1004,6 +1004,29 @@
       from { opacity: 0.55; transform: translateY(4px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+
+    /* === CHARACTERS & DARK LEGENDS CODEX (14 PORTRAITS) === */
+    .bb-char-card {
+      position: relative;
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 100%, rgba(var(--t-gold-rgb), 0.10), transparent 70%),
+        linear-gradient(175deg, rgba(24, 19, 30, 0.96) 0%, rgba(14, 11, 18, 0.98) 100%);
+      border: 1px solid rgba(var(--t-gold-rgb), 0.34);
+      border-top: 3px solid var(--t-accent-bright);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 240, 210, 0.10);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .bb-char-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--t-gold);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.88), 0 0 28px rgba(var(--t-accent-rgb), 0.32);
+    }
+    .bb-char-witches { border-top-color: #a855f7; }
+    .bb-char-witches:hover { border-color: #d8b4fe; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.88), 0 0 28px rgba(147, 51, 234, 0.36); }
+    .bb-char-lords { border-top-color: #ef4444; }
+    .bb-char-lords:hover { border-color: #fca5a5; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.88), 0 0 28px rgba(220, 38, 38, 0.38); }
+    .bb-char-egypt { border-top-color: #f59e0b; }
+    .bb-char-egypt:hover { border-color: #fde047; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.88), 0 0 28px rgba(245, 158, 11, 0.38); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1055,6 +1078,7 @@
           <span aria-hidden="true">🗺️</span>
           <span data-i18n="nav_map">MAP</span>
         </a>
+        <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">CHARACTERS</a>
         <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">WHO I AM</a>
       </nav>
 
@@ -1119,6 +1143,7 @@
         <span aria-hidden="true">🗺️</span>
         <span data-i18n="nav_map">MAP</span>
       </a>
+      <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-amber-500/5 shrink-0">CHARACTERS</a>
       <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-amber-500/5 shrink-0">WHO I AM</a>
     </nav>
   </header>
@@ -1367,7 +1392,33 @@
       <div id="bb-map-detail" class="md:hidden"></div>
     </section>
 
-    <!-- ==================== TAB 4: WHO I AM (CHRONICLES OF BONES & BLOOD + TV-TO-PHONE QR CODES) ==================== -->
+    <!-- ==================== TAB 4: CHARACTERS & DARK LEGENDS CODEX (14 PORTRAITS) ==================== -->
+    <section id="tab-characters" data-tab-panel="characters" class="tab-panel space-y-6">
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <p data-i18n="char_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-gold)]">✦ OFFICIAL CHARACTERS &amp; DARK LEGENDS CODEX • 14 ENTRIES</p>
+            <h2 data-i18n="char_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide gothic-title-metal">CHARACTERS &amp; LEGENDS</h2>
+            <p data-i18n="char_subtitle" class="font-chronicle text-base sm:text-lg text-[#e7dcc7] max-w-3xl">Cursed kings, bloodborn hunters, ancient witches, dark lords, and Egyptian gods across all 19 Chronicles of Bones &amp; Blood films.</p>
+          </div>
+          <!-- Category Filter Bar -->
+          <div id="bb-char-filter-bar" class="flex flex-wrap items-center gap-1.5 font-mono-hud">
+            <button type="button" data-char-filter="all" class="bb-realm-pill is-active" data-i18n="filter_all">ALL (14)</button>
+            <button type="button" data-char-filter="heroes" class="bb-realm-pill" data-i18n="filter_heroes">👑 KINGS &amp; HUNTERS (4)</button>
+            <button type="button" data-char-filter="witches" class="bb-realm-pill" data-i18n="filter_witches">🧙‍♀️ WITCHES &amp; CURSES (4)</button>
+            <button type="button" data-char-filter="lords" class="bb-realm-pill" data-i18n="filter_lords">🧛 DARK LORDS (4)</button>
+            <button type="button" data-char-filter="egypt" class="bb-realm-pill" data-i18n="filter_egypt">🏜️ EGYPT (2)</button>
+          </div>
+        </div>
+        <div class="bb-crest-divider" aria-hidden="true">
+          <span class="bb-crest-emblem">⚔️ CHARACTERS OF BONES &amp; BLOOD 🩸</span>
+        </div>
+      </div>
+
+      <div id="bb-characters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== TAB 5: WHO I AM (CHRONICLES OF BONES & BLOOD + TV-TO-PHONE QR CODES) ==================== -->
     <section id="tab-studio" data-tab-panel="studio" class="tab-panel space-y-6">
       <div class="space-y-3">
         <div>
@@ -1484,6 +1535,26 @@
     </section>
 
   </main>
+
+  <!-- HD CHARACTER PORTRAIT LIGHTBOX MODAL -->
+  <div id="bb-char-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div class="hud-frame max-w-4xl w-full rounded-xl overflow-hidden border-amber-400/55">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-500/25 bg-[#120b15]/95">
+        <div id="bb-modal-title" class="font-gothic text-sm sm:text-base font-black text-amber-50 truncate">CHARACTER</div>
+        <button type="button" id="bb-modal-close" data-i18n="modal_close" class="hud-btn-steel font-mono-hud text-xs font-bold px-3 py-1 rounded cursor-pointer shrink-0">✕ CLOSE</button>
+      </div>
+      <div class="bg-black">
+        <img id="bb-modal-img" src="" alt="Character Portrait" class="w-full max-h-[68vh] object-contain mx-auto" />
+      </div>
+      <div class="px-4 py-3.5 bg-[#120b15]/95 flex flex-wrap items-center justify-between gap-3 text-xs text-[#e7dcc7]">
+        <p id="bb-modal-desc" class="max-w-2xl leading-relaxed"></p>
+        <a id="bb-modal-yt" href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="bg-[#ff0033] hover:bg-[#e0002d] text-white border border-[#ff4d6d]/60 font-mono-hud inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider shrink-0 transition">
+          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span data-i18n="s1_btn_watch">WATCH ON YOUTUBE ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="relative z-10 border-t border-amber-500/25 bg-[#0a0505]/95 py-6 px-4 text-center font-mono-hud text-[11px] text-amber-200/70">
@@ -1983,6 +2054,16 @@
           nav_home: 'HOME',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
           nav_map: 'MAP',
+          nav_characters: 'CHARACTERS',
+          char_eyebrow: '✦ OFFICIAL CHARACTERS & DARK LEGENDS CODEX • 14 ENTRIES',
+          char_title: 'CHARACTERS & LEGENDS',
+          char_subtitle: 'Cursed kings, bloodborn hunters, ancient witches, dark lords, and Egyptian gods across all 19 Chronicles of Bones & Blood films.',
+          filter_all: 'ALL (14)',
+          filter_heroes: '👑 KINGS & HUNTERS (4)',
+          filter_witches: '🧙‍♀️ WITCHES & CURSES (4)',
+          filter_lords: '🧛 DARK LORDS (4)',
+          filter_egypt: '🏜️ EGYPT (2)',
+          modal_close: '✕ CLOSE',
           nav_studio: 'WHO I AM',
           hero_badge_live: '19 FILMS ON YOUTUBE',
           hero_eyebrow: '✦ DARK FANTASY ANTHOLOGY • @BLOODCHRONICLES',
@@ -2057,6 +2138,26 @@
           nav_home: 'INÍCIO',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
           nav_map: 'MAPA',
+          nav_characters: 'PERSONAJES',
+          char_eyebrow: '✦ CÓDICE OFICIAL DE PERSONAJES Y LEYENDAS OSCURAS • 14 FICHAS',
+          char_title: 'PERSONAJES Y LEYENDAS',
+          char_subtitle: 'Reyes malditos, cazadores Bloodborn, brujas ancestrales, señores oscuros y dioses de Egipto a lo largo de las 19 películas.',
+          filter_all: 'TODOS (14)',
+          filter_heroes: '👑 REYES Y CAZADORES (4)',
+          filter_witches: '🧙‍♀️ BRUJAS Y MALDICIONES (4)',
+          filter_lords: '🧛 SEÑORES OSCUROS (4)',
+          filter_egypt: '🏜️ EGIPTO (2)',
+          modal_close: '✕ CERRAR',
+          nav_characters: 'PERSONAGENS',
+          char_eyebrow: '✦ CÓDICE OFICIAL DE PERSONAGENS & LENDAS SOMBRIAS • 14 FICHAS',
+          char_title: 'PERSONAGENS & LENDAS',
+          char_subtitle: 'Reis amaldiçoados, caçadores Bloodborn, bruxas ancestrais, lordes sombrios e deuses do Egito ao longo dos 19 filmes.',
+          filter_all: 'TODOS (14)',
+          filter_heroes: '👑 REIS & CAÇADORES (4)',
+          filter_witches: '🧙‍♀️ BRUXAS & MALDIÇÕES (4)',
+          filter_lords: '🧛 LORDES SOMBRIOS (4)',
+          filter_egypt: '🏜️ EGITO (2)',
+          modal_close: '✕ FECHAR',
           nav_studio: 'QUEM SOU EU',
           hero_badge_live: '19 FILMES NO YOUTUBE',
           hero_eyebrow: '✦ ANTOLOGIA DARK FANTASY • @BLOODCHRONICLES',
@@ -2276,6 +2377,9 @@
 
         // Interactive Dark Fantasy World Map
         renderWorldMap();
+
+        // Characters & Dark Legends Codex (14 Entries)
+        renderCharacters();
       }
 
       // ============================================================
@@ -2654,10 +2758,322 @@
       }
 
       // ============================================================
-      // 3. TAB ROUTING (HOME • BLOOD CHRONICLES UNIVERSE • MAP • WHO I AM)
+      // 2C. OFFICIAL CHARACTERS & DARK LEGENDS CODEX (14 ENTRIES)
+      //     Grounded in all 19 @BloodChronicles episodes
+      // ============================================================
+      const CHARACTERS = [
+        {
+          id: 1,
+          category: 'heroes',
+          episodes: 'Ep. I–VIII',
+          ytId: 'rkquXrbk0jo',
+          role: { en: 'CURSED KING', pt: 'REI AMALDIÇOADO', es: 'REY MALDITO' },
+          name: { en: 'King Arthur', pt: 'Rei Arthur', es: 'Rey Arturo' },
+          img: './assets/characters/bb_char_01.webp',
+          bio: {
+            en: 'Holy Grail • Excalibur — Camelot’s noble king consumed by a dark chalice curse.',
+            pt: 'Santo Graal • Excalibur — Nobre rei de Camelot consumido pela maldição do cálice.',
+            es: 'Santo Grial • Excalibur — Noble rey de Camelot consumido por la maldición del cáliz.'
+          }
+        },
+        {
+          id: 2,
+          category: 'heroes',
+          episodes: 'Ep. II–VIII',
+          ytId: 'kam6g6jRINY',
+          role: { en: 'UNDEAD MONARCH', pt: 'MONARCA ESQUELÉTICO', es: 'MONARCA ESQUELÉTICO' },
+          name: { en: 'The Bone Collector', pt: 'O Colecionador de Ossos', es: 'El Coleccionista de Huesos' },
+          img: './assets/characters/bb_char_02.webp',
+          bio: {
+            en: 'Spiked Crown • Blue Flame — Arthur’s skeletal cursed form hunting monsters and truth.',
+            pt: 'Coroa de Ferro • Chama Azul — Forma esquelética de Arthur caçando monstros e verdade.',
+            es: 'Corona de Hierro • Llama Azul — Forma esquelética de Arturo cazando monstruos y verdad.'
+          }
+        },
+        {
+          id: 3,
+          category: 'heroes',
+          episodes: 'Ep. X–XI',
+          ytId: 'WjEQUX8P41Q',
+          role: { en: 'BLOODBORN HUNTER', pt: 'CAÇADORA BLOODBORN', es: 'CAZADORA BLOODBORN' },
+          name: { en: 'Little Red', pt: 'Little Red (Chapeuzinho)', es: 'Little Red' },
+          img: './assets/characters/bb_char_03.webp',
+          bio: {
+            en: 'Crimson Cloak • Wolf Blood — Fierce witch hunter forged by a savage blood pact.',
+            pt: 'Capa Vermelha • Sangue de Lobo — Caçadora feroz forjada em um pacto de sangue.',
+            es: 'Capa Roja • Sangre de Lobo — Cazadora feroz forjada mediante un pacto de sangre.'
+          }
+        },
+        {
+          id: 4,
+          category: 'heroes',
+          episodes: 'Ep. IX',
+          ytId: 'gdeHxciCK_s',
+          role: { en: 'FIRST BLOODBORN', pt: 'PRIMEIRO BLOODBORN', es: 'PRIMER BLOODBORN' },
+          name: { en: 'Thomas (The Bloodborn)', pt: 'Thomas (O Bloodborn)', es: 'Thomas (El Bloodborn)' },
+          img: './assets/characters/bb_char_04.webp',
+          bio: {
+            en: 'Steel Blade • Witch Blood — Vengeful warrior discovering witch blood runs inside his veins.',
+            pt: 'Espada de Aço • Linhagem — Guerreiro vingativo que descobre sangue de bruxa nas veias.',
+            es: 'Espada de Acero • Linaje — Guerrero vengativo que descubre sangre de bruja en sus venas.'
+          }
+        },
+        {
+          id: 5,
+          category: 'witches',
+          episodes: 'Ep. XII',
+          ytId: '-i2qHrjb_Ls',
+          role: { en: 'COVEN QUEEN', pt: 'RAINHA DO COVEN', es: 'REINA DEL AQUELARRE' },
+          name: { en: 'Queen Snow White', pt: 'Rainha Branca de Neve', es: 'Reina Blancanieves' },
+          img: './assets/characters/bb_char_05.webp',
+          bio: {
+            en: 'Council of Seven • Blood Magic — Ruthless witch queen ruling the coven with cold steel.',
+            pt: 'Conselho das Sete • Magia — Rainha bruxa implacável que comanda o coven com punho frio.',
+            es: 'Consejo de Siete • Magia — Reina bruja despiadada que gobierna el aquelarre con frío poder.'
+          }
+        },
+        {
+          id: 6,
+          category: 'witches',
+          episodes: 'Ep. IV, XVI',
+          ytId: 'J-9Lk-yL5XY',
+          role: { en: 'MOTHER OF CURSES', pt: 'MÃE DAS MALDIÇÕES', es: 'MADRE DE MALDICIONES' },
+          name: { en: 'Malifra', pt: 'Malifra (Mãe das Maldições)', es: 'Malifra (Madre de Maldiciones)' },
+          img: './assets/characters/bb_char_06.webp',
+          bio: {
+            en: 'Old Gods • Blood Pacts — Ancient witch matriarch binding souls across Sleepy Hollow and Camelot.',
+            pt: 'Deuses Antigos • Pactos — Bruxa ancestral que aprisiona almas entre Sleepy Hollow e Camelot.',
+            es: 'Dioses Antiguos • Pactos — Bruja ancestral que encadena almas entre Sleepy Hollow y Camelot.'
+          }
+        },
+        {
+          id: 7,
+          category: 'witches',
+          episodes: 'Ep. XIII',
+          ytId: '6BdcZs37zuI',
+          role: { en: 'DESERT WITCH', pt: 'BRUXA VINGATIVA', es: 'BRUJA VENGATIVA' },
+          name: { en: 'The Vengeful Witch', pt: 'A Bruxa Vingativa', es: 'La Bruja Vengativa' },
+          img: './assets/characters/bb_char_07.webp',
+          bio: {
+            en: 'Cursed Mirror • Black Wolf — Enigmatic sorceress exposing Commander Lucius’s darkest sins.',
+            pt: 'Espelho Maldito • Lobo Negro — Feiticeira enigmática que expõe os pecados do Comandante Lucius.',
+            es: 'Espejo Maldito • Lobo Negro — Hechicera enigmática que expone los pecados del Comandante Lucius.'
+          }
+        },
+        {
+          id: 8,
+          category: 'witches',
+          episodes: 'Ep. XIX',
+          ytId: 'uJV6RTlHOSQ',
+          role: { en: '1348 PRISONER', pt: 'PRISIONEIRA DE 1348', es: 'PRISIONERA DE 1348' },
+          name: { en: "The Devil's Mother", pt: "A Mãe do Diabo (Devil's Mother)", es: "La Madre del Diablo (Devil's Mother)" },
+          img: './assets/characters/bb_char_08.webp',
+          bio: {
+            en: 'England 1348 • Unmarked — Calm dungeon prisoner whose terrifying son turns the tables.',
+            pt: 'Inglaterra 1348 • Imune — Prisioneira calma na masmorra cujo filho transforma tudo em pesadelo.',
+            es: 'Inglaterra 1348 • Inmune — Prisionera serena en la mazmorra cuyo hijo desata una pesadilla.'
+          }
+        },
+        {
+          id: 9,
+          category: 'lords',
+          episodes: 'Ep. III, V, XV',
+          ytId: 'A21s-D3A8Zc',
+          role: { en: 'THE BLOOD GOD', pt: 'DEUS DO SANGUE', es: 'DIOS DE LA SANGRE' },
+          name: { en: 'Dracula (Vlad the Impaler)', pt: 'Drácula (O Deus do Sangue)', es: 'Drácula (El Dios de la Sangre)' },
+          img: './assets/characters/bb_char_09.webp',
+          bio: {
+            en: 'Carpathian Castle • Master of Undead — Immortal vampire sovereign rivaling Arthur for supreme dominion.',
+            pt: 'Castelo dos Cárpatos • Mortos-Vivos — Soberano vampiro imortal rival de Arthur pelo domínio sombrio.',
+            es: 'Castillo Cárpatos • No-Muertos — Soberano vampiro inmortal rival de Arturo por el dominio oscuro.'
+          }
+        },
+        {
+          id: 10,
+          category: 'lords',
+          episodes: 'Ep. VII',
+          ytId: '2tKAIc76r9k',
+          role: { en: 'WITCH ENFORCER', pt: 'EXECUTOR DA BRUXA', es: 'EJECUTOR DE LA BRUJA' },
+          name: { en: 'The Black Knight', pt: 'O Cavaleiro Negro', es: 'El Caballero Negro' },
+          img: './assets/characters/bb_char_10.webp',
+          bio: {
+            en: 'Pitch-Black Plate • Greatsword — Relentless armored titan sent to destroy Arthur after Excalibur.',
+            pt: 'Armadura Negra • Montante — Titã blindado impiedoso enviado para destruir Arthur após Excalibur.',
+            es: 'Armadura Negra • Mandoble — Titán acorazado implacable enviado para destruir a Arturo tras Excalibur.'
+          }
+        },
+        {
+          id: 11,
+          category: 'lords',
+          episodes: 'Ep. XIV',
+          ytId: 'doXBKNVOjVU',
+          role: { en: 'CURSED PIRATE', pt: 'PIRATA AMALDIÇOADO', es: 'PIRATA MALDITO' },
+          name: { en: 'Captain Hook', pt: 'Capitão Gancho', es: 'Capitán Garfio' },
+          img: './assets/characters/bb_char_11.webp',
+          bio: {
+            en: 'Emerald Curse • Ghost Ship — Pirate bound to Nebula plotting betrayal for pixie dust.',
+            pt: 'Maldição Verde • Navio Fantasma — Pirata escravizado por Nebula tramando roubar o pó mágico.',
+            es: 'Maldición Verde • Barco Fantasma — Pirata atado a Nebula planeando robar el polvo mágico.'
+          }
+        },
+        {
+          id: 12,
+          category: 'lords',
+          episodes: 'Ep. XVI',
+          ytId: 'J-9Lk-yL5XY',
+          role: { en: 'SPECTRAL RIDER', pt: 'CAVALEIRO ESPECTRAL', es: 'JINETE ESPECTRAL' },
+          name: { en: 'The Headless Horseman', pt: 'O Cavaleiro Sem Cabeça', es: 'El Jinete Sin Cabeza' },
+          img: './assets/characters/bb_char_12.webp',
+          bio: {
+            en: 'Sleepy Hollow • Blue Flames — Created by blood pact, hunting to end his torment.',
+            pt: 'Sleepy Hollow • Chamas Azuis — Criado por pacto de sangue, caçando o fim do tormento.',
+            es: 'Sleepy Hollow • Llamas Azules — Creado por pacto de sangre, cazando el fin de su tormento.'
+          }
+        },
+        {
+          id: 13,
+          category: 'egypt',
+          episodes: 'Ep. XVII',
+          ytId: '4-jqbVwxwzU',
+          role: { en: 'CURSED WARLORD', pt: 'REI DO DESERTO', es: 'REY DEL DESIERTO' },
+          name: { en: 'The Scorpion King', pt: 'O Rei Escorpião', es: 'El Rey Escorpión' },
+          img: './assets/characters/bb_char_13.webp',
+          bio: {
+            en: 'Ahm Shere • Soul Bargain — Fallen warrior trading his soul to Anubis for victory.',
+            pt: 'Ahm Shere • Pacto de Alma — Guerreiro derrotado que entrega a alma a Anúbis por poder.',
+            es: 'Ahm Shere • Pacto de Alma — Guerrero derrotado que entrega su alma a Anubis por poder.'
+          }
+        },
+        {
+          id: 14,
+          category: 'egypt',
+          episodes: 'Ep. XVIII',
+          ytId: 'gt8DdMu5ew8',
+          role: { en: 'GOD & QUEEN', pt: 'DEUS E RAINHA', es: 'DIOS Y REINA' },
+          name: { en: 'Anubis & Cleopatra', pt: 'Anúbis e Cleópatra', es: 'Anubis y Cleopatra' },
+          img: './assets/characters/bb_char_14.webp',
+          bio: {
+            en: 'Nile Tombs • Eternal Sacrifice — Queen defying darkness through a tragic pact with Anubis.',
+            pt: 'Tumbas do Nilo • Sacrifício — Rainha desafiando as trevas em um pacto eterno com Anúbis.',
+            es: 'Tumbas del Nilo • Sacrificio — Reina desafiando la oscuridad en un pacto eterno con Anubis.'
+          }
+        }
+      ];
+
+      let currentCharFilter = 'all';
+
+      function renderCharacters() {
+        const grid = document.getElementById('bb-characters-grid');
+        if (!grid) return;
+        const list = currentCharFilter === 'all' ? CHARACTERS : CHARACTERS.filter(c => c.category === currentCharFilter);
+        grid.innerHTML = list.map((c) => {
+          const cardTone = c.category === 'witches'
+            ? 'bb-char-witches'
+            : c.category === 'lords'
+              ? 'bb-char-lords'
+              : c.category === 'egypt'
+                ? 'bb-char-egypt'
+                : '';
+          const badgeTone = c.category === 'witches'
+            ? 'border-purple-400/55 bg-purple-950/85 text-purple-200'
+            : c.category === 'lords'
+              ? 'border-red-400/55 bg-red-950/85 text-red-200'
+              : c.category === 'egypt'
+                ? 'border-yellow-400/55 bg-amber-950/85 text-amber-200'
+                : 'border-amber-400/55 bg-[#1b0e12]/90 text-amber-200';
+          const lineTone = c.category === 'witches'
+            ? 'from-purple-400 via-fuchsia-400 to-transparent'
+            : c.category === 'lords'
+              ? 'from-red-500 via-rose-400 to-transparent'
+              : c.category === 'egypt'
+                ? 'from-yellow-400 via-amber-400 to-transparent'
+                : 'from-[var(--t-accent-bright)] via-[var(--t-gold)] to-transparent';
+          const kwTone = c.category === 'witches'
+            ? 'text-purple-200'
+            : c.category === 'lords'
+              ? 'text-red-200'
+              : c.category === 'egypt'
+                ? 'text-amber-200'
+                : 'text-[#f6e3b8]';
+          const rawBio = locObj(c.bio);
+          const parts = rawBio.split(' — ');
+          const bioHtml = parts.length === 2
+            ? `<span class="font-semibold ${kwTone}">${esc(parts[0])}</span> <span class="text-white/40">—</span> ${esc(parts[1])}`
+            : esc(rawBio);
+          const nameTxt = locObj(c.name);
+          const roleTxt = locObj(c.role);
+          return `
+            <article class="bb-char-card ${cardTone} rounded-xl overflow-hidden flex flex-col">
+              <div role="button" tabindex="0" data-char-id="${c.id}" aria-label="${esc(nameTxt)}" class="relative aspect-video w-full overflow-hidden bg-black group cursor-pointer block border-b border-amber-500/25">
+                <img src="${c.img}" alt="${esc(nameTxt)}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-center group-hover:scale-105 transition duration-500" />
+                <span class="absolute top-2 left-2 z-10 font-mono-hud text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${badgeTone}">✦ ${esc(roleTxt)}</span>
+                <span class="absolute top-2 right-2 z-10 font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-black/85 border border-amber-500/40 text-amber-100">${esc(c.episodes)}</span>
+              </div>
+              <div class="p-4 space-y-2 flex-1 flex flex-col">
+                <div class="h-[2px] w-10 rounded-full bg-gradient-to-r ${lineTone}"></div>
+                <h3 class="font-display-gothic text-base sm:text-lg font-black text-[#fff8eb] leading-snug">${esc(nameTxt)}</h3>
+                <p class="text-xs sm:text-sm text-[#e4d8c3] leading-relaxed">${bioHtml}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Character Category Filter Clicks
+      document.querySelectorAll('#bb-char-filter-bar [data-char-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCharFilter = btn.dataset.charFilter || 'all';
+          document.querySelectorAll('#bb-char-filter-bar [data-char-filter]').forEach(b => {
+            b.classList.toggle('is-active', b.dataset.charFilter === currentCharFilter);
+          });
+          renderCharacters();
+        });
+      });
+
+      // HD Character Lightbox Modal
+      const bbModal = document.getElementById('bb-char-modal');
+      function openCharModal(c) {
+        if (!bbModal || !c) return;
+        document.getElementById('bb-modal-img').src = c.img;
+        document.getElementById('bb-modal-title').textContent = `${locObj(c.name)} • ${locObj(c.role)} (${c.episodes})`;
+        document.getElementById('bb-modal-desc').textContent = locObj(c.bio);
+        const ytBtn = document.getElementById('bb-modal-yt');
+        if (ytBtn) ytBtn.href = `https://www.youtube.com/watch?v=${c.ytId}`;
+        bbModal.classList.remove('hidden');
+        bbModal.classList.add('flex');
+      }
+      function closeCharModal() {
+        if (!bbModal) return;
+        bbModal.classList.add('hidden');
+        bbModal.classList.remove('flex');
+      }
+      const bbModalClose = document.getElementById('bb-modal-close');
+      if (bbModalClose) bbModalClose.addEventListener('click', closeCharModal);
+      if (bbModal) bbModal.addEventListener('click', (e) => { if (e.target === bbModal) closeCharModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCharModal(); });
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-char-id]');
+        if (trigger) {
+          const c = CHARACTERS.find(item => item.id === Number(trigger.dataset.charId));
+          if (c) openCharModal(c);
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const trigger = e.target.closest && e.target.closest('[data-char-id]');
+          if (trigger) {
+            e.preventDefault();
+            const c = CHARACTERS.find(item => item.id === Number(trigger.dataset.charId));
+            if (c) openCharModal(c);
+          }
+        }
+      });
+
+      // ============================================================
+      // 3. TAB ROUTING (HOME • BLOOD CHRONICLES UNIVERSE • MAP • CHARACTERS • WHO I AM)
       // ============================================================
       function switchTab(tabName) {
-        const valid = ['home', 'mural', 'map', 'studio'];
+        const valid = ['home', 'mural', 'map', 'characters', 'studio'];
         const target = valid.includes(tabName) ? tabName : 'home';
         if (target !== 'map') stopMapTour();
         document.querySelectorAll('[data-tab-panel]').forEach(el => el.classList.toggle('is-active', el.dataset.tabPanel === target));
@@ -2665,6 +3081,7 @@
         const mainEl = document.querySelector('main.portal-main');
         if (mainEl) mainEl.classList.toggle('is-wide-map', target === 'map');
         if (target === 'map') renderWorldMap();
+        if (target === 'characters') renderCharacters();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -3466,7 +3883,7 @@
 
       applyLang(currentLang);
       const initHash = (location.hash || '').replace('#', '').toLowerCase();
-      if (['mural', 'map', 'studio'].includes(initHash)) switchTab(initHash);
+      if (['mural', 'map', 'characters', 'studio'].includes(initHash)) switchTab(initHash);
       BonesMusicEngine.armAutoStart();
       initCommunityPulse();
     })();

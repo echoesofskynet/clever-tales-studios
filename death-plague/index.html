@@ -2089,8 +2089,8 @@
           map_next: 'NEXT',
           map_tour: 'AUTO TOUR',
           map_leg_premiere: '🔥 01 • PREMIERES TODAY',
-          map_leg_outbreak: '✝ 02–10 • FRIEDRICH & RUFUS (IN PROGRESS)',
-          map_leg_north: '❄️ 11–12 • MARA & SNOW (IN PROGRESS)',
+          map_leg_outbreak: '✝ 01 → 10 • FRIEDRICH & RUFUS (TO LIGHTHOUSE)',
+          map_leg_north: '❄️ 12 → 11 → 10 • MARA & SNOW (TO LIGHTHOUSE)',
           s1_banner_status: 'EP. 01 PREMIERES TODAY • EP. 02–12 IN PROGRESS',
           s1_summary_line: '12 OFFICIAL YOUTUBE CHAPTERS • FRIEDRICH & RUFUS (I–X) • MARA & SNOW (XI–XII)',
           s2_badge: 'IN PRE-PRODUCTION • COMING SOON',
@@ -2186,8 +2186,8 @@
           map_next: 'PRÓXIMO',
           map_tour: 'TOUR AUTO',
           map_leg_premiere: '🔥 01 • ESTREIA HOJE',
-          map_leg_outbreak: '✝ 02–10 • FRIEDRICH E RUFUS (EM ANDAMENTO)',
-          map_leg_north: '❄️ 11–12 • MARA E SNOW (EM ANDAMENTO)',
+          map_leg_outbreak: '✝ 01 → 10 • FRIEDRICH E RUFUS (ATÉ O FAROL)',
+          map_leg_north: '❄️ 12 → 11 → 10 • MARA E SNOW (ATÉ O FAROL)',
           s1_banner_status: 'EP. 01 ESTREIA HOJE • EP. 02–12 EM ANDAMENTO',
           s1_summary_line: '12 CAPÍTULOS OFICIAIS NO YOUTUBE • FRIEDRICH & RUFUS (I–X) • MARA & SNOW (XI–XII)',
           s2_badge: 'EM PRÉ-PRODUÇÃO • EM BREVE',
@@ -2283,8 +2283,8 @@
           map_next: 'SIGUIENTE',
           map_tour: 'TOUR AUTO',
           map_leg_premiere: '🔥 01 • ESTRENO HOY',
-          map_leg_outbreak: '✝ 02–10 • FRIEDRICH Y RUFUS (EN PROGRESO)',
-          map_leg_north: '❄️ 11–12 • MARA Y SNOW (EN PROGRESO)',
+          map_leg_outbreak: '✝ 01 → 10 • FRIEDRICH Y RUFUS (AL FARO)',
+          map_leg_north: '❄️ 12 → 11 → 10 • MARA Y SNOW (AL FARO)',
           s1_banner_status: 'EP. 01 ESTRENO HOY • EP. 02–12 EN PROGRESO',
           s1_summary_line: '12 CAPÍTULOS OFICIALES EN YOUTUBE • FRIEDRICH Y RUFUS (I–X) • MARA Y SNOW (XI–XII)',
           s2_badge: 'EN PRE-PRODUCCIÓN • PRÓXIMAMENTE',
@@ -2526,14 +2526,35 @@
         const stripEl = document.getElementById('plague-map-strip');
         if (!svgEl || !pinsEl) return;
 
-        // 1. Draw glowing dashed SVG route (Ep. 1->10 Outbreak Emerald-Gold, Ep. 10->12 Northern Ice) + Lighthouse Island beacon at Ep. 10
+        // 1. Draw glowing dashed SVG routes CONVERGING at Pin 10 (Lighthouse Island):
+        //    - Gold/Emerald: 01 -> ... -> 09 -> 10 (Friedrich & Rufus)
+        //    - Northern Ice: 12 -> 11 -> 10 (Mara & Snow heading to meet Friedrich at the Lighthouse)
         const outbreakPts = MAP_POINTS.slice(0, 10).map(p => `${p.x},${p.y}`).join(' ');
-        const northPts = MAP_POINTS.slice(9).map(p => `${p.x},${p.y}`).join(' ');
+        const northPts = MAP_POINTS.slice(9).slice().reverse().map(p => `${p.x},${p.y}`).join(' ');
+        const makeArrow = (fromPt, toPt, fill, t = 0.58) => {
+          const dx = (toPt.x - fromPt.x) * 16;
+          const dy = (toPt.y - fromPt.y) * 9;
+          const len = Math.hypot(dx, dy) || 1;
+          const ux = dx / len, uy = dy / len;
+          const px = -uy, py = ux;
+          const tx = fromPt.x + (toPt.x - fromPt.x) * t;
+          const ty = fromPt.y + (toPt.y - fromPt.y) * t;
+          const L = 19, W = 10.5;
+          const b1x = tx - (ux * L - px * W) / 16, b1y = ty - (uy * L - py * W) / 9;
+          const b2x = tx - (ux * L + px * W) / 16, b2y = ty - (uy * L + py * W) / 9;
+          return `<polygon points="${tx.toFixed(2)},${ty.toFixed(2)} ${b1x.toFixed(2)},${b1y.toFixed(2)} ${b2x.toFixed(2)},${b2y.toFixed(2)}" fill="${fill}" stroke="#071012" stroke-width="0.22" />`;
+        };
+        const p9 = MAP_POINTS[8], p10 = MAP_POINTS[9], p11 = MAP_POINTS[10], p12 = MAP_POINTS[11];
+        const arrowsSvg = [
+          makeArrow(p9, p10, '#fbbf24', 0.56),
+          makeArrow(p12, p11, '#7dd3fc', 0.52),
+          makeArrow(p11, p10, '#7dd3fc', 0.56)
+        ].join('');
         svgEl.innerHTML = `
           <defs>
             <radialGradient id="dpLighthouseGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fde047" stop-opacity="0.55" />
-              <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.16" />
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.58" />
+              <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.18" />
               <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
             </radialGradient>
           </defs>
@@ -2542,8 +2563,9 @@
           <circle cx="49" cy="27" r="6.8" fill="url(#dpLighthouseGlow)" />
           <polyline points="${outbreakPts}" class="dp-route-line" stroke="rgba(16, 185, 129, 0.28)" stroke-width="1.4" />
           <polyline points="${outbreakPts}" class="dp-route-line" stroke="#f59e0b" stroke-width="0.55" />
-          <polyline points="${northPts}" class="dp-route-line" stroke="rgba(56, 189, 248, 0.32)" stroke-width="1.4" />
+          <polyline points="${northPts}" class="dp-route-line" stroke="rgba(56, 189, 248, 0.34)" stroke-width="1.4" />
           <polyline points="${northPts}" class="dp-route-line" stroke="#7dd3fc" stroke-width="0.6" />
+          ${arrowsSvg}
         `;
 
         // 2. Render 12 interactive episode icon pins directly on the map

@@ -1009,8 +1009,8 @@
     .bb-map-overlay-card {
       position: absolute;
       top: 2.5%;
-      left: 2%;
-      width: min(340px, 28.5%);
+      left: 1.5%;
+      width: min(326px, 27.5%);
       z-index: 40;
       border-radius: 12px;
       overflow: hidden;
@@ -1036,17 +1036,41 @@
     .bb-map-threat-card {
       position: absolute;
       top: 2.5%;
-      left: calc(2% + min(340px, 28.5%) + 12px);
-      width: min(198px, 15.2%);
-      z-index: 39;
+      left: calc(1.5% + min(326px, 27.5%) + 10px);
+      width: min(192px, 14.8%);
+      z-index: 38;
       border-radius: 12px;
       overflow: hidden;
       background: linear-gradient(165deg, rgba(26, 12, 18, 0.95) 0%, rgba(11, 8, 14, 0.97) 100%);
-      border: 1.5px solid rgba(239, 68, 68, 0.65);
+      border: 1.5px solid rgba(239, 68, 68, 0.68);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.92), 0 0 22px rgba(220, 38, 38, 0.24);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       animation: bbMapCardIn 0.22s ease-out;
+    }
+    .bb-map-pin:hover, .bb-map-pin.is-active { z-index: 45; }
+    .map-hero-row {
+      display: flex; align-items: center; gap: 8px;
+      width: 100%; padding: 8px 10px;
+      background: rgba(20, 13, 24, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.30);
+      text-align: left; cursor: pointer; transition: background 0.2s ease;
+    }
+    .map-hero-row:hover { background: rgba(75, 20, 26, 0.72); }
+    .map-hero-avatar {
+      width: 32px; height: 32px; min-width: 32px;
+      border-radius: 9999px; object-fit: cover; object-position: 50% 18%;
+      border: 1.5px solid rgba(212, 175, 55, 0.8);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.65);
+    }
+    .map-threat-pill {
+      position: absolute; top: 7px; left: 7px; z-index: 4;
+      padding: 2px 7px; border-radius: 5px;
+      background: rgba(220, 38, 38, 0.94);
+      border: 1px solid rgba(254, 202, 202, 0.65);
+      color: #ffffff; font-size: 9px; font-weight: 900;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.75);
     }
     @keyframes bbMapCardIn {
       from { opacity: 0.55; transform: translateY(4px); }
@@ -2594,8 +2618,8 @@
         const bbThreatCardHtml = (tMeta && threatChar) ? `
           <div class="bb-map-threat-card">
             ${heroChar ? `
-              <button type="button" data-map-char-id="${heroChar.id}" class="w-full flex items-center gap-2 px-2.5 py-2 bg-[#140d18]/95 border-b border-amber-500/25 hover:bg-red-950/50 transition text-left cursor-pointer">
-                <img src="${heroChar.img}" alt="${esc(locObj(heroChar.name))}" class="h-7 w-7 rounded-full object-cover object-top border border-[var(--t-gold)]/70 shrink-0" />
+              <button type="button" data-map-char-id="${heroChar.id}" class="map-hero-row">
+                <img src="${heroChar.img}" alt="${esc(locObj(heroChar.name))}" class="map-hero-avatar" />
                 <div class="min-w-0 leading-tight">
                   <div class="font-mono-hud text-[8px] font-bold uppercase tracking-widest text-[var(--t-gold)]">${charLbl}</div>
                   <div class="font-gothic text-[11px] font-bold text-amber-50 truncate">${esc(locObj(heroChar.name))}</div>
@@ -2605,7 +2629,7 @@
             <button type="button" data-map-char-id="${threatChar.id}" class="relative block aspect-video w-full overflow-hidden bg-black group border-b border-red-500/35 cursor-pointer text-left">
               <img src="${threatChar.img}" alt="${esc(locObj(threatChar.name))}" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-              <span class="font-mono-hud absolute top-1.5 left-1.5 rounded bg-red-600/95 border border-red-300/60 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-white shadow">${threatBadgeLbl}</span>
+              <span class="font-mono-hud map-threat-pill">${threatBadgeLbl}</span>
             </button>
             <div class="p-2.5 space-y-1">
               <div class="font-gothic text-xs font-black text-[#fff4e0] leading-tight">${esc(locObj(threatChar.name))}</div>

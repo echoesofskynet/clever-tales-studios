@@ -1037,16 +1037,45 @@
       position: absolute;
       top: 2.8%;
       left: calc(2.2% + min(355px, 31.5%) + 12px);
-      width: min(204px, 16.2%);
-      z-index: 39;
+      width: min(208px, 16.5%);
+      z-index: 38;
       border-radius: 12px;
       overflow: hidden;
-      background: linear-gradient(165deg, rgba(16, 11, 14, 0.94) 0%, rgba(8, 12, 13, 0.96) 100%);
-      border: 1.5px solid rgba(239, 68, 68, 0.62);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9), 0 0 22px rgba(220, 38, 38, 0.2);
+      background: linear-gradient(165deg, rgba(16, 11, 14, 0.95) 0%, rgba(8, 12, 13, 0.97) 100%);
+      border: 1.5px solid rgba(239, 68, 68, 0.68);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.92), 0 0 22px rgba(220, 38, 38, 0.22);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       animation: mapCardIn 0.24s ease-out;
+    }
+    .dp-map-pin:hover, .dp-map-pin.is-active { z-index: 45; }
+    .map-hero-row {
+      display: flex; align-items: center; gap: 8px;
+      width: 100%; padding: 8px 10px;
+      background: rgba(10, 19, 21, 0.96);
+      border-bottom: 1px solid rgba(212, 170, 98, 0.28);
+      text-align: left; cursor: pointer; transition: background 0.2s ease;
+    }
+    .map-hero-row:hover { background: rgba(16, 48, 42, 0.8); }
+    .map-hero-avatar {
+      width: 32px; height: 32px; min-width: 32px;
+      border-radius: 9999px; object-fit: cover; object-position: 50% 18%;
+      border: 1.5px solid rgba(212, 170, 98, 0.8);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.65);
+    }
+    .map-threat-pill {
+      position: absolute; top: 7px; left: 7px; z-index: 4;
+      padding: 2px 7px; border-radius: 5px;
+      background: rgba(220, 38, 38, 0.94);
+      border: 1px solid rgba(254, 202, 202, 0.65);
+      color: #ffffff; font-size: 9px; font-weight: 900;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.75);
+    }
+    .map-sub-thumb {
+      width: 22px; height: 22px; min-width: 22px;
+      border-radius: 4px; object-fit: cover; object-position: 50% 18%;
+      border: 1px solid rgba(248, 113, 113, 0.55);
     }
     .dp-map-threat-card.is-north {
       border-color: rgba(125, 211, 252, 0.68);
@@ -2664,8 +2693,8 @@
         const threatCardHtml = (threatMeta && threatChar) ? `
           <div class="dp-map-threat-card ${isNorth ? 'is-north' : ''}">
             ${heroChar ? `
-              <button type="button" data-map-char-id="${heroChar.id}" class="w-full flex items-center gap-2 px-2.5 py-2 bg-[#0a1315]/95 border-b border-amber-500/25 hover:bg-emerald-950/60 transition text-left cursor-pointer">
-                <img src="${heroChar.img}" alt="${loc(threatMeta.heroLabel)}" class="h-7 w-7 rounded-full object-cover object-top border border-[var(--t-brass)]/70 shrink-0" />
+              <button type="button" data-map-char-id="${heroChar.id}" class="map-hero-row">
+                <img src="${heroChar.img}" alt="${loc(threatMeta.heroLabel)}" class="map-hero-avatar" />
                 <div class="min-w-0 leading-tight">
                   <div class="font-mono-hud text-[8px] font-bold uppercase tracking-widest text-[var(--t-brass)]">${charLbl}</div>
                   <div class="font-gothic text-[11px] font-bold text-emerald-50 truncate">${loc(threatMeta.heroLabel)}</div>
@@ -2675,14 +2704,14 @@
             <button type="button" data-map-char-id="${threatChar.id}" class="relative block aspect-video w-full overflow-hidden bg-black group border-b border-red-500/35 cursor-pointer text-left">
               <img src="${threatChar.img}" alt="${loc(threatChar.name)}" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-              <span class="font-mono-hud absolute top-1.5 left-1.5 rounded bg-red-600/95 border border-red-300/60 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-white shadow">${threatBadgeLbl}</span>
+              <span class="font-mono-hud map-threat-pill">${threatBadgeLbl}</span>
             </button>
             <div class="p-2.5 space-y-1">
               <div class="font-gothic text-xs font-black text-[#fff4e0] leading-tight">${loc(threatChar.name)}</div>
               <p class="text-[10px] text-red-200/85 leading-snug">${loc(threatMeta.danger)}</p>
               ${subThreatChar ? `
                 <button type="button" data-map-char-id="${subThreatChar.id}" class="mt-1 w-full flex items-center gap-1.5 rounded border border-red-400/35 bg-red-950/55 px-1.5 py-1 hover:border-red-300 transition text-left cursor-pointer">
-                  <img src="${subThreatChar.img}" alt="${loc(subThreatChar.name)}" class="h-5 w-5 rounded object-cover object-top shrink-0 border border-red-400/40" />
+                  <img src="${subThreatChar.img}" alt="${loc(subThreatChar.name)}" class="map-sub-thumb" />
                   <span class="font-mono-hud text-[9px] font-bold text-red-100 truncate">+ ${loc(subThreatChar.name)}</span>
                 </button>
               ` : ''}

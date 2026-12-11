@@ -588,6 +588,32 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    .hero-main-title {
+      font-size: clamp(1.7rem, 3.05vw, 2.55rem);
+      line-height: 1.06;
+    }
+    .hero-cta-btn {
+      font-size: 13px;
+      line-height: 1.2;
+      min-height: 40px;
+    }
+    .poll-choice {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 52px;
+    }
+    .poll-choice .poll-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+    .poll-choice .poll-label-row > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .poll-bar-fill { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* Hero Live Chronicle Stage + Alchemical Scrubber */
@@ -1186,7 +1212,7 @@
             </span>
           </div>
 
-          <h1 class="font-display-gothic text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-wide leading-[1.06] plague-title-metal">
+          <h1 class="hero-main-title font-display-gothic font-black uppercase tracking-wide plague-title-metal">
             DEATH PLAGUE <span class="block sm:inline">CHRONICLES</span>
           </h1>
 
@@ -1210,15 +1236,15 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <button type="button" data-nav-section="episodes" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold tracking-wider uppercase cursor-pointer">
+            <button type="button" data-nav-section="episodes" class="hero-cta-btn btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 font-bold tracking-wider uppercase cursor-pointer">
               <span>🕯️</span>
               <span data-i18n="cta_episodes">WATCH SEASON 1 (12 EPISODES)</span>
             </button>
-            <button type="button" id="btn-hero-open-map" class="hud-btn-steel border-[var(--t-brass)]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold tracking-wider uppercase cursor-pointer">
+            <button type="button" id="btn-hero-open-map" class="hero-cta-btn hud-btn-steel border-[var(--t-brass)]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 font-bold tracking-wider uppercase cursor-pointer">
               <span>🗺️</span>
               <span data-i18n="cta_map">PLAGUE MAP</span>
             </button>
-            <a href="https://youtu.be/CDR7asrXe2Q" target="_blank" rel="noopener noreferrer" class="hud-btn-steel border-[#ff0033]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold tracking-wider uppercase">
+            <a href="https://youtu.be/CDR7asrXe2Q" target="_blank" rel="noopener noreferrer" class="hero-cta-btn hud-btn-steel border-[#ff0033]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 font-bold tracking-wider uppercase">
               <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
               </svg>
@@ -1272,8 +1298,8 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <button type="button" data-vote="crow" class="poll-choice hud-btn-steel border-emerald-400/50 rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
-              <div class="flex items-center justify-between font-gothic text-xs font-bold">
-                <span data-i18n="poll_opt_crow">🕯️ FRIEDRICH (PLAGUE DOC)</span>
+              <div class="poll-label-row font-gothic text-xs font-bold">
+                <span data-i18n="poll_opt_crow">🕯️ FRIEDRICH</span>
                 <span id="pct-crow" class="font-mono-hud text-emerald-300 tabular-nums">—</span>
               </div>
               <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-emerald-400/30 overflow-hidden">
@@ -1281,8 +1307,8 @@
               </div>
             </button>
             <button type="button" data-vote="woman" class="poll-choice hud-btn-steel border-sky-400/50 rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
-              <div class="flex items-center justify-between font-gothic text-xs font-bold">
-                <span data-i18n="poll_opt_woman">🗡️ MARA (LONE KNIGHT)</span>
+              <div class="poll-label-row font-gothic text-xs font-bold">
+                <span data-i18n="poll_opt_woman">🗡️ MARA</span>
                 <span id="pct-woman" class="font-mono-hud text-sky-300 tabular-nums">—</span>
               </div>
               <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-sky-400/30 overflow-hidden">
@@ -1290,7 +1316,7 @@
               </div>
             </button>
             <button type="button" data-vote="pack" class="poll-choice hud-btn-steel border-amber-400/50 rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
-              <div class="flex items-center justify-between font-gothic text-xs font-bold">
+              <div class="poll-label-row font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_pack">🐺 RUFUS &amp; SNOW</span>
                 <span id="pct-pack" class="font-mono-hud text-amber-300 tabular-nums">—</span>
               </div>
@@ -1498,7 +1524,7 @@
             <p data-i18n="about_role" class="font-mono-hud text-xs text-[var(--t-brass)]">Independent Brazilian Filmmaker • Creator, Editor &amp; Sound Designer</p>
           </div>
 
-          <p data-i18n="about_bio" class="font-chronicle text-lg sm:text-xl leading-relaxed text-[#dbe8e0]">
+          <p data-i18n="about_bio" class="font-chronicle text-sm sm:text-base leading-relaxed text-[#dbe8e0]">
             Independent Brazilian filmmaker and founder of Clever Tales Studios — crafting original cinematic universes across sci-fi and dark fantasy, including Echoes of Skynet, Chronicles of Bones &amp; Blood, and Death Plague Chronicles. All films are released exclusively on YouTube.
           </p>
 
@@ -1528,7 +1554,7 @@
           <div class="space-y-1.5 max-w-md">
             <div data-i18n="qr_eyebrow" class="font-mono-hud text-xs font-bold uppercase tracking-wider text-[var(--t-brass)]">📺 WATCHING ON TV?</div>
             <h3 data-i18n="qr_title" class="font-gothic text-lg sm:text-xl font-black text-emerald-50">SCAN WITH YOUR PHONE CAMERA</h3>
-            <p data-i18n="qr_desc" class="font-chronicle text-base sm:text-lg text-[#d2e2d8] leading-relaxed">
+            <p data-i18n="qr_desc" class="font-chronicle text-sm text-[#d2e2d8] leading-relaxed">
               Point your phone camera at the TV screen to subscribe on YouTube or open this portal on your phone in 1 second.
             </p>
           </div>
@@ -2095,8 +2121,8 @@
           pulse_eyebrow: 'SITE VISITORS',
           pulse_visitors: 'SURVIVORS ENTERED',
           poll_question: 'WHOSE JOURNEY CAPTURES YOU MOST? (1 VOTE PER VISITOR)',
-          poll_opt_crow: '🕯️ FRIEDRICH (PLAGUE DOC)',
-          poll_opt_woman: '🗡️ MARA (LONE KNIGHT)',
+          poll_opt_crow: '🕯️ FRIEDRICH',
+          poll_opt_woman: '🗡️ MARA',
           poll_opt_pack: '🐺 RUFUS & SNOW',
           gallery_eyebrow: '✦ SEASON 1 KEY CHAPTERS • DEC 11 – FEB 2',
           gallery_title: 'INSIDE THE PLAGUE REALM',
@@ -2194,8 +2220,8 @@
           pulse_eyebrow: 'VISITANTES DO SITE',
           pulse_visitors: 'SOBREVIVENTES',
           poll_question: 'QUAL JORNADA MAIS TE PRENDE? (1 VOTO POR PESSOA)',
-          poll_opt_crow: '🕯️ FRIEDRICH (MÉDICO DA PRAGA)',
-          poll_opt_woman: '🗡️ MARA (CAVALEIRA SOLITÁRIA)',
+          poll_opt_crow: '🕯️ FRIEDRICH',
+          poll_opt_woman: '🗡️ MARA',
           poll_opt_pack: '🐺 RUFUS E SNOW',
           gallery_eyebrow: '✦ CAPÍTULOS-CHAVE DA TEMPORADA 1 • 11 DEZ – 2 FEV',
           gallery_title: 'POR DENTRO DO REINO DA PRAGA',
@@ -2293,8 +2319,8 @@
           pulse_eyebrow: 'VISITANTES DEL SITIO',
           pulse_visitors: 'SUPERVIVIENTES',
           poll_question: '¿QUÉ VIAJE TE ATRAPA MÁS? (1 VOTO POR PERSONA)',
-          poll_opt_crow: '🕯️ FRIEDRICH (MÉDICO PESTE)',
-          poll_opt_woman: '🗡️ MARA (CABALLERA)',
+          poll_opt_crow: '🕯️ FRIEDRICH',
+          poll_opt_woman: '🗡️ MARA',
           poll_opt_pack: '🐺 RUFUS Y SNOW',
           gallery_eyebrow: '✦ CAPÍTULOS CLAVE TEMPORADA 1 • 11 DIC – 2 FEB',
           gallery_title: 'DENTRO DEL REINO DE LA PESTE',

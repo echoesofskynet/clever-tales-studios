@@ -585,6 +585,32 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    .hero-main-title {
+      font-size: clamp(1.7rem, 3.05vw, 2.55rem);
+      line-height: 1.06;
+    }
+    .hero-cta-btn {
+      font-size: 13px;
+      line-height: 1.2;
+      min-height: 40px;
+    }
+    .poll-choice {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 52px;
+    }
+    .poll-choice .poll-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+    .poll-choice .poll-label-row > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .poll-bar-fill { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* Hero Live Chronicle Stage + Jewel Scrubber */
@@ -1207,7 +1233,7 @@
             </span>
           </div>
 
-          <h1 class="font-display-gothic text-3xl sm:text-4xl lg:text-[42px] font-black uppercase tracking-wide leading-[1.06] gothic-title-metal">
+          <h1 class="hero-main-title font-display-gothic font-black uppercase tracking-wide gothic-title-metal">
             CHRONICLES OF <span class="block sm:inline">BONES &amp; BLOOD</span>
           </h1>
 
@@ -1231,15 +1257,15 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <button type="button" data-nav-section="mural" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider cursor-pointer">
+            <button type="button" data-nav-section="mural" class="hero-cta-btn hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 font-bold uppercase tracking-wider cursor-pointer">
               <span>⚔️</span>
               <span data-i18n="hero_cta_universe">BLOOD CHRONICLES UNIVERSE</span>
             </button>
-            <button type="button" data-nav-section="map" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider cursor-pointer">
+            <button type="button" data-nav-section="map" class="hero-cta-btn hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 font-bold uppercase tracking-wider cursor-pointer">
               <span>🗺️</span>
               <span data-i18n="hero_cta_map">WORLD MAP</span>
             </button>
-            <a href="https://www.youtube.com/watch?v=uJV6RTlHOSQ" target="_blank" rel="noopener noreferrer" class="hud-btn-steel border-[#ff0033]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider">
+            <a href="https://www.youtube.com/watch?v=uJV6RTlHOSQ" target="_blank" rel="noopener noreferrer" class="hero-cta-btn hud-btn-steel border-[#ff0033]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 font-bold uppercase tracking-wider">
               <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
               </svg>
@@ -1293,7 +1319,7 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <button type="button" data-vote="arthur" class="poll-choice hud-btn-steel border-amber-400/50 rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
-              <div class="flex items-center justify-between font-gothic text-xs font-bold">
+              <div class="poll-label-row font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_arthur">⚔️ KING ARTHUR</span>
                 <span id="pct-arthur" class="font-mono-hud text-amber-300 tabular-nums">—</span>
               </div>
@@ -1302,7 +1328,7 @@
               </div>
             </button>
             <button type="button" data-vote="dracula" class="poll-choice hud-btn-steel border-red-500/50 rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
-              <div class="flex items-center justify-between font-gothic text-xs font-bold">
+              <div class="poll-label-row font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_dracula">🩸 DRACULA</span>
                 <span id="pct-dracula" class="font-mono-hud text-red-400 tabular-nums">—</span>
               </div>
@@ -1311,7 +1337,7 @@
               </div>
             </button>
             <button type="button" data-vote="bone" class="poll-choice hud-btn-steel border-stone-300/40 rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
-              <div class="flex items-center justify-between font-gothic text-xs font-bold">
+              <div class="poll-label-row font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_bone">💀 BONE COLLECTOR</span>
                 <span id="pct-bone" class="font-mono-hud text-[#f4ead5] tabular-nums">—</span>
               </div>
@@ -1471,7 +1497,7 @@
             <p data-i18n="about_role" class="font-mono-hud text-xs text-[var(--t-gold)]">Independent Brazilian Filmmaker • Creator, Editor &amp; Sound Designer</p>
           </div>
 
-          <p data-i18n="about_bio" class="font-chronicle text-lg sm:text-xl leading-relaxed text-[#ece0cd]">
+          <p data-i18n="about_bio" class="font-chronicle text-sm sm:text-base leading-relaxed text-[#ece0cd]">
             Independent Brazilian filmmaker and founder of Clever Tales Studios — crafting original cinematic universes across sci-fi and dark fantasy, including Echoes of Skynet, Chronicles of Bones &amp; Blood, and Death Plague Chronicles. All films are released exclusively on YouTube.
           </p>
 
@@ -1501,7 +1527,7 @@
           <div class="space-y-1.5 max-w-md">
             <div data-i18n="qr_eyebrow" class="font-mono-hud text-xs font-bold uppercase tracking-wider text-[var(--t-gold)]">📺 WATCHING ON TV?</div>
             <h3 data-i18n="qr_title" class="font-gothic text-lg sm:text-xl font-black text-amber-50">SCAN WITH YOUR PHONE CAMERA</h3>
-            <p data-i18n="qr_desc" class="font-chronicle text-base sm:text-lg text-[#dfd1bc] leading-relaxed">
+            <p data-i18n="qr_desc" class="font-chronicle text-sm text-[#dfd1bc] leading-relaxed">
               Point your phone camera at the TV screen to subscribe on YouTube or open this portal on your phone in 1 second.
             </p>
           </div>
@@ -2180,7 +2206,7 @@
           poll_question: 'ESCOLHA SEU LADO NO REINO SOMBRIO (1 VOTO POR PESSOA)',
           poll_opt_arthur: '⚔️ REI ARTHUR',
           poll_opt_dracula: '🩸 DRÁCULA',
-          poll_opt_bone: '💀 COLECIONADOR DE OSSOS',
+          poll_opt_bone: '💀 COLECIONADOR',
           home_feat_eyebrow: '✦ EPISÓDIOS EM DESTAQUE • @BLOODCHRONICLES',
           home_feat_title: 'MAIS ASSISTIDOS E LANÇAMENTO',
           see_all_19: 'TODOS OS 19 EPISÓDIOS →',
@@ -2265,7 +2291,7 @@
           poll_question: 'ELIGE TU BANDO EN EL REINO OSCURO (1 VOTO POR PERSONA)',
           poll_opt_arthur: '⚔️ REY ARTURO',
           poll_opt_dracula: '🩸 DRÁCULA',
-          poll_opt_bone: '💀 COLECCIONISTA DE HUESOS',
+          poll_opt_bone: '💀 COLECCIONISTA',
           home_feat_eyebrow: '✦ EPISODIOS DESTACADOS • @BLOODCHRONICLES',
           home_feat_title: 'MÁS VISTOS Y ESTRENO',
           see_all_19: 'LOS 19 EPISODIOS →',

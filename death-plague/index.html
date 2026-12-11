@@ -1119,7 +1119,7 @@
     </div>
 
     <!-- Mobile Navigation Strip (Centered on mobile/tablet, hidden on desktop) -->
-    <nav aria-label="Mobile navigation" class="mobile-nav-strip border-t border-amber-500/20 px-3 py-2 font-mono-hud text-[11px] font-bold">
+    <nav id="mobile-nav-strip" aria-label="Mobile navigation" class="mobile-nav-strip border-t border-amber-500/20 px-3 py-2 font-mono-hud text-[11px] font-bold">
       <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-emerald-500/5">HOME</a>
       <a href="#episodes" data-nav-section="episodes" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border text-[11px] font-black text-emerald-50">
         <span class="dp-cross">✝</span>
@@ -1553,33 +1553,13 @@
         </div>
       </div>
 
-      <!-- CHANNELS & OTHER CLEVER TALES STUDIOS PORTALS -->
-      <div class="hud-panel rounded-xl p-5 sm:p-6 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
-            <div data-i18n="studio_yt_label" class="font-mono-hud text-[10px] text-[#ff0033] font-bold">YOUTUBE CHANNEL</div>
-            <div class="font-gothic text-base font-bold text-emerald-50">@BloodChronicles</div>
-            <div data-i18n="studio_yt_desc" class="text-xs text-emerald-200/70">Official Death Plague YouTube Channel ↗</div>
-          </a>
-          <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
-            <div data-i18n="studio_support_label" class="font-mono-hud text-[10px] text-emerald-300 font-bold">SUPPORT PRODUCTION</div>
-            <div class="font-gothic text-base font-bold text-emerald-50">Buy Me a Coffee</div>
-            <div class="text-xs text-emerald-200/70">buymeacoffee.com/clever_tales_studios ↗</div>
-          </a>
-          <a href="../" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
-            <div data-i18n="studio_hub_label" class="font-mono-hud text-[10px] text-amber-300 font-bold">ALL 3 UNIVERSES</div>
-            <div class="font-gothic text-base font-bold text-emerald-50">Clever Tales Hub</div>
-            <div data-i18n="studio_hub_desc" class="text-xs text-emerald-200/70">← Return to the 3-Poster Showcase</div>
-          </a>
-        </div>
-
-        <div class="border-t border-emerald-400/20 pt-4 space-y-3">
-          <div data-i18n="studio_other_worlds" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-brass)]">✦ OTHER CLEVER TALES STUDIOS PORTALS</div>
-          <div class="flex flex-wrap gap-3">
-            <a href="../" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase px-4 py-2.5 rounded-lg">← CLEVER TALES STUDIOS HUB</a>
-            <a href="https://studioclever.github.io/echoes-of-skynet/" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase px-4 py-2.5 rounded-lg">ECHOES OF SKYNET ↗</a>
-            <a href="../bones-and-blood/" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase px-4 py-2.5 rounded-lg">CHRONICLES OF BONES &amp; BLOOD →</a>
-          </div>
+      <!-- OTHER CLEVER TALES STUDIOS PORTALS (STANDARDIZED ACROSS ALL 3 PORTALS) -->
+      <div class="hud-panel rounded-xl p-5 sm:p-6 space-y-3">
+        <div data-i18n="studio_other_worlds" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-brass)]">✦ OTHER CLEVER TALES STUDIOS PORTALS</div>
+        <div class="flex flex-wrap gap-3">
+          <a href="../" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase px-4 py-2.5 rounded-lg">← CLEVER TALES STUDIOS HUB</a>
+          <a href="https://studioclever.github.io/echoes-of-skynet/" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase px-4 py-2.5 rounded-lg">ECHOES OF SKYNET ↗</a>
+          <a href="../bones-and-blood/" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase px-4 py-2.5 rounded-lg">CHRONICLES OF BONES &amp; BLOOD →</a>
         </div>
       </div>
     </section>
@@ -1613,8 +1593,9 @@
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="../" class="hover:text-emerald-100 transition" data-i18n="footer_back">← Back to Studios Hub</a>
         <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-100 transition">YouTube ↗</a>
+        <a href="https://studioclever.github.io/echoes-of-skynet/" class="hover:text-emerald-100 transition">Echoes of Skynet ↗</a>
         <a href="../bones-and-blood/" class="hover:text-emerald-100 transition">Bones &amp; Blood →</a>
-        <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-100 transition" data-i18n="footer_support">Support ↗</a>
+        <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-100 transition font-bold" data-i18n="footer_support">☕ Support ↗</a>
       </div>
     </div>
   </footer>
@@ -2180,7 +2161,7 @@
           modal_close: '✕ CLOSE',
           modal_status: 'OFFICIAL SEASON 1 CODEX ENTRY',
           footer_back: '← Back to Studios Hub',
-          footer_support: 'Support ↗',
+          footer_support: '☕ Support ↗',
           dev_badge: 'SITE UNDER DEVELOPMENT',
           dev_footer: '⚙️ Site under active development',
           motion_on: 'MOTION: ON',
@@ -2279,7 +2260,7 @@
           modal_close: '✕ FECHAR',
           modal_status: 'FICHA OFICIAL DO CÓDICE — TEMPORADA 1',
           footer_back: '← Voltar para Clever Tales Studios',
-          footer_support: 'Apoiar ↗',
+          footer_support: '☕ Apoiar ↗',
           dev_badge: 'SITE EM DESENVOLVIMENTO',
           dev_footer: '⚙️ Site em desenvolvimento contínuo',
           motion_on: 'FUNDO: ON',
@@ -2378,7 +2359,7 @@
           modal_close: '✕ CERRAR',
           modal_status: 'FICHA OFICIAL DEL CÓDICE — TEMPORADA 1',
           footer_back: '← Volver a Clever Tales Studios',
-          footer_support: 'Apoyar ↗',
+          footer_support: '☕ Apoyar ↗',
           dev_badge: 'SITIO EN DESARROLLO',
           dev_footer: '⚙️ Sitio en desarrollo activo',
           motion_on: 'FONDO: ON',
@@ -2455,7 +2436,7 @@
       window.addEventListener('wheel', (e) => {
         if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || Math.abs(e.deltaY) < 4) return;
         if (e.target && e.target.closest && e.target.closest('#mobile-nav-strip')) return;
-        if (document.querySelector('[role="dialog"]:not(.hidden), #still-modal:not(.hidden), #char-modal:not(.hidden)')) return;
+        if (document.querySelector('[role="dialog"]:not(.hidden), #preview-modal:not(.hidden), #still-modal:not(.hidden), #char-modal:not(.hidden)')) return;
 
         const now = Date.now();
         if (now < wheelLockUntil) return;

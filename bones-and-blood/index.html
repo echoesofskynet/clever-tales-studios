@@ -589,6 +589,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 24%;
       opacity: 0;
       transform: scale(1.04);
       transition: opacity 1.4s ease;
@@ -608,6 +609,7 @@
     }
 
     .reel-seg {
+      flex: 1;
       height: 5px;
       border-radius: 2px;
       background: rgba(var(--t-gold-rgb), 0.20);
@@ -1149,10 +1151,10 @@
   </header>
 
   <!-- MAIN PORTAL CONTAINER -->
-  <main class="portal-main relative z-10 flex-1 w-full mx-auto max-w-6xl px-4 pb-14 space-y-8">
+  <main class="portal-main relative z-10 flex-1 w-full mx-auto max-w-6xl px-4 pb-8 space-y-5">
 
     <!-- ==================== TAB 1: HOME (CHRONICLES OF BONES & BLOOD HALL) ==================== -->
-    <section id="tab-home" data-tab-panel="home" class="tab-panel is-active space-y-8">
+    <section id="tab-home" data-tab-panel="home" class="tab-panel is-active space-y-4">
 
       <!-- SECTION 1: DARK FANTASY CATHEDRAL HERO STAGE -->
       <div id="hero-reel-card" class="hud-frame relative overflow-hidden rounded-xl">
@@ -1162,16 +1164,16 @@
         <span class="bb-clasp bb-clasp-bl" aria-hidden="true"></span>
         <span class="bb-clasp bb-clasp-br" aria-hidden="true"></span>
 
-        <!-- Double-Buffered Live Chronicle Stage -->
+        <!-- Double-Buffered Live Chronicle Stage (14 Textless Cinematic Scenes) -->
         <div id="hero-reel-stage" class="absolute inset-0 overflow-hidden bg-black">
-          <img id="hero-reel-a" src="./assets/episodes/ep05_arthur_holy_grail.webp" alt="Chronicles of Bones & Blood dark fantasy showcase" class="hero-reel-img is-visible" />
-          <img id="hero-reel-b" src="./assets/episodes/ep04_dracula_origin.webp" alt="" class="hero-reel-img" />
+          <img id="hero-reel-a" src="./assets/characters/bb_char_01.webp" alt="Chronicles of Bones & Blood dark fantasy showcase" class="hero-reel-img is-visible" />
+          <img id="hero-reel-b" src="./assets/characters/bb_char_09.webp" alt="" class="hero-reel-img" />
           <div class="absolute inset-0 bg-gradient-to-r from-[#0e0b12]/[0.96] via-[#1c0c12]/[0.78] to-[#0c0a10]/30"></div>
           <div class="absolute inset-0 bg-gradient-to-t from-[#0b090f]/[0.96] via-transparent to-[#0d0a11]/55"></div>
         </div>
 
         <!-- Top Grimoire Crest Bar -->
-        <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-500/30 bg-[#120d16]/80 backdrop-blur-sm px-6 py-2.5 font-mono-hud text-[11px] text-amber-100/90">
+        <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-500/30 bg-[#120d16]/80 backdrop-blur-sm px-6 py-2 font-mono-hud text-[11px] text-amber-100/90">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="text-[var(--t-gold)] font-bold">⚔️🩸 BONES &amp; BLOOD</span>
             <span class="hidden sm:inline text-amber-200/45">•</span>
@@ -1191,7 +1193,7 @@
         </div>
 
         <!-- Hero Main Copy -->
-        <div class="relative z-10 px-6 py-11 sm:px-10 sm:py-16 max-w-2xl space-y-5">
+        <div class="relative z-10 px-6 py-6 sm:px-9 sm:py-8 max-w-4xl space-y-3.5">
           <div class="flex flex-wrap items-center gap-2">
             <span data-i18n="hero_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-gold)]">✦ DARK FANTASY ANTHOLOGY • @BLOODCHRONICLES</span>
             <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-950/55 px-2.5 py-0.5 font-mono-hud text-[10px] font-bold uppercase tracking-wider text-amber-200">
@@ -1200,28 +1202,39 @@
             </span>
           </div>
 
-          <h1 class="font-display-gothic text-3xl sm:text-5xl font-black uppercase tracking-wide leading-[1.1] gothic-title-metal">
+          <h1 class="font-display-gothic text-3xl sm:text-4xl lg:text-[42px] font-black uppercase tracking-wide leading-[1.06] gothic-title-metal">
             CHRONICLES OF <span class="block sm:inline">BONES &amp; BLOOD</span>
           </h1>
 
-          <div class="gothic-divider max-w-sm">
+          <div class="gothic-divider max-w-xs">
             <span>⚔️ 🩸 ⚔️</span>
           </div>
 
-          <p data-i18n="hero_desc" class="font-chronicle text-base sm:text-lg leading-relaxed text-[#f0e5d2] max-w-xl">
-            Where stories of old are reborn in darkness and fire. Original dark fantasy films with short summaries and direct links to watch on YouTube.
+          <p data-i18n="hero_desc" class="font-chronicle text-sm sm:text-base leading-relaxed text-[#f0e5d2] max-w-2xl">
+            Where stories of old are reborn in darkness and fire — 19 dark fantasy films, cursed kings, bloodlines, and ancient legends exclusively on YouTube.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button type="button" data-nav-section="mural" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
+          <!-- Anthology Status Bar -->
+          <div class="space-y-1 max-w-md">
+            <div class="flex items-center justify-between font-mono-hud text-[10px] font-bold">
+              <span data-i18n="catalog_bar_label" class="text-amber-100/85 uppercase">19 FILMS LIVE NOW • 4 DARK REALMS</span>
+              <span class="text-[var(--t-gold)]">3H 55M+</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-black/60 overflow-hidden border border-amber-500/30">
+              <div class="h-full rounded-full bg-gradient-to-r from-[var(--t-accent-deep)] via-[var(--t-accent-bright)] to-[var(--t-gold)]" style="width:100%"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="button" data-nav-section="mural" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider cursor-pointer">
               <span>⚔️</span>
-              <span data-i18n="hero_cta_universe">ENTER BLOOD CHRONICLES UNIVERSE</span>
+              <span data-i18n="hero_cta_universe">BLOOD CHRONICLES UNIVERSE</span>
             </button>
-            <button type="button" data-nav-section="map" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
+            <button type="button" data-nav-section="map" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider cursor-pointer">
               <span>🗺️</span>
               <span data-i18n="hero_cta_map">WORLD MAP</span>
             </button>
-            <a href="https://www.youtube.com/watch?v=uJV6RTlHOSQ" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
+            <a href="https://www.youtube.com/watch?v=uJV6RTlHOSQ" target="_blank" rel="noopener noreferrer" class="hud-btn-steel border-[#ff0033]/55 font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider">
               <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
               </svg>
@@ -1230,15 +1243,15 @@
           </div>
         </div>
 
-        <!-- Bottom Chronicle Scene Bar + 8-Jewel Scrubber -->
-        <div class="relative z-10 border-t border-amber-500/30 bg-[#110c15]/85 backdrop-blur-sm px-6 py-3 space-y-2.5">
+        <!-- Bottom Chronicle Scene Bar + 14-Jewel Scrubber -->
+        <div class="relative z-10 border-t border-amber-500/30 bg-[#110c15]/85 backdrop-blur-sm px-6 py-2.5 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="inline-flex items-center gap-1.5 rounded bg-red-950/75 border border-amber-500/50 px-2.5 py-0.5 text-[10px] text-amber-200 font-bold shrink-0">
                 <span id="hero-rec-dot" class="torch-pulse text-red-400">🩸</span>
                 <span>CHRONICLE</span>
               </span>
-              <span id="reel-scene-label" class="truncate text-amber-50 font-bold uppercase tracking-wider">KING ARTHUR: THE HOLY GRAIL CURSE</span>
+              <span id="reel-scene-label" class="truncate text-amber-50 font-bold uppercase tracking-wider">KING ARTHUR — CURSED SOVEREIGN OF CAMELOT</span>
             </div>
 
             <div class="flex items-center gap-1.5">
@@ -1248,13 +1261,13 @@
             </div>
           </div>
 
-          <div id="reel-scrubber" class="grid grid-cols-8 gap-2" aria-hidden="true"></div>
+          <div id="reel-scrubber" class="flex items-center gap-1" aria-hidden="true"></div>
         </div>
       </div>
 
       <!-- TWO-TONE BLOOD OATH COUNCIL (WARM GOLD VISITORS PLAQUE + DEEP CRIMSON ALLEGIANCE PANEL) -->
       <div class="hud-frame rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
-        <div class="bb-oath-left md:col-span-4 p-4 sm:p-5 flex md:flex-col items-center md:items-start justify-between gap-2">
+        <div class="bb-oath-left md:col-span-4 p-3.5 sm:p-4 flex md:flex-col items-center md:items-start justify-between gap-1.5">
           <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-[var(--t-gold)] font-bold">
             <span class="torch-pulse inline-block h-2 w-2 rounded-full bg-amber-400 shrink-0"></span>
             <span data-i18n="pulse_eyebrow">SITE VISITORS</span>
@@ -1265,7 +1278,7 @@
           </div>
         </div>
 
-        <div class="bb-oath-right md:col-span-8 p-4 sm:p-5 space-y-2.5">
+        <div class="bb-oath-right md:col-span-8 p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-amber-50 font-bold">
               <span class="text-red-400">🩸</span>
@@ -2068,8 +2081,9 @@
           hero_badge_live: '19 FILMS ON YOUTUBE',
           hero_eyebrow: '✦ DARK FANTASY ANTHOLOGY • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
-          hero_desc: 'Where stories of old are reborn in darkness and fire. Original dark fantasy films with short summaries and direct links to watch on YouTube.',
-          hero_cta_universe: 'ENTER BLOOD CHRONICLES UNIVERSE',
+          hero_desc: 'Where stories of old are reborn in darkness and fire — 19 dark fantasy films, cursed kings, bloodlines, and ancient legends exclusively on YouTube.',
+          catalog_bar_label: '19 FILMS LIVE NOW • 4 DARK REALMS',
+          hero_cta_universe: 'BLOOD CHRONICLES UNIVERSE',
           hero_cta_map: 'WORLD MAP',
           cta_watch_latest: 'WATCH LATEST ON YOUTUBE ↗',
           map_eyebrow: '🗺️ 4 DIVIDED REALMS • 19 CHRONICLES ON YOUTUBE',
@@ -2138,16 +2152,6 @@
           nav_home: 'INÍCIO',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
           nav_map: 'MAPA',
-          nav_characters: 'PERSONAJES',
-          char_eyebrow: '✦ CÓDICE OFICIAL DE PERSONAJES Y LEYENDAS OSCURAS • 14 FICHAS',
-          char_title: 'PERSONAJES Y LEYENDAS',
-          char_subtitle: 'Reyes malditos, cazadores Bloodborn, brujas ancestrales, señores oscuros y dioses de Egipto a lo largo de las 19 películas.',
-          filter_all: 'TODOS (14)',
-          filter_heroes: '👑 REYES Y CAZADORES (4)',
-          filter_witches: '🧙‍♀️ BRUJAS Y MALDICIONES (4)',
-          filter_lords: '🧛 SEÑORES OSCUROS (4)',
-          filter_egypt: '🏜️ EGIPTO (2)',
-          modal_close: '✕ CERRAR',
           nav_characters: 'PERSONAGENS',
           char_eyebrow: '✦ CÓDICE OFICIAL DE PERSONAGENS & LENDAS SOMBRIAS • 14 FICHAS',
           char_title: 'PERSONAGENS & LENDAS',
@@ -2162,8 +2166,9 @@
           hero_badge_live: '19 FILMES NO YOUTUBE',
           hero_eyebrow: '✦ ANTOLOGIA DARK FANTASY • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO NO YOUTUBE',
-          hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Filmes originais de dark fantasy com pequena descrição e link direto para assistir no YouTube.',
-          hero_cta_universe: 'ENTRAR NO BLOOD CHRONICLES UNIVERSE',
+          hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo — 19 filmes de dark fantasy, reis amaldiçoados, linhagens de sangue e lendas no YouTube.',
+          catalog_bar_label: '19 FILMES NO AR • 4 REINOS SOMBRIOS',
+          hero_cta_universe: 'BLOOD CHRONICLES UNIVERSE',
           hero_cta_map: 'MAPA DO MUNDO',
           cta_watch_latest: 'ASSISTIR ÚLTIMO NO YOUTUBE ↗',
           map_eyebrow: '🗺️ 4 REINOS DIVIDIDOS • 19 CRÔNICAS NO YOUTUBE',
@@ -2232,12 +2237,23 @@
           nav_home: 'INICIO',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
           nav_map: 'MAPA',
+          nav_characters: 'PERSONAJES',
+          char_eyebrow: '✦ CÓDICE OFICIAL DE PERSONAJES Y LEYENDAS OSCURAS • 14 FICHAS',
+          char_title: 'PERSONAJES Y LEYENDAS',
+          char_subtitle: 'Reyes malditos, cazadores Bloodborn, brujas ancestrales, señores oscuros y dioses de Egipto a lo largo de las 19 películas.',
+          filter_all: 'TODOS (14)',
+          filter_heroes: '👑 REYES Y CAZADORES (4)',
+          filter_witches: '🧙‍♀️ BRUJAS Y MALDICIONES (4)',
+          filter_lords: '🧛 SEÑORES OSCUROS (4)',
+          filter_egypt: '🏜️ EGIPTO (2)',
+          modal_close: '✕ CERRAR',
           nav_studio: 'QUIÉN SOY',
           hero_badge_live: '19 PELÍCULAS EN YOUTUBE',
           hero_eyebrow: '✦ ANTOLOGÍA DARK FANTASY • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO EN YOUTUBE',
-          hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Películas originales de fantasía oscura con breve descripción y enlace directo a YouTube.',
-          hero_cta_universe: 'ENTRAR A BLOOD CHRONICLES UNIVERSE',
+          hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego — 19 películas de fantasía oscura, reyes malditos, linajes de sangre y leyendas en YouTube.',
+          catalog_bar_label: '19 PELÍCULAS EN VIVO • 4 REINOS OSCUROS',
+          hero_cta_universe: 'BLOOD CHRONICLES UNIVERSE',
           hero_cta_map: 'MAPA DEL MUNDO',
           cta_watch_latest: 'VER ÚLTIMA EN YOUTUBE ↗',
           map_eyebrow: '🗺️ 4 REINOS DIVIDIDOS • 19 CRÓNICAS EN YOUTUBE',
@@ -3202,17 +3218,23 @@
       applyTheme(localStorage.getItem('cts_bones_theme') || 'crimson');
 
       // ============================================================
-      // 7. ECHOES STYLE LIVE 8-SCENE MOTION REEL + HUD CLOCK + SCRUBBER
+      // 7. ECHOES STYLE LIVE 14-SCENE TEXTLESS MOTION REEL + SCRUBBER
       // ============================================================
       const HERO_SCENES = [
-        { img: './assets/episodes/ep05_arthur_holy_grail.webp', label: { en: 'KING ARTHUR: THE HOLY GRAIL CURSE', pt: 'REI ARTHUR: A MALDIÇÃO DO SANTO GRAAL', es: 'REY ARTURO: LA MALDICIÓN DEL SANTO GRIAL' } },
-        { img: './assets/episodes/ep04_dracula_origin.webp', label: { en: 'DRACULA ORIGIN — THE BLOOD GOD', pt: 'ORIGEM DE DRÁCULA — O DEUS DO SANGUE', es: 'ORIGEN DE DRÁCULA — EL DIOS DE LA SANGRE' } },
-        { img: './assets/episodes/ep13_arthur_undead_ep6.webp', label: { en: 'BONE COLLECTOR vs MASTER OF THE UNDEAD', pt: 'COLECIONADOR DE OSSOS vs MESTRE DOS MORTOS-VIVOS', es: 'COLECCIONISTA DE HUESOS vs SEÑOR DE LOS NO-MUERTOS' } },
-        { img: './assets/episodes/ep06_little_red_p2.webp', label: { en: "LITTLE RED'S BLOOD PACT — PART II", pt: 'O PACTO DE SANGUE DE LITTLE RED — PARTE II', es: 'EL PACTO DE SANGRE DE LITTLE RED — PARTE II' } },
-        { img: './assets/episodes/ep16_arthur_excalibur_ep9.webp', label: { en: "EXCALIBUR'S AWAKENING — EPISODE 9", pt: 'O DESPERTAR DE EXCALIBUR — EPISÓDIO 9', es: 'EL DESPERTAR DE EXCALIBUR — EPISODIO 9' } },
-        { img: './assets/episodes/ep10_headless_horseman.webp', label: { en: 'HEADLESS HORSEMAN & MALIFRA', pt: 'CAVALEIRO SEM CABEÇA & MALIFRA', es: 'JINETE SIN CABEZA Y MALIFRA' } },
-        { img: './assets/episodes/ep09_scorpion_king.webp', label: { en: 'SCORPION KING: CURSE OF ANUBIS', pt: 'REI ESCORPIÃO: A MALDIÇÃO DE ANÚBIS', es: 'REY ESCORPIÓN: LA MALDICIÓN DE ANUBIS' } },
-        { img: './assets/episodes/ep19_devils_mother_full_movie.webp', label: { en: "DEVIL'S MOTHER — FULL MOVIE (1348)", pt: "DEVIL'S MOTHER — FILME COMPLETO (1348)", es: "DEVIL'S MOTHER — PELÍCULA COMPLETA (1348)" } }
+        { img: './assets/characters/bb_char_01.webp', label: { en: 'KING ARTHUR — CURSED SOVEREIGN OF CAMELOT', pt: 'REI ARTHUR — SOBERANO AMALDIÇOADO DE CAMELOT', es: 'REY ARTURO — SOBERANO MALDITO DE CAMELOT' } },
+        { img: './assets/characters/bb_char_09.webp', label: { en: 'DRACULA — THE BLOOD GOD OF CARPATHIA', pt: 'DRÁCULA — O DEUS DO SANGUE DA CARPÁTIA', es: 'DRÁCULA — EL DIOS DE LA SANGRE DE CARPATIA' } },
+        { img: './assets/characters/bb_char_02.webp', label: { en: 'THE BONE COLLECTOR — LORD OF THE UNDEAD', pt: 'COLECIONADOR DE OSSOS — SENHOR DOS MORTOS-VIVOS', es: 'COLECCIONISTA DE HUESOS — SEÑOR DE LOS NO-MUERTOS' } },
+        { img: './assets/characters/bb_char_03.webp', label: { en: 'LITTLE RED — BLOODBORN WITCH HUNTER', pt: 'LITTLE RED — CAÇADORA DE BRUXAS BLOODBORN', es: 'LITTLE RED — CAZADORA DE BRUJAS BLOODBORN' } },
+        { img: './assets/characters/bb_char_08.webp', label: { en: "DEVIL'S MOTHER — FULL MOVIE (1348)", pt: "DEVIL'S MOTHER — FILME COMPLETO (1348)", es: "DEVIL'S MOTHER — PELÍCULA COMPLETA (1348)" } },
+        { img: './assets/characters/bb_char_10.webp', label: { en: 'THE BLACK KNIGHT — ARMOURED JUGGERNAUT', pt: 'CAVALEIRO NEGRO — COLOSSO DE AÇO', es: 'CABALLERO NEGRO — COLOSO DE ACERO' } },
+        { img: './assets/characters/bb_char_06.webp', label: { en: 'MALIFRA — MOTHER OF ALL CURSES', pt: 'MALIFRA — MÃE DE TODAS AS MALDIÇÕES', es: 'MALIFRA — MADRE DE TODAS LAS MALDICIONES' } },
+        { img: './assets/characters/bb_char_12.webp', label: { en: 'HEADLESS HORSEMAN — RIDER OF THE BLACK FOREST', pt: 'CAVALEIRO SEM CABEÇA — FLORESTA NEGRA', es: 'JINETE SIN CABEZA — BOSQUE NEGRO' } },
+        { img: './assets/characters/bb_char_13.webp', label: { en: 'SCORPION KING — CURSE OF THE DESERT', pt: 'REI ESCORPIÃO — MALDIÇÃO DO DESERTO', es: 'REY ESCORPIÓN — MALDICIÓN DEL DESIERTO' } },
+        { img: './assets/characters/bb_char_14.webp', label: { en: 'ANUBIS & CLEOPATRA — SACRED SANDS', pt: 'ANÚBIS & CLEÓPATRA — AREIAS SAGRADAS', es: 'ANUBIS Y CLEOPATRA — ARENAS SAGRADAS' } },
+        { img: './assets/characters/bb_char_11.webp', label: { en: 'CAPTAIN HOOK — THE BLOOD CURSE AT SEA', pt: 'CAPITÃO GANCHO — MALDIÇÃO DE SANGUE NO MAR', es: 'CAPITÁN GARFIO — MALDICIÓN EN EL MAR' } },
+        { img: './assets/characters/bb_char_05.webp', label: { en: 'SNOW WHITE — BLOOD WITCH OF THE FOREST', pt: 'BRANCA DE NEVE — BRUXA DE SANGUE', es: 'BLANCANIEVES — BRUJA DE SANGRE' } },
+        { img: './assets/characters/bb_char_04.webp', label: { en: 'THOMAS — ELDER OF THE BLOODBORN ORDER', pt: 'THOMAS — ANCIÃO DA ORDEM BLOODBORN', es: 'THOMAS — ANCIANO DE LA ORDEN BLOODBORN' } },
+        { img: './assets/characters/bb_char_07.webp', label: { en: 'THE VENGEFUL WITCH — CURSED BLOODLINE', pt: 'A BRUXA VINGATIVA — LINHAGEM AMALDIÇOADA', es: 'LA BRUJA VENGATIVA — LINAJE MALDITO' } }
       ];
 
       const layerA = document.getElementById('reel-layer-a');

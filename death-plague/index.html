@@ -14,41 +14,57 @@
   <meta name="theme-color" content="#040807" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=5" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=7" />
   <style>
     :root,
     [data-theme="emerald"] {
-      --t-accent: #10b981;
-      --t-accent-rgb: 16, 185, 129;
-      --t-accent-soft: #34d399;
-      --t-accent-soft-rgb: 52, 211, 153;
-      --t-accent-deep: #065f46;
-      --t-bg-glow: rgba(16, 185, 129, 0.22);
+      --t-accent: #0f9d74;
+      --t-accent-rgb: 15, 157, 116;
+      --t-accent-soft: #5eead4;
+      --t-accent-soft-rgb: 94, 234, 212;
+      --t-accent-deep: #064e3b;
+      --t-brass: #c2ab78;
+      --t-brass-rgb: 194, 171, 120;
+      --t-parchment: #e5ece6;
+      --t-bg-glow: rgba(15, 157, 116, 0.24);
+      --t-mist-glow: rgba(194, 171, 120, 0.12);
     }
     [data-theme="amber"] {
-      --t-accent: #d97706;
-      --t-accent-rgb: 217, 119, 6;
+      --t-accent: #c77710;
+      --t-accent-rgb: 199, 119, 16;
       --t-accent-soft: #fbbf24;
       --t-accent-soft-rgb: 251, 191, 36;
-      --t-accent-deep: #78350f;
-      --t-bg-glow: rgba(217, 119, 6, 0.22);
+      --t-accent-deep: #6b3b09;
+      --t-brass: #e4c17a;
+      --t-brass-rgb: 228, 193, 122;
+      --t-parchment: #f0eadc;
+      --t-bg-glow: rgba(199, 119, 16, 0.24);
+      --t-mist-glow: rgba(251, 191, 36, 0.14);
     }
     [data-theme="crimson"] {
-      --t-accent: #dc2626;
-      --t-accent-rgb: 220, 38, 38;
+      --t-accent: #b91c1c;
+      --t-accent-rgb: 185, 28, 28;
       --t-accent-soft: #f87171;
       --t-accent-soft-rgb: 248, 113, 113;
-      --t-accent-deep: #7f1d1d;
-      --t-bg-glow: rgba(185, 28, 28, 0.22);
+      --t-accent-deep: #641114;
+      --t-brass: #cbb184;
+      --t-brass-rgb: 203, 177, 132;
+      --t-parchment: #f0e6e4;
+      --t-bg-glow: rgba(185, 28, 28, 0.24);
+      --t-mist-glow: rgba(203, 177, 132, 0.12);
     }
     [data-theme="slate"] {
-      --t-accent: #38bdf8;
-      --t-accent-rgb: 56, 189, 248;
+      --t-accent: #0284c7;
+      --t-accent-rgb: 2, 132, 199;
       --t-accent-soft: #7dd3fc;
       --t-accent-soft-rgb: 125, 211, 252;
       --t-accent-deep: #0c4a6e;
-      --t-bg-glow: rgba(56, 189, 248, 0.18);
+      --t-brass: #b5c3ce;
+      --t-brass-rgb: 181, 195, 206;
+      --t-parchment: #e4edf2;
+      --t-bg-glow: rgba(2, 132, 199, 0.22);
+      --t-mist-glow: rgba(125, 211, 252, 0.12);
     }
 
     * { box-sizing: border-box; }
@@ -57,13 +73,18 @@
       padding: 0;
       min-height: 100%;
       background: #040807;
-      color: #f1f5f9;
+      color: var(--t-parchment);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
 
     .font-gothic { font-family: 'Cinzel', Georgia, serif; }
-    .font-mono-hud { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .font-display-gothic { font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif; }
+    .font-chronicle { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-mono-hud {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.06em;
+    }
 
     /* Fullscreen Cinema Reel Backdrop (Ken Burns) */
     #ambient-reel {
@@ -81,7 +102,7 @@
       opacity: 0;
       transition: opacity 1.8s ease-in-out;
       will-change: transform, opacity;
-      filter: brightness(0.45) contrast(1.08) saturate(0.92);
+      filter: brightness(0.40) contrast(1.12) saturate(0.82);
     }
     .reel-layer.is-visible { opacity: 0.54; }
     .reel-layer.ken-a { animation: kenBurnsA 22s ease-in-out infinite alternate; }
@@ -103,78 +124,163 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 80% 55% at 50% 0%, var(--t-bg-glow), transparent 72%),
-        linear-gradient(180deg, rgba(4,8,7,0.74) 0%, rgba(4,8,7,0.86) 55%, rgba(4,8,7,0.97) 100%);
+        radial-gradient(ellipse 80% 50% at 50% 0%, var(--t-bg-glow), transparent 72%),
+        radial-gradient(ellipse 70% 45% at 50% 100%, var(--t-mist-glow), transparent 72%),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(2, 6, 5, 0.76) 100%),
+        linear-gradient(180deg, rgba(4,9,8,0.78) 0%, rgba(4,8,7,0.88) 55%, rgba(3,7,6,0.97) 100%);
     }
 
-    .hud-panel {
-      background: linear-gradient(160deg, rgba(10, 18, 16, 0.90), rgba(5, 10, 9, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
+    /* Drifting Plague Ash & Alchemical Spores Canvas */
+    #ash-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.75;
     }
+    body.motion-off #ash-canvas { opacity: 0.15; }
+
+    /* Engraved Plague Silver-Emerald Metallic Title */
+    .plague-title-metal {
+      background: linear-gradient(180deg, #f3faf6 0%, #c7dcd3 45%, var(--t-accent-soft) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.92));
+    }
+
+    /* Quarantine Stone & Oxidized Brass Codex Panels */
+    .hud-panel {
+      position: relative;
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(var(--t-accent-rgb), 0.10), transparent 65%),
+        linear-gradient(168deg, rgba(11, 21, 18, 0.94), rgba(5, 10, 9, 0.98));
+      border: 1px solid rgba(var(--t-brass-rgb), 0.28);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(var(--t-accent-soft-rgb), 0.16),
+        inset 0 0 0 3px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+    }
+    .hud-panel::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 16%;
+      right: 16%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--t-accent-soft-rgb), 0.72), transparent);
+      pointer-events: none;
+    }
+    .codex-corners::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(var(--t-brass-rgb), 0.14);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .plague-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--t-brass);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .plague-divider::before,
+    .plague-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--t-accent-soft-rgb), 0.5), transparent);
+    }
+
     .hud-btn-steel {
-      background: rgba(9, 16, 14, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e2e8f0;
-      transition: all 0.2s ease;
+      background: linear-gradient(180deg, rgba(14, 26, 22, 0.92), rgba(7, 14, 12, 0.96));
+      border: 1px solid rgba(var(--t-brass-rgb), 0.30);
+      color: #dce7e0;
+      box-shadow: inset 0 1px 0 rgba(210, 245, 232, 0.08), 0 4px 14px rgba(0, 0, 0, 0.48);
+      transition: all 0.22s ease;
     }
     .hud-btn-steel:hover {
-      border-color: rgba(var(--t-accent-soft-rgb), 0.7);
-      background: rgba(var(--t-accent-rgb), 0.16);
+      border-color: rgba(var(--t-accent-soft-rgb), 0.8);
+      background: linear-gradient(180deg, rgba(var(--t-accent-rgb), 0.28), rgba(8, 17, 14, 0.96));
       color: #ffffff;
+      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.22);
     }
     .btn-primary-accent {
-      background: linear-gradient(135deg, var(--t-accent), var(--t-accent-deep));
-      border: 1px solid rgba(var(--t-accent-soft-rgb), 0.55);
-      color: #ffffff;
-      box-shadow: 0 10px 30px rgba(var(--t-accent-rgb), 0.32);
+      background: linear-gradient(160deg, var(--t-accent) 0%, var(--t-accent-deep) 100%);
+      border: 1px solid rgba(var(--t-brass-rgb), 0.65);
+      color: #f4fbf7;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 10px 28px rgba(var(--t-accent-rgb), 0.38), inset 0 1px 0 rgba(209, 250, 229, 0.28);
       transition: all 0.22s ease;
     }
     .btn-primary-accent:hover {
-      filter: brightness(1.12);
+      filter: brightness(1.14);
       transform: translateY(-1px);
-      box-shadow: 0 14px 36px rgba(var(--t-accent-rgb), 0.45);
+      border-color: var(--t-accent-soft);
+      box-shadow: 0 14px 36px rgba(var(--t-accent-rgb), 0.52);
     }
 
+    .nav-section-link { color: #c4d5cc; }
+    .nav-section-link:hover { color: #f2fbf6; background: rgba(var(--t-accent-rgb), 0.12); }
     .nav-section-link.is-active {
       color: #ffffff;
-      background: rgba(var(--t-accent-rgb), 0.18);
-      border-color: rgba(var(--t-accent-soft-rgb), 0.55);
+      background: rgba(var(--t-accent-rgb), 0.24);
+      border-color: rgba(var(--t-brass-rgb), 0.62);
     }
     .nav-featured {
-      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.28), rgba(var(--t-accent-deep), 0.45));
-      border-color: rgba(var(--t-accent-soft-rgb), 0.65);
-      box-shadow: 0 0 20px rgba(var(--t-accent-rgb), 0.24);
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.34), rgba(var(--t-accent-deep), 0.62));
+      border-color: rgba(var(--t-brass-rgb), 0.72);
+      box-shadow: 0 0 20px rgba(var(--t-accent-rgb), 0.26);
     }
     .nav-featured:hover, .nav-featured.is-active {
-      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.45), rgba(var(--t-accent-deep), 0.65));
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.52), rgba(var(--t-accent-deep), 0.78));
       border-color: var(--t-accent-soft);
     }
 
-    .lang-btn { color: #94a3b8; transition: all 0.15s ease; }
-    .lang-btn.is-active { background: var(--t-accent); color: #ffffff; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
+    .lang-btn { color: #9ab0a5; transition: all 0.15s ease; }
+    .lang-btn.is-active {
+      background: linear-gradient(135deg, var(--t-accent), var(--t-accent-deep));
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: inset 0 0 0 1px rgba(var(--t-brass-rgb), 0.65);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
 
     .theme-dot {
-      border: 2px solid transparent;
+      border: 2px solid rgba(var(--t-brass-rgb), 0.35);
       transition: transform 0.18s ease, border-color 0.18s ease;
       cursor: pointer;
     }
-    .theme-dot:hover { transform: scale(1.15); }
-    .theme-dot.is-active { border-color: #ffffff; transform: scale(1.15); }
+    .theme-dot:hover { transform: scale(1.15); border-color: var(--t-accent-soft); }
+    .theme-dot.is-active { border-color: #ffffff; transform: scale(1.18); box-shadow: 0 0 10px rgba(var(--t-accent-soft-rgb), 0.65); }
     .theme-dot-rainbow {
-      background: conic-gradient(#10b981, #f59e0b, #ef4444, #38bdf8, #a855f7, #10b981);
+      background: conic-gradient(#0f9d74, #c77710, #b91c1c, #0284c7, #0f9d74);
     }
 
     .ep-card {
-      background: linear-gradient(165deg, rgba(11, 20, 18, 0.92), rgba(5, 10, 9, 0.97));
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: linear-gradient(170deg, rgba(13, 24, 21, 0.95), rgba(6, 12, 10, 0.98));
+      border: 1px solid rgba(var(--t-brass-rgb), 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .ep-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(var(--t-accent-soft-rgb), 0.55);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 28px rgba(var(--t-accent-rgb), 0.18);
+      border-color: rgba(var(--t-accent-soft-rgb), 0.75);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8), 0 0 28px rgba(var(--t-accent-rgb), 0.22);
+    }
+    .plague-roman-num {
+      font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+      background: linear-gradient(180deg, #effaf4 0%, var(--t-accent-soft) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.95));
     }
 
     .tab-panel { display: none; }
@@ -186,7 +292,7 @@
 
     .poll-bar-fill { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* Echoes of Skynet Style Hero Live Motion Reel + Scrubber */
+    /* Hero Live Chronicle Stage + Alchemical Scrubber */
     .hero-reel-img {
       position: absolute;
       inset: 0;
@@ -197,62 +303,51 @@
       transform: scale(1.04);
       transition: opacity 1.4s ease;
       will-change: transform, opacity;
+      filter: contrast(1.06) saturate(0.96);
     }
     .hero-reel-img.is-visible {
       opacity: 1;
       animation: kenBurnsA 18s ease-in-out infinite alternate;
     }
     body.motion-off .hero-reel-img.is-visible { animation: none !important; }
-    .hud-scan-beam {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(var(--t-accent-soft-rgb), 0.55), transparent);
-      opacity: 0.45;
-      pointer-events: none;
-      animation: scanSweep 9s linear infinite;
-    }
-    @keyframes scanSweep {
-      0%   { top: -4%; opacity: 0; }
-      10%  { opacity: 0.45; }
-      90%  { opacity: 0.45; }
-      100% { top: 104%; opacity: 0; }
-    }
-    .rec-dot { animation: recPulse 1.6s ease-in-out infinite; }
-    @keyframes recPulse {
+
+    .lantern-pulse { animation: lanternFlicker 2.6s ease-in-out infinite; }
+    @keyframes lanternFlicker {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 0.42; transform: scale(0.88); }
     }
     .reel-seg {
-      height: 4px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.16);
+      height: 5px;
+      border-radius: 2px;
+      background: rgba(var(--t-brass-rgb), 0.20);
+      border: 1px solid rgba(var(--t-brass-rgb), 0.18);
       overflow: hidden;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .reel-seg:hover { background: rgba(255, 255, 255, 0.32); transform: scaleY(1.4); }
+    .reel-seg:hover { background: rgba(var(--t-accent-soft-rgb), 0.45); transform: scaleY(1.35); }
     .reel-seg.is-active {
-      background: var(--t-accent-soft);
-      box-shadow: 0 0 10px rgba(var(--t-accent-rgb), 0.8);
+      background: linear-gradient(90deg, var(--t-accent-soft), var(--t-brass));
+      border-color: var(--t-accent-soft);
+      box-shadow: 0 0 12px rgba(var(--t-accent-rgb), 0.78);
     }
 
-    /* Season 1 / Season 2 Sub-Navigation Bar (Echoes of Skynet Style) */
+    /* Season 1 / Season 2 Sub-Navigation Bar */
     .universe-subtab {
-      color: #cbd5e1;
+      color: #bcd0c6;
       border: 1px solid transparent;
       transition: all 0.2s ease;
     }
     .universe-subtab:hover {
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(var(--t-accent-rgb), 0.12);
+      border-color: rgba(var(--t-brass-rgb), 0.30);
     }
     .universe-subtab.is-active {
       color: #ffffff;
-      background: rgba(var(--t-accent-rgb), 0.24);
-      border-color: rgba(var(--t-accent-soft-rgb), 0.65);
-      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.25);
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.36), rgba(var(--t-accent-deep), 0.65));
+      border-color: rgba(var(--t-brass-rgb), 0.75);
+      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.28);
     }
 
     /* Guaranteed Dead-Center Desktop Navigation + Clean Mobile Strip */
@@ -295,7 +390,7 @@
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #040807; }
-    ::-webkit-scrollbar-thumb { background: rgba(var(--t-accent-rgb), 0.45); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--t-brass), var(--t-accent)); border-radius: 99px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -306,9 +401,11 @@
     <div id="reel-layer-b" class="reel-layer ken-b"></div>
   </div>
   <div class="reel-overlay" aria-hidden="true"></div>
+  <!-- Drifting Plague Ash & Alchemical Spores -->
+  <canvas id="ash-canvas" aria-hidden="true"></canvas>
 
-  <!-- FIXED TOP NAVIGATION BAR (ECHOES OF SKYNET STYLE) -->
-  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#040908]/[0.92] backdrop-blur-md shadow-[0_6px_28px_rgba(0,0,0,0.72)]">
+  <!-- FIXED TOP NAVIGATION BAR (GOTHIC PLAGUE CODEX) -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-emerald-400/20 bg-[#050a08]/[0.94] backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.82)]">
     <div class="header-inner mx-auto max-w-[1440px] px-3 sm:px-5 py-2.5">
 
       <!-- Top-Left: VOLTAR Button + Crow Plague Doctor Avatar & Brand -->
@@ -319,15 +416,15 @@
         </a>
 
         <a href="#home" data-nav-section="home" class="flex items-center gap-2 shrink-0 group">
-          <div class="relative h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden rounded-full border-2 border-[rgba(var(--t-accent-soft-rgb),0.85)] bg-black shadow-md">
+          <div class="relative h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden rounded-full border-2 border-[var(--t-brass)] bg-black shadow-[0_0_14px_rgba(var(--t-accent-rgb),0.4)]">
             <img src="./assets/avatar.webp?v=2" alt="Death Plague Chronicles Crow emblem" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
           </div>
           <div class="shrink-0">
-            <div class="font-gothic whitespace-nowrap text-[11px] sm:text-xs xl:text-[13px] font-extrabold uppercase tracking-wide text-slate-100 group-hover:text-white">
+            <div class="font-gothic whitespace-nowrap text-[11px] sm:text-xs xl:text-[13px] font-black uppercase tracking-wider text-emerald-50 group-hover:text-white">
               DEATH PLAGUE
             </div>
-            <div class="font-mono-hud hidden sm:flex items-center gap-1.5 text-[10px] text-slate-400 whitespace-nowrap">
-              <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--t-accent)]"></span>
+            <div class="font-chronicle hidden sm:flex items-center gap-1.5 text-xs italic text-emerald-200/75 whitespace-nowrap">
+              <span class="text-[var(--t-brass)]">🕯️</span>
               <span>@DeathPlagueChronicles</span>
             </div>
           </div>
@@ -335,14 +432,14 @@
       </div>
 
       <!-- Desktop Navigation (Dead-Centered) -->
-      <nav aria-label="Main navigation" class="desktop-nav font-mono-hud text-xs">
-        <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">HOME</a>
-        <a href="#episodes" data-nav-section="episodes" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-black text-white transition">
-          <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)] animate-pulse shrink-0"></span>
+      <nav aria-label="Main navigation" class="desktop-nav font-mono-hud text-[11px] font-bold">
+        <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent transition">HOME</a>
+        <a href="#episodes" data-nav-section="episodes" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded border text-[11px] font-black text-emerald-50 transition">
+          <span class="text-[var(--t-brass)] text-xs leading-none">✦</span>
           <span data-i18n="nav_episodes">DEATH CHRONICLES UNIVERSE</span>
         </a>
-        <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">CHARACTERS</a>
-        <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">WHO I AM</a>
+        <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">CHARACTERS</a>
+        <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">WHO I AM</a>
       </nav>
 
       <!-- Top-Right Utility Controls -->
@@ -354,49 +451,49 @@
         </a>
 
         <!-- Language Switcher -->
-        <div id="lang-switcher" class="flex h-8 items-center gap-0.5 rounded border border-white/15 bg-black/60 p-0.5 font-mono-hud text-[10px] sm:text-[11px] font-bold shrink-0">
+        <div id="lang-switcher" class="flex h-8 items-center gap-0.5 rounded border border-emerald-400/25 bg-[#07110e]/90 p-0.5 font-mono-hud text-[10px] sm:text-[11px] font-bold shrink-0">
           <button type="button" data-lang-pick="en" class="lang-btn is-active rounded px-1.5 sm:px-2 py-1">EN</button>
           <button type="button" data-lang-pick="pt" class="lang-btn rounded px-1.5 sm:px-2 py-1">PT</button>
           <button type="button" data-lang-pick="es" class="lang-btn rounded px-1.5 sm:px-2 py-1">ES</button>
         </div>
 
         <!-- Motion Toggle -->
-        <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden md:flex h-8 items-center gap-1.5 rounded px-2 text-[11px] whitespace-nowrap shrink-0 cursor-pointer">
-          <span id="reel-dot" class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)]"></span>
+        <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden md:flex h-8 items-center gap-1.5 rounded px-2 text-[10px] font-bold whitespace-nowrap shrink-0 cursor-pointer">
+          <span id="reel-dot" class="lantern-pulse inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)]"></span>
           <span id="label-reel">MOTION: ON</span>
         </button>
 
-        <!-- 5-Track Gothic Plague Soundtrack + Volume (Echoes of Skynet Style) -->
-        <div id="music-controls" class="flex h-8 items-center rounded border border-white/15 bg-black/60 overflow-hidden font-mono-hud text-[11px] shrink-0">
-          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap cursor-pointer" title="Toggle soundtrack">
+        <!-- 5-Track Gothic Plague Soundtrack + Volume -->
+        <div id="music-controls" class="flex h-8 items-center rounded border border-emerald-400/25 bg-[#07110e]/90 overflow-hidden font-mono-hud text-[10px] font-bold shrink-0">
+          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-emerald-50 hover:bg-emerald-500/15 hover:text-white transition whitespace-nowrap cursor-pointer" title="Toggle soundtrack">
             <span id="sound-icon">🔊</span>
             <span id="label-sound" class="hidden sm:inline">MUSIC: ON</span>
           </button>
-          <button id="btn-vol-down" type="button" class="flex h-full items-center justify-center border-l border-white/15 px-2 text-sm font-black leading-none text-slate-200 hover:bg-white/15 hover:text-white active:bg-white/25 transition cursor-pointer select-none" title="Volume -10%" aria-label="Decrease volume">−</button>
+          <button id="btn-vol-down" type="button" class="flex h-full items-center justify-center border-l border-emerald-400/20 px-2 text-sm font-black leading-none text-emerald-100 hover:bg-emerald-500/20 hover:text-white active:bg-emerald-500/30 transition cursor-pointer select-none" title="Volume -10%" aria-label="Decrease volume">−</button>
           <span id="label-vol-pct" class="inline-flex items-center justify-center min-w-[36px] px-1 text-[10px] font-bold text-[var(--t-accent-soft)] tabular-nums select-none">60%</span>
-          <button id="btn-vol-up" type="button" class="flex h-full items-center justify-center border-l border-white/15 px-2 text-sm font-black leading-none text-slate-200 hover:bg-white/15 hover:text-white active:bg-white/25 transition cursor-pointer select-none" title="Volume +10%" aria-label="Increase volume">+</button>
+          <button id="btn-vol-up" type="button" class="flex h-full items-center justify-center border-l border-emerald-400/20 px-2 text-sm font-black leading-none text-emerald-100 hover:bg-emerald-500/20 hover:text-white active:bg-emerald-500/30 transition cursor-pointer select-none" title="Volume +10%" aria-label="Increase volume">+</button>
         </div>
 
-        <!-- 4 Themes + Rainbow -->
-        <div class="flex h-8 items-center gap-1.5 rounded border border-white/15 bg-black/60 px-2 shrink-0">
-          <button type="button" data-theme-pick="emerald" class="theme-dot is-active hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#10b981]" title="Plague Emerald"></button>
-          <button type="button" data-theme-pick="amber" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#d97706]" title="Lantern Amber"></button>
-          <button type="button" data-theme-pick="crimson" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#dc2626]" title="Blood Plague"></button>
-          <button type="button" data-theme-pick="slate" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#38bdf8]" title="Storm Steel"></button>
-          <button type="button" data-theme-pick="rainbow" class="theme-dot theme-dot-rainbow h-3.5 w-3.5 rounded-full" title="Auto Cycle Themes"></button>
+        <!-- 4 Gothic Plague Themes + Rainbow -->
+        <div class="flex h-8 items-center gap-1.5 rounded border border-emerald-400/25 bg-[#07110e]/90 px-2 shrink-0">
+          <button type="button" data-theme-pick="emerald" class="theme-dot is-active hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#0f9d74]" title="Plague Emerald"></button>
+          <button type="button" data-theme-pick="amber" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#c77710]" title="Lantern Amber"></button>
+          <button type="button" data-theme-pick="crimson" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#b91c1c]" title="Blood Plague"></button>
+          <button type="button" data-theme-pick="slate" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#0284c7]" title="Storm Steel"></button>
+          <button type="button" data-theme-pick="rainbow" class="theme-dot theme-dot-rainbow h-3.5 w-3.5 rounded-full" title="Auto Cycle Realms"></button>
         </div>
       </div>
     </div>
 
     <!-- Mobile Navigation Strip (Centered on mobile/tablet, hidden on desktop) -->
-    <nav aria-label="Mobile navigation" class="mobile-nav-strip border-t border-white/10 px-3 py-2 font-mono-hud text-xs">
-      <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">HOME</a>
-      <a href="#episodes" data-nav-section="episodes" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border text-xs font-black text-white">
-        <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)] animate-pulse"></span>
+    <nav aria-label="Mobile navigation" class="mobile-nav-strip border-t border-emerald-400/20 px-3 py-2 font-mono-hud text-[11px] font-bold">
+      <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-emerald-500/5">HOME</a>
+      <a href="#episodes" data-nav-section="episodes" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border text-[11px] font-black text-emerald-50">
+        <span class="text-[var(--t-brass)]">✦</span>
         <span data-i18n="nav_episodes">DEATH CHRONICLES UNIVERSE</span>
       </a>
-      <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">CHARACTERS</a>
-      <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">WHO I AM</a>
+      <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-emerald-500/5">CHARACTERS</a>
+      <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-emerald-500/5">WHO I AM</a>
     </nav>
   </header>
 
@@ -406,71 +503,71 @@
     <!-- ==================== TAB 1: HOME ==================== -->
     <section id="tab-home" data-tab-panel="home" class="tab-panel is-active space-y-8">
 
-      <!-- SECTION 1: HERO WITH LIVE 8-SCENE MOTION REEL (EXACT ECHOES OF SKYNET STYLE) -->
-      <div id="hero-reel-card" class="hud-panel relative overflow-hidden rounded-lg">
-        <!-- Double-Buffered Motion Reel Stage -->
+      <!-- SECTION 1: GOTHIC PLAGUE CODEX HERO STAGE -->
+      <div id="hero-reel-card" class="hud-panel codex-corners relative overflow-hidden rounded-xl">
+        <!-- Double-Buffered Live Chronicle Stage -->
         <div id="hero-reel-stage" class="absolute inset-0 overflow-hidden bg-black">
-          <img id="hero-reel-a" src="./assets/reel/reel_01.webp" alt="Death Plague Chronicles cinema reel" class="hero-reel-img is-visible" />
+          <img id="hero-reel-a" src="./assets/reel/reel_01.webp" alt="Death Plague Chronicles gothic showcase" class="hero-reel-img is-visible" />
           <img id="hero-reel-b" src="./assets/reel/reel_02.webp" alt="" class="hero-reel-img" />
-          <div class="absolute inset-0 bg-gradient-to-r from-[#040807]/[0.94] via-[#040807]/[0.72] to-[#040807]/25"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#040807]/[0.92] via-transparent to-[#040807]/45"></div>
-          <div class="hud-scan-beam"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#040907]/[0.95] via-[#06100d]/[0.76] to-[#040907]/25"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#040807]/[0.96] via-transparent to-[#040807]/55"></div>
         </div>
 
-        <!-- Top Telemetry Strip -->
-        <div class="relative z-10 flex items-center justify-between gap-2 border-b border-white/10 bg-black/45 px-5 py-2 font-mono-hud text-xs text-slate-300">
+        <!-- Top Quarantine Codex Crest Bar -->
+        <div class="relative z-10 flex items-center justify-between gap-2 border-b border-emerald-400/20 bg-[#050b09]/75 backdrop-blur-sm px-5 py-2.5 font-mono-hud text-[11px] text-emerald-100/85">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-[var(--t-accent-soft)] font-semibold">PLAGUE.OPTICS // ONLINE</span>
-            <span class="hidden sm:inline text-slate-400">@DeathPlagueChronicles</span>
-            <span class="hidden md:inline-flex items-center gap-1.5 rounded border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span data-i18n="hero_badge">SEASON 1 • IN PRODUCTION</span>
+            <span class="text-[var(--t-brass)] font-bold">🕯️ QUARANTINE CODEX</span>
+            <span class="hidden sm:inline text-emerald-200/50">•</span>
+            <span class="hidden sm:inline font-chronicle italic text-sm text-emerald-100/80 tracking-normal">@DeathPlagueChronicles</span>
+            <span class="hidden md:inline-flex items-center gap-1.5 rounded border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200">
+              <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
+              <span data-i18n="hero_badge">SEASON 1 • 12 EPISODES</span>
             </span>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <button id="btn-track-next" type="button" class="inline-flex items-center gap-1.5 rounded border border-white/15 bg-black/60 px-2 py-0.5 text-[10px] font-bold text-emerald-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Next soundtrack">
-              <span>♪</span>
-              <span id="track-name-display" class="max-w-[130px] sm:max-w-none truncate">BLACK DEATH BELLS</span>
-              <span class="text-slate-400">⏭</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-track-next" type="button" class="inline-flex items-center gap-1.5 rounded border border-emerald-400/35 bg-[#07120f]/85 px-2.5 py-1 text-[10px] font-bold text-emerald-200 hover:border-[var(--t-accent-soft)] hover:bg-emerald-500/15 hover:text-white transition cursor-pointer" title="Next soundtrack">
+              <span class="text-[var(--t-brass)]">♪</span>
+              <span id="track-name-display" class="max-w-[135px] sm:max-w-none truncate">BLACK DEATH BELLS</span>
+              <span class="text-emerald-300/70">⏭</span>
             </button>
-            <span id="hud-clock" class="text-[var(--t-accent-soft)] tabular-nums">00:00:00</span>
           </div>
         </div>
 
         <!-- Hero Main Copy -->
-        <div class="relative z-10 px-5 py-10 sm:px-9 sm:py-14 max-w-2xl space-y-5">
-          <div class="inline-flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">
-            <span data-i18n="hero_eyebrow">// CLEVER TALES STUDIOS • CROW — THE PLAGUE DOCTOR</span>
+        <div class="relative z-10 px-6 py-11 sm:px-10 sm:py-16 max-w-2xl space-y-5">
+          <div class="inline-flex items-center gap-2 font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-brass)]">
+            <span data-i18n="hero_eyebrow">✦ CLEVER TALES STUDIOS • CROW — THE PLAGUE DOCTOR</span>
           </div>
 
-          <h1 class="font-gothic text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.06] text-white">
-            DEATH PLAGUE <span class="text-[var(--t-accent-soft)]">CHRONICLES</span>
+          <h1 class="font-display-gothic text-3xl sm:text-5xl font-black uppercase tracking-wide leading-[1.08] plague-title-metal">
+            DEATH PLAGUE <span class="block sm:inline">CHRONICLES</span>
           </h1>
 
-          <p data-i18n="hero_desc" class="text-sm sm:text-base leading-relaxed text-slate-200 max-w-xl">
+          <div class="plague-divider max-w-sm">
+            <span>🕯️</span>
+          </div>
+
+          <p data-i18n="hero_desc" class="font-chronicle text-lg sm:text-xl leading-relaxed text-[#dbe8e0] max-w-xl">
             From the rain-soaked ruins of a fallen kingdom rises Crow — the Plague Doctor. Alongside his loyal wolfhound Rufus, the enigmatic woman of the final fortress, and the silver Husky, he walks into the plague that ended the world.
           </p>
 
           <!-- Production Progress Bar -->
           <div class="space-y-1.5 max-w-md">
-            <div class="flex items-center justify-between font-mono-hud text-[11px]">
-              <span data-i18n="prod_label" class="text-slate-300 font-bold uppercase">SEASON 1 PRODUCTION PROGRESS</span>
-              <span data-i18n="prod_pct_label" class="text-[var(--t-accent-soft)] font-bold">78% • FINAL CUTS</span>
+            <div class="flex items-center justify-between font-mono-hud text-[10px] font-bold">
+              <span data-i18n="prod_label" class="text-emerald-100/80 uppercase">SEASON 1 • 12 CHAPTERS IN PRODUCTION</span>
+              <span data-i18n="prod_pct_label" class="text-[var(--t-accent-soft)]">XII EPISODES</span>
             </div>
-            <div class="h-2 w-full rounded-full bg-white/10 overflow-hidden border border-white/10">
-              <div class="h-full rounded-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-teal-300" style="width:78%"></div>
+            <div class="h-2 w-full rounded-full bg-black/60 overflow-hidden border border-emerald-400/25">
+              <div class="h-full rounded-full bg-gradient-to-r from-[var(--t-accent-deep)] via-[var(--t-accent)] to-[var(--t-brass)]" style="width:78%"></div>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-3 pt-2">
             <button type="button" data-nav-section="episodes" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase cursor-pointer">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="12" cy="12" r="9" />
-                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
-              </svg>
-              <span data-i18n="cta_episodes">VIEW SEASON 1 EPISODES</span>
+              <span>🕯️</span>
+              <span data-i18n="cta_episodes">VIEW SEASON 1 (12 EPISODES)</span>
             </button>
-            <a href="https://www.youtube.com/@DeathPlagueChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-semibold tracking-wider uppercase border-[rgba(var(--t-accent-rgb),0.55)]">
+            <a href="https://www.youtube.com/@DeathPlagueChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-bold tracking-wider uppercase">
               <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
               </svg>
@@ -479,75 +576,75 @@
           </div>
         </div>
 
-        <!-- Bottom Live Cinema Feed Bar + 8-Scene Scrubber -->
-        <div class="relative z-10 border-t border-white/10 bg-black/60 backdrop-blur-sm px-5 py-2.5 space-y-2">
+        <!-- Bottom Chronicle Scene Bar + 8-Vial Scrubber -->
+        <div class="relative z-10 border-t border-emerald-400/20 bg-[#050b09]/80 backdrop-blur-sm px-5 py-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="inline-flex items-center gap-1.5 rounded bg-[rgba(var(--t-accent-rgb),0.22)] border border-[rgba(var(--t-accent-soft-rgb),0.45)] px-2 py-0.5 text-[var(--t-accent-soft)] font-bold shrink-0">
-                <span id="hero-rec-dot" class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-[var(--t-accent-soft)]"></span>
-                REC
+              <span class="inline-flex items-center gap-1.5 rounded bg-[rgba(var(--t-accent-rgb),0.24)] border border-emerald-400/40 px-2.5 py-0.5 text-[10px] text-emerald-200 font-bold shrink-0">
+                <span id="hero-rec-dot" class="lantern-pulse text-[var(--t-brass)]">✦</span>
+                <span>CODEX</span>
               </span>
-              <span id="reel-scene-label" class="truncate text-white font-bold uppercase tracking-wider">THE PLAGUE DOCTOR AWAKENS</span>
+              <span id="reel-scene-label" class="truncate text-emerald-50 font-bold uppercase tracking-wider">THE PLAGUE DOCTOR AWAKENS</span>
             </div>
 
             <div class="flex items-center gap-1.5">
-              <button id="btn-reel-prev" type="button" class="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-slate-300 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Previous scene">◂</button>
-              <button id="btn-reel-playpause" type="button" class="rounded border border-white/15 bg-white/5 px-2.5 py-0.5 text-slate-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer">PAUSE</button>
-              <button id="btn-reel-next" type="button" class="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-slate-300 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Next scene">▸</button>
+              <button id="btn-reel-prev" type="button" class="rounded border border-emerald-400/30 bg-[#081410] px-2.5 py-0.5 text-emerald-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Previous scene">◂</button>
+              <button id="btn-reel-playpause" type="button" class="rounded border border-emerald-400/30 bg-[#081410] px-3 py-0.5 text-[10px] font-bold text-emerald-100 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer">PAUSE</button>
+              <button id="btn-reel-next" type="button" class="rounded border border-emerald-400/30 bg-[#081410] px-2.5 py-0.5 text-emerald-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Next scene">▸</button>
             </div>
           </div>
 
-          <div id="reel-scrubber" class="grid grid-cols-8 gap-1.5" aria-hidden="true"></div>
+          <div id="reel-scrubber" class="grid grid-cols-8 gap-2" aria-hidden="true"></div>
         </div>
       </div>
 
-      <!-- COMPACT VISITOR COUNTER + CHARACTER HYPE POLL (EXACT ECHOES OF SKYNET STYLE) -->
-      <div class="hud-panel rounded-lg bg-[#050c0a]/95 p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-        <div class="md:col-span-4 flex md:flex-col items-center md:items-start justify-between gap-2 md:border-r md:border-white/10 md:pr-4">
-          <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-emerald-300 font-bold">
-            <span class="rec-dot inline-block h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
-            <span data-i18n="pulse_eyebrow">PLAGUE ARCHIVE • LIVE PULSE</span>
+      <!-- QUARANTINE LEDGER: VISITOR COUNTER + CHARACTER HYPE POLL -->
+      <div class="hud-panel rounded-xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-4 flex md:flex-col items-center md:items-start justify-between gap-2 md:border-r md:border-emerald-400/20 md:pr-5">
+          <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-[var(--t-brass)] font-bold">
+            <span class="lantern-pulse inline-block h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span data-i18n="pulse_eyebrow">SITE VISITORS</span>
           </div>
-          <div class="flex items-baseline gap-2">
-            <span id="visit-counter" class="font-mono-hud text-2xl sm:text-3xl font-black tracking-tight text-white tabular-nums">---</span>
-            <span data-i18n="pulse_visitors" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">SURVIVORS ENTERED</span>
+          <div class="flex items-baseline gap-2.5">
+            <span id="visit-counter" class="font-display-gothic text-2xl sm:text-3xl font-black tracking-tight text-emerald-50 tabular-nums">---</span>
+            <span data-i18n="pulse_visitors" class="font-mono-hud text-[10px] uppercase tracking-wider text-emerald-200/70">SURVIVORS ENTERED</span>
           </div>
         </div>
 
-        <div class="md:col-span-8 space-y-2">
+        <div class="md:col-span-8 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-white font-bold">
-              <span class="text-[var(--t-accent-soft)]">//</span>
+            <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-emerald-50 font-bold">
+              <span class="text-[var(--t-brass)]">🕯️</span>
               <span data-i18n="poll_question">WHO ARE YOU MOST HYPED TO WATCH? (1 VOTE PER VISITOR)</span>
             </div>
-            <div id="poll-status" class="font-mono-hud text-[10px] font-bold uppercase text-[var(--t-accent-soft)]"></div>
+            <div id="poll-status" class="font-mono-hud text-[10px] font-bold uppercase text-[var(--t-brass)]"></div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <button type="button" data-vote="crow" class="poll-choice hud-btn-steel rounded px-3 py-2 text-left cursor-pointer">
-              <div class="flex items-center justify-between text-xs font-bold">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" data-vote="crow" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
+              <div class="flex items-center justify-between font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_crow">🕯️ CROW (PLAGUE DOC)</span>
                 <span id="pct-crow" class="font-mono-hud text-[var(--t-accent-soft)] tabular-nums">—</span>
               </div>
-              <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-emerald-400/20 overflow-hidden">
                 <div id="bar-crow" class="poll-bar-fill h-full bg-emerald-400" style="width:0%"></div>
               </div>
             </button>
-            <button type="button" data-vote="woman" class="poll-choice hud-btn-steel rounded px-3 py-2 text-left cursor-pointer">
-              <div class="flex items-center justify-between text-xs font-bold">
+            <button type="button" data-vote="woman" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
+              <div class="flex items-center justify-between font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_woman">🗡️ FINAL EP. WOMAN</span>
-                <span id="pct-woman" class="font-mono-hud text-[var(--t-accent-soft)] tabular-nums">—</span>
+                <span id="pct-woman" class="font-mono-hud text-amber-300 tabular-nums">—</span>
               </div>
-              <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-emerald-400/20 overflow-hidden">
                 <div id="bar-woman" class="poll-bar-fill h-full bg-amber-400" style="width:0%"></div>
               </div>
             </button>
-            <button type="button" data-vote="pack" class="poll-choice hud-btn-steel rounded px-3 py-2 text-left cursor-pointer">
-              <div class="flex items-center justify-between text-xs font-bold">
+            <button type="button" data-vote="pack" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
+              <div class="flex items-center justify-between font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_pack">🐺 RUFUS &amp; HUSKY</span>
-                <span id="pct-pack" class="font-mono-hud text-[var(--t-accent-soft)] tabular-nums">—</span>
+                <span id="pct-pack" class="font-mono-hud text-teal-200 tabular-nums">—</span>
               </div>
-              <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                <div id="bar-pack" class="poll-bar-fill h-full bg-sky-400" style="width:0%"></div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-emerald-400/20 overflow-hidden">
+                <div id="bar-pack" class="poll-bar-fill h-full bg-teal-300" style="width:0%"></div>
               </div>
             </button>
           </div>
@@ -555,14 +652,14 @@
       </div>
 
       <!-- OFFICIAL FIRST-LOOK STILLS GALLERY -->
-      <div class="space-y-4">
-        <div class="flex items-end justify-between gap-4">
+      <div class="space-y-4 pt-1">
+        <div class="flex items-end justify-between gap-4 border-b border-emerald-400/20 pb-4">
           <div>
-            <div data-i18n="gallery_eyebrow" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// OFFICIAL FIRST-LOOK PRODUCTION FRAMES</div>
-            <h2 data-i18n="gallery_title" class="font-gothic text-2xl sm:text-3xl font-black text-white mt-0.5">INSIDE THE PLAGUE REALM</h2>
+            <div data-i18n="gallery_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-brass)]">✦ OFFICIAL FIRST-LOOK PRODUCTION FRAMES</div>
+            <h2 data-i18n="gallery_title" class="font-display-gothic text-2xl sm:text-3xl font-black plague-title-metal mt-0.5">INSIDE THE PLAGUE REALM</h2>
           </div>
-          <button type="button" data-nav-section="episodes" class="hud-btn-steel font-mono-hud text-[11px] font-bold uppercase tracking-wider rounded px-3 py-2 cursor-pointer">
-            <span data-i18n="see_episodes">EPISODES →</span>
+          <button type="button" data-nav-section="episodes" class="hud-btn-steel font-mono-hud text-[11px] font-bold uppercase tracking-wider rounded px-3.5 py-2 cursor-pointer">
+            <span data-i18n="see_episodes">12 EPISODES →</span>
           </button>
         </div>
 
@@ -571,20 +668,20 @@
 
     </section>
 
-    <!-- ==================== TAB 2: FILMS & EPISODES (EXACT ECHOES OF SKYNET ROW STYLE) ==================== -->
+    <!-- ==================== TAB 2: DEATH CHRONICLES UNIVERSE — SEASON 1 (12 EPISODES) ==================== -->
     <section id="tab-episodes" data-tab-panel="episodes" class="tab-panel space-y-5">
 
-      <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-emerald-400/20 pb-5">
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2">
-            <p data-i18n="ep_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// SEASON 1 OFFICIAL LINEUP • CROW</p>
-            <a href="https://www.youtube.com/@DeathPlagueChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[11px] font-black uppercase text-white hover:bg-[#ff0033] transition">
+            <p data-i18n="ep_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-brass)]">✦ SEASON 1 OFFICIAL LINEUP • 12 EPISODES • CROW</p>
+            <a href="https://www.youtube.com/@DeathPlagueChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-50 hover:bg-[#ff0033] transition">
               <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
               <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
             </a>
           </div>
-          <h2 data-i18n="ep_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">DEATH CHRONICLES UNIVERSE</h2>
-          <p data-i18n="ep_subtitle" class="text-sm text-slate-300 max-w-3xl">Episodes listed in sequence from first to last — every episode redirects directly to YouTube upon release.</p>
+          <h2 data-i18n="ep_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">DEATH CHRONICLES UNIVERSE</h2>
+          <p data-i18n="ep_subtitle" class="font-chronicle text-base sm:text-lg text-[#d2e2d8] max-w-3xl">All 12 Season 1 chapters prepared in sequence from Episode I to XII — every slot redirects directly to YouTube upon release.</p>
         </div>
         <a href="https://www.youtube.com/@DeathPlagueChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
@@ -592,53 +689,54 @@
         </a>
       </div>
 
-      <!-- Season Sub-Navigation Bar: Season 1 › Season 2 (Coming Soon) -->
-      <div id="death-season-subtabs" role="tablist" aria-label="Death Plague Chronicles Seasons" class="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-[#040a08]/90 p-1.5 font-mono-hud text-xs">
-        <button type="button" role="tab" aria-selected="true" data-season-tab="season1" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+      <!-- Season Sub-Navigation Bar: Season 1 (12 Episodes) › Season 2 (Coming Soon) -->
+      <div id="death-season-subtabs" role="tablist" aria-label="Death Plague Chronicles Seasons" class="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-400/25 bg-[#07110e]/92 p-2 font-mono-hud text-[11px]">
+        <button type="button" role="tab" aria-selected="true" data-season-tab="season1" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
+          <span class="text-[var(--t-brass)]">✦</span>
           <span data-i18n="season_tab_1">SEASON 1</span>
+          <span class="rounded border border-emerald-400/40 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-200">12</span>
         </button>
-        <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
-        <button type="button" role="tab" aria-selected="false" data-season-tab="season2" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <span aria-hidden="true" class="hidden sm:inline text-emerald-300/40 font-bold select-none">›</span>
+        <button type="button" role="tab" aria-selected="false" data-season-tab="season2" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
           <span data-i18n="season_tab_2">SEASON 2</span>
-          <span class="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-300" data-i18n="season_coming_soon">COMING SOON</span>
+          <span class="rounded border border-emerald-400/25 bg-black/45 px-1.5 py-0.5 text-[10px] font-bold text-emerald-100/75" data-i18n="season_coming_soon">COMING SOON</span>
         </button>
       </div>
 
-      <!-- SUB-PANEL 1: SEASON 1 -->
+      <!-- SUB-PANEL 1: SEASON 1 (12 EPISODE SLOTS) -->
       <div id="death-panel-season1" class="space-y-4">
-        <div class="hud-panel rounded-lg p-4 sm:p-5 bg-[#050c0a]/95 space-y-3">
-          <div class="flex flex-wrap items-center gap-2 font-mono-hud text-xs">
-            <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/60 bg-emerald-500/20 px-2.5 py-1 font-bold uppercase text-emerald-100">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
-              <span data-i18n="s1_banner_status">SEASON 1: CROW — FINAL CUTS IN PROGRESS</span>
-            </span>
-          </div>
+        <div class="hud-panel rounded-xl p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
-            <span data-i18n="s1_summary_line" class="text-slate-200 font-bold uppercase">EP. 01 READY • SEASON 1 FULL LINEUP • EXCLUSIVE ON YOUTUBE</span>
-            <span class="rounded border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-0.5 text-emerald-300 font-black">78%</span>
+            <span class="inline-flex items-center gap-1.5 rounded border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 font-bold uppercase text-emerald-100">
+              <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
+              <span data-i18n="s1_banner_status">SEASON 1: CROW — 12 EPISODES LINEUP</span>
+            </span>
+            <span class="rounded border border-emerald-400/45 bg-emerald-500/15 px-2.5 py-0.5 text-emerald-200 font-black">I – XII (12 EPISODES)</span>
           </div>
-          <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
-            <div class="h-full bg-emerald-400 transition-all duration-500" style="width: 78%;"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[11px]">
+            <span data-i18n="s1_summary_line" class="text-emerald-100/85 font-bold uppercase">12 EPISODE SLOTS READY • EP. 01 TO EP. 12 • EXCLUSIVE ON YOUTUBE</span>
+          </div>
+          <div class="h-2 w-full overflow-hidden rounded-full bg-black/60 border border-emerald-400/20">
+            <div class="h-full bg-gradient-to-r from-[var(--t-accent-deep)] via-[var(--t-accent)] to-[var(--t-brass)] transition-all duration-500" style="width: 100%;"></div>
           </div>
         </div>
 
-        <div id="episodes-grid" class="space-y-3"></div>
+        <div id="episodes-grid" class="space-y-3.5"></div>
       </div>
 
       <!-- SUB-PANEL 2: SEASON 2 (COMING SOON) -->
       <div id="death-panel-season2" class="hidden">
-        <div class="hud-panel rounded-lg p-6 sm:p-10 bg-[#050c0a]/95 text-center space-y-4 border-emerald-500/35">
-          <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/60 bg-amber-500/15 px-3.5 py-1 font-mono-hud text-xs font-black uppercase tracking-wider text-amber-200">
-            <span class="h-2 w-2 rounded-full bg-amber-300 animate-pulse"></span>
+        <div class="hud-panel codex-corners rounded-xl p-6 sm:p-10 text-center space-y-4">
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/55 bg-amber-500/15 px-3.5 py-1 font-mono-hud text-xs font-bold uppercase tracking-wider text-amber-200">
+            <span class="lantern-pulse h-2 w-2 rounded-full bg-amber-300"></span>
             <span data-i18n="s2_badge">IN PRE-PRODUCTION • COMING SOON</span>
           </span>
-          <h3 data-i18n="s2_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">DEATH PLAGUE CHRONICLES — SEASON 2</h3>
-          <p data-i18n="s2_desc" class="mx-auto max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-            Following the finale of Season 1, Crow, Rufus, the Husky, and the survivors of the Black Fortress return for new dark gothic chapters — exclusively on YouTube.
+          <h3 data-i18n="s2_title" class="font-display-gothic text-2xl sm:text-3xl font-black uppercase tracking-wide plague-title-metal">DEATH PLAGUE CHRONICLES — SEASON 2</h3>
+          <p data-i18n="s2_desc" class="mx-auto max-w-2xl font-chronicle text-lg text-[#d2e2d8] leading-relaxed">
+            Following the 12-episode finale of Season 1, Crow, Rufus, the Husky, and the survivors of the Black Fortress return for new dark gothic chapters — exclusively on YouTube.
           </p>
           <div class="pt-2">
-            <a href="https://www.youtube.com/@DeathPlagueChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-black uppercase tracking-wider">
+            <a href="https://www.youtube.com/@DeathPlagueChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
               <span data-i18n="s2_cta">SUBSCRIBE FOR SEASON 2 UPDATES ↗</span>
             </a>
           </div>
@@ -649,62 +747,62 @@
 
     <!-- ==================== TAB 3: CHARACTERS ==================== -->
     <section id="tab-characters" data-tab-panel="characters" class="tab-panel space-y-6">
-      <div>
-        <div data-i18n="char_eyebrow" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// OFFICIAL CAST DOSSIER • REAL PRODUCTION STILLS</div>
-        <h2 data-i18n="char_title" class="font-gothic text-2xl sm:text-4xl font-black text-white mt-0.5">MAIN CHARACTERS</h2>
-        <p data-i18n="char_subtitle" class="text-slate-400 text-sm mt-1">The four iconic figures at the heart of Death Plague Chronicles.</p>
+      <div class="border-b border-emerald-400/20 pb-4">
+        <div data-i18n="char_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-brass)]">✦ OFFICIAL CAST DOSSIER • REAL PRODUCTION STILLS</div>
+        <h2 data-i18n="char_title" class="font-display-gothic text-2xl sm:text-4xl font-black plague-title-metal mt-0.5">MAIN CHARACTERS</h2>
+        <p data-i18n="char_subtitle" class="font-chronicle text-base sm:text-lg text-[#d2e2d8] mt-1">The four iconic figures at the heart of Death Plague Chronicles.</p>
       </div>
 
       <div id="characters-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- ==================== TAB 4: WHO I AM (EXACT ECHOES OF SKYNET STYLE + TV-TO-PHONE QR CODES) ==================== -->
-    <section id="tab-studio" data-tab-panel="studio" class="tab-panel space-y-5">
-      <div>
-        <p data-i18n="about_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// BEHIND THE CHANNEL</p>
-        <h2 data-i18n="about_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">WHO I AM</h2>
+    <!-- ==================== TAB 4: WHO I AM (GOTHIC PLAGUE CODEX + TV-TO-PHONE QR CODES) ==================== -->
+    <section id="tab-studio" data-tab-panel="studio" class="tab-panel space-y-6">
+      <div class="border-b border-emerald-400/20 pb-4">
+        <p data-i18n="about_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-brass)]">✦ BEHIND THE CHANNEL</p>
+        <h2 data-i18n="about_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">WHO I AM</h2>
       </div>
 
-      <div class="hud-panel rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
+      <div class="hud-panel rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
         <!-- Creator Photo Frame (Rafael) -->
-        <div class="md:col-span-4 bg-[#050c0a]/95 p-5 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10">
-          <div class="relative w-full max-w-[230px] aspect-square overflow-hidden rounded-lg border-2 border-[rgba(var(--t-accent-soft-rgb),0.55)] bg-[#040807] shadow-2xl">
+        <div class="md:col-span-4 bg-[#060f0c]/95 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-emerald-400/20">
+          <div class="relative w-full max-w-[230px] aspect-square overflow-hidden rounded-xl border-2 border-[var(--t-brass)] bg-[#040807] shadow-[0_14px_40px_rgba(0,0,0,0.85)]">
             <img src="../assets/creator_rafael.webp" alt="Rafael — Creator of Clever Tales Studios" loading="lazy" decoding="async" class="h-full w-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
-            <span class="font-mono-hud absolute bottom-2.5 left-2.5 rounded bg-black/80 border border-white/15 px-2 py-0.5 text-[10px] text-slate-200">@DeathPlagueChronicles</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none"></div>
+            <span class="font-mono-hud absolute bottom-2.5 left-2.5 rounded bg-black/80 border border-emerald-400/40 px-2 py-0.5 text-[10px] text-emerald-200">@DeathPlagueChronicles</span>
           </div>
         </div>
 
         <!-- Creator Bio -->
-        <div class="md:col-span-8 p-5 sm:p-7 space-y-4 bg-[#07110e]/90">
+        <div class="md:col-span-8 p-6 sm:p-8 space-y-4 bg-[#081310]/92">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2.5">
-              <h3 class="font-gothic text-xl sm:text-2xl font-black uppercase tracking-tight text-white">RAFAEL // CLEVER TALES STUDIOS</h3>
-              <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 font-mono-hud text-[11px] font-bold uppercase tracking-wider text-amber-200">
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+              <h3 class="font-display-gothic text-xl sm:text-2xl font-black uppercase tracking-wide text-emerald-50">RAFAEL ✦ CLEVER TALES STUDIOS</h3>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 font-mono-hud text-[10px] font-bold uppercase tracking-wider text-amber-200">
+                <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-amber-300"></span>
                 <span data-i18n="about_status_pill">CREATOR &amp; FILMMAKER</span>
               </span>
             </div>
-            <p data-i18n="about_role" class="font-mono-hud text-xs sm:text-sm text-[var(--t-accent-soft)]">Independent Brazilian Filmmaker • Creator, Editor &amp; Sound Designer</p>
+            <p data-i18n="about_role" class="font-mono-hud text-xs text-[var(--t-brass)]">Independent Brazilian Filmmaker • Creator, Editor &amp; Sound Designer</p>
           </div>
 
-          <p data-i18n="about_bio" class="text-sm sm:text-base leading-relaxed text-slate-200">
+          <p data-i18n="about_bio" class="font-chronicle text-lg sm:text-xl leading-relaxed text-[#dbe8e0]">
             Independent Brazilian filmmaker and founder of Clever Tales Studios — crafting original cinematic universes across sci-fi and dark fantasy, including Echoes of Skynet, Chronicles of Bones &amp; Blood, and Death Plague Chronicles. All films are released exclusively on YouTube.
           </p>
 
-          <div class="flex flex-wrap items-center gap-2 font-mono-hud text-xs">
-            <span data-i18n="about_tag_1" class="rounded border border-[rgba(var(--t-accent-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-soft)] uppercase">Clever Tales Studios</span>
-            <span data-i18n="about_tag_2" class="rounded border border-[rgba(var(--t-accent-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-soft)] uppercase">3 Original Universes</span>
-            <span data-i18n="about_tag_3" class="rounded border border-[rgba(var(--t-accent-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-soft)] uppercase">Sci-Fi &amp; Dark Fantasy</span>
-            <span data-i18n="about_tag_4" class="rounded border border-[rgba(var(--t-accent-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-soft)] uppercase">Exclusive on YouTube</span>
+          <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[10px] font-bold">
+            <span data-i18n="about_tag_1" class="rounded border border-emerald-400/35 bg-[rgba(var(--t-accent-rgb),0.16)] px-2.5 py-1 text-emerald-200 uppercase">Clever Tales Studios</span>
+            <span data-i18n="about_tag_2" class="rounded border border-emerald-400/35 bg-[rgba(var(--t-accent-rgb),0.16)] px-2.5 py-1 text-emerald-200 uppercase">3 Original Universes</span>
+            <span data-i18n="about_tag_3" class="rounded border border-emerald-400/35 bg-[rgba(var(--t-accent-rgb),0.16)] px-2.5 py-1 text-emerald-200 uppercase">Sci-Fi &amp; Dark Fantasy</span>
+            <span data-i18n="about_tag_4" class="rounded border border-emerald-400/35 bg-[rgba(var(--t-accent-rgb),0.16)] px-2.5 py-1 text-emerald-200 uppercase">Exclusive on YouTube</span>
           </div>
 
-          <div class="pt-1 flex flex-wrap items-center gap-3">
+          <div class="pt-2 flex flex-wrap items-center gap-3">
             <a href="https://www.youtube.com/@DeathPlagueChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
               <span data-i18n="about_subscribe_btn">SUBSCRIBE ON YOUTUBE ↗</span>
             </a>
-            <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-2 rounded border border-amber-400/70 bg-amber-400/15 px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-200 hover:bg-amber-400 hover:text-black transition">
+            <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-2 rounded border border-amber-400/70 bg-amber-500/15 px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-200 hover:bg-amber-400 hover:text-black transition">
               <span>☕</span>
               <span data-i18n="bmac_btn">BUY ME A COFFEE</span>
             </a>
@@ -712,59 +810,59 @@
         </div>
       </div>
 
-      <!-- WATCHING ON TV? SCAN WITH YOUR PHONE (EXACT ECHOES OF SKYNET QR BRIDGE) -->
-      <div class="hud-panel rounded-lg p-5 sm:p-6 bg-[#050c0a]/95">
+      <!-- WATCHING ON TV? SCAN WITH YOUR PHONE (QR BRIDGE) -->
+      <div class="hud-panel rounded-xl p-5 sm:p-6">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
           <div class="space-y-1.5 max-w-md">
-            <div data-i18n="qr_eyebrow" class="font-mono-hud text-xs font-bold uppercase tracking-wider text-[var(--t-accent-soft)]">📺 WATCHING ON TV?</div>
-            <h3 data-i18n="qr_title" class="text-lg sm:text-xl font-black text-white">SCAN WITH YOUR PHONE CAMERA</h3>
-            <p data-i18n="qr_desc" class="text-sm text-slate-300 leading-relaxed">
+            <div data-i18n="qr_eyebrow" class="font-mono-hud text-xs font-bold uppercase tracking-wider text-[var(--t-brass)]">📺 WATCHING ON TV?</div>
+            <h3 data-i18n="qr_title" class="font-gothic text-lg sm:text-xl font-black text-emerald-50">SCAN WITH YOUR PHONE CAMERA</h3>
+            <p data-i18n="qr_desc" class="font-chronicle text-base sm:text-lg text-[#d2e2d8] leading-relaxed">
               Point your phone camera at the TV screen to subscribe on YouTube or open this portal on your phone in 1 second.
             </p>
           </div>
 
           <div class="grid grid-cols-2 gap-4 w-full sm:w-auto">
-            <div class="rounded-lg border border-white/15 bg-black/55 p-3 flex flex-col items-center gap-2 text-center">
+            <div class="rounded-lg border border-emerald-400/30 bg-[#06100d]/85 p-3 flex flex-col items-center gap-2 text-center">
               <div class="bg-white p-2 rounded-md shadow-lg">
                 <img src="./assets/qr_youtube.svg" alt="QR Code for @DeathPlagueChronicles YouTube channel" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
               </div>
-              <div data-i18n="qr_yt_title" class="font-mono-hud text-xs font-bold text-white uppercase">YOUTUBE CHANNEL</div>
-              <div class="font-mono-hud text-[11px] text-slate-400">@DeathPlagueChronicles</div>
+              <div data-i18n="qr_yt_title" class="font-mono-hud text-[11px] font-bold text-emerald-50 uppercase">YOUTUBE CHANNEL</div>
+              <div class="font-chronicle italic text-sm text-emerald-200/75">@DeathPlagueChronicles</div>
             </div>
 
-            <div class="rounded-lg border border-white/15 bg-black/55 p-3 flex flex-col items-center gap-2 text-center">
+            <div class="rounded-lg border border-emerald-400/30 bg-[#06100d]/85 p-3 flex flex-col items-center gap-2 text-center">
               <div class="bg-white p-2 rounded-md shadow-lg">
                 <img src="./assets/qr_site.svg" alt="QR Code to open Death Plague Chronicles on your phone" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
               </div>
-              <div data-i18n="qr_phone_title" class="font-mono-hud text-xs font-bold text-amber-200 uppercase">OPEN ON PHONE</div>
-              <div data-i18n="qr_phone_sub" class="font-mono-hud text-[11px] text-slate-400">Season 1 &amp; Support</div>
+              <div data-i18n="qr_phone_title" class="font-mono-hud text-[11px] font-bold text-amber-200 uppercase">OPEN ON PHONE</div>
+              <div data-i18n="qr_phone_sub" class="font-chronicle italic text-sm text-emerald-200/75">Season 1 &amp; Support</div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- CHANNELS & OTHER CLEVER TALES STUDIOS PORTALS -->
-      <div class="hud-panel rounded-lg p-5 sm:p-6 bg-[#050c0a]/95 space-y-4">
+      <div class="hud-panel rounded-xl p-5 sm:p-6 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <a href="https://www.youtube.com/@DeathPlagueChronicles" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
-            <div data-i18n="studio_yt_label" class="font-mono-hud text-[11px] text-[#ff0033] font-bold">YOUTUBE CHANNEL</div>
-            <div class="font-gothic text-base font-bold text-white">@DeathPlagueChronicles</div>
-            <div data-i18n="studio_yt_desc" class="text-xs text-slate-400">Official Death Plague YouTube Channel ↗</div>
+            <div data-i18n="studio_yt_label" class="font-mono-hud text-[10px] text-[#ff0033] font-bold">YOUTUBE CHANNEL</div>
+            <div class="font-gothic text-base font-bold text-emerald-50">@DeathPlagueChronicles</div>
+            <div data-i18n="studio_yt_desc" class="text-xs text-emerald-200/70">Official Death Plague YouTube Channel ↗</div>
           </a>
           <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
-            <div data-i18n="studio_support_label" class="font-mono-hud text-[11px] text-emerald-400 font-bold">SUPPORT PRODUCTION</div>
-            <div class="font-gothic text-base font-bold text-white">Buy Me a Coffee</div>
-            <div class="text-xs text-slate-400">buymeacoffee.com/clever_tales_studios ↗</div>
+            <div data-i18n="studio_support_label" class="font-mono-hud text-[10px] text-emerald-300 font-bold">SUPPORT PRODUCTION</div>
+            <div class="font-gothic text-base font-bold text-emerald-50">Buy Me a Coffee</div>
+            <div class="text-xs text-emerald-200/70">buymeacoffee.com/clever_tales_studios ↗</div>
           </a>
           <a href="../" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
-            <div data-i18n="studio_hub_label" class="font-mono-hud text-[11px] text-amber-400 font-bold">ALL 3 UNIVERSES</div>
-            <div class="font-gothic text-base font-bold text-white">Clever Tales Hub</div>
-            <div data-i18n="studio_hub_desc" class="text-xs text-slate-400">← Return to the 3-Poster Showcase</div>
+            <div data-i18n="studio_hub_label" class="font-mono-hud text-[10px] text-amber-300 font-bold">ALL 3 UNIVERSES</div>
+            <div class="font-gothic text-base font-bold text-emerald-50">Clever Tales Hub</div>
+            <div data-i18n="studio_hub_desc" class="text-xs text-emerald-200/70">← Return to the 3-Poster Showcase</div>
           </a>
         </div>
 
-        <div class="border-t border-white/10 pt-4 space-y-3">
-          <div data-i18n="studio_other_worlds" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-slate-400">// OTHER CLEVER TALES STUDIOS PORTALS</div>
+        <div class="border-t border-emerald-400/20 pt-4 space-y-3">
+          <div data-i18n="studio_other_worlds" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-brass)]">✦ OTHER CLEVER TALES STUDIOS PORTALS</div>
           <div class="flex flex-wrap gap-3">
             <a href="../" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase px-4 py-2.5 rounded-lg">← CLEVER TALES STUDIOS HUB</a>
             <a href="https://echoesofskynet.github.io/echoes-of-skynet/" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase px-4 py-2.5 rounded-lg">ECHOES OF SKYNET ↗</a>
@@ -779,14 +877,14 @@
   <!-- CINEMA STILL PREVIEW LIGHTBOX MODAL -->
   <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
     <div class="hud-panel max-w-4xl w-full rounded-xl overflow-hidden border-[rgba(var(--t-accent-soft-rgb),0.55)]">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/70">
-        <div id="modal-title" class="font-gothic text-sm sm:text-base font-bold text-white truncate">PREVIEW</div>
+      <div class="flex items-center justify-between px-4 py-3 border-b border-emerald-400/20 bg-[#050b09]/85">
+        <div id="modal-title" class="font-gothic text-sm sm:text-base font-bold text-emerald-50 truncate">PREVIEW</div>
         <button type="button" id="modal-close" data-i18n="modal_close" class="hud-btn-steel font-mono-hud text-xs font-bold px-3 py-1 rounded cursor-pointer">✕ CLOSE</button>
       </div>
       <div class="bg-black">
         <img id="modal-img" src="" alt="Preview" class="w-full max-h-[70vh] object-contain mx-auto" />
       </div>
-      <div class="px-4 py-3 bg-black/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+      <div class="px-4 py-3 bg-[#050b09]/85 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-100/80">
         <p id="modal-desc" class="max-w-2xl"></p>
         <span id="modal-status" data-i18n="modal_status" class="font-mono-hud text-[11px] font-bold text-emerald-300">COMING SOON • YOUTUBE LINK READY</span>
       </div>
@@ -794,14 +892,14 @@
   </div>
 
   <!-- FOOTER -->
-  <footer class="relative z-10 border-t border-white/10 bg-[#030706]/90 py-5 px-4 text-center font-mono-hud text-[11px] text-slate-400">
+  <footer class="relative z-10 border-t border-emerald-400/25 bg-[#040907]/95 py-6 px-4 text-center font-mono-hud text-[11px] text-emerald-200/70">
     <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div><span class="text-white font-bold">DEATH PLAGUE CHRONICLES</span> • CLEVER TALES STUDIOS</div>
+      <div><span class="text-emerald-50 font-bold">🕯️ DEATH PLAGUE CHRONICLES</span> • CLEVER TALES STUDIOS</div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="../" class="hover:text-white transition" data-i18n="footer_back">← Back to Studios Hub</a>
-        <a href="https://www.youtube.com/@DeathPlagueChronicles" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">YouTube ↗</a>
-        <a href="../bones-and-blood/" class="hover:text-white transition">Bones &amp; Blood →</a>
-        <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" data-i18n="footer_support">Support ↗</a>
+        <a href="../" class="hover:text-emerald-100 transition" data-i18n="footer_back">← Back to Studios Hub</a>
+        <a href="https://www.youtube.com/@DeathPlagueChronicles" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-100 transition">YouTube ↗</a>
+        <a href="../bones-and-blood/" class="hover:text-emerald-100 transition">Bones &amp; Blood →</a>
+        <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-100 transition" data-i18n="footer_support">Support ↗</a>
       </div>
     </div>
   </footer>
@@ -809,21 +907,23 @@
   <script>
     (() => {
       // ============================================================
-      // 1. SEASON 1 EPISODES — REAL DRIVE THUMBNAILS & YOUTUBE SLOTS
-      // (Paste any YouTube video ID into `youtubeId` to activate inline playback instantly!)
+      // 1. SEASON 1 — ALL 12 EPISODE SLOTS (EP. 01 -> EP. 12)
+      //    Paste any YouTube video ID into `youtubeId` to activate
+      //    WATCH ON YOUTUBE immediately!
       // ============================================================
       const EPISODES = [
         {
+          num: 1,
+          roman: 'I',
           code: { en: 'EP. 01', pt: 'EP. 01', es: 'EP. 01' },
           status: { en: 'FINAL CUT READY', pt: 'CORTE FINAL PRONTO', es: 'CORTE FINAL LISTO' },
           youtubeId: '',
           thumb: './assets/episodes/ep01_crow_plague_v1.webp',
-          altThumbs: [
-            './assets/episodes/ep01_crow_plague_v1.webp',
-            './assets/episodes/ep01_crow_plague_v2.webp',
-            './assets/episodes/ep01_crow_plague_v3.webp'
-          ],
-          title: 'CROW — The Plague That Ended The World',
+          title: {
+            en: 'Episode 1 — CROW: The Plague That Ended The World',
+            pt: 'Episódio 1 — CROW: A Praga Que Destruiu o Mundo',
+            es: 'Episodio 1 — CROW: La Peste Que Destruyó el Mundo'
+          },
           synopsis: {
             en: 'As a monstrous black pestilence devours the kingdom, Crow dons the riveted beak mask and rides into the ash-choked ruins with Rufus by his side.',
             pt: 'Quando uma peste monstruosa devora o reino, Crow veste a máscara de corvo e parte para as ruínas sombrias com Rufus ao seu lado.',
@@ -831,63 +931,201 @@
           }
         },
         {
-          code: { en: 'EP. 01 (ALT ART)', pt: 'EP. 01 (ARTE ALT.)', es: 'EP. 01 (ARTE ALT.)' },
-          status: { en: 'OFFICIAL THUMB V2', pt: 'THUMB OFICIAL V2', es: 'PORTADA OFICIAL V2' },
-          youtubeId: '',
-          thumb: './assets/episodes/ep01_crow_plague_v2.webp',
-          title: 'CROW — Beneath The Mask (Episode 1 Showcase)',
-          synopsis: {
-            en: 'Unmasking the man behind the plague doctor cloak inside his candlelit apothecary — where survival demands forbidden alchemy.',
-            pt: 'Revelando o homem por trás da máscara dentro de seu laboratório à luz de velas — onde sobreviver exige alquimia proibida.',
-            es: 'Revelando al hombre detrás de la máscara dentro de su botica a la luz de las velas.'
-          }
-        },
-        {
+          num: 2,
+          roman: 'II',
           code: { en: 'EP. 02', pt: 'EP. 02', es: 'EP. 02' },
-          status: { en: 'IN PRODUCTION', pt: 'EM PRODUÇÃO', es: 'EN PRODUCCIÓN' },
+          status: { en: 'IN PRODUCTION • SLOT READY', pt: 'EM PRODUÇÃO • ESPAÇO PRONTO', es: 'EN PRODUCCIÓN • ESPACIO LISTO' },
           youtubeId: '',
           thumb: './assets/episodes/ep02_black_fortress.webp',
-          title: 'The Black Fortress & The Rain of Ash',
+          title: {
+            en: 'Episode 2 — Season 1 Chapter II',
+            pt: 'Episódio 2 — Temporada 1 (Capítulo II)',
+            es: 'Episodio 2 — Temporada 1 (Capítulo II)'
+          },
           synopsis: {
-            en: 'Crow and Rufus breach the iron gates of the quarantined fortress under torrential rain, iron spiked mace in hand.',
-            pt: 'Crow e Rufus cruzam os portões de ferro da fortaleza em quarentena sob chuva torrencial, armados para enfrentar o que resta lá dentro.',
-            es: 'Crow y Rufus cruzan las puertas de hierro de la fortaleza en cuarentena bajo una lluvia torrencial.'
+            en: 'Crow and Rufus press deeper into the quarantined lands beneath torrential ash rain. Official title, thumbnail & YouTube link coming soon.',
+            pt: 'Crow e Rufus avançam mais fundo pelas terras em quarentena sob a chuva de cinzas. Título oficial, thumbnail e link do YouTube em breve.',
+            es: 'Crow y Rufus avanzan más profundo por las tierras en cuarentena bajo la lluvia de cenizas. Título oficial, miniatura y enlace pronto.'
           }
         },
         {
+          num: 3,
+          roman: 'III',
           code: { en: 'EP. 03', pt: 'EP. 03', es: 'EP. 03' },
-          status: { en: 'IN PRODUCTION', pt: 'EM PRODUÇÃO', es: 'EN PRODUCCIÓN' },
+          status: { en: 'COMING SOON • SLOT READY', pt: 'EM BREVE • ESPAÇO PRONTO', es: 'PRÓXIMAMENTE • ESPACIO LISTO' },
           youtubeId: '',
           thumb: './assets/episodes/ep03_plague_alchemists.webp',
-          title: 'The Emerald Alchemy Chamber',
+          title: {
+            en: 'Episode 3 — Season 1 Chapter III',
+            pt: 'Episódio 3 — Temporada 1 (Capítulo III)',
+            es: 'Episodio 3 — Temporada 1 (Capítulo III)'
+          },
           synopsis: {
-            en: 'Deep beneath the stone arches, Crow confronts the hidden apothecaries brewing the emerald contagion—and uncovers a darker truth.',
-            pt: 'Nas profundezas sob os arcos de pedra, Crow confronta os alquimistas ocultos que manipulam o veneno esmeralda.',
-            es: 'En las profundidades bajo los arcos de piedra, Crow confronta a los alquimistas ocultos detrás del contagio esmeralda.'
+            en: 'Chapter III of Death Plague Chronicles Season 1. Slot reserved for official episode title, final synopsis, thumbnail, and direct YouTube link.',
+            pt: 'Capítulo III da Temporada 1 de Death Plague Chronicles. Espaço reservado para o título oficial, sinopse final, thumbnail e link do YouTube.',
+            es: 'Capítulo III de la Temporada 1 de Death Plague Chronicles. Espacio reservado para título oficial, sinopsis, miniatura y enlace de YouTube.'
           }
         },
         {
-          code: { en: 'EP. 04 — FINALE', pt: 'EP. 04 — FINAL', es: 'EP. 04 — FINAL' },
-          status: { en: 'FINAL ACT', pt: 'ATO FINAL', es: 'ACTO FINAL' },
+          num: 4,
+          roman: 'IV',
+          code: { en: 'EP. 04', pt: 'EP. 04', es: 'EP. 04' },
+          status: { en: 'COMING SOON • SLOT READY', pt: 'EM BREVE • ESPAÇO PRONTO', es: 'PRÓXIMAMENTE • ESPACIO LISTO' },
           youtubeId: '',
-          thumb: './assets/episodes/ep04_final_oath.webp',
-          title: 'The Final Episode — Her Last Vigil',
+          thumb: './assets/episodes/ep01_crow_plague_v2.webp',
+          title: {
+            en: 'Episode 4 — Season 1 Chapter IV',
+            pt: 'Episódio 4 — Temporada 1 (Capítulo IV)',
+            es: 'Episodio 4 — Temporada 1 (Capítulo IV)'
+          },
           synopsis: {
-            en: 'Beneath the torchlit stone archway, the woman of the final episode watches Crow and Rufus step back into the storm—carrying a secret that changes everything.',
-            pt: 'Sob o arco de pedra iluminado por tochas, a mulher do episódio final observa Crow e Rufus retornarem à tempestade carregando um segredo decisivo.',
-            es: 'Bajo el arco de piedra iluminado por antorchas, la mujer del episodio final observa a Crow y Rufus volver a la tormenta.'
+            en: 'Chapter IV of Death Plague Chronicles Season 1. Slot reserved for official episode title, final synopsis, thumbnail, and direct YouTube link.',
+            pt: 'Capítulo IV da Temporada 1 de Death Plague Chronicles. Espaço reservado para o título oficial, sinopse final, thumbnail e link do YouTube.',
+            es: 'Capítulo IV de la Temporada 1 de Death Plague Chronicles. Espacio reservado para título oficial, sinopsis, miniatura y enlace de YouTube.'
           }
         },
         {
-          code: { en: 'SPECIAL CUT', pt: 'CORTE ESPECIAL', es: 'CORTE ESPECIAL' },
-          status: { en: 'OFFICIAL THUMB V3', pt: 'THUMB OFICIAL V3', es: 'PORTADA OFICIAL V3' },
+          num: 5,
+          roman: 'V',
+          code: { en: 'EP. 05', pt: 'EP. 05', es: 'EP. 05' },
+          status: { en: 'COMING SOON • SLOT READY', pt: 'EM BREVE • ESPAÇO PRONTO', es: 'PRÓXIMAMENTE • ESPACIO LISTO' },
+          youtubeId: '',
+          thumb: './assets/reel/reel_02.webp',
+          title: {
+            en: 'Episode 5 — Season 1 Chapter V',
+            pt: 'Episódio 5 — Temporada 1 (Capítulo V)',
+            es: 'Episodio 5 — Temporada 1 (Capítulo V)'
+          },
+          synopsis: {
+            en: 'Chapter V of Death Plague Chronicles Season 1. Slot reserved for official episode title, final synopsis, thumbnail, and direct YouTube link.',
+            pt: 'Capítulo V da Temporada 1 de Death Plague Chronicles. Espaço reservado para o título oficial, sinopse final, thumbnail e link do YouTube.',
+            es: 'Capítulo V de la Temporada 1 de Death Plague Chronicles. Espacio reservado para título oficial, sinopsis, miniatura y enlace de YouTube.'
+          }
+        },
+        {
+          num: 6,
+          roman: 'VI',
+          code: { en: 'EP. 06', pt: 'EP. 06', es: 'EP. 06' },
+          status: { en: 'COMING SOON • SLOT READY', pt: 'EM BREVE • ESPAÇO PRONTO', es: 'PRÓXIMAMENTE • ESPACIO LISTO' },
+          youtubeId: '',
+          thumb: './assets/reel/reel_03.webp',
+          title: {
+            en: 'Episode 6 — Season 1 Chapter VI',
+            pt: 'Episódio 6 — Temporada 1 (Capítulo VI)',
+            es: 'Episodio 6 — Temporada 1 (Capítulo VI)'
+          },
+          synopsis: {
+            en: 'Chapter VI of Death Plague Chronicles Season 1. Slot reserved for official episode title, final synopsis, thumbnail, and direct YouTube link.',
+            pt: 'Capítulo VI da Temporada 1 de Death Plague Chronicles. Espaço reservado para o título oficial, sinopse final, thumbnail e link do YouTube.',
+            es: 'Capítulo VI de la Temporada 1 de Death Plague Chronicles. Espacio reservado para título oficial, sinopsis, miniatura y enlace de YouTube.'
+          }
+        },
+        {
+          num: 7,
+          roman: 'VII',
+          code: { en: 'EP. 07', pt: 'EP. 07', es: 'EP. 07' },
+          status: { en: 'COMING SOON • SLOT READY', pt: 'EM BREVE • ESPAÇO PRONTO', es: 'PRÓXIMAMENTE • ESPACIO LISTO' },
+          youtubeId: '',
+          thumb: './assets/reel/reel_04.webp',
+          title: {
+            en: 'Episode 7 — Season 1 Chapter VII',
+            pt: 'Episódio 7 — Temporada 1 (Capítulo VII)',
+            es: 'Episodio 7 — Temporada 1 (Capítulo VII)'
+          },
+          synopsis: {
+            en: 'Chapter VII of Death Plague Chronicles Season 1. Slot reserved for official episode title, final synopsis, thumbnail, and direct YouTube link.',
+            pt: 'Capítulo VII da Temporada 1 de Death Plague Chronicles. Espaço reservado para o título oficial, sinopse final, thumbnail e link do YouTube.',
+            es: 'Capítulo VII de la Temporada 1 de Death Plague Chronicles. Espacio reservado para título oficial, sinopsis, miniatura y enlace de YouTube.'
+          }
+        },
+        {
+          num: 8,
+          roman: 'VIII',
+          code: { en: 'EP. 08', pt: 'EP. 08', es: 'EP. 08' },
+          status: { en: 'COMING SOON • SLOT READY', pt: 'EM BREVE • ESPAÇO PRONTO', es: 'PRÓXIMAMENTE • ESPACIO LISTO' },
+          youtubeId: '',
+          thumb: './assets/reel/reel_06.webp',
+          title: {
+            en: 'Episode 8 — Season 1 Chapter VIII',
+            pt: 'Episódio 8 — Temporada 1 (Capítulo VIII)',
+            es: 'Episodio 8 — Temporada 1 (Capítulo VIII)'
+          },
+          synopsis: {
+            en: 'Chapter VIII of Death Plague Chronicles Season 1. Slot reserved for official episode title, final synopsis, thumbnail, and direct YouTube link.',
+            pt: 'Capítulo VIII da Temporada 1 de Death Plague Chronicles. Espaço reservado para o título oficial, sinopse final, thumbnail e link do YouTube.',
+            es: 'Capítulo VIII de la Temporada 1 de Death Plague Chronicles. Espacio reservado para título oficial, sinopsis, miniatura y enlace de YouTube.'
+          }
+        },
+        {
+          num: 9,
+          roman: 'IX',
+          code: { en: 'EP. 09', pt: 'EP. 09', es: 'EP. 09' },
+          status: { en: 'COMING SOON • SLOT READY', pt: 'EM BREVE • ESPAÇO PRONTO', es: 'PRÓXIMAMENTE • ESPACIO LISTO' },
+          youtubeId: '',
+          thumb: './assets/reel/reel_07.webp',
+          title: {
+            en: 'Episode 9 — Season 1 Chapter IX',
+            pt: 'Episódio 9 — Temporada 1 (Capítulo IX)',
+            es: 'Episodio 9 — Temporada 1 (Capítulo IX)'
+          },
+          synopsis: {
+            en: 'Chapter IX of Death Plague Chronicles Season 1. Slot reserved for official episode title, final synopsis, thumbnail, and direct YouTube link.',
+            pt: 'Capítulo IX da Temporada 1 de Death Plague Chronicles. Espaço reservado para o título oficial, sinopse final, thumbnail e link do YouTube.',
+            es: 'Capítulo IX de la Temporada 1 de Death Plague Chronicles. Espacio reservado para título oficial, sinopsis, miniatura y enlace de YouTube.'
+          }
+        },
+        {
+          num: 10,
+          roman: 'X',
+          code: { en: 'EP. 10', pt: 'EP. 10', es: 'EP. 10' },
+          status: { en: 'COMING SOON • SLOT READY', pt: 'EM BREVE • ESPAÇO PRONTO', es: 'PRÓXIMAMENTE • ESPACIO LISTO' },
+          youtubeId: '',
+          thumb: './assets/reel/reel_08.webp',
+          title: {
+            en: 'Episode 10 — Season 1 Chapter X',
+            pt: 'Episódio 10 — Temporada 1 (Capítulo X)',
+            es: 'Episodio 10 — Temporada 1 (Capítulo X)'
+          },
+          synopsis: {
+            en: 'Chapter X of Death Plague Chronicles Season 1. Slot reserved for official episode title, final synopsis, thumbnail, and direct YouTube link.',
+            pt: 'Capítulo X da Temporada 1 de Death Plague Chronicles. Espaço reservado para o título oficial, sinopse final, thumbnail e link do YouTube.',
+            es: 'Capítulo X de la Temporada 1 de Death Plague Chronicles. Espacio reservado para título oficial, sinopsis, miniatura y enlace de YouTube.'
+          }
+        },
+        {
+          num: 11,
+          roman: 'XI',
+          code: { en: 'EP. 11', pt: 'EP. 11', es: 'EP. 11' },
+          status: { en: 'COMING SOON • SLOT READY', pt: 'EM BREVE • ESPAÇO PRONTO', es: 'PRÓXIMAMENTE • ESPACIO LISTO' },
           youtubeId: '',
           thumb: './assets/episodes/ep01_crow_plague_v3.webp',
-          title: 'DEATH PLAGUE CHRONICLES — Complete Film Cut',
+          title: {
+            en: 'Episode 11 — Season 1 Chapter XI',
+            pt: 'Episódio 11 — Temporada 1 (Capítulo XI)',
+            es: 'Episodio 11 — Temporada 1 (Capítulo XI)'
+          },
           synopsis: {
-            en: 'The extended theatrical cut uniting Crow’s origin, the cursed wolfhound pack, and the fall of the plague fortress into one continuous dark epic.',
-            pt: 'O corte cinematográfico estendido unindo a origem de Crow, sua matilha fiel e a queda da fortaleza da praga em um épico contínuo.',
-            es: 'El corte cinematográfico extendido que une el origen de Crow, su manada fiel y la caída de la fortaleza.'
+            en: 'Chapter XI of Death Plague Chronicles Season 1 — leading directly into the Season 1 Finale. Official title, thumbnail & YouTube link coming soon.',
+            pt: 'Capítulo XI da Temporada 1 — preparando o clímax do Episódio Final. Título oficial, thumbnail e link do YouTube em breve.',
+            es: 'Capítulo XI de la Temporada 1 — antesala del Episodio Final. Título oficial, miniatura y enlace de YouTube pronto.'
+          }
+        },
+        {
+          num: 12,
+          roman: 'XII',
+          code: { en: 'EP. 12 — FINALE', pt: 'EP. 12 — FINAL', es: 'EP. 12 — FINAL' },
+          status: { en: 'SEASON 1 FINALE • SLOT READY', pt: 'FINAL DA TEMPORADA 1 • PRONTO', es: 'FINAL TEMPORADA 1 • LISTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/ep04_final_oath.webp',
+          title: {
+            en: 'Episode 12 — Season 1 Finale: Her Last Vigil',
+            pt: 'Episódio 12 — Final da Temporada 1: Sua Última Vigília',
+            es: 'Episodio 12 — Final de Temporada 1: Su Última Vigilia'
+          },
+          synopsis: {
+            en: 'Beneath the torchlit stone archway of the Black Fortress, the woman of the final episode watches Crow and Rufus step back into the storm — sealing the fate of Season 1.',
+            pt: 'Sob o arco de pedra iluminado por tochas na Fortaleza Negra, a mulher do episódio final observa Crow e Rufus retornarem à tempestade — selando o destino da Temporada 1.',
+            es: 'Bajo el arco de piedra iluminado por antorchas en la Fortaleza Negra, la mujer del episodio final observa a Crow y Rufus volver a la tormenta.'
           }
         }
       ];
@@ -954,12 +1192,12 @@
           nav_episodes: 'DEATH CHRONICLES UNIVERSE',
           nav_characters: 'CHARACTERS',
           nav_studio: 'WHO I AM',
-          hero_badge: 'SEASON 1 • IN PRODUCTION',
-          hero_eyebrow: '// CLEVER TALES STUDIOS • CROW — THE PLAGUE DOCTOR',
+          hero_badge: 'SEASON 1 • 12 EPISODES',
+          hero_eyebrow: '✦ CLEVER TALES STUDIOS • CROW — THE PLAGUE DOCTOR',
           hero_desc: 'From the rain-soaked ruins of a fallen kingdom rises Crow — the Plague Doctor. Alongside his loyal wolfhound Rufus, the enigmatic woman of the final fortress, and the silver Husky, he walks into the plague that ended the world.',
-          prod_label: 'SEASON 1 PRODUCTION PROGRESS',
-          prod_pct_label: '78% • FINAL CUTS',
-          cta_episodes: 'VIEW SEASON 1 EPISODES',
+          prod_label: 'SEASON 1 • 12 CHAPTERS IN PRODUCTION',
+          prod_pct_label: 'XII EPISODES',
+          cta_episodes: 'VIEW SEASON 1 (12 EPISODES)',
           cta_characters: 'MEET THE CHARACTERS',
           pulse_eyebrow: 'SITE VISITORS',
           pulse_visitors: 'SURVIVORS ENTERED',
@@ -967,28 +1205,28 @@
           poll_opt_crow: '🕯️ CROW (PLAGUE DOC)',
           poll_opt_woman: '🗡️ FINAL EP. WOMAN',
           poll_opt_pack: '🐺 RUFUS & HUSKY',
-          gallery_eyebrow: '// OFFICIAL FIRST-LOOK PRODUCTION FRAMES',
+          gallery_eyebrow: '✦ OFFICIAL FIRST-LOOK PRODUCTION FRAMES',
           gallery_title: 'INSIDE THE PLAGUE REALM',
-          see_episodes: 'EPISODES →',
-          ep_eyebrow: '// SEASON 1 OFFICIAL LINEUP • CROW',
+          see_episodes: '12 EPISODES →',
+          ep_eyebrow: '✦ SEASON 1 OFFICIAL LINEUP • 12 EPISODES • CROW',
           yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
           yt_channel_btn: 'YOUTUBE CHANNEL ↗',
           ep_title: 'DEATH CHRONICLES UNIVERSE',
-          ep_subtitle: 'Episodes listed in sequence from first to last — every episode redirects directly to YouTube upon release.',
+          ep_subtitle: 'All 12 Season 1 chapters prepared in sequence from Episode I to XII — every slot redirects directly to YouTube upon release.',
           ep_badge_ready: 'YOUTUBE LINKS READY',
           season_tab_1: 'SEASON 1',
           season_tab_2: 'SEASON 2',
           season_coming_soon: 'COMING SOON',
-          s1_banner_status: 'SEASON 1: CROW — FINAL CUTS IN PROGRESS',
-          s1_summary_line: 'EP. 01 READY • SEASON 1 FULL LINEUP • EXCLUSIVE ON YOUTUBE',
+          s1_banner_status: 'SEASON 1: CROW — 12 EPISODES LINEUP',
+          s1_summary_line: '12 EPISODE SLOTS READY • EP. 01 TO EP. 12 • EXCLUSIVE ON YOUTUBE',
           s2_badge: 'IN PRE-PRODUCTION • COMING SOON',
           s2_title: 'DEATH PLAGUE CHRONICLES — SEASON 2',
           s2_desc: 'Following the finale of Season 1, Crow, Rufus, the Husky, and the survivors of the Black Fortress return for new dark gothic chapters — exclusively on YouTube.',
           s2_cta: 'SUBSCRIBE FOR SEASON 2 UPDATES ↗',
-          char_eyebrow: '// OFFICIAL CAST DOSSIER • REAL PRODUCTION STILLS',
+          char_eyebrow: '✦ OFFICIAL CAST DOSSIER • REAL PRODUCTION STILLS',
           char_title: 'MAIN CHARACTERS',
           char_subtitle: 'The four iconic figures at the heart of Death Plague Chronicles.',
-          about_eyebrow: '// BEHIND THE CHANNEL',
+          about_eyebrow: '✦ BEHIND THE CHANNEL',
           about_title: 'WHO I AM',
           about_status_pill: 'CREATOR & FILMMAKER',
           about_role: 'Independent Brazilian Filmmaker • Creator, Editor & Sound Designer',
@@ -1012,7 +1250,7 @@
           studio_support_label: 'SUPPORT PRODUCTION',
           studio_hub_label: 'ALL 3 UNIVERSES',
           studio_hub_desc: '← Return to the 3-Poster Showcase',
-          studio_other_worlds: '// OTHER CLEVER TALES STUDIOS PORTALS',
+          studio_other_worlds: '✦ OTHER CLEVER TALES STUDIOS PORTALS',
           modal_close: '✕ CLOSE',
           modal_status: 'COMING SOON • YOUTUBE LINK READY',
           footer_back: '← Back to Studios Hub',
@@ -1034,12 +1272,12 @@
           nav_episodes: 'DEATH CHRONICLES UNIVERSE',
           nav_characters: 'PERSONAGENS',
           nav_studio: 'QUEM SOU EU',
-          hero_badge: 'TEMPORADA 1 • EM PRODUÇÃO',
-          hero_eyebrow: '// CLEVER TALES STUDIOS • CROW — O MÉDICO DA PRAGA',
+          hero_badge: 'TEMPORADA 1 • 12 EPISÓDIOS',
+          hero_eyebrow: '✦ CLEVER TALES STUDIOS • CROW — O MÉDICO DA PRAGA',
           hero_desc: 'Das ruínas encharcadas pela chuva de um reino caído surge Crow — o Médico da Praga. Ao lado de seu fiel cão Rufus, da enigmática mulher do episódio final e do Husky, ele caminha rumo à peste que destruiu o mundo.',
-          prod_label: 'PROGRESSO DA TEMPORADA 1',
-          prod_pct_label: '78% • CORTES FINAIS',
-          cta_episodes: 'VER EPISÓDIOS DA TEMPORADA 1',
+          prod_label: 'TEMPORADA 1 • 12 CAPÍTULOS EM PRODUÇÃO',
+          prod_pct_label: 'XII EPISÓDIOS',
+          cta_episodes: 'VER TEMPORADA 1 (12 EPISÓDIOS)',
           cta_characters: 'CONHECER PERSONAGENS',
           pulse_eyebrow: 'VISITANTES DO SITE',
           pulse_visitors: 'SOBREVIVENTES',
@@ -1047,28 +1285,28 @@
           poll_opt_crow: '🕯️ CROW (MÉDICO DA PRAGA)',
           poll_opt_woman: '🗡️ MULHER DO EP. FINAL',
           poll_opt_pack: '🐺 RUFUS & HUSKY',
-          gallery_eyebrow: '// CENAS OFICIAIS DE PRODUÇÃO (FIRST LOOK)',
+          gallery_eyebrow: '✦ CENAS OFICIAIS DE PRODUÇÃO (FIRST LOOK)',
           gallery_title: 'POR DENTRO DO REINO DA PRAGA',
-          see_episodes: 'EPISÓDIOS →',
-          ep_eyebrow: '// GRADE OFICIAL DA TEMPORADA 1 • CROW',
+          see_episodes: '12 EPISÓDIOS →',
+          ep_eyebrow: '✦ GRADE OFICIAL DA TEMPORADA 1 • 12 EPISÓDIOS • CROW',
           yt_exclusive_badge: 'EXCLUSIVO NO YOUTUBE',
           yt_channel_btn: 'CANAL NO YOUTUBE ↗',
           ep_title: 'DEATH CHRONICLES UNIVERSE',
-          ep_subtitle: 'Episódios em sequência do primeiro ao último — todos encaminham diretamente para assistir no YouTube.',
+          ep_subtitle: 'Todos os 12 episódios da Temporada 1 preparados em sequência do Episódio I ao XII — cada espaço encaminha direto para o YouTube no lançamento.',
           ep_badge_ready: 'LINKS YOUTUBE PRONTOS',
           season_tab_1: 'TEMPORADA 1',
           season_tab_2: 'TEMPORADA 2',
           season_coming_soon: 'EM BREVE',
-          s1_banner_status: 'TEMPORADA 1: CROW — CORTES FINAIS EM ANDAMENTO',
-          s1_summary_line: 'EP. 01 PRONTO • GRADE COMPLETA TEMPORADA 1 • EXCLUSIVO NO YOUTUBE',
+          s1_banner_status: 'TEMPORADA 1: CROW — GRADE DE 12 EPISÓDIOS',
+          s1_summary_line: '12 ESPAÇOS PRONTOS • EP. 01 ATÉ EP. 12 • EXCLUSIVO NO YOUTUBE',
           s2_badge: 'EM PRÉ-PRODUÇÃO • EM BREVE',
           s2_title: 'DEATH PLAGUE CHRONICLES — TEMPORADA 2',
           s2_desc: 'Após o desfecho da Temporada 1, Crow, Rufus, o Husky e os sobreviventes da Fortaleza Negra retornam em novos capítulos sombrios — exclusivamente no YouTube.',
           s2_cta: 'INSCREVA-SE PARA NOVIDADES DA TEMPORADA 2 ↗',
-          char_eyebrow: '// DOSSIÊ OFICIAL DO ELENCO • FRAMES REAIS',
+          char_eyebrow: '✦ DOSSIÊ OFICIAL DO ELENCO • FRAMES REAIS',
           char_title: 'PERSONAGENS PRINCIPAIS',
           char_subtitle: 'Os quatro personagens marcantes no coração de Death Plague Chronicles.',
-          about_eyebrow: '// POR TRÁS DO CANAL',
+          about_eyebrow: '✦ POR TRÁS DO CANAL',
           about_title: 'QUEM SOU EU',
           about_status_pill: 'CRIADOR & CINEASTA',
           about_role: 'Cineasta Brasileiro Independente • Criador, Editor e Sound Designer',
@@ -1092,7 +1330,7 @@
           studio_support_label: 'APOIAR A PRODUÇÃO',
           studio_hub_label: 'TODOS OS 3 UNIVERSOS',
           studio_hub_desc: '← Voltar para a Vitrine dos 3 Pôsteres',
-          studio_other_worlds: '// OUTROS PORTAIS DA CLEVER TALES STUDIOS',
+          studio_other_worlds: '✦ OUTROS PORTAIS DA CLEVER TALES STUDIOS',
           modal_close: '✕ FECHAR',
           modal_status: 'EM BREVE • LINK DO YOUTUBE PRONTO',
           footer_back: '← Voltar para Clever Tales Studios',
@@ -1114,12 +1352,12 @@
           nav_episodes: 'DEATH CHRONICLES UNIVERSE',
           nav_characters: 'PERSONAJES',
           nav_studio: 'QUIÉN SOY',
-          hero_badge: 'TEMPORADA 1 • EN PRODUCCIÓN',
-          hero_eyebrow: '// CLEVER TALES STUDIOS • CROW — EL MÉDICO DE LA PESTE',
+          hero_badge: 'TEMPORADA 1 • 12 EPISODIOS',
+          hero_eyebrow: '✦ CLEVER TALES STUDIOS • CROW — EL MÉDICO DE LA PESTE',
           hero_desc: 'De las ruinas bajo la lluvia de un reino caído surge Crow, el Médico de la Peste, acompañado por su fiel perro Rufus, la mujer del episodio final y el Husky.',
-          prod_label: 'PROGRESO DE LA TEMPORADA 1',
-          prod_pct_label: '78% • CORTES FINALES',
-          cta_episodes: 'VER EPISODIOS TEMPORADA 1',
+          prod_label: 'TEMPORADA 1 • 12 CAPÍTULOS EN PRODUCCIÓN',
+          prod_pct_label: 'XII EPISODIOS',
+          cta_episodes: 'VER TEMPORADA 1 (12 EPISODIOS)',
           cta_characters: 'CONOCER PERSONAJES',
           pulse_eyebrow: 'VISITANTES DEL SITIO',
           pulse_visitors: 'SUPERVIVIENTES',
@@ -1127,28 +1365,28 @@
           poll_opt_crow: '🕯️ CROW (MÉDICO DE LA PESTE)',
           poll_opt_woman: '🗡️ MUJER DEL EP. FINAL',
           poll_opt_pack: '🐺 RUFUS Y HUSKY',
-          gallery_eyebrow: '// PRIMER VISTAZO OFICIAL DE PRODUCCIÓN',
+          gallery_eyebrow: '✦ PRIMER VISTAZO OFICIAL DE PRODUCCIÓN',
           gallery_title: 'DENTRO DEL REINO DE LA PESTE',
-          see_episodes: 'EPISODIOS →',
-          ep_eyebrow: '// LISTA OFICIAL TEMPORADA 1 • CROW',
+          see_episodes: '12 EPISODIOS →',
+          ep_eyebrow: '✦ LISTA OFICIAL TEMPORADA 1 • 12 EPISODIOS • CROW',
           yt_exclusive_badge: 'EXCLUSIVO EN YOUTUBE',
           yt_channel_btn: 'CANAL DE YOUTUBE ↗',
           ep_title: 'DEATH CHRONICLES UNIVERSE',
-          ep_subtitle: 'Episodios en secuencia del primero al último — cada episodio enlaza directamente a YouTube.',
+          ep_subtitle: 'Los 12 episodios de la Temporada 1 preparados en secuencia del I al XII — cada espacio enlaza directo a YouTube al estrenarse.',
           ep_badge_ready: 'ENLACES LISTOS',
           season_tab_1: 'TEMPORADA 1',
           season_tab_2: 'TEMPORADA 2',
           season_coming_soon: 'PRÓXIMAMENTE',
-          s1_banner_status: 'TEMPORADA 1: CROW — EN PRODUCCIÓN FINAL',
-          s1_summary_line: 'EP. 01 LISTO • TEMPORADA 1 COMPLETA • EXCLUSIVO EN YOUTUBE',
+          s1_banner_status: 'TEMPORADA 1: CROW — 12 EPISODIOS',
+          s1_summary_line: '12 ESPACIOS LISTOS • EP. 01 AL EP. 12 • EXCLUSIVO EN YOUTUBE',
           s2_badge: 'EN PRE-PRODUCCIÓN • PRÓXIMAMENTE',
           s2_title: 'DEATH PLAGUE CHRONICLES — TEMPORADA 2',
           s2_desc: 'Tras el final de la Temporada 1, Crow, Rufus, el Husky y los sobrevivientes regresan para nuevos capítulos oscuros — exclusivamente en YouTube.',
           s2_cta: 'SUSCRÍBETE PARA LA TEMPORADA 2 ↗',
-          char_eyebrow: '// DOSSIER OFICIAL • FOTOGRAMAS REALES',
+          char_eyebrow: '✦ DOSSIER OFICIAL • FOTOGRAMAS REALES',
           char_title: 'PERSONAJES PRINCIPALES',
           char_subtitle: 'Las cuatro figuras icónicas en el corazón de Death Plague Chronicles.',
-          about_eyebrow: '// DETRÁS DEL CANAL',
+          about_eyebrow: '✦ DETRÁS DEL CANAL',
           about_title: 'QUIÉN SOY',
           about_status_pill: 'CREADOR Y CINEASTA',
           about_role: 'Cineasta Brasileño Independiente • Creador, Editor y Diseñador de Sonido',
@@ -1172,7 +1410,7 @@
           studio_support_label: 'APOYAR LA PRODUCCIÓN',
           studio_hub_label: 'LOS 3 UNIVERSOS',
           studio_hub_desc: '← Volver a la Vitrina de los 3 Pósteres',
-          studio_other_worlds: '// OTROS PORTALES DE CLEVER TALES STUDIOS',
+          studio_other_worlds: '✦ OTROS PORTALES DE CLEVER TALES STUDIOS',
           modal_close: '✕ CERRAR',
           modal_status: 'PRÓXIMAMENTE • ENLACE DE YOUTUBE LISTO',
           footer_back: '← Volver a Clever Tales Studios',
@@ -1250,53 +1488,53 @@
 
       function renderAll() {
         const watchLabel = currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗';
-        const soonLabel = currentLang === 'pt' ? 'EM BREVE NO YOUTUBE ↗' : currentLang === 'es' ? 'PRONTO EN YOUTUBE ↗' : 'EXCLUSIVE ON YOUTUBE ↗';
+        const soonLabel = currentLang === 'pt' ? 'EM BREVE NO YOUTUBE ↗' : currentLang === 'es' ? 'PRONTO EN YOUTUBE ↗' : 'COMING SOON ON YOUTUBE ↗';
 
-        // Home 4 First-Look Stills
-        document.getElementById('home-stills-grid').innerHTML = EPISODES.slice(0, 4).map((ep) => {
+        // Home 4 First-Look Stills (EP. 01, EP. 02, EP. 03, EP. 12 Finale)
+        const featuredStills = [EPISODES[0], EPISODES[1], EPISODES[2], EPISODES[11]].filter(Boolean);
+        document.getElementById('home-stills-grid').innerHTML = featuredStills.map((ep) => {
           const href = ep.youtubeId ? `https://www.youtube.com/watch?v=${ep.youtubeId}` : YT_SUB_URL;
+          const titleText = loc(ep.title);
           return `
             <a href="${href}" target="_blank" rel="noopener noreferrer" class="ep-card rounded-xl overflow-hidden text-left group flex flex-col">
-              <div class="relative aspect-video w-full overflow-hidden bg-black">
-                <img src="${ep.thumb}" alt="${ep.title}" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-black/75 border border-emerald-400/40 text-emerald-200">${loc(ep.code)}</span>
+              <div class="relative aspect-video w-full overflow-hidden bg-black border-b border-emerald-400/20">
+                <img src="${ep.thumb}" alt="${titleText}" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#040a08]/90 via-transparent to-transparent"></div>
+                <span class="absolute top-2 left-2 font-mono-hud text-[10px] font-bold px-2 py-0.5 rounded bg-[#06100d]/85 border border-emerald-400/40 text-emerald-200">${loc(ep.code)}</span>
+                <span class="plague-roman-num absolute bottom-1.5 left-2.5 text-2xl font-black leading-none">${ep.roman}</span>
               </div>
               <div class="p-3.5 space-y-1">
-                <div class="font-gothic text-sm font-bold text-white leading-snug">${ep.title}</div>
-                <div class="font-mono-hud text-[10px] text-[var(--t-accent-soft)]">${loc(ep.status)}</div>
+                <div class="font-gothic text-sm font-bold text-emerald-50 leading-snug group-hover:text-[var(--t-accent-soft)] transition">${titleText}</div>
+                <div class="font-mono-hud text-[10px] text-[var(--t-brass)]">${loc(ep.status)}</div>
               </div>
             </a>
           `;
         }).join('');
 
-        // Episodes Horizontal Rows (Exact Echoes of Skynet style — always redirects to YouTube)
+        // Season 1 — All 12 Episode Rows (EP. 01 -> EP. 12, always directs to YouTube)
         document.getElementById('episodes-grid').innerHTML = EPISODES.map((ep, idx) => {
           const hasYt = Boolean(ep.youtubeId && ep.youtubeId.trim());
           const href = hasYt ? `https://www.youtube.com/watch?v=${ep.youtubeId}` : YT_SUB_URL;
-          const pct = hasYt ? 100 : (idx === 0 ? 95 : idx < 3 ? 80 : 65);
+          const titleText = loc(ep.title);
           return `
-            <a href="${href}" target="_blank" rel="noopener noreferrer" class="hud-panel group rounded-lg overflow-hidden flex flex-col sm:flex-row bg-[#050c0a]/95 border ${hasYt ? 'border-emerald-500/65 hover:border-emerald-400' : 'border-white/15 hover:border-emerald-400/60'} transition">
-              <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
-                <img src="${ep.thumb}" alt="${ep.title}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+            <a href="${href}" target="_blank" rel="noopener noreferrer" class="hud-panel group rounded-xl overflow-hidden flex flex-col sm:flex-row transition hover:border-emerald-300/75">
+              <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black sm:border-r border-emerald-400/20">
+                <img src="${ep.thumb}" alt="${titleText}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#040a08]/85 via-transparent to-transparent"></div>
+                <span class="plague-roman-num absolute bottom-2 left-3 text-2xl sm:text-3xl font-black leading-none">${ep.roman}</span>
+                <span class="font-mono-hud absolute top-2 right-2 rounded bg-[#06100d]/85 border border-emerald-400/35 px-2 py-0.5 text-[10px] font-bold text-emerald-100">${String(ep.num).padStart(2, '0')} / 12</span>
               </div>
               <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
                 <div class="space-y-2 min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
-                    <span class="rounded px-2 py-0.5 text-[10px] font-black bg-[var(--t-accent)] text-black">${loc(ep.code)}</span>
-                    <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase ${hasYt ? 'bg-emerald-500 text-black border-emerald-400' : 'bg-amber-500/20 text-amber-200 border-amber-400/50'}">${loc(ep.status)}</span>
+                    <span class="rounded px-2 py-0.5 text-[10px] font-black bg-[var(--t-accent)] border border-emerald-200/40 text-white">${loc(ep.code)}</span>
+                    <span class="rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${hasYt ? 'bg-emerald-500/25 text-emerald-100 border-emerald-300/60' : 'bg-amber-500/15 text-amber-200 border-amber-400/45'}">✦ ${loc(ep.status)}</span>
                   </div>
-                  <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-soft)] transition">${ep.title}</h3>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${loc(ep.synopsis)}</p>
-                  <div class="flex items-center gap-2.5 pt-0.5 max-w-xs">
-                    <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                      <div class="h-full ${hasYt ? 'bg-emerald-400' : 'bg-amber-400'}" style="width: ${pct}%;"></div>
-                    </div>
-                    <span class="font-mono-hud text-[11px] font-bold text-slate-300">${pct}%</span>
-                  </div>
+                  <h3 class="font-gothic text-base sm:text-lg font-black text-emerald-50 leading-snug group-hover:text-[var(--t-accent-soft)] transition">${titleText}</h3>
+                  <p class="text-xs sm:text-sm text-[#cde0d5] leading-relaxed">${loc(ep.synopsis)}</p>
                 </div>
                 <div class="shrink-0">
-                  <span class="${hasYt ? 'btn-primary-accent' : 'hud-btn-steel border-[#ff0033]/50'} font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+                  <span class="${hasYt ? 'btn-primary-accent' : 'hud-btn-steel border-[#ff0033]/45'} font-mono-hud inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
                     <span class="${hasYt ? '' : 'text-[#ff0033]'}">${YT_ICON_SVG}</span>
                     <span>${hasYt ? watchLabel : soonLabel}</span>
                   </span>
@@ -1309,14 +1547,14 @@
         // Characters Grid
         document.getElementById('characters-grid').innerHTML = CHARACTERS.map((c, idx) => `
           <article class="ep-card rounded-xl overflow-hidden flex flex-col">
-            <button type="button" data-char-idx="${idx}" class="relative aspect-video w-full overflow-hidden bg-black group cursor-pointer block">
+            <button type="button" data-char-idx="${idx}" class="relative aspect-video w-full overflow-hidden bg-black group cursor-pointer block border-b border-emerald-400/20">
               <img src="${c.img}" alt="${loc(c.name)}" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-              <span class="absolute top-2.5 left-2.5 font-mono-hud text-[10px] font-bold uppercase px-2.5 py-0.5 rounded bg-black/75 border border-emerald-400/40 text-emerald-200">${loc(c.role)}</span>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#040a08]/90 via-transparent to-transparent"></div>
+              <span class="absolute top-2.5 left-2.5 font-mono-hud text-[10px] font-bold uppercase px-2.5 py-0.5 rounded bg-[#06100d]/85 border border-emerald-400/45 text-emerald-200">✦ ${loc(c.role)}</span>
             </button>
             <div class="p-5 space-y-2">
-              <h3 class="font-gothic text-lg font-black text-white">${loc(c.name)}</h3>
-              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${loc(c.bio)}</p>
+              <h3 class="font-display-gothic text-lg font-black text-emerald-50">${loc(c.name)}</h3>
+              <p class="font-chronicle text-base sm:text-lg text-[#d2e2d8] leading-relaxed">${loc(c.bio)}</p>
             </div>
           </article>
         `).join('');
@@ -1413,7 +1651,7 @@
       document.querySelectorAll('[data-theme-pick]').forEach(btn => btn.addEventListener('click', () => applyTheme(btn.dataset.themePick)));
       applyTheme(localStorage.getItem('cts_plague_theme') || 'emerald');
 
-      // Echoes of Skynet Style Live 8-Scene Hero Motion Reel + HUD Clock + Scrubber
+      // Live 8-Scene Gothic Plague Hero Motion Reel + Drifting Ash & Alchemical Spores
       const HERO_SCENES = [
         { img: './assets/reel/reel_01.webp', label: { en: 'THE PLAGUE DOCTOR AWAKENS', pt: 'O MÉDICO DA PRAGA DESPERTA', es: 'EL MÉDICO DE LA PESTE DESPIERTA' } },
         { img: './assets/reel/reel_02.webp', label: { en: 'CROW & RUFUS IN THE ASHES', pt: 'CROW E RUFUS NAS CINZAS', es: 'CROW Y RUFUS EN LAS CENIZAS' } },
@@ -1422,7 +1660,7 @@
         { img: './assets/reel/reel_05.webp', label: { en: 'THE WOMAN OF THE FINAL EPISODE', pt: 'A MULHER DO EPISÓDIO FINAL', es: 'LA MUJER DEL EPISODIO FINAL' } },
         { img: './assets/reel/reel_06.webp', label: { en: 'THE NORTHERN HUSKY GUARDIAN', pt: 'O HUSKY GUARDIÃO DO NORTE', es: 'EL HUSKY GUARDIÁN DEL NORTE' } },
         { img: './assets/reel/reel_07.webp', label: { en: 'RAIN OVER THE FALLEN KINGDOM', pt: 'CHUVA SOBRE O REINO CAÍDO', es: 'LLUVIA SOBRE EL REINO CAÍDO' } },
-        { img: './assets/reel/reel_08.webp', label: { en: 'SEASON 1 — FINAL CUTS', pt: 'TEMPORADA 1 — CORTES FINAIS', es: 'TEMPORADA 1 — CORTES FINALES' } }
+        { img: './assets/reel/reel_08.webp', label: { en: 'SEASON 1 — 12 EPISODE CODEX', pt: 'TEMPORADA 1 — CÓDICE DE 12 EPISÓDIOS', es: 'TEMPORADA 1 — CÓDICE DE 12 EPISODIOS' } }
       ];
 
       const layerA = document.getElementById('reel-layer-a');
@@ -1432,17 +1670,72 @@
       const sceneLabelEl = document.getElementById('reel-scene-label');
       const scrubberEl = document.getElementById('reel-scrubber');
       const btnPlayPause = document.getElementById('btn-reel-playpause');
-      const hudClockEl = document.getElementById('hud-clock');
 
       let reelIdx = 0, showingA = true;
 
-      function updateHudClock() {
-        if (!hudClockEl) return;
-        const d = new Date();
-        hudClockEl.textContent = d.toTimeString().slice(0, 8);
-      }
-      updateHudClock();
-      setInterval(updateHudClock, 1000);
+      // Drifting Plague Ash & Pale-Emerald Alchemical Spores Canvas (Replaces sci-fi HUD clock & scan beam)
+      (() => {
+        const canvas = document.getElementById('ash-canvas');
+        if (!canvas) return;
+        const c = canvas.getContext('2d');
+        if (!c) return;
+        let w = 0, h = 0;
+        const motes = [];
+        const COUNT = 44;
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        for (let i = 0; i < COUNT; i++) {
+          const kind = Math.random();
+          motes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.8 + Math.random() * 2.1,
+            vy: kind > 0.45 ? (0.18 + Math.random() * 0.42) : -(0.12 + Math.random() * 0.30),
+            vx: (Math.random() - 0.5) * 0.32,
+            phase: Math.random() * Math.PI * 2,
+            spore: kind <= 0.45
+          });
+        }
+        function tick() {
+          if (motionOn && !document.hidden) {
+            c.clearRect(0, 0, w, h);
+            for (let i = 0; i < motes.length; i++) {
+              const m = motes[i];
+              m.y += m.vy;
+              m.phase += 0.018;
+              m.x += m.vx + Math.sin(m.phase) * 0.28;
+              if (m.y > h + 12) { m.y = -10; m.x = Math.random() * w; }
+              if (m.y < -12) { m.y = h + 10; m.x = Math.random() * w; }
+              if (m.x < -12) m.x = w + 10;
+              if (m.x > w + 12) m.x = -10;
+
+              const pulse = 0.28 + 0.42 * (0.5 + 0.5 * Math.sin(m.phase * 1.3));
+              const grad = c.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3.4);
+              if (m.spore) {
+                // Pale alchemical emerald / lantern spore
+                grad.addColorStop(0, `rgba(167, 243, 208, ${pulse.toFixed(2)})`);
+                grad.addColorStop(0.5, `rgba(16, 185, 129, ${(pulse * 0.5).toFixed(2)})`);
+                grad.addColorStop(1, 'rgba(6, 78, 59, 0)');
+              } else {
+                // Drifting cold plague ash & oxidized brass dust
+                grad.addColorStop(0, `rgba(214, 224, 212, ${(pulse * 0.78).toFixed(2)})`);
+                grad.addColorStop(0.55, `rgba(166, 146, 98, ${(pulse * 0.35).toFixed(2)})`);
+                grad.addColorStop(1, 'rgba(30, 40, 35, 0)');
+              }
+              c.fillStyle = grad;
+              c.beginPath();
+              c.arc(m.x, m.y, m.r * 3.4, 0, Math.PI * 2);
+              c.fill();
+            }
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      })();
 
       function renderScrubber() {
         if (!scrubberEl) return;

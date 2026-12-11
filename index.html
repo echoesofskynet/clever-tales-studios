@@ -457,26 +457,45 @@
     .poster-cta {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 11px 14px;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 18px;
       border-radius: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-family: 'Cinzel', 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-align: center;
       text-transform: uppercase;
       background: var(--card-cta-bg);
       color: var(--card-cta-text);
-      border: 1px solid rgba(var(--card-accent-rgb), 0.65);
-      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1.5px solid rgba(var(--card-accent-rgb), 0.78);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .poster-cta .cta-arrow {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 15px;
+      line-height: 1;
+      transition: transform 0.22s ease;
     }
 
     .poster-card:hover .poster-cta,
     .poster-card:focus-visible .poster-cta {
       background: var(--card-accent);
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(var(--card-accent-rgb), 0.5);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 24px rgba(var(--card-accent-rgb), 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .poster-card:hover .poster-cta .cta-arrow,
+    .poster-card:focus-visible .poster-cta .cta-arrow {
+      transform: translateX(4px);
     }
 
     .poster-card[data-universe="plague"]:hover .poster-cta,
@@ -560,13 +579,13 @@
     <!-- Main 3-Poster Universe Selector -->
     <main class="hub-main">
       <div class="hub-intro">
-        <p class="hub-eyebrow" data-i18n="hub_eyebrow">// OFFICIAL STUDIO PORTAL</p>
+        <p class="hub-eyebrow" data-i18n="hub_eyebrow">// OFFICIAL STUDIO HUB</p>
         <h1 class="hub-title" data-i18n="hub_title">CHOOSE YOUR UNIVERSE</h1>
         <p class="hub-sub" data-i18n="hub_subtitle">Select a poster below to enter its dedicated world — original sci-fi &amp; dark fantasy sagas created by Clever Tales Studios.</p>
       </div>
 
       <section class="posters-grid" aria-label="Clever Tales Studios Universes">
-        <!-- POSTER 1: ECHOES OF SKYNET (LIVE PORTAL) -->
+        <!-- POSTER 1: ECHOES OF SKYNET -->
         <a
           href="https://echoesofskynet.github.io/echoes-of-skynet/"
           class="poster-card"
@@ -586,7 +605,7 @@
             <div class="poster-top-badges">
               <span class="badge-status badge-live">
                 <span class="pulse-dot"></span>
-                <span data-i18n="status_live">LIVE PORTAL</span>
+                <span data-i18n="status_live">LIVE UNIVERSE</span>
               </span>
               <span class="badge-index">01</span>
             </div>
@@ -599,13 +618,13 @@
               <p class="poster-desc" data-i18n="card1_desc">Our original sci-fi universe — Season 1 episodes, Skynet POV Lore, Music Clips, Behind the Scenes &amp; interactive T-800 Quiz.</p>
             </div>
             <div class="poster-cta">
-              <span data-i18n="card1_cta">ENTER PORTAL</span>
-              <span>→</span>
+              <span data-i18n="card1_cta">ENTER UNIVERSE</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
             </div>
           </div>
         </a>
 
-        <!-- POSTER 2: CHRONICLES OF BONES & BLOOD (ROUTE READY: ./bones-and-blood/) -->
+        <!-- POSTER 2: CHRONICLES OF BONES & BLOOD -->
         <a
           href="./bones-and-blood/"
           class="poster-card"
@@ -625,7 +644,7 @@
             <div class="poster-top-badges">
               <span class="badge-status badge-live">
                 <span class="pulse-dot"></span>
-                <span data-i18n="status_bones">LIVE PORTAL</span>
+                <span data-i18n="status_bones">LIVE UNIVERSE</span>
               </span>
               <span class="badge-index">02</span>
             </div>
@@ -638,13 +657,13 @@
               <p class="poster-desc" data-i18n="card2_desc">King Arthur, Bone Collector, Dracula, Little Red &amp; the Bloodlines — all 19 dark fantasy films reborn in blood and fire.</p>
             </div>
             <div class="poster-cta">
-              <span data-i18n="card2_cta">ENTER PORTAL</span>
-              <span>→</span>
+              <span data-i18n="card2_cta">ENTER UNIVERSE</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
             </div>
           </div>
         </a>
 
-        <!-- POSTER 3: DEATH PLAGUE CHRONICLES (LIVE PREVIEW PORTAL: ./death-plague/) -->
+        <!-- POSTER 3: DEATH PLAGUE CHRONICLES -->
         <a
           href="./death-plague/"
           class="poster-card"
@@ -676,8 +695,8 @@
               <p class="poster-desc" data-i18n="card3_desc">Friedrich the Last Plague Doctor, Rufus, Mara &amp; Snow — all 12 interconnected Season 1 chapters &amp; 14-entry Cast &amp; Bestiary Codex.</p>
             </div>
             <div class="poster-cta">
-              <span data-i18n="card3_cta">ENTER PORTAL</span>
-              <span>→</span>
+              <span data-i18n="card3_cta">ENTER UNIVERSE</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
             </div>
           </div>
         </a>
@@ -703,61 +722,61 @@
         en: {
           brand_tagline: 'Where stories of old are reborn in darkness and fire',
           bmac_btn: 'SUPPORT STUDIO',
-          hub_eyebrow: '// OFFICIAL STUDIO PORTAL',
+          hub_eyebrow: '// OFFICIAL STUDIO HUB',
           hub_title: 'CHOOSE YOUR UNIVERSE',
           hub_subtitle: 'Select a poster below to enter its dedicated world — original sci-fi & dark fantasy sagas created by Clever Tales Studios.',
-          status_live: 'LIVE PORTAL',
-          status_bones: 'LIVE PORTAL',
+          status_live: 'LIVE UNIVERSE',
+          status_bones: 'LIVE UNIVERSE',
           status_plague: 'SEASON 1 • 12 CHAPTERS',
           card1_genre: 'SCI-FI • 10-FILM SAGA • QUIZ & LORE',
           card1_desc: 'Our original sci-fi universe — Season 1 episodes, Skynet POV Lore, Music Clips, Behind the Scenes & interactive T-800 Quiz.',
-          card1_cta: 'ENTER PORTAL',
+          card1_cta: 'ENTER UNIVERSE',
           card2_genre: 'DARK FANTASY • 19 FILMS LIVE',
           card2_desc: 'King Arthur, Bone Collector, Dracula, Little Red & the Bloodlines — all 19 dark fantasy films reborn in blood and fire.',
-          card2_cta: 'ENTER PORTAL',
+          card2_cta: 'ENTER UNIVERSE',
           card3_genre: 'MEDIEVAL HORROR • 12 EPISODES • 3H 32M',
           card3_desc: 'Friedrich the Last Plague Doctor, Rufus, Mara & Snow — all 12 interconnected Season 1 chapters & 14-entry Cast & Bestiary Codex.',
-          card3_cta: 'ENTER PORTAL',
+          card3_cta: 'ENTER UNIVERSE',
           footer_quote: '"Where stories of old are reborn in darkness and fire"'
         },
         pt: {
           brand_tagline: 'Onde histórias antigas renascem nas trevas e no fogo',
           bmac_btn: 'APOIAR ESTÚDIO',
-          hub_eyebrow: '// PORTAL OFICIAL DO ESTÚDIO',
+          hub_eyebrow: '// HUB OFICIAL DO ESTÚDIO',
           hub_title: 'ESCOLHA SEU UNIVERSO',
-          hub_subtitle: 'Clique em um dos pôsteres abaixo para entrar no portal da série — sagas originais de sci-fi e dark fantasy da Clever Tales Studios.',
-          status_live: 'PORTAL NO AR',
-          status_bones: 'PORTAL NO AR',
+          hub_subtitle: 'Clique em um dos pôsteres abaixo para entrar no universo da série — sagas originais de sci-fi e dark fantasy da Clever Tales Studios.',
+          status_live: 'UNIVERSO NO AR',
+          status_bones: 'UNIVERSO NO AR',
           status_plague: 'TEMPORADA 1 • 12 CAPÍTULOS',
           card1_genre: 'SCI-FI • SAGA 10 FILMES • QUIZ E LORE',
           card1_desc: 'Nosso universo sci-fi original — Temporada 1, Lore pelo ponto de vista da Skynet, Clipes Musicais, Bastidores e Quiz T-800.',
-          card1_cta: 'ENTRAR NO PORTAL',
+          card1_cta: 'ENTRAR NO UNIVERSO',
           card2_genre: 'DARK FANTASY • 19 FILMES NO AR',
-          card2_desc: 'Rei Arthur, Colecionador de Ossos, Drácula, Little Red e Bloodlines — todos os 19 filmes oficiais direto no portal.',
-          card2_cta: 'ENTRAR NO PORTAL',
+          card2_desc: 'Rei Arthur, Colecionador de Ossos, Drácula, Little Red e Bloodlines — todos os 19 filmes oficiais de dark fantasy.',
+          card2_cta: 'ENTRAR NO UNIVERSO',
           card3_genre: 'TERROR MEDIEVAL • 12 EPISÓDIOS • 3H 32M',
           card3_desc: 'Friedrich o Último Médico da Praga, Rufus, Mara e Snow — todos os 12 capítulos da Temporada 1 e 14 fichas de Elenco e Bestiário.',
-          card3_cta: 'ENTRAR NO PORTAL',
+          card3_cta: 'ENTRAR NO UNIVERSO',
           footer_quote: '"Onde histórias antigas renascem nas trevas e no fogo"'
         },
         es: {
           brand_tagline: 'Donde las historias antiguas renacen en oscuridad y fuego',
           bmac_btn: 'APOYAR ESTUDIO',
-          hub_eyebrow: '// PORTAL OFICIAL DEL ESTUDIO',
+          hub_eyebrow: '// HUB OFICIAL DEL ESTUDIO',
           hub_title: 'ELIGE TU UNIVERSO',
-          hub_subtitle: 'Haz clic en cualquier póster para entrar en su mundo — sagas originales de ciencia ficción y fantasía oscura de Clever Tales Studios.',
-          status_live: 'PORTAL ACTIVO',
-          status_bones: 'PORTAL ACTIVO',
+          hub_subtitle: 'Haz clic en cualquier póster para entrar en su universo — sagas originales de ciencia ficción y fantasía oscura de Clever Tales Studios.',
+          status_live: 'UNIVERSO ACTIVO',
+          status_bones: 'UNIVERSO ACTIVO',
           status_plague: 'TEMPORADA 1 • 12 CAPÍTULOS',
           card1_genre: 'SCI-FI • SAGA 10 PELÍCULAS • QUIZ Y LORE',
           card1_desc: 'Nuestro universo sci-fi original — Temporada 1, Lore desde el punto de vista de Skynet, Videoclips, Detrás de Cámaras y Quiz T-800.',
-          card1_cta: 'ENTRAR AL PORTAL',
+          card1_cta: 'ENTRAR AL UNIVERSO',
           card2_genre: 'FANTASÍA OSCURA • 19 PELÍCULAS',
-          card2_desc: 'Rey Arturo, Coleccionista de Huesos, Drácula y Bloodlines — las 19 películas oficiales de fantasía oscura en el portal.',
-          card2_cta: 'ENTRAR AL PORTAL',
+          card2_desc: 'Rey Arturo, Coleccionista de Huesos, Drácula y Bloodlines — las 19 películas oficiales de fantasía oscura.',
+          card2_cta: 'ENTRAR AL UNIVERSO',
           card3_genre: 'TERROR MEDIEVAL • 12 EPISODIOS • 3H 32M',
           card3_desc: 'Friedrich el Último Médico de la Peste, Rufus, Mara y Snow — los 12 capítulos de la Temporada 1 y 14 fichas de Elenco y Bestiario.',
-          card3_cta: 'ENTRAR AL PORTAL',
+          card3_cta: 'ENTRAR AL UNIVERSO',
           footer_quote: '"Donde las historias antiguas renacen en oscuridad y fuego"'
         }
       };

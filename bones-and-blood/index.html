@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=14" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=15" />
   <style>
     :root,
     [data-theme="crimson"] {
@@ -1169,6 +1169,10 @@
         <div class="relative z-10 px-6 py-11 sm:px-10 sm:py-16 max-w-2xl space-y-5">
           <div class="flex flex-wrap items-center gap-2">
             <span data-i18n="hero_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-gold)]">✦ DARK FANTASY ANTHOLOGY • @BLOODCHRONICLES</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-950/55 px-2.5 py-0.5 font-mono-hud text-[10px] font-bold uppercase tracking-wider text-amber-200">
+              <span class="torch-pulse h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+              <span data-i18n="dev_badge">SITE UNDER DEVELOPMENT</span>
+            </span>
           </div>
 
           <h1 class="font-display-gothic text-3xl sm:text-5xl font-black uppercase tracking-wide leading-[1.1] gothic-title-metal">
@@ -1484,7 +1488,10 @@
   <!-- FOOTER -->
   <footer class="relative z-10 border-t border-amber-500/25 bg-[#0a0505]/95 py-6 px-4 text-center font-mono-hud text-[11px] text-amber-200/70">
     <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div><span class="text-amber-50 font-bold">⚔ CHRONICLES OF BONES &amp; BLOOD</span> • CLEVER TALES STUDIOS</div>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <span><span class="text-amber-50 font-bold">⚔ CHRONICLES OF BONES &amp; BLOOD</span> • CLEVER TALES STUDIOS</span>
+        <span class="inline-flex items-center rounded-full border border-amber-400/40 bg-amber-950/50 px-2.5 py-0.5 text-[10px] font-bold text-amber-200" data-i18n="dev_footer">⚙️ Site under active development</span>
+      </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="../" class="hover:text-amber-100 transition" data-i18n="footer_back">← Back to Studios Hub</a>
         <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hover:text-amber-100 transition">YouTube ↗</a>
@@ -2041,6 +2048,8 @@
           studio_other_worlds: '✦ OTHER CLEVER TALES STUDIOS PORTALS',
           footer_back: '← Back to Studios Hub',
           footer_support: 'Support ↗',
+          dev_badge: 'SITE UNDER DEVELOPMENT',
+          dev_footer: '⚙️ Site under active development',
           voted_msg: 'VOTE LOCKED'
         },
         pt: {
@@ -2113,6 +2122,8 @@
           studio_other_worlds: '✦ OUTROS PORTAIS DA CLEVER TALES STUDIOS',
           footer_back: '← Voltar para Clever Tales Studios',
           footer_support: 'Apoiar ↗',
+          dev_badge: 'SITE EM DESENVOLVIMENTO',
+          dev_footer: '⚙️ Site em desenvolvimento contínuo',
           voted_msg: 'VOTO REGISTRADO'
         },
         es: {
@@ -2185,6 +2196,8 @@
           studio_other_worlds: '✦ OTROS PORTALES DE CLEVER TALES STUDIOS',
           footer_back: '← Volver a Clever Tales Studios',
           footer_support: 'Apoyar ↗',
+          dev_badge: 'SITIO EN DESARROLLO',
+          dev_footer: '⚙️ Sitio en desarrollo activo',
           voted_msg: 'VOTO REGISTRADO'
         }
       };

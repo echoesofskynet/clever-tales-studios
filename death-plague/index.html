@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=20" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=21" />
   <style>
     :root,
     [data-theme="emerald"] {
@@ -1173,8 +1173,12 @@
 
         <!-- Hero Main Copy -->
         <div class="relative z-10 px-6 py-11 sm:px-10 sm:py-16 max-w-2xl space-y-5">
-          <div class="inline-flex items-center gap-2 font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">
+          <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">
             <span data-i18n="hero_eyebrow">✦ 14TH-CENTURY EUROPE • YEAR 10 AFTER THE OUTBREAK</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-950/55 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200">
+              <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+              <span data-i18n="dev_badge">SITE UNDER DEVELOPMENT</span>
+            </span>
           </div>
 
           <h1 class="font-display-gothic text-3xl sm:text-5xl font-black uppercase tracking-wide leading-[1.1] plague-title-metal">
@@ -1597,7 +1601,10 @@
   <!-- FOOTER -->
   <footer class="relative z-10 border-t border-emerald-400/25 bg-[#040907]/95 py-6 px-4 text-center font-mono-hud text-[11px] text-emerald-200/70">
     <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div><span class="text-emerald-50 font-bold">🕯️ DEATH PLAGUE CHRONICLES</span> • CLEVER TALES STUDIOS</div>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <span><span class="text-emerald-50 font-bold">🕯️ DEATH PLAGUE CHRONICLES</span> • CLEVER TALES STUDIOS</span>
+        <span class="inline-flex items-center rounded-full border border-amber-400/40 bg-amber-950/50 px-2.5 py-0.5 text-[10px] font-bold text-amber-200" data-i18n="dev_footer">⚙️ Site under active development</span>
+      </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="../" class="hover:text-emerald-100 transition" data-i18n="footer_back">← Back to Studios Hub</a>
         <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-100 transition">YouTube ↗</a>
@@ -2169,6 +2176,8 @@
           modal_status: 'OFFICIAL SEASON 1 CODEX ENTRY',
           footer_back: '← Back to Studios Hub',
           footer_support: 'Support ↗',
+          dev_badge: 'SITE UNDER DEVELOPMENT',
+          dev_footer: '⚙️ Site under active development',
           motion_on: 'MOTION: ON',
           motion_off: 'MOTION: OFF',
           music_on: 'MUSIC: ON',
@@ -2266,6 +2275,8 @@
           modal_status: 'FICHA OFICIAL DO CÓDICE — TEMPORADA 1',
           footer_back: '← Voltar para Clever Tales Studios',
           footer_support: 'Apoiar ↗',
+          dev_badge: 'SITE EM DESENVOLVIMENTO',
+          dev_footer: '⚙️ Site em desenvolvimento contínuo',
           motion_on: 'FUNDO: ON',
           motion_off: 'FUNDO: OFF',
           music_on: 'MÚSICA: ON',
@@ -2363,6 +2374,8 @@
           modal_status: 'FICHA OFICIAL DEL CÓDICE — TEMPORADA 1',
           footer_back: '← Volver a Clever Tales Studios',
           footer_support: 'Apoyar ↗',
+          dev_badge: 'SITIO EN DESARROLLO',
+          dev_footer: '⚙️ Sitio en desarrollo activo',
           motion_on: 'FONDO: ON',
           motion_off: 'FONDO: OFF',
           music_on: 'MÚSICA: ON',

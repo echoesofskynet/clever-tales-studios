@@ -689,11 +689,102 @@
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #070b0c; }
     ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--t-brass), var(--t-accent)); border-radius: 99px; }
+
+    /* === EXPERIMENTAL: BACKGROUND MONSTER ENCOUNTERS === */
+    #monster-lurk-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    body.motion-off #monster-lurk-layer { display: none !important; }
+
+    .monster-apparition {
+      position: absolute;
+      pointer-events: auto;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      opacity: 0;
+      transform: scale(0.84) translateY(14px);
+      transition: opacity 1.5s ease, transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+      filter: drop-shadow(0 0 18px var(--m-glow, rgba(16, 185, 129, 0.45)));
+    }
+    .monster-apparition.is-visible {
+      opacity: 0.84;
+      transform: scale(1) translateY(0);
+    }
+    .monster-apparition:hover {
+      opacity: 1 !important;
+      transform: scale(1.09) translateY(-3px) !important;
+      filter: drop-shadow(0 0 26px var(--m-glow, rgba(16, 185, 129, 0.85)));
+    }
+    .monster-apparition.is-vanishing {
+      opacity: 0 !important;
+      transform: scale(0.92) translateY(-10px) !important;
+      pointer-events: none;
+    }
+    .monster-mist-frame {
+      position: relative;
+      width: 98px;
+      height: 98px;
+      border-radius: 999px;
+      overflow: hidden;
+      animation: monsterBreathe 4.2s ease-in-out infinite;
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 46%, rgba(0,0,0,0.75) 62%, transparent 77%);
+      mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 46%, rgba(0,0,0,0.75) 62%, transparent 77%);
+    }
+    @media (min-width: 768px) {
+      .monster-mist-frame { width: 138px; height: 138px; }
+    }
+    .monster-mist-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.12) brightness(0.92);
+      transition: filter 0.3s ease, transform 0.5s ease;
+    }
+    .monster-apparition:hover .monster-mist-frame img {
+      filter: contrast(1.18) brightness(1.1);
+      transform: scale(1.08);
+    }
+    .monster-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f4f7f2;
+      background: rgba(7, 13, 14, 0.86);
+      border: 1px solid var(--m-border, rgba(16, 185, 129, 0.55));
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0.72;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+    }
+    .monster-apparition:hover .monster-tag {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+    @keyframes monsterBreathe {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.045) translateY(-4px); }
+    }
+    /* === END EXPERIMENTAL: BACKGROUND MONSTER ENCOUNTERS === */
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Fullscreen Ken Burns Cinema Reel (8 Real CROW Frames from Drive) -->
+  <!-- Fullscreen Ken Burns Cinema Reel (20 Textless Cinematic Scenes) -->
   <div id="ambient-reel" aria-hidden="true">
     <div id="reel-layer-a" class="reel-layer ken-a is-visible"></div>
     <div id="reel-layer-b" class="reel-layer ken-b"></div>
@@ -701,6 +792,8 @@
   <div class="reel-overlay" aria-hidden="true"></div>
   <!-- Drifting Plague Ash & Alchemical Spores -->
   <canvas id="ash-canvas" aria-hidden="true"></canvas>
+  <!-- === EXPERIMENTAL: BACKGROUND MONSTER ENCOUNTERS === -->
+  <div id="monster-lurk-layer" aria-live="polite"></div>
 
   <!-- FIXED TOP NAVIGATION BAR (14TH-CENTURY BLACK DEATH FORGED HEADER) -->
   <header id="main-header" class="dp-header fixed top-0 left-0 right-0 z-40 backdrop-blur-md">
@@ -2929,6 +3022,135 @@
           await refreshPoll();
         });
       });
+
+      /* === EXPERIMENTAL: BACKGROUND MONSTER ENCOUNTERS === */
+      (() => {
+        const layer = document.getElementById('monster-lurk-layer');
+        if (!layer) return;
+        const bestiary = CHARACTERS.filter(c => c.category === 'bestiary');
+        if (!bestiary.length) return;
+
+        const GLOW_BY_ID = {
+          8:  { glow: 'rgba(220, 38, 38, 0.58)',  border: 'rgba(248, 113, 113, 0.6)' }, // Werewolf
+          9:  { glow: 'rgba(217, 119, 6, 0.55)',  border: 'rgba(251, 191, 36, 0.6)'  }, // Plague Rats
+          10: { glow: 'rgba(16, 185, 129, 0.62)', border: 'rgba(52, 211, 153, 0.65)' }, // Plague Bear
+          11: { glow: 'rgba(34, 197, 94, 0.68)',  border: 'rgba(74, 222, 128, 0.68)' }, // Sewer Mutant
+          12: { glow: 'rgba(234, 88, 12, 0.62)',  border: 'rgba(251, 146, 60, 0.65)' }, // Armored Guardian
+          13: { glow: 'rgba(148, 163, 184, 0.55)',border: 'rgba(203, 213, 225, 0.6)' }, // Pale Infected
+          14: { glow: 'rgba(56, 189, 248, 0.58)', border: 'rgba(125, 211, 252, 0.65)' } // Winter Wolves
+        };
+
+        let lastId = -1;
+        let lastSide = 'left';
+        let activeEl = null;
+        let hideTimer = null;
+
+        function playEerieCue() {
+          if (!musicEnabled) return;
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            const ac = new Ctx();
+            const now = ac.currentTime;
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(92, now);
+            osc.frequency.exponentialRampToValueAtTime(42, now + 0.38);
+            const flt = ac.createBiquadFilter();
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(280, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.07 * (musicVolPct / 100), now + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+            osc.connect(flt);
+            flt.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(now);
+            osc.stop(now + 0.45);
+            setTimeout(() => { try { ac.close(); } catch {} }, 600);
+          } catch {}
+        }
+
+        function clearActive() {
+          clearTimeout(hideTimer);
+          if (activeEl) {
+            const el = activeEl;
+            activeEl = null;
+            el.classList.add('is-vanishing');
+            setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 1550);
+          }
+        }
+
+        function spawnMonster() {
+          const nextDelay = 9500 + Math.floor(Math.random() * 5500);
+          if (!motionOn || document.hidden || (modal && !modal.classList.contains('hidden'))) {
+            setTimeout(spawnMonster, nextDelay);
+            return;
+          }
+
+          clearActive();
+          const pool = bestiary.filter(c => c.id !== lastId);
+          const creature = pool[Math.floor(Math.random() * pool.length)] || bestiary[0];
+          lastId = creature.id;
+          lastSide = lastSide === 'left' ? 'right' : 'left';
+
+          const palette = GLOW_BY_ID[creature.id] || { glow: 'rgba(16,185,129,0.55)', border: 'rgba(52,211,153,0.6)' };
+          const isMobile = window.innerWidth < 768;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'monster-apparition';
+          btn.style.setProperty('--m-glow', palette.glow);
+          btn.style.setProperty('--m-border', palette.border);
+
+          if (lastSide === 'left') {
+            btn.style.left = isMobile ? '10px' : '16px';
+          } else {
+            btn.style.right = isMobile ? '10px' : '16px';
+          }
+          if (isMobile) {
+            btn.style.bottom = '18px';
+          } else {
+            const topPct = 24 + Math.floor(Math.random() * 44);
+            btn.style.top = `${topPct}%`;
+          }
+
+          const hint = currentLang === 'pt' ? 'CLIQUE PARA INSPECIONAR' : currentLang === 'es' ? 'CLIC PARA INSPECCIONAR' : 'CLICK TO INSPECT';
+          const nameText = loc(creature.name);
+          btn.title = `${nameText} — ${hint}`;
+          btn.setAttribute('aria-label', `${nameText} — ${hint}`);
+          btn.innerHTML = `
+            <span class="monster-mist-frame">
+              <img src="${creature.img}" alt="${nameText}" loading="eager" />
+            </span>
+            <span class="monster-tag">👁 ${nameText}</span>
+          `;
+
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playEerieCue();
+            const prefix = currentLang === 'pt' ? '👁️ AVISTAMENTO' : currentLang === 'es' ? '👁️ AVISTAMIENTO' : '👁️ SIGHTING';
+            showAudioToast(`${prefix}: ${loc(creature.name).toUpperCase()}`);
+            openPreview(creature.img, `${loc(creature.name)} (${creature.episodes})`, loc(creature.bio));
+            clearActive();
+          });
+
+          layer.appendChild(btn);
+          activeEl = btn;
+          requestAnimationFrame(() => requestAnimationFrame(() => btn.classList.add('is-visible')));
+
+          hideTimer = setTimeout(() => {
+            clearActive();
+          }, 6800);
+
+          setTimeout(spawnMonster, nextDelay);
+        }
+
+        // First subtle sighting 3.5 seconds after load so you can test right away
+        setTimeout(spawnMonster, 3500);
+      })();
+      /* === END EXPERIMENTAL: BACKGROUND MONSTER ENCOUNTERS === */
 
       applyLang(currentLang);
       PlagueMusicEngine.armAutoStart();

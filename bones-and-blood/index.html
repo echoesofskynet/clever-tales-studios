@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=11" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=12" />
   <style>
     :root,
     [data-theme="crimson"] {
@@ -1784,11 +1784,10 @@
 
         return `
           <div class="bb-episode-wrap">
-            <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="season1-ep-row group rounded-xl overflow-hidden flex flex-col sm:flex-row transition">
-              <div class="relative w-full sm:w-64 md:w-72 aspect-video shrink-0 overflow-hidden bg-black sm:border-r-2 border-amber-500/35">
-                <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0d0910]/85 via-transparent to-transparent"></div>
-                <span class="bb-wax-seal absolute bottom-2.5 left-2.5">${romanNum}</span>
+            <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="season1-ep-row group rounded-xl overflow-hidden flex flex-col sm:flex-row sm:items-center transition">
+              <div class="relative w-full sm:w-64 md:w-72 aspect-video shrink-0 sm:self-center overflow-hidden bg-black sm:border-r-2 border-amber-500/35">
+                <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
+                <span class="bb-wax-seal absolute top-2 left-2">${romanNum}</span>
                 <span class="font-mono-hud absolute top-2 right-2 rounded bg-[#110c15]/90 border border-amber-400/50 px-2 py-0.5 text-[10px] font-bold text-amber-100">${esc(ep.duration)}</span>
               </div>
 

@@ -11,44 +11,60 @@
   <meta property="og:description" content="All 19 dark fantasy episodes from @BloodChronicles organized in anthology murals with synopses and direct YouTube links." />
   <meta property="og:image" content="https://echoesofskynet.github.io/clever-tales-studios/assets/posters/poster_bones_and_blood.webp?v=2" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#060508" />
+  <meta name="theme-color" content="#090606" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=5" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=6" />
   <style>
     :root,
     [data-theme="crimson"] {
-      --t-accent: #dc2626;
-      --t-accent-rgb: 220, 38, 38;
-      --t-accent-soft: #f87171;
-      --t-accent-soft-rgb: 248, 113, 113;
-      --t-accent-deep: #7f1d1d;
-      --t-bg-glow: rgba(153, 27, 27, 0.24);
+      --t-accent: #b91c1c;
+      --t-accent-rgb: 185, 28, 28;
+      --t-accent-soft: #f08a6c;
+      --t-accent-soft-rgb: 240, 138, 108;
+      --t-accent-deep: #5c0f12;
+      --t-gold: #d4a35e;
+      --t-gold-rgb: 212, 163, 94;
+      --t-bone: #efe5d1;
+      --t-bg-glow: rgba(168, 32, 26, 0.28);
+      --t-ember-glow: rgba(212, 130, 42, 0.16);
     }
     [data-theme="gold"] {
-      --t-accent: #d97706;
-      --t-accent-rgb: 217, 119, 6;
-      --t-accent-soft: #fbbf24;
-      --t-accent-soft-rgb: 251, 191, 36;
-      --t-accent-deep: #78350f;
-      --t-bg-glow: rgba(180, 83, 9, 0.22);
+      --t-accent: #c27803;
+      --t-accent-rgb: 194, 120, 3;
+      --t-accent-soft: #f6c967;
+      --t-accent-soft-rgb: 246, 201, 103;
+      --t-accent-deep: #6b3a08;
+      --t-gold: #f1c263;
+      --t-gold-rgb: 241, 194, 99;
+      --t-bone: #f6ebd6;
+      --t-bg-glow: rgba(194, 120, 3, 0.26);
+      --t-ember-glow: rgba(245, 176, 65, 0.18);
     }
     [data-theme="violet"] {
-      --t-accent: #9333ea;
-      --t-accent-rgb: 147, 51, 234;
-      --t-accent-soft: #c084fc;
-      --t-accent-soft-rgb: 192, 132, 252;
-      --t-accent-deep: #581c87;
-      --t-bg-glow: rgba(126, 34, 206, 0.22);
+      --t-accent: #7e22ce;
+      --t-accent-rgb: 126, 34, 206;
+      --t-accent-soft: #cfa2ff;
+      --t-accent-soft-rgb: 207, 162, 255;
+      --t-accent-deep: #43126b;
+      --t-gold: #d6b27c;
+      --t-gold-rgb: 214, 178, 124;
+      --t-bone: #efe6f5;
+      --t-bg-glow: rgba(126, 34, 206, 0.25);
+      --t-ember-glow: rgba(192, 132, 252, 0.15);
     }
     [data-theme="emerald"] {
-      --t-accent: #10b981;
-      --t-accent-rgb: 16, 185, 129;
-      --t-accent-soft: #34d399;
-      --t-accent-soft-rgb: 52, 211, 153;
-      --t-accent-deep: #065f46;
-      --t-bg-glow: rgba(6, 95, 70, 0.22);
+      --t-accent: #047857;
+      --t-accent-rgb: 4, 120, 87;
+      --t-accent-soft: #5eead4;
+      --t-accent-soft-rgb: 94, 234, 212;
+      --t-accent-deep: #064e3b;
+      --t-gold: #cfa968;
+      --t-gold-rgb: 207, 169, 104;
+      --t-bone: #e8efe8;
+      --t-bg-glow: rgba(4, 120, 87, 0.24);
+      --t-ember-glow: rgba(207, 169, 104, 0.15);
     }
 
     * { box-sizing: border-box; }
@@ -56,14 +72,20 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: #060508;
-      color: #f1f5f9;
+      background: #080505;
+      color: var(--t-bone);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
 
     .font-gothic { font-family: 'Cinzel', Georgia, serif; }
-    .font-mono-hud { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .font-display-gothic { font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif; }
+    .font-chronicle { font-family: 'Cormorant Garamond', Georgia, serif; }
+    /* Replace sci-fi monospace HUD font with engraved medieval Cinzel */
+    .font-mono-hud {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.06em;
+    }
 
     /* Fullscreen Ken Burns Cinema Reel Backdrop */
     #ambient-reel {
@@ -81,9 +103,9 @@
       opacity: 0;
       transition: opacity 1.8s ease-in-out;
       will-change: transform, opacity;
-      filter: brightness(0.40) contrast(1.1) saturate(0.9);
+      filter: brightness(0.38) contrast(1.14) sepia(0.18) saturate(0.95);
     }
-    .reel-layer.is-visible { opacity: 0.50; }
+    .reel-layer.is-visible { opacity: 0.52; }
     .reel-layer.ken-a { animation: kenBurnsA 22s ease-in-out infinite alternate; }
     .reel-layer.ken-b { animation: kenBurnsB 24s ease-in-out infinite alternate; }
     body.motion-off .reel-layer { animation: none !important; transform: scale(1.02) !important; }
@@ -103,120 +125,225 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 80% 55% at 50% 0%, var(--t-bg-glow), transparent 72%),
-        linear-gradient(180deg, rgba(6,5,8,0.80) 0%, rgba(6,5,8,0.90) 55%, rgba(6,5,8,0.98) 100%);
+        radial-gradient(ellipse 75% 50% at 50% 0%, var(--t-bg-glow), transparent 72%),
+        radial-gradient(ellipse 65% 45% at 50% 100%, var(--t-ember-glow), transparent 70%),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(6, 3, 3, 0.72) 100%),
+        linear-gradient(180deg, rgba(10,6,6,0.78) 0%, rgba(9,5,5,0.88) 55%, rgba(7,4,4,0.97) 100%);
     }
 
-    /* Echoes of Skynet HUD Panels & Buttons */
+    /* Floating Fire Embers Layer (Replaces Terminator laser scanline) */
+    #ember-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+    body.motion-off #ember-canvas { opacity: 0.15; }
+
+    /* Engraved Dark Fantasy Metallic Title */
+    .gothic-title-metal {
+      background: linear-gradient(180deg, #fff8ea 0%, #e7cfa0 46%, var(--t-accent-soft) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.92));
+    }
+
+    /* Medieval Grimoire / Forged Stone Panels (Replaces Sci-Fi HUD) */
     .hud-frame {
-      background: linear-gradient(160deg, rgba(16, 13, 20, 0.92), rgba(8, 7, 11, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
+      position: relative;
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(var(--t-gold-rgb), 0.08), transparent 65%),
+        linear-gradient(168deg, rgba(22, 14, 13, 0.94), rgba(10, 6, 6, 0.97));
+      border: 1px solid rgba(var(--t-gold-rgb), 0.28);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(var(--t-gold-rgb), 0.22),
+        inset 0 0 0 3px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
     }
+    .hud-frame::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 16%;
+      right: 16%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--t-gold-rgb), 0.75), transparent);
+      pointer-events: none;
+    }
+
+    /* Ornamental Gothic Corner Brackets on Hero & Major Walls */
+    .gothic-corners::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(var(--t-gold-rgb), 0.12);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .gothic-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--t-gold);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .gothic-divider::before,
+    .gothic-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--t-gold-rgb), 0.5), transparent);
+    }
+
+    /* Forged Iron & Aged Gold Buttons */
     .hud-btn-steel {
-      background: rgba(15, 13, 20, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e2e8f0;
-      transition: all 0.2s ease;
-    }
-    .hud-btn-steel:hover {
-      border-color: rgba(var(--t-accent-soft-rgb), 0.7);
-      background: rgba(var(--t-accent-rgb), 0.16);
-      color: #ffffff;
-    }
-    .hud-btn-primary {
-      background: linear-gradient(135deg, var(--t-accent), var(--t-accent-deep));
-      border: 1px solid rgba(var(--t-accent-soft-rgb), 0.6);
-      color: #ffffff;
-      box-shadow: 0 10px 28px rgba(var(--t-accent-rgb), 0.35);
+      background: linear-gradient(180deg, rgba(28, 18, 17, 0.92), rgba(15, 9, 9, 0.96));
+      border: 1px solid rgba(var(--t-gold-rgb), 0.30);
+      color: #e8dcc8;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 196, 0.08), 0 4px 14px rgba(0, 0, 0, 0.45);
       transition: all 0.22s ease;
     }
-    .hud-btn-primary:hover {
-      filter: brightness(1.12);
-      transform: translateY(-1px);
-      box-shadow: 0 14px 36px rgba(var(--t-accent-rgb), 0.5);
+    .hud-btn-steel:hover {
+      border-color: rgba(var(--t-gold-rgb), 0.85);
+      background: linear-gradient(180deg, rgba(var(--t-accent-rgb), 0.28), rgba(20, 11, 11, 0.96));
+      color: #fff8eb;
+      box-shadow: 0 0 18px rgba(var(--t-gold-rgb), 0.18), inset 0 1px 0 rgba(255, 232, 196, 0.16);
     }
 
+    /* Crimson Wax Seal / Forged Blade Primary CTA */
+    .hud-btn-primary {
+      background: linear-gradient(160deg, var(--t-accent) 0%, var(--t-accent-deep) 100%);
+      border: 1px solid rgba(var(--t-gold-rgb), 0.65);
+      color: #fff7eb;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      box-shadow:
+        0 10px 28px rgba(var(--t-accent-rgb), 0.40),
+        inset 0 1px 0 rgba(255, 224, 178, 0.32);
+      transition: all 0.24s ease;
+    }
+    .hud-btn-primary:hover {
+      filter: brightness(1.14);
+      transform: translateY(-1px);
+      border-color: var(--t-gold);
+      box-shadow:
+        0 14px 36px rgba(var(--t-accent-rgb), 0.55),
+        0 0 22px rgba(var(--t-gold-rgb), 0.25);
+    }
+
+    .nav-section-link {
+      color: #d7c9b4;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-section-link:hover {
+      color: #fff6e5;
+      background: rgba(var(--t-gold-rgb), 0.10);
+    }
     .nav-section-link.is-active {
-      color: #ffffff;
-      background: rgba(var(--t-accent-rgb), 0.18);
-      border-color: rgba(var(--t-accent-soft-rgb), 0.55);
+      color: #fff8ea;
+      background: rgba(var(--t-accent-rgb), 0.22);
+      border-color: rgba(var(--t-gold-rgb), 0.62);
+      box-shadow: inset 0 1px 0 rgba(var(--t-gold-rgb), 0.22);
     }
     .nav-featured {
-      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.28), rgba(var(--t-accent-deep), 0.45));
-      border-color: rgba(var(--t-accent-soft-rgb), 0.65);
-      box-shadow: 0 0 20px rgba(var(--t-accent-rgb), 0.25);
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.36), rgba(var(--t-accent-deep), 0.62));
+      border-color: rgba(var(--t-gold-rgb), 0.72);
+      box-shadow: 0 0 22px rgba(var(--t-accent-rgb), 0.30), inset 0 1px 0 rgba(255, 228, 181, 0.24);
     }
     .nav-featured:hover, .nav-featured.is-active {
-      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.45), rgba(var(--t-accent-deep), 0.65));
-      border-color: var(--t-accent-soft);
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.54), rgba(var(--t-accent-deep), 0.78));
+      border-color: var(--t-gold);
     }
 
-    .lang-btn { color: #94a3b8; transition: all 0.15s ease; }
-    .lang-btn.is-active { background: var(--t-accent); color: #ffffff; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
+    .lang-btn { color: #b5a692; transition: all 0.15s ease; }
+    .lang-btn.is-active {
+      background: linear-gradient(135deg, var(--t-accent), var(--t-accent-deep));
+      color: #fff8eb;
+      font-weight: 800;
+      box-shadow: inset 0 0 0 1px rgba(var(--t-gold-rgb), 0.65);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
 
     .theme-dot {
-      border: 2px solid transparent;
+      border: 2px solid rgba(var(--t-gold-rgb), 0.35);
       transition: transform 0.18s ease, border-color 0.18s ease;
       cursor: pointer;
     }
-    .theme-dot:hover { transform: scale(1.15); }
-    .theme-dot.is-active { border-color: #ffffff; transform: scale(1.15); }
+    .theme-dot:hover { transform: scale(1.15); border-color: var(--t-gold); }
+    .theme-dot.is-active { border-color: #fff5e1; transform: scale(1.18); box-shadow: 0 0 10px rgba(var(--t-gold-rgb), 0.65); }
     .theme-dot-rainbow {
-      background: conic-gradient(#ef4444, #f59e0b, #10b981, #38bdf8, #a855f7, #ef4444);
+      background: conic-gradient(#b91c1c, #d97706, #047857, #7e22ce, #b91c1c);
     }
 
     .universe-subtab {
-      color: #cbd5e1;
+      color: #cbbba4;
       border: 1px solid transparent;
       transition: all 0.2s ease;
     }
     .universe-subtab:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.06);
+      color: #fff8ea;
+      background: rgba(var(--t-gold-rgb), 0.10);
+      border-color: rgba(var(--t-gold-rgb), 0.28);
     }
     .universe-subtab.is-active {
-      color: #ffffff;
-      background: rgba(var(--t-accent-rgb), 0.24);
-      border-color: rgba(var(--t-accent-soft-rgb), 0.65);
-      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.25);
+      color: #fff8ea;
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.36), rgba(var(--t-accent-deep), 0.62));
+      border-color: rgba(var(--t-gold-rgb), 0.75);
+      box-shadow: 0 0 20px rgba(var(--t-accent-rgb), 0.28);
     }
 
-    /* Mural Wall Showcase Styling */
+    /* Cathedral Mural Wall & Dark Portrait Cards */
     .mural-wall {
       position: relative;
       scroll-margin-top: 96px;
-      background: linear-gradient(170deg, rgba(16, 12, 20, 0.94), rgba(7, 6, 10, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      background:
+        radial-gradient(ellipse 80% 35% at 50% 0%, rgba(var(--t-gold-rgb), 0.08), transparent 65%),
+        linear-gradient(175deg, rgba(22, 13, 12, 0.95), rgba(9, 5, 5, 0.98));
+      border: 1px solid rgba(var(--t-gold-rgb), 0.30);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(var(--t-gold-rgb), 0.20);
     }
     .mural-card {
-      background: linear-gradient(165deg, rgba(20, 15, 25, 0.95), rgba(9, 7, 13, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      background: linear-gradient(170deg, rgba(25, 15, 14, 0.96), rgba(11, 7, 7, 0.99));
+      border: 1px solid rgba(var(--t-gold-rgb), 0.24);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
     }
     .mural-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(var(--t-accent-soft-rgb), 0.65);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78), 0 0 28px rgba(var(--t-accent-rgb), 0.22);
+      border-color: rgba(var(--t-gold-rgb), 0.80);
+      box-shadow:
+        0 20px 46px rgba(0, 0, 0, 0.84),
+        0 0 30px rgba(var(--t-accent-rgb), 0.26),
+        inset 0 1px 0 rgba(var(--t-gold-rgb), 0.35);
     }
     .mural-step-num {
-      font-family: 'Cinzel', Georgia, serif;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+      background: linear-gradient(180deg, #fff6e0 0%, var(--t-gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.95));
     }
 
-    /* Echoes of Skynet Row Hover */
+    /* Sequential Chronicle Row Hover */
     .season1-ep-row {
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .season1-ep-row:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72), 0 0 24px rgba(var(--t-accent-rgb), 0.2);
+      border-color: rgba(var(--t-gold-rgb), 0.82) !important;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78), 0 0 26px rgba(var(--t-accent-rgb), 0.24);
     }
 
     .tab-panel { display: none; }
-    .tab-panel.is-active { display: block; animation: fadeIn 0.28s ease; }
+    .tab-panel.is-active { display: block; animation: fadeIn 0.3s ease; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -224,7 +351,7 @@
 
     .poll-bar-fill { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* Echoes of Skynet Style Hero Live Motion Reel + Scrubber */
+    /* Hero Live Chronicle Stage + Jewel Scrubber */
     .hero-reel-img {
       position: absolute;
       inset: 0;
@@ -235,45 +362,34 @@
       transform: scale(1.04);
       transition: opacity 1.4s ease;
       will-change: transform, opacity;
+      filter: contrast(1.06) saturate(1.04);
     }
     .hero-reel-img.is-visible {
       opacity: 1;
       animation: kenBurnsA 18s ease-in-out infinite alternate;
     }
     body.motion-off .hero-reel-img.is-visible { animation: none !important; }
-    .hud-scan-beam {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(var(--t-accent-soft-rgb), 0.55), transparent);
-      opacity: 0.45;
-      pointer-events: none;
-      animation: scanSweep 9s linear infinite;
-    }
-    @keyframes scanSweep {
-      0%   { top: -4%; opacity: 0; }
-      10%  { opacity: 0.45; }
-      90%  { opacity: 0.45; }
-      100% { top: 104%; opacity: 0; }
-    }
-    .rec-dot { animation: recPulse 1.6s ease-in-out infinite; }
-    @keyframes recPulse {
+
+    .torch-pulse { animation: torchFlicker 2.4s ease-in-out infinite; }
+    @keyframes torchFlicker {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 0.45; transform: scale(0.88); }
     }
+
     .reel-seg {
-      height: 4px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.16);
+      height: 5px;
+      border-radius: 2px;
+      background: rgba(var(--t-gold-rgb), 0.20);
+      border: 1px solid rgba(var(--t-gold-rgb), 0.18);
       overflow: hidden;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .reel-seg:hover { background: rgba(255, 255, 255, 0.32); transform: scaleY(1.4); }
+    .reel-seg:hover { background: rgba(var(--t-gold-rgb), 0.48); transform: scaleY(1.35); }
     .reel-seg.is-active {
-      background: var(--t-accent-soft);
-      box-shadow: 0 0 10px rgba(var(--t-accent-rgb), 0.8);
+      background: linear-gradient(90deg, var(--t-gold), var(--t-accent-soft));
+      border-color: var(--t-gold);
+      box-shadow: 0 0 12px rgba(var(--t-gold-rgb), 0.72);
     }
 
     /* Guaranteed Dead-Center Desktop Navigation + Clean Mobile Strip */
@@ -315,8 +431,8 @@
     }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #07060a; }
-    ::-webkit-scrollbar-thumb { background: rgba(var(--t-accent-rgb), 0.45); border-radius: 99px; }
+    ::-webkit-scrollbar-track { background: #0a0606; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--t-gold), var(--t-accent)); border-radius: 99px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -327,9 +443,11 @@
     <div id="reel-layer-b" class="reel-layer ken-b"></div>
   </div>
   <div class="reel-overlay" aria-hidden="true"></div>
+  <!-- Floating Dark Fantasy Fire Embers -->
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
 
-  <!-- FIXED TOP NAVIGATION BAR (ECHOES OF SKYNET STYLE) -->
-  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#07050a]/[0.92] backdrop-blur-md shadow-[0_6px_28px_rgba(0,0,0,0.72)]">
+  <!-- FIXED TOP NAVIGATION BAR (DARK FANTASY MEDIEVAL GRIMOIRE) -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-amber-500/25 bg-[#0b0606]/[0.94] backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.82)]">
     <div class="header-inner mx-auto max-w-[1440px] px-3 sm:px-5 py-2.5">
 
       <!-- Top-Left: VOLTAR Button + Official @BloodChronicles Avatar & Brand -->
@@ -340,15 +458,15 @@
         </a>
 
         <a href="#home" data-nav-section="home" class="flex items-center gap-2 shrink-0 group">
-          <div class="relative h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden rounded-full border-2 border-[rgba(var(--t-accent-soft-rgb),0.85)] bg-black shadow-md">
+          <div class="relative h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden rounded-full border-2 border-[var(--t-gold)] bg-black shadow-[0_0_14px_rgba(var(--t-gold-rgb),0.35)]">
             <img src="./assets/avatar.webp" alt="Chronicles of Bones & Blood official logo" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
           </div>
           <div class="shrink-0">
-            <div class="font-gothic whitespace-nowrap text-[11px] sm:text-xs xl:text-[13px] font-extrabold uppercase tracking-wide text-slate-100 group-hover:text-white">
+            <div class="font-gothic whitespace-nowrap text-[11px] sm:text-xs xl:text-[13px] font-black uppercase tracking-wider text-amber-100 group-hover:text-white">
               BONES &amp; BLOOD
             </div>
-            <div class="font-mono-hud hidden sm:flex items-center gap-1.5 text-[10px] text-slate-400 whitespace-nowrap">
-              <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--t-accent)]"></span>
+            <div class="font-chronicle hidden sm:flex items-center gap-1.5 text-xs italic text-amber-200/75 whitespace-nowrap">
+              <span class="text-[var(--t-accent-soft)]">⚔</span>
               <span>@BloodChronicles</span>
             </div>
           </div>
@@ -356,14 +474,14 @@
       </div>
 
       <!-- Desktop Navigation (Dead-Centered) -->
-      <nav aria-label="Main navigation" class="desktop-nav font-mono-hud text-xs">
-        <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">HOME</a>
-        <a href="#mural" data-nav-section="mural" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-black text-white transition">
-          <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)] animate-pulse shrink-0"></span>
+      <nav aria-label="Main navigation" class="desktop-nav font-mono-hud text-[11px] font-bold">
+        <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent transition">HOME</a>
+        <a href="#mural" data-nav-section="mural" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded border text-[11px] font-black text-amber-50 transition">
+          <span class="text-[var(--t-gold)] text-xs leading-none">⚔</span>
           <span data-i18n="nav_mural">BLOOD CHRONICLES UNIVERSE</span>
         </a>
-        <a href="#sequence" data-nav-section="sequence" data-i18n="nav_sequence" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">ROWS LIST</a>
-        <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition">WHO I AM</a>
+        <a href="#sequence" data-nav-section="sequence" data-i18n="nav_sequence" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">ROWS LIST</a>
+        <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">WHO I AM</a>
       </nav>
 
       <!-- Top-Right Utility Controls -->
@@ -375,112 +493,112 @@
         </a>
 
         <!-- Language Switcher -->
-        <div id="lang-switcher" class="flex h-8 items-center gap-0.5 rounded border border-white/15 bg-black/60 p-0.5 font-mono-hud text-[10px] sm:text-[11px] font-bold shrink-0" role="group" aria-label="Language">
+        <div id="lang-switcher" class="flex h-8 items-center gap-0.5 rounded border border-amber-500/25 bg-[#120a09]/90 p-0.5 font-mono-hud text-[10px] sm:text-[11px] font-bold shrink-0" role="group" aria-label="Language">
           <button type="button" data-lang-pick="en" class="lang-btn is-active rounded px-1.5 sm:px-2 py-1">EN</button>
           <button type="button" data-lang-pick="pt" class="lang-btn rounded px-1.5 sm:px-2 py-1">PT</button>
           <button type="button" data-lang-pick="es" class="lang-btn rounded px-1.5 sm:px-2 py-1">ES</button>
         </div>
 
         <!-- Motion Toggle -->
-        <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden md:flex h-8 items-center gap-1.5 rounded px-2 text-[11px] whitespace-nowrap shrink-0 cursor-pointer">
-          <span id="reel-dot" class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)]"></span>
+        <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden md:flex h-8 items-center gap-1.5 rounded px-2 text-[10px] font-bold whitespace-nowrap shrink-0 cursor-pointer">
+          <span id="reel-dot" class="torch-pulse inline-block h-2 w-2 rounded-full bg-[var(--t-gold)]"></span>
           <span id="label-reel">MOTION: ON</span>
         </button>
 
-        <!-- 5-Track Dark Fantasy Soundtrack + Volume (Echoes of Skynet Style) -->
-        <div id="music-controls" class="flex h-8 items-center rounded border border-white/15 bg-black/60 overflow-hidden font-mono-hud text-[11px] shrink-0">
-          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap cursor-pointer" title="Toggle soundtrack">
+        <!-- 5-Track Dark Fantasy Soundtrack + Volume -->
+        <div id="music-controls" class="flex h-8 items-center rounded border border-amber-500/25 bg-[#120a09]/90 overflow-hidden font-mono-hud text-[10px] font-bold shrink-0">
+          <button id="btn-sound-toggle" type="button" class="flex h-full items-center gap-1.5 px-2 text-amber-100 hover:bg-amber-500/15 hover:text-white transition whitespace-nowrap cursor-pointer" title="Toggle soundtrack">
             <span id="sound-icon">🔊</span>
             <span id="label-sound" class="hidden sm:inline">MUSIC: ON</span>
           </button>
-          <button id="btn-vol-down" type="button" class="flex h-full items-center justify-center border-l border-white/15 px-2 text-sm font-black leading-none text-slate-200 hover:bg-white/15 hover:text-white active:bg-white/25 transition cursor-pointer select-none" title="Volume -10%" aria-label="Decrease volume">−</button>
-          <span id="label-vol-pct" class="inline-flex items-center justify-center min-w-[36px] px-1 text-[10px] font-bold text-[var(--t-accent-soft)] tabular-nums select-none">60%</span>
-          <button id="btn-vol-up" type="button" class="flex h-full items-center justify-center border-l border-white/15 px-2 text-sm font-black leading-none text-slate-200 hover:bg-white/15 hover:text-white active:bg-white/25 transition cursor-pointer select-none" title="Volume +10%" aria-label="Increase volume">+</button>
+          <button id="btn-vol-down" type="button" class="flex h-full items-center justify-center border-l border-amber-500/20 px-2 text-sm font-black leading-none text-amber-100 hover:bg-amber-500/20 hover:text-white active:bg-amber-500/30 transition cursor-pointer select-none" title="Volume -10%" aria-label="Decrease volume">−</button>
+          <span id="label-vol-pct" class="inline-flex items-center justify-center min-w-[36px] px-1 text-[10px] font-bold text-[var(--t-gold)] tabular-nums select-none">60%</span>
+          <button id="btn-vol-up" type="button" class="flex h-full items-center justify-center border-l border-amber-500/20 px-2 text-sm font-black leading-none text-amber-100 hover:bg-amber-500/20 hover:text-white active:bg-amber-500/30 transition cursor-pointer select-none" title="Volume +10%" aria-label="Increase volume">+</button>
         </div>
 
-        <!-- 4 Themes + Rainbow -->
-        <div class="flex h-8 items-center gap-1.5 rounded border border-white/15 bg-black/60 px-2 shrink-0">
-          <button type="button" data-theme-pick="crimson" class="theme-dot is-active hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#dc2626]" title="Blood Crimson"></button>
-          <button type="button" data-theme-pick="gold" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#d97706]" title="Cursed Gold"></button>
-          <button type="button" data-theme-pick="violet" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#9333ea]" title="Necro Violet"></button>
-          <button type="button" data-theme-pick="emerald" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#10b981]" title="Plague Emerald"></button>
-          <button type="button" data-theme-pick="rainbow" class="theme-dot theme-dot-rainbow h-3.5 w-3.5 rounded-full" title="Auto Cycle Themes"></button>
+        <!-- 4 Dark Fantasy Themes + Rainbow -->
+        <div class="flex h-8 items-center gap-1.5 rounded border border-amber-500/25 bg-[#120a09]/90 px-2 shrink-0">
+          <button type="button" data-theme-pick="crimson" class="theme-dot is-active hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#b91c1c]" title="Blood Crimson"></button>
+          <button type="button" data-theme-pick="gold" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#c27803]" title="Excalibur Gold"></button>
+          <button type="button" data-theme-pick="violet" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#7e22ce]" title="Blood Witch Violet"></button>
+          <button type="button" data-theme-pick="emerald" class="theme-dot hidden sm:inline-block h-3.5 w-3.5 rounded-full bg-[#047857]" title="Crypt Jade"></button>
+          <button type="button" data-theme-pick="rainbow" class="theme-dot theme-dot-rainbow h-3.5 w-3.5 rounded-full" title="Auto Cycle Realms"></button>
         </div>
       </div>
     </div>
 
     <!-- Mobile Navigation Strip (Centered on mobile/tablet, hidden on desktop) -->
-    <nav aria-label="Mobile navigation" class="mobile-nav-strip border-t border-white/10 px-3 py-2 font-mono-hud text-xs">
-      <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">HOME</a>
-      <a href="#mural" data-nav-section="mural" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border text-xs font-black text-white">
-        <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-accent-soft)] animate-pulse"></span>
+    <nav aria-label="Mobile navigation" class="mobile-nav-strip border-t border-amber-500/20 px-3 py-2 font-mono-hud text-[11px] font-bold">
+      <a href="#home" data-nav-section="home" data-i18n="nav_home" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-amber-500/5">HOME</a>
+      <a href="#mural" data-nav-section="mural" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border text-[11px] font-black text-amber-50">
+        <span class="text-[var(--t-gold)]">⚔</span>
         <span data-i18n="nav_mural">BLOOD CHRONICLES UNIVERSE</span>
       </a>
-      <a href="#sequence" data-nav-section="sequence" data-i18n="nav_sequence" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">ROWS LIST</a>
-      <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200">WHO I AM</a>
+      <a href="#sequence" data-nav-section="sequence" data-i18n="nav_sequence" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-amber-500/5">ROWS LIST</a>
+      <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-amber-500/5">WHO I AM</a>
     </nav>
   </header>
 
   <!-- MAIN PORTAL CONTAINER -->
   <main class="portal-main relative z-10 flex-1 w-full mx-auto max-w-6xl px-4 pb-14 space-y-8">
 
-    <!-- ==================== TAB 1: HOME (POSTER + PULSE + COMPLETE SAGA MURAL) ==================== -->
+    <!-- ==================== TAB 1: HOME (DARK FANTASY GRIMOIRE HERO + BLOOD OATH + MURAL) ==================== -->
     <section id="tab-home" data-tab-panel="home" class="tab-panel is-active space-y-8">
 
-      <!-- SECTION 1: HERO WITH LIVE 8-SCENE MOTION REEL (EXACT ECHOES OF SKYNET STYLE) -->
-      <div id="hero-reel-card" class="hud-frame relative overflow-hidden rounded-lg">
-        <!-- Double-Buffered Motion Reel Stage -->
+      <!-- SECTION 1: DARK FANTASY CATHEDRAL HERO STAGE -->
+      <div id="hero-reel-card" class="hud-frame gothic-corners relative overflow-hidden rounded-xl">
+        <!-- Double-Buffered Live Chronicle Stage -->
         <div id="hero-reel-stage" class="absolute inset-0 overflow-hidden bg-black">
-          <img id="hero-reel-a" src="./assets/episodes/ep05_arthur_holy_grail.webp" alt="Chronicles of Bones & Blood cinema reel" class="hero-reel-img is-visible" />
+          <img id="hero-reel-a" src="./assets/episodes/ep05_arthur_holy_grail.webp" alt="Chronicles of Bones & Blood dark fantasy showcase" class="hero-reel-img is-visible" />
           <img id="hero-reel-b" src="./assets/episodes/ep04_dracula_origin.webp" alt="" class="hero-reel-img" />
-          <div class="absolute inset-0 bg-gradient-to-r from-[#060508]/[0.94] via-[#060508]/[0.72] to-[#060508]/25"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#060508]/[0.92] via-transparent to-[#060508]/45"></div>
-          <div class="hud-scan-beam"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0a0505]/[0.95] via-[#0e0707]/[0.76] to-[#0a0505]/25"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#090505]/[0.96] via-transparent to-[#090505]/55"></div>
         </div>
 
-        <!-- Top Telemetry Strip -->
-        <div class="relative z-10 flex items-center justify-between gap-2 border-b border-white/10 bg-black/45 px-5 py-2 font-mono-hud text-xs text-slate-300">
+        <!-- Top Grimoire Crest Bar (Replaces Sci-Fi ARCHIVE.OPTICS & Digital Clock) -->
+        <div class="relative z-10 flex items-center justify-between gap-2 border-b border-amber-500/25 bg-[#0c0606]/70 backdrop-blur-sm px-5 py-2.5 font-mono-hud text-[11px] text-amber-100/85">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-[var(--t-accent-soft)] font-semibold">ARCHIVE.OPTICS // ONLINE</span>
-            <span class="hidden sm:inline text-slate-400">@BloodChronicles</span>
-            <span class="hidden md:inline-flex items-center gap-1.5 rounded border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-[var(--t-gold)] font-bold">⚔ GRIMOIRE OF BLOOD</span>
+            <span class="hidden sm:inline text-amber-200/55">•</span>
+            <span class="hidden sm:inline font-chronicle italic text-sm text-amber-100/80 tracking-normal">@BloodChronicles</span>
+            <span class="hidden md:inline-flex items-center gap-1.5 rounded border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-200">
+              <span class="torch-pulse h-1.5 w-1.5 rounded-full bg-amber-300"></span>
               <span data-i18n="hero_badge_live">19 FILMS ON YOUTUBE</span>
             </span>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <button id="btn-track-next" type="button" class="inline-flex items-center gap-1.5 rounded border border-white/15 bg-black/60 px-2 py-0.5 text-[10px] font-bold text-amber-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Next soundtrack">
-              <span>♪</span>
-              <span id="track-name-display" class="max-w-[130px] sm:max-w-none truncate">GRAIL OF ASHES</span>
-              <span class="text-slate-400">⏭</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-track-next" type="button" class="inline-flex items-center gap-1.5 rounded border border-amber-500/40 bg-[#150b0a]/85 px-2.5 py-1 text-[10px] font-bold text-amber-200 hover:border-[var(--t-gold)] hover:bg-amber-500/15 hover:text-white transition cursor-pointer" title="Next soundtrack">
+              <span class="text-[var(--t-gold)]">♪</span>
+              <span id="track-name-display" class="max-w-[135px] sm:max-w-none truncate">GRAIL OF ASHES</span>
+              <span class="text-amber-300/70">⏭</span>
             </button>
-            <span id="hud-clock" class="text-[var(--t-accent-soft)] tabular-nums">00:00:00</span>
           </div>
         </div>
 
         <!-- Hero Main Copy -->
-        <div class="relative z-10 px-5 py-10 sm:px-9 sm:py-14 max-w-2xl space-y-5">
+        <div class="relative z-10 px-6 py-11 sm:px-10 sm:py-16 max-w-2xl space-y-5">
           <div class="flex flex-wrap items-center gap-2">
-            <span data-i18n="hero_eyebrow" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// DARK FANTASY ANTHOLOGY • NO SEASONS • @BLOODCHRONICLES</span>
+            <span data-i18n="hero_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-gold)]">✦ DARK FANTASY ANTHOLOGY • NO SEASONS • @BLOODCHRONICLES</span>
           </div>
 
-          <h1 class="font-gothic text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.06] text-white">
-            CHRONICLES OF <span class="text-[var(--t-accent-soft)]">BONES &amp; BLOOD</span>
+          <h1 class="font-display-gothic text-3xl sm:text-5xl font-black uppercase tracking-wide leading-[1.08] gothic-title-metal">
+            CHRONICLES OF <span class="block sm:inline">BONES &amp; BLOOD</span>
           </h1>
 
-          <p data-i18n="hero_desc" class="text-sm sm:text-base leading-relaxed text-slate-200 max-w-xl">
+          <div class="gothic-divider max-w-sm">
+            <span>⚔</span>
+          </div>
+
+          <p data-i18n="hero_desc" class="font-chronicle text-lg sm:text-xl leading-relaxed text-[#ece0cd] max-w-xl">
             Where stories of old are reborn in darkness and fire. Independent episodes and dark fantasy tales — no seasons — organized in the Chronicles Mural below with full episode summaries and direct YouTube links.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-3 pt-2">
             <button type="button" data-nav-section="mural" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="12" cy="12" r="9" />
-                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
-              </svg>
+              <span>⚔</span>
               <span data-i18n="hero_cta_universe">ENTER BLOOD CHRONICLES UNIVERSE</span>
             </button>
-            <a href="https://www.youtube.com/watch?v=uJV6RTlHOSQ" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider border-[rgba(var(--t-accent-rgb),0.55)]">
+            <a href="https://www.youtube.com/watch?v=uJV6RTlHOSQ" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
               <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
               </svg>
@@ -489,75 +607,75 @@
           </div>
         </div>
 
-        <!-- Bottom Live Cinema Feed Bar + 8-Scene Scrubber -->
-        <div class="relative z-10 border-t border-white/10 bg-black/60 backdrop-blur-sm px-5 py-2.5 space-y-2">
+        <!-- Bottom Chronicle Scene Bar + 8-Jewel Scrubber (No Sci-Fi REC!) -->
+        <div class="relative z-10 border-t border-amber-500/25 bg-[#0c0606]/80 backdrop-blur-sm px-5 py-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="inline-flex items-center gap-1.5 rounded bg-[rgba(var(--t-accent-rgb),0.22)] border border-[rgba(var(--t-accent-soft-rgb),0.45)] px-2 py-0.5 text-[var(--t-accent-soft)] font-bold shrink-0">
-                <span id="hero-rec-dot" class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-[var(--t-accent-soft)]"></span>
-                REC
+              <span class="inline-flex items-center gap-1.5 rounded bg-[rgba(var(--t-accent-rgb),0.26)] border border-amber-500/45 px-2.5 py-0.5 text-[10px] text-amber-200 font-bold shrink-0">
+                <span id="hero-rec-dot" class="torch-pulse text-[var(--t-gold)]">✦</span>
+                <span>CHRONICLE</span>
               </span>
-              <span id="reel-scene-label" class="truncate text-white font-bold uppercase tracking-wider">KING ARTHUR: THE HOLY GRAIL CURSE</span>
+              <span id="reel-scene-label" class="truncate text-amber-50 font-bold uppercase tracking-wider">KING ARTHUR: THE HOLY GRAIL CURSE</span>
             </div>
 
             <div class="flex items-center gap-1.5">
-              <button id="btn-reel-prev" type="button" class="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-slate-300 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Previous scene">◂</button>
-              <button id="btn-reel-playpause" type="button" class="rounded border border-white/15 bg-white/5 px-2.5 py-0.5 text-slate-200 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer">PAUSE</button>
-              <button id="btn-reel-next" type="button" class="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-slate-300 hover:border-[var(--t-accent-soft)] hover:text-white transition cursor-pointer" title="Next scene">▸</button>
+              <button id="btn-reel-prev" type="button" class="rounded border border-amber-500/30 bg-[#160c0b] px-2.5 py-0.5 text-amber-200 hover:border-[var(--t-gold)] hover:text-white transition cursor-pointer" title="Previous scene">◂</button>
+              <button id="btn-reel-playpause" type="button" class="rounded border border-amber-500/30 bg-[#160c0b] px-3 py-0.5 text-[10px] font-bold text-amber-100 hover:border-[var(--t-gold)] hover:text-white transition cursor-pointer">PAUSE</button>
+              <button id="btn-reel-next" type="button" class="rounded border border-amber-500/30 bg-[#160c0b] px-2.5 py-0.5 text-amber-200 hover:border-[var(--t-gold)] hover:text-white transition cursor-pointer" title="Next scene">▸</button>
             </div>
           </div>
 
-          <div id="reel-scrubber" class="grid grid-cols-8 gap-1.5" aria-hidden="true"></div>
+          <div id="reel-scrubber" class="grid grid-cols-8 gap-2" aria-hidden="true"></div>
         </div>
       </div>
 
-      <!-- COMPACT VISITOR COUNTER + CHOOSE YOUR SIDE (EXACT ECHOES OF SKYNET STYLE) -->
-      <div class="hud-frame rounded-lg bg-[#070a10]/95 p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-        <div class="md:col-span-4 flex md:flex-col items-center md:items-start justify-between gap-2 md:border-r md:border-white/10 md:pr-4">
-          <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-emerald-300 font-bold">
-            <span class="rec-dot inline-block h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+      <!-- BLOOD OATH COUNCIL: VISITOR COUNTER + CHOOSE YOUR ALLEGIANCE -->
+      <div class="hud-frame rounded-xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-4 flex md:flex-col items-center md:items-start justify-between gap-2 md:border-r md:border-amber-500/20 md:pr-5">
+          <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-[var(--t-gold)] font-bold">
+            <span class="torch-pulse inline-block h-2 w-2 rounded-full bg-amber-400 shrink-0"></span>
             <span data-i18n="pulse_eyebrow">SITE VISITORS</span>
           </div>
-          <div class="flex items-baseline gap-2">
-            <span id="visit-counter" class="font-mono-hud text-2xl sm:text-3xl font-black tracking-tight text-white tabular-nums">---</span>
-            <span data-i18n="pulse_visitors" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">SOULS ENTERED</span>
+          <div class="flex items-baseline gap-2.5">
+            <span id="visit-counter" class="font-display-gothic text-2xl sm:text-3xl font-black tracking-tight text-amber-50 tabular-nums">---</span>
+            <span data-i18n="pulse_visitors" class="font-mono-hud text-[10px] uppercase tracking-wider text-amber-200/70">SOULS ENTERED</span>
           </div>
         </div>
 
-        <div class="md:col-span-8 space-y-2">
+        <div class="md:col-span-8 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-white font-bold">
-              <span class="text-[var(--t-accent-soft)]">//</span>
+            <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-amber-50 font-bold">
+              <span class="text-[var(--t-gold)]">⚔</span>
               <span data-i18n="poll_question">CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)</span>
             </div>
-            <div id="poll-status" class="font-mono-hud text-[10px] font-bold uppercase text-[var(--t-accent-soft)]"></div>
+            <div id="poll-status" class="font-mono-hud text-[10px] font-bold uppercase text-[var(--t-gold)]"></div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <button type="button" data-vote="arthur" class="poll-choice hud-btn-steel rounded px-3 py-2 text-left cursor-pointer">
-              <div class="flex items-center justify-between text-xs font-bold">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" data-vote="arthur" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
+              <div class="flex items-center justify-between font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_arthur">⚔️ KING ARTHUR</span>
-                <span id="pct-arthur" class="font-mono-hud text-[var(--t-accent-soft)] tabular-nums">—</span>
+                <span id="pct-arthur" class="font-mono-hud text-amber-300 tabular-nums">—</span>
               </div>
-              <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-amber-500/20 overflow-hidden">
                 <div id="bar-arthur" class="poll-bar-fill h-full bg-amber-400" style="width:0%"></div>
               </div>
             </button>
-            <button type="button" data-vote="dracula" class="poll-choice hud-btn-steel rounded px-3 py-2 text-left cursor-pointer">
-              <div class="flex items-center justify-between text-xs font-bold">
+            <button type="button" data-vote="dracula" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
+              <div class="flex items-center justify-between font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_dracula">🩸 DRACULA</span>
-                <span id="pct-dracula" class="font-mono-hud text-[var(--t-accent-soft)] tabular-nums">—</span>
+                <span id="pct-dracula" class="font-mono-hud text-red-400 tabular-nums">—</span>
               </div>
-              <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                <div id="bar-dracula" class="poll-bar-fill h-full bg-red-500" style="width:0%"></div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-amber-500/20 overflow-hidden">
+                <div id="bar-dracula" class="poll-bar-fill h-full bg-red-600" style="width:0%"></div>
               </div>
             </button>
-            <button type="button" data-vote="bone" class="poll-choice hud-btn-steel rounded px-3 py-2 text-left cursor-pointer">
-              <div class="flex items-center justify-between text-xs font-bold">
+            <button type="button" data-vote="bone" class="poll-choice hud-btn-steel rounded-lg px-3.5 py-2.5 text-left cursor-pointer">
+              <div class="flex items-center justify-between font-gothic text-xs font-bold">
                 <span data-i18n="poll_opt_bone">💀 BONE COLLECTOR</span>
-                <span id="pct-bone" class="font-mono-hud text-[var(--t-accent-soft)] tabular-nums">—</span>
+                <span id="pct-bone" class="font-mono-hud text-amber-100 tabular-nums">—</span>
               </div>
-              <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                <div id="bar-bone" class="poll-bar-fill h-full bg-sky-400" style="width:0%"></div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-black/60 border border-amber-500/20 overflow-hidden">
+                <div id="bar-bone" class="poll-bar-fill h-full bg-amber-100" style="width:0%"></div>
               </div>
             </button>
           </div>
@@ -565,15 +683,15 @@
       </div>
 
       <!-- OFFICIAL CHRONICLES MURAL RIGHT ON HOME (SEPARATED BY SAGA IN SEQUENCE!) -->
-      <div class="space-y-5">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="space-y-1">
-            <p data-i18n="mural_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// OFFICIAL CHANNEL STORY ARCHIVE • SEPARATED BY SAGA IN SEQUENCE</p>
-            <h2 data-i18n="mural_title" class="font-gothic text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">THE CHRONICLES MURAL</h2>
-            <p data-i18n="mural_subtitle" class="text-sm text-slate-300 max-w-3xl">Every episode analyzed directly from @BloodChronicles, grouped into its true connected saga in chronological sequence — with episode summary and direct YouTube link on every single film.</p>
+      <div class="space-y-6 pt-2">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-amber-500/20 pb-5">
+          <div class="space-y-1.5">
+            <p data-i18n="mural_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-gold)]">✦ OFFICIAL CHANNEL STORY ARCHIVE • SEPARATED BY SAGA IN SEQUENCE</p>
+            <h2 data-i18n="mural_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide gothic-title-metal">THE CHRONICLES MURAL</h2>
+            <p data-i18n="mural_subtitle" class="font-chronicle text-base sm:text-lg text-[#dfd1bc] max-w-3xl">Every episode analyzed directly from @BloodChronicles, grouped into its true connected saga in chronological sequence — with episode summary and direct YouTube link on every single film.</p>
           </div>
           <!-- Quick Jump Pills (Independent Anthology Groups — No Seasons) -->
-          <div class="flex flex-wrap items-center gap-1.5 font-mono-hud text-[11px]">
+          <div class="flex flex-wrap items-center gap-1.5 font-mono-hud text-[10px]">
             <a href="#mural-arthur" data-i18n="jump_arthur" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">⚔️ ARTHUR (8)</a>
             <a href="#mural-bloodlines" data-i18n="jump_bloodlines" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🩸 LITTLE RED (3)</a>
             <a href="#mural-witches" data-i18n="jump_witches" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🧙‍♀️ WITCHES (2)</a>
@@ -590,11 +708,11 @@
 
     <!-- ==================== TAB 2: BLOOD CHRONICLES UNIVERSE (INDEPENDENT EPISODES — NO SEASONS) ==================== -->
     <section id="tab-mural" data-tab-panel="mural" class="tab-panel space-y-6">
-      <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-amber-500/20 pb-5">
         <div class="space-y-1.5">
-          <p data-i18n="mural_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// ANTHOLOGY ARCHIVE • NO SEASONS — INDEPENDENT &amp; CONNECTED EPISODES</p>
-          <h2 data-i18n="mural_title" class="font-gothic text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">BLOOD CHRONICLES UNIVERSE</h2>
-          <p data-i18n="mural_subtitle" class="text-sm text-slate-300 max-w-3xl">Different, independent dark fantasy tales &amp; story arcs — no seasons. Pick any universe branch below to read each episode summary and watch directly on YouTube.</p>
+          <p data-i18n="mural_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-gold)]">✦ ANTHOLOGY ARCHIVE • NO SEASONS — INDEPENDENT &amp; CONNECTED EPISODES</p>
+          <h2 data-i18n="mural_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide gothic-title-metal">BLOOD CHRONICLES UNIVERSE</h2>
+          <p data-i18n="mural_subtitle" class="font-chronicle text-base sm:text-lg text-[#dfd1bc] max-w-3xl">Different, independent dark fantasy tales &amp; story arcs — no seasons. Pick any universe branch below to read each episode summary and watch directly on YouTube.</p>
         </div>
         <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
@@ -603,28 +721,28 @@
       </div>
 
       <!-- Independent Episode & Tale Separation Bar (No Seasons) -->
-      <div id="mural-subtabs" class="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-[#070a10]/90 p-1.5 font-mono-hud text-xs">
-        <button type="button" data-mural-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+      <div id="mural-subtabs" class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/25 bg-[#120a09]/92 p-2 font-mono-hud text-[11px]">
+        <button type="button" data-mural-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
+          <span class="text-[var(--t-gold)]">✦</span>
           <span data-i18n="mural_all">ALL EPISODES</span>
           <span class="opacity-75">(19)</span>
         </button>
-        <button type="button" data-mural-arc="arthur" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-mural-arc="arthur" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           ⚔️ <span data-i18n="arc_arthur">KING ARTHUR</span> <span class="opacity-75">(8)</span>
         </button>
-        <button type="button" data-mural-arc="bloodlines" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-mural-arc="bloodlines" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           🩸 <span data-i18n="arc_bloodlines">BLOODLINES / LITTLE RED</span> <span class="opacity-75">(3)</span>
         </button>
-        <button type="button" data-mural-arc="witches" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-mural-arc="witches" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           🧙‍♀️ <span data-i18n="arc_witches">BLOOD WITCHES</span> <span class="opacity-75">(2)</span>
         </button>
-        <button type="button" data-mural-arc="legends" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-mural-arc="legends" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           🦇 <span data-i18n="arc_legends">STANDALONE LEGENDS</span> <span class="opacity-75">(3)</span>
         </button>
-        <button type="button" data-mural-arc="anubis" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-mural-arc="anubis" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           🏜️ <span data-i18n="arc_anubis">ANUBIS &amp; EGYPT</span> <span class="opacity-75">(2)</span>
         </button>
-        <button type="button" data-mural-arc="movies" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-mural-arc="movies" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           🎬 <span data-i18n="arc_movies">FULL MOVIE</span> <span class="opacity-75">(1)</span>
         </button>
       </div>
@@ -632,109 +750,109 @@
       <div id="tab-mural-container" class="space-y-8"></div>
     </section>
 
-    <!-- ==================== TAB 3: EXACT ECHOES OF SKYNET HORIZONTAL ROWS LIST (1ST TO 19TH) ==================== -->
+    <!-- ==================== TAB 3: CHRONOLOGICAL SCROLL LIST (1ST TO 19TH) ==================== -->
     <section id="tab-sequence" data-tab-panel="sequence" class="tab-panel space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-amber-500/20 pb-5">
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2">
-            <p data-i18n="films_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// ORIGINAL DARK FANTASY ANTHOLOGY • BY @BLOODCHRONICLES</p>
-            <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[11px] font-black uppercase text-white hover:bg-[#ff0033] transition">
+            <p data-i18n="films_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-gold)]">✦ ORIGINAL DARK FANTASY ANTHOLOGY • BY @BLOODCHRONICLES</p>
+            <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-50 hover:bg-[#ff0033] transition">
               <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
               <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
             </a>
           </div>
-          <h2 data-i18n="films_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">ALL 19 EPISODES — SEQUENTIAL ROWS (ECHOES STYLE)</h2>
-          <p data-i18n="films_subtitle" class="text-sm text-slate-300 max-w-3xl">Every episode listed in horizontal rows from the 1st upload to the latest — click any row to watch directly on YouTube.</p>
+          <h2 data-i18n="films_title" class="font-display-gothic text-2xl sm:text-3xl font-black uppercase tracking-wide gothic-title-metal">ALL 19 EPISODES — SEQUENTIAL ROWS</h2>
+          <p data-i18n="films_subtitle" class="font-chronicle text-base sm:text-lg text-[#dfd1bc] max-w-3xl">Every episode listed in horizontal rows from the 1st upload to the latest — click any row to watch directly on YouTube.</p>
         </div>
       </div>
 
       <!-- Sub-bar Filter (Separated by Independent Episode Category) -->
-      <div id="rows-subtabs" class="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-[#070a10]/90 p-1.5 font-mono-hud text-xs">
-        <button type="button" data-row-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+      <div id="rows-subtabs" class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/25 bg-[#120a09]/92 p-2 font-mono-hud text-[11px]">
+        <button type="button" data-row-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
+          <span class="text-[var(--t-gold)]">✦</span>
           <span data-i18n="arc_all">ALL 19 IN ORDER</span>
         </button>
-        <button type="button" data-row-arc="arthur" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-row-arc="arthur" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           ⚔️ <span data-i18n="arc_arthur">KING ARTHUR</span> (8)
         </button>
-        <button type="button" data-row-arc="bloodlines" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-row-arc="bloodlines" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           🩸 <span data-i18n="arc_bloodlines">BLOODLINES / LITTLE RED</span> (3)
         </button>
-        <button type="button" data-row-arc="witches" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-row-arc="witches" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           🧙‍♀️ <span data-i18n="arc_witches">BLOOD WITCHES</span> (2)
         </button>
-        <button type="button" data-row-arc="legends" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-row-arc="legends" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           🦇 <span data-i18n="arc_legends">STANDALONE LEGENDS</span> (3)
         </button>
-        <button type="button" data-row-arc="anubis" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-row-arc="anubis" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           🏜️ <span data-i18n="arc_anubis">ANUBIS &amp; EGYPT</span> (2)
         </button>
-        <button type="button" data-row-arc="movies" class="universe-subtab rounded px-3 py-2 font-black uppercase tracking-wider cursor-pointer">
+        <button type="button" data-row-arc="movies" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
           🎬 <span data-i18n="arc_movies">FULL MOVIE</span> (1)
         </button>
       </div>
 
       <!-- Summary & Progress Card -->
-      <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 space-y-3">
+      <div class="hud-frame rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
-          <span id="season1-summary-text" class="text-slate-200 font-bold uppercase">19 RELEASED ON YOUTUBE • SEQUENTIAL ORDER FROM FIRST TO LAST</span>
-          <span class="rounded border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-0.5 text-emerald-300 font-black">100%</span>
+          <span id="season1-summary-text" class="text-amber-100 font-bold uppercase">19 RELEASED ON YOUTUBE • SEQUENTIAL ORDER FROM FIRST TO LAST</span>
+          <span class="rounded border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 text-amber-200 font-black">XIX / XIX</span>
         </div>
-        <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
-          <div class="h-full bg-emerald-400" style="width: 100%;"></div>
+        <div class="h-2 w-full overflow-hidden rounded-full bg-black/60 border border-amber-500/20">
+          <div class="h-full bg-gradient-to-r from-[var(--t-accent)] via-amber-500 to-amber-300" style="width: 100%;"></div>
         </div>
       </div>
 
-      <div id="season1-episodes-list" class="space-y-3"></div>
+      <div id="season1-episodes-list" class="space-y-3.5"></div>
     </section>
 
-    <!-- ==================== TAB 4: WHO I AM (EXACT ECHOES OF SKYNET STYLE + TV-TO-PHONE QR CODES) ==================== -->
-    <section id="tab-studio" data-tab-panel="studio" class="tab-panel space-y-5">
-      <div>
-        <p data-i18n="about_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-accent-soft)]">// BEHIND THE CHANNEL</p>
-        <h2 data-i18n="about_title" class="font-gothic text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">WHO I AM</h2>
+    <!-- ==================== TAB 4: WHO I AM (DARK FANTASY GRIMOIRE EDITION + TV-TO-PHONE QR CODES) ==================== -->
+    <section id="tab-studio" data-tab-panel="studio" class="tab-panel space-y-6">
+      <div class="border-b border-amber-500/20 pb-4">
+        <p data-i18n="about_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-gold)]">✦ BEHIND THE CHANNEL</p>
+        <h2 data-i18n="about_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide gothic-title-metal">WHO I AM</h2>
       </div>
 
-      <div class="hud-frame rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
+      <div class="hud-frame rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
         <!-- Creator Photo Frame (Rafael) -->
-        <div class="md:col-span-4 bg-[#070a10]/95 p-5 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10">
-          <div class="relative w-full max-w-[230px] aspect-square overflow-hidden rounded-lg border-2 border-[rgba(var(--t-accent-soft-rgb),0.55)] bg-[#070a10] shadow-2xl">
+        <div class="md:col-span-4 bg-[#100808]/95 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-amber-500/20">
+          <div class="relative w-full max-w-[230px] aspect-square overflow-hidden rounded-xl border-2 border-[var(--t-gold)] bg-[#0b0606] shadow-[0_14px_40px_rgba(0,0,0,0.85)]">
             <img src="../assets/creator_rafael.webp" alt="Rafael — Creator of Clever Tales Studios" loading="lazy" decoding="async" class="h-full w-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
-            <span class="font-mono-hud absolute bottom-2.5 left-2.5 rounded bg-black/80 border border-white/15 px-2 py-0.5 text-[10px] text-slate-200">@BloodChronicles</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none"></div>
+            <span class="font-mono-hud absolute bottom-2.5 left-2.5 rounded bg-black/80 border border-amber-500/40 px-2 py-0.5 text-[10px] text-amber-200">@BloodChronicles</span>
           </div>
         </div>
 
         <!-- Creator Bio -->
-        <div class="md:col-span-8 p-5 sm:p-7 space-y-4 bg-[#090c12]/90">
+        <div class="md:col-span-8 p-6 sm:p-8 space-y-4 bg-[#130a09]/92">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2.5">
-              <h3 class="font-gothic text-xl sm:text-2xl font-black uppercase tracking-tight text-white">RAFAEL // CLEVER TALES STUDIOS</h3>
-              <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 font-mono-hud text-[11px] font-bold uppercase tracking-wider text-amber-200">
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+              <h3 class="font-display-gothic text-xl sm:text-2xl font-black uppercase tracking-wide text-amber-50">RAFAEL ✦ CLEVER TALES STUDIOS</h3>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 font-mono-hud text-[10px] font-bold uppercase tracking-wider text-amber-200">
+                <span class="torch-pulse h-1.5 w-1.5 rounded-full bg-amber-300"></span>
                 <span data-i18n="about_status_pill">CREATOR &amp; FILMMAKER</span>
               </span>
             </div>
-            <p data-i18n="about_role" class="font-mono-hud text-xs sm:text-sm text-[var(--t-accent-soft)]">Independent Brazilian Filmmaker • Creator, Editor &amp; Sound Designer</p>
+            <p data-i18n="about_role" class="font-mono-hud text-xs text-[var(--t-gold)]">Independent Brazilian Filmmaker • Creator, Editor &amp; Sound Designer</p>
           </div>
 
-          <p data-i18n="about_bio" class="text-sm sm:text-base leading-relaxed text-slate-200">
+          <p data-i18n="about_bio" class="font-chronicle text-lg sm:text-xl leading-relaxed text-[#ece0cd]">
             Independent Brazilian filmmaker and founder of Clever Tales Studios — crafting original cinematic universes across sci-fi and dark fantasy, including Echoes of Skynet, Chronicles of Bones &amp; Blood, and Death Plague Chronicles. All films are released exclusively on YouTube.
           </p>
 
-          <div class="flex flex-wrap items-center gap-2 font-mono-hud text-xs">
-            <span data-i18n="about_tag_1" class="rounded border border-[rgba(var(--t-accent-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-soft)] uppercase">Clever Tales Studios</span>
-            <span data-i18n="about_tag_2" class="rounded border border-[rgba(var(--t-accent-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-soft)] uppercase">3 Original Universes</span>
-            <span data-i18n="about_tag_3" class="rounded border border-[rgba(var(--t-accent-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-soft)] uppercase">Sci-Fi &amp; Dark Fantasy</span>
-            <span data-i18n="about_tag_4" class="rounded border border-[rgba(var(--t-accent-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-soft)] uppercase">Exclusive on YouTube</span>
+          <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[10px] font-bold">
+            <span data-i18n="about_tag_1" class="rounded border border-amber-500/35 bg-[rgba(var(--t-accent-rgb),0.18)] px-2.5 py-1 text-amber-200 uppercase">Clever Tales Studios</span>
+            <span data-i18n="about_tag_2" class="rounded border border-amber-500/35 bg-[rgba(var(--t-accent-rgb),0.18)] px-2.5 py-1 text-amber-200 uppercase">3 Original Universes</span>
+            <span data-i18n="about_tag_3" class="rounded border border-amber-500/35 bg-[rgba(var(--t-accent-rgb),0.18)] px-2.5 py-1 text-amber-200 uppercase">Sci-Fi &amp; Dark Fantasy</span>
+            <span data-i18n="about_tag_4" class="rounded border border-amber-500/35 bg-[rgba(var(--t-accent-rgb),0.18)] px-2.5 py-1 text-amber-200 uppercase">Exclusive on YouTube</span>
           </div>
 
-          <div class="pt-1 flex flex-wrap items-center gap-3">
+          <div class="pt-2 flex flex-wrap items-center gap-3">
             <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
               <span data-i18n="about_subscribe_btn">SUBSCRIBE ON YOUTUBE ↗</span>
             </a>
-            <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-2 rounded border border-amber-400/70 bg-amber-400/15 px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-200 hover:bg-amber-400 hover:text-black transition">
+            <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-2 rounded border border-amber-400/70 bg-amber-500/15 px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-200 hover:bg-amber-400 hover:text-black transition">
               <span>☕</span>
               <span data-i18n="bmac_btn">BUY ME A COFFEE</span>
             </a>
@@ -742,59 +860,59 @@
         </div>
       </div>
 
-      <!-- WATCHING ON TV? SCAN WITH YOUR PHONE (EXACT ECHOES OF SKYNET QR BRIDGE) -->
-      <div class="hud-frame rounded-lg p-5 sm:p-6 bg-[#080b11]/95">
+      <!-- WATCHING ON TV? SCAN WITH YOUR PHONE (QR BRIDGE) -->
+      <div class="hud-frame rounded-xl p-5 sm:p-6">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
           <div class="space-y-1.5 max-w-md">
-            <div data-i18n="qr_eyebrow" class="font-mono-hud text-xs font-bold uppercase tracking-wider text-[var(--t-accent-soft)]">📺 WATCHING ON TV?</div>
-            <h3 data-i18n="qr_title" class="text-lg sm:text-xl font-black text-white">SCAN WITH YOUR PHONE CAMERA</h3>
-            <p data-i18n="qr_desc" class="text-sm text-slate-300 leading-relaxed">
+            <div data-i18n="qr_eyebrow" class="font-mono-hud text-xs font-bold uppercase tracking-wider text-[var(--t-gold)]">📺 WATCHING ON TV?</div>
+            <h3 data-i18n="qr_title" class="font-gothic text-lg sm:text-xl font-black text-amber-50">SCAN WITH YOUR PHONE CAMERA</h3>
+            <p data-i18n="qr_desc" class="font-chronicle text-base sm:text-lg text-[#dfd1bc] leading-relaxed">
               Point your phone camera at the TV screen to subscribe on YouTube or open this portal on your phone in 1 second.
             </p>
           </div>
 
           <div class="grid grid-cols-2 gap-4 w-full sm:w-auto">
-            <div class="rounded-lg border border-white/15 bg-black/55 p-3 flex flex-col items-center gap-2 text-center">
+            <div class="rounded-lg border border-amber-500/30 bg-[#0d0707]/85 p-3 flex flex-col items-center gap-2 text-center">
               <div class="bg-white p-2 rounded-md shadow-lg">
                 <img src="./assets/qr_youtube.svg" alt="QR Code for @BloodChronicles YouTube channel" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
               </div>
-              <div data-i18n="qr_yt_title" class="font-mono-hud text-xs font-bold text-white uppercase">YOUTUBE CHANNEL</div>
-              <div class="font-mono-hud text-[11px] text-slate-400">@BloodChronicles</div>
+              <div data-i18n="qr_yt_title" class="font-mono-hud text-[11px] font-bold text-amber-50 uppercase">YOUTUBE CHANNEL</div>
+              <div class="font-chronicle italic text-sm text-amber-200/75">@BloodChronicles</div>
             </div>
 
-            <div class="rounded-lg border border-white/15 bg-black/55 p-3 flex flex-col items-center gap-2 text-center">
+            <div class="rounded-lg border border-amber-500/30 bg-[#0d0707]/85 p-3 flex flex-col items-center gap-2 text-center">
               <div class="bg-white p-2 rounded-md shadow-lg">
                 <img src="./assets/qr_site.svg" alt="QR Code to open Chronicles of Bones & Blood on your phone" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
               </div>
-              <div data-i18n="qr_phone_title" class="font-mono-hud text-xs font-bold text-amber-200 uppercase">OPEN ON PHONE</div>
-              <div data-i18n="qr_phone_sub" class="font-mono-hud text-[11px] text-slate-400">All 19 Films &amp; Support</div>
+              <div data-i18n="qr_phone_title" class="font-mono-hud text-[11px] font-bold text-amber-200 uppercase">OPEN ON PHONE</div>
+              <div data-i18n="qr_phone_sub" class="font-chronicle italic text-sm text-amber-200/75">All 19 Films &amp; Support</div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- CHANNELS & OTHER CLEVER TALES STUDIOS PORTALS -->
-      <div class="hud-frame rounded-lg p-5 sm:p-6 bg-[#080b11]/95 space-y-4">
+      <div class="hud-frame rounded-xl p-5 sm:p-6 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
-            <div data-i18n="studio_yt_en" class="font-mono-hud text-[11px] text-[#ff0033] font-bold">YOUTUBE • ENGLISH</div>
-            <div class="font-gothic text-base font-bold text-white">@BloodChronicles</div>
-            <div data-i18n="studio_yt_en_desc" class="text-xs text-slate-400">19 Published Dark Fantasy Films ↗</div>
+            <div data-i18n="studio_yt_en" class="font-mono-hud text-[10px] text-[#ff0033] font-bold">YOUTUBE • ENGLISH</div>
+            <div class="font-gothic text-base font-bold text-amber-50">@BloodChronicles</div>
+            <div data-i18n="studio_yt_en_desc" class="text-xs text-amber-200/70">19 Published Dark Fantasy Films ↗</div>
           </a>
           <a href="https://www.youtube.com/@Sangre_Cronicas" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
-            <div data-i18n="studio_yt_es" class="font-mono-hud text-[11px] text-amber-400 font-bold">YOUTUBE • ESPAÑOL</div>
-            <div class="font-gothic text-base font-bold text-white">@Sangre_Cronicas</div>
-            <div class="text-xs text-slate-400">Crónicas de Huesos y Sangre ↗</div>
+            <div data-i18n="studio_yt_es" class="font-mono-hud text-[10px] text-amber-400 font-bold">YOUTUBE • ESPAÑOL</div>
+            <div class="font-gothic text-base font-bold text-amber-50">@Sangre_Cronicas</div>
+            <div class="text-xs text-amber-200/70">Crónicas de Huesos y Sangre ↗</div>
           </a>
           <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hud-btn-steel rounded-lg p-4 space-y-1 block">
-            <div data-i18n="studio_support_label" class="font-mono-hud text-[11px] text-emerald-400 font-bold">SUPPORT THE STUDIO</div>
-            <div class="font-gothic text-base font-bold text-white">Buy Me a Coffee</div>
-            <div class="text-xs text-slate-400">buymeacoffee.com/clever_tales_studios ↗</div>
+            <div data-i18n="studio_support_label" class="font-mono-hud text-[10px] text-amber-300 font-bold">SUPPORT THE STUDIO</div>
+            <div class="font-gothic text-base font-bold text-amber-50">Buy Me a Coffee</div>
+            <div class="text-xs text-amber-200/70">buymeacoffee.com/clever_tales_studios ↗</div>
           </a>
         </div>
 
-        <div class="border-t border-white/10 pt-4 space-y-3">
-          <div data-i18n="studio_other_worlds" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-slate-400">// OTHER CLEVER TALES STUDIOS PORTALS</div>
+        <div class="border-t border-amber-500/20 pt-4 space-y-3">
+          <div data-i18n="studio_other_worlds" class="font-mono-hud text-[11px] uppercase tracking-[0.18em] text-[var(--t-gold)]">✦ OTHER CLEVER TALES STUDIOS PORTALS</div>
           <div class="flex flex-wrap gap-3">
             <a href="../" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase px-4 py-2.5 rounded-lg">← CLEVER TALES STUDIOS HUB</a>
             <a href="https://echoesofskynet.github.io/echoes-of-skynet/" class="hud-btn-steel font-mono-hud text-xs font-bold uppercase px-4 py-2.5 rounded-lg">ECHOES OF SKYNET ↗</a>
@@ -807,13 +925,13 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="relative z-10 border-t border-white/10 bg-[#050408]/90 py-5 px-4 text-center font-mono-hud text-[11px] text-slate-400">
+  <footer class="relative z-10 border-t border-amber-500/25 bg-[#0a0505]/95 py-6 px-4 text-center font-mono-hud text-[11px] text-amber-200/70">
     <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div><span class="text-white font-bold">CHRONICLES OF BONES &amp; BLOOD</span> • CLEVER TALES STUDIOS</div>
-      <div class="flex items-center gap-4">
-        <a href="../" class="hover:text-white transition" data-i18n="footer_back">← Back to Studios Hub</a>
-        <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">YouTube ↗</a>
-        <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" data-i18n="footer_support">Support ↗</a>
+      <div><span class="text-amber-50 font-bold">⚔ CHRONICLES OF BONES &amp; BLOOD</span> • CLEVER TALES STUDIOS</div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="../" class="hover:text-amber-100 transition" data-i18n="footer_back">← Back to Studios Hub</a>
+        <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="hover:text-amber-100 transition">YouTube ↗</a>
+        <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="hover:text-amber-100 transition" data-i18n="footer_support">Support ↗</a>
       </div>
     </div>
   </footer>
@@ -1303,7 +1421,7 @@
           nav_sequence: 'ROWS LIST',
           nav_studio: 'WHO I AM',
           hero_badge_live: '19 FILMS ON YOUTUBE',
-          hero_eyebrow: '// DARK FANTASY ANTHOLOGY • NO SEASONS • @BLOODCHRONICLES',
+          hero_eyebrow: '✦ DARK FANTASY ANTHOLOGY • NO SEASONS • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
           hero_desc: 'Where stories of old are reborn in darkness and fire. Independent episodes and dark fantasy tales — no seasons — organized in the Chronicles Mural below with full episode summaries and direct YouTube links.',
           hero_cta_universe: 'ENTER BLOOD CHRONICLES UNIVERSE',
@@ -1311,7 +1429,7 @@
           stat_arcs: 'ANTHOLOGY WALLS',
           stat_views: 'CHANNEL VIEWS',
           cta_watch_latest: 'WATCH LATEST ON YOUTUBE ↗',
-          cta_rows_view: 'ECHOES STYLE ROWS LIST',
+          cta_rows_view: 'CHRONOLOGICAL LIST',
           pulse_eyebrow: 'SITE VISITORS',
           pulse_visitors: 'SOULS ENTERED',
           poll_question: 'CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)',
@@ -1324,12 +1442,12 @@
           jump_legends: '🦇 LEGENDS (3)',
           jump_anubis: '🏜️ ANUBIS (2)',
           jump_movies: '🎬 MOVIE (1)',
-          mural_eyebrow: '// ANTHOLOGY ARCHIVE • NO SEASONS — INDEPENDENT & CONNECTED EPISODES',
+          mural_eyebrow: '✦ ANTHOLOGY ARCHIVE • NO SEASONS — INDEPENDENT & CONNECTED EPISODES',
           mural_title: 'BLOOD CHRONICLES UNIVERSE',
           mural_subtitle: 'Different, independent dark fantasy tales & story arcs — no seasons. Pick any universe branch below to read each episode summary and watch directly on YouTube.',
           mural_all: 'ALL EPISODES',
-          films_eyebrow: '// ORIGINAL DARK FANTASY ANTHOLOGY • BY @BLOODCHRONICLES',
-          films_title: 'ALL 19 EPISODES — SEQUENTIAL ROWS (ECHOES STYLE)',
+          films_eyebrow: '✦ ORIGINAL DARK FANTASY ANTHOLOGY • BY @BLOODCHRONICLES',
+          films_title: 'ALL 19 EPISODES — SEQUENTIAL CHRONICLE',
           films_subtitle: 'Every episode listed in horizontal rows from the 1st upload to the latest — click any row to watch directly on YouTube.',
           s1_yt_cta: 'SUBSCRIBE FOR NEW EPISODES ↗',
           arc_all: 'ALL 19 IN ORDER',
@@ -1353,7 +1471,7 @@
           music_off: 'MUSIC: OFF',
           reel_pause: 'PAUSE',
           reel_play: 'PLAY',
-          about_eyebrow: '// BEHIND THE CHANNEL',
+          about_eyebrow: '✦ BEHIND THE CHANNEL',
           about_title: 'WHO I AM',
           about_status_pill: 'CREATOR & FILMMAKER',
           about_role: 'Independent Brazilian Filmmaker • Creator, Editor & Sound Designer',
@@ -1376,7 +1494,7 @@
           studio_yt_en_desc: '19 Published Dark Fantasy Films ↗',
           studio_yt_es: 'YOUTUBE • ESPAÑOL',
           studio_support_label: 'SUPPORT THE STUDIO',
-          studio_other_worlds: '// OTHER CLEVER TALES STUDIOS PORTALS',
+          studio_other_worlds: '✦ OTHER CLEVER TALES STUDIOS PORTALS',
           footer_back: '← Back to Studios Hub',
           footer_support: 'Support ↗',
           voted_msg: 'VOTE LOCKED'
@@ -1388,7 +1506,7 @@
           nav_sequence: 'LISTA EM LINHAS',
           nav_studio: 'QUEM SOU EU',
           hero_badge_live: '19 FILMES NO YOUTUBE',
-          hero_eyebrow: '// ANTOLOGIA DARK FANTASY • SEM TEMPORADAS • @BLOODCHRONICLES',
+          hero_eyebrow: '✦ ANTOLOGIA DARK FANTASY • SEM TEMPORADAS • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO NO YOUTUBE',
           hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Episódios independentes e histórias próprias — sem temporadas — organizados no Mural abaixo com resumo real de cada episódio e link direto para assistir no YouTube.',
           hero_cta_universe: 'ENTRAR NO BLOOD CHRONICLES UNIVERSE',
@@ -1409,12 +1527,12 @@
           jump_legends: '🦇 LENDAS (3)',
           jump_anubis: '🏜️ ANÚBIS (2)',
           jump_movies: '🎬 FILME (1)',
-          mural_eyebrow: '// ANTOLOGIA OFICIAL • SEM TEMPORADAS — EPISÓDIOS INDEPENDENTES E HISTÓRIAS PRÓPRIAS',
+          mural_eyebrow: '✦ ANTOLOGIA OFICIAL • SEM TEMPORADAS — EPISÓDIOS INDEPENDENTES E HISTÓRIAS PRÓPRIAS',
           mural_title: 'BLOOD CHRONICLES UNIVERSE',
           mural_subtitle: 'Episódios diferentes e independentes separados por universo — sem temporadas — com resumo real de cada episódio e link direto para o YouTube em TODOS os filmes.',
           mural_all: 'TODOS OS EPISÓDIOS',
-          films_eyebrow: '// ANTOLOGIA ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
-          films_title: 'TODOS OS 19 EPISÓDIOS — LINHAS EM SEQUÊNCIA (ESTILO ECHOES)',
+          films_eyebrow: '✦ ANTOLOGIA ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
+          films_title: 'TODOS OS 19 EPISÓDIOS — CRÔNICA EM SEQUÊNCIA',
           films_subtitle: 'Todos os episódios em linhas horizontais do 1º lançamento até o último — clique em qualquer filme para assistir diretamente no YouTube.',
           s1_yt_cta: 'INSCREVA-SE PARA NOVOS EPISÓDIOS ↗',
           arc_all: 'TODOS OS 19 EM ORDEM',
@@ -1438,7 +1556,7 @@
           music_off: 'MÚSICA: OFF',
           reel_pause: 'PAUSAR',
           reel_play: 'TOCAR',
-          about_eyebrow: '// POR TRÁS DO CANAL',
+          about_eyebrow: '✦ POR TRÁS DO CANAL',
           about_title: 'QUEM SOU EU',
           about_status_pill: 'CRIADOR & CINEASTA',
           about_role: 'Cineasta Brasileiro Independente • Criador, Editor e Sound Designer',
@@ -1461,7 +1579,7 @@
           studio_yt_en_desc: '19 Filmes Publicados de Dark Fantasy ↗',
           studio_yt_es: 'YOUTUBE • ESPANHOL',
           studio_support_label: 'APOIE O ESTÚDIO',
-          studio_other_worlds: '// OUTROS PORTAIS DA CLEVER TALES STUDIOS',
+          studio_other_worlds: '✦ OUTROS PORTAIS DA CLEVER TALES STUDIOS',
           footer_back: '← Voltar para Clever Tales Studios',
           footer_support: 'Apoiar ↗',
           voted_msg: 'VOTO REGISTRADO'
@@ -1473,7 +1591,7 @@
           nav_sequence: 'LISTA EN FILAS',
           nav_studio: 'QUIÉN SOY',
           hero_badge_live: '19 PELÍCULAS EN YOUTUBE',
-          hero_eyebrow: '// ANTOLOGÍA DARK FANTASY • SIN TEMPORADAS • @BLOODCHRONICLES',
+          hero_eyebrow: '✦ ANTOLOGÍA DARK FANTASY • SIN TEMPORADAS • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO EN YOUTUBE',
           hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Episodios independientes y relatos propios — sin temporadas — organizados en el Mural con resumen real y enlace directo a YouTube.',
           hero_cta_universe: 'ENTRAR A BLOOD CHRONICLES UNIVERSE',
@@ -1494,12 +1612,12 @@
           jump_legends: '🦇 LEYENDAS (3)',
           jump_anubis: '🏜️ ANUBIS (2)',
           jump_movies: '🎬 PELÍCULA (1)',
-          mural_eyebrow: '// ANTOLOGÍA OFICIAL • SIN TEMPORADAS — EPISODIOS INDEPENDIENTES',
+          mural_eyebrow: '✦ ANTOLOGÍA OFICIAL • SIN TEMPORADAS — EPISODIOS INDEPENDIENTES',
           mural_title: 'BLOOD CHRONICLES UNIVERSE',
           mural_subtitle: 'Episodios diferentes e independientes separados por historia — sin temporadas — con resumen completo y enlace directo a YouTube en cada película.',
           mural_all: 'TODOS LOS EPISODIOS',
-          films_eyebrow: '// ANTOLOGÍA ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
-          films_title: 'LAS 19 PELÍCULAS — FILAS EN SECUENCIA (ESTILO ECHOES)',
+          films_eyebrow: '✦ ANTOLOGÍA ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
+          films_title: 'LAS 19 PELÍCULAS — CRÓNICA EN SECUENCIA',
           films_subtitle: 'Todas las películas en filas horizontales del primero al último — haz clic para ver directamente en YouTube.',
           s1_yt_cta: 'SUSCRÍBETE PARA NUEVOS EPISODIOS ↗',
           arc_all: 'LAS 19 EN ORDEN',
@@ -1523,7 +1641,7 @@
           music_off: 'MÚSICA: OFF',
           reel_pause: 'PAUSAR',
           reel_play: 'REPRODUCIR',
-          about_eyebrow: '// DETRÁS DEL CANAL',
+          about_eyebrow: '✦ DETRÁS DEL CANAL',
           about_title: 'QUIÉN SOY',
           about_status_pill: 'CREADOR Y CINEASTA',
           about_role: 'Cineasta Brasileño Independiente • Creador, Editor y Diseñador de Sonido',
@@ -1546,7 +1664,7 @@
           studio_yt_en_desc: '19 Películas de Fantasía Oscura ↗',
           studio_yt_es: 'YOUTUBE • ESPAÑOL',
           studio_support_label: 'APOYA AL ESTUDIO',
-          studio_other_worlds: '// OTROS PORTALES DE CLEVER TALES STUDIOS',
+          studio_other_worlds: '✦ OTROS PORTALES DE CLEVER TALES STUDIOS',
           footer_back: '← Volver a Clever Tales Studios',
           footer_support: 'Apoyar ↗',
           voted_msg: 'VOTO REGISTRADO'
@@ -1576,6 +1694,8 @@
       // 2. RENDER ANTHOLOGY MURAL (INDEPENDENT & CONNECTED EPISODES — NO SEASONS)
       //    Every episode displays: Badge, Thumbnail, Title, FULL Summary, Direct YouTube CTA!
       // ============================================================
+      const ROMAN_NUMS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
+
       function buildMuralWallsHtml(filterKey = 'all') {
         const dict = I18N[currentLang] || I18N.en;
         const walls = filterKey === 'all' ? SAGA_MURALS : SAGA_MURALS.filter(m => m.key === filterKey);
@@ -1592,30 +1712,31 @@
           const cardsHtml = eps.map(ep => {
             const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
             const stepNum = String(ep.arcStep).padStart(2, '0');
+            const romanStep = ROMAN_NUMS[ep.arcStep] || stepNum;
             const summaryText = (ep.summary && (ep.summary[currentLang] || ep.summary.en)) || '';
             const isStandalone = Boolean(ep.standalone || wall.standalone);
-            const pillText = isStandalone ? dict.standalone_word : `${dict.chapter_word} ${stepNum}`;
+            const pillText = isStandalone ? dict.standalone_word : `${dict.chapter_word} ${romanStep}`;
             return `
               <article class="mural-card rounded-xl overflow-hidden flex flex-col justify-between">
                 <div>
                   <!-- Clickable Thumbnail -> Direct to YouTube -->
-                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video w-full overflow-hidden bg-black group">
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video w-full overflow-hidden bg-black group border-b border-amber-500/20">
                     <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent"></div>
-                    <!-- Top-Left: Independent Episode / Sequence Chapter Pill -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0b0606]/95 via-black/20 to-transparent"></div>
+                    <!-- Top-Left: Chapter Wax Seal & Views -->
                     <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                      <span class="font-mono-hud text-[10px] font-black uppercase px-2.5 py-1 rounded bg-[var(--t-accent)] text-white shadow-lg">${esc(pillText)}</span>
-                      <span class="font-mono-hud text-[10px] font-bold uppercase px-2 py-1 rounded bg-black/80 border border-amber-400/40 text-amber-200">${esc(ep.views)} ${esc(dict.views_word)}</span>
+                      <span class="font-mono-hud text-[10px] font-black uppercase px-2.5 py-1 rounded bg-[var(--t-accent)] border border-amber-300/50 text-amber-50 shadow-lg">${esc(pillText)}</span>
+                      <span class="font-mono-hud text-[10px] font-bold uppercase px-2 py-1 rounded bg-[#0c0606]/85 border border-amber-500/40 text-amber-200">${esc(ep.views)} ${esc(dict.views_word)}</span>
                     </div>
                     <!-- Top-Right: Duration -->
-                    <span class="font-mono-hud absolute top-2.5 right-2.5 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[10px] font-bold text-white shadow">${esc(ep.duration)}</span>
-                    <!-- Bottom-Left Big Cinematic Watermark Number -->
-                    <div class="mural-step-num absolute bottom-2 left-3 text-3xl sm:text-4xl font-black text-white/90 leading-none pointer-events-none">
-                      ${stepNum}
+                    <span class="font-mono-hud absolute top-2.5 right-2.5 rounded bg-[#0c0606]/85 border border-amber-500/35 px-2 py-0.5 text-[10px] font-bold text-amber-100 shadow">${esc(ep.duration)}</span>
+                    <!-- Bottom-Left Engraved Roman Numeral Watermark -->
+                    <div class="mural-step-num absolute bottom-2 left-3 text-3xl sm:text-4xl font-black leading-none pointer-events-none">
+                      ${romanStep}
                     </div>
-                    <!-- Hover YouTube Play Icon -->
+                    <!-- Hover YouTube Play Crest -->
                     <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-200">
-                      <span class="inline-flex items-center gap-2 rounded-full bg-[#ff0033] px-4 py-2 font-mono-hud text-xs font-black text-white shadow-2xl">
+                      <span class="inline-flex items-center gap-2 rounded-full bg-[#b91c1c] border border-amber-300/70 px-4 py-2 font-mono-hud text-xs font-black text-amber-50 shadow-2xl">
                         ${YT_ICON_SVG}
                         <span>YOUTUBE ↗</span>
                       </span>
@@ -1625,19 +1746,19 @@
                   <!-- Episode Title + Real Analyzed Summary -->
                   <div class="p-4 sm:p-5 space-y-2.5">
                     <div class="flex items-center justify-between gap-2 font-mono-hud text-[10px]">
-                      <span class="text-[var(--t-accent-soft)] font-bold uppercase tracking-wider">${esc(dict.summary_label)}</span>
-                      <span class="text-slate-400">${esc(formatDate(ep.date))} • #${String(ep.channelNum).padStart(2, '0')}</span>
+                      <span class="text-[var(--t-gold)] font-bold uppercase tracking-wider">✦ ${esc(dict.summary_label)}</span>
+                      <span class="text-amber-200/65">${esc(formatDate(ep.date))} • #${String(ep.channelNum).padStart(2, '0')}</span>
                     </div>
-                    <h4 class="font-gothic text-base sm:text-lg font-black text-white leading-snug">
-                      <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--t-accent-soft)] transition">${esc(ep.title)}</a>
+                    <h4 class="font-gothic text-base sm:text-lg font-black text-amber-50 leading-snug">
+                      <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--t-gold)] transition">${esc(ep.title)}</a>
                     </h4>
-                    <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">${esc(summaryText)}</p>
+                    <p class="text-xs sm:text-[13px] text-[#dfd1bc] leading-relaxed">${esc(summaryText)}</p>
                   </div>
                 </div>
 
                 <!-- Always Direct Link to Watch on YouTube -->
-                <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1">
-                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="hud-btn-primary w-full font-mono-hud inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-black uppercase tracking-wider">
+                <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-amber-500/15 mt-1">
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="hud-btn-primary w-full font-mono-hud inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
                     ${YT_ICON_SVG}
                     <span>${esc(dict.s1_btn_watch)}</span>
                   </a>
@@ -1647,18 +1768,18 @@
           }).join('');
 
           return `
-            <div id="mural-${wall.key}" class="mural-wall rounded-2xl overflow-hidden ${wall.accentBorder}">
+            <div id="mural-${wall.key}" class="mural-wall gothic-corners rounded-2xl overflow-hidden">
               <!-- Mural Wall Banner Header -->
-              <div class="bg-gradient-to-r ${wall.accentGlow} border-b border-white/10 p-5 sm:p-7 space-y-2.5">
+              <div class="bg-gradient-to-r ${wall.accentGlow} border-b border-amber-500/25 p-5 sm:p-7 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono-hud text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded border ${wall.accentBadge}">${wall.icon} ${wall.roman}</span>
-                    <span class="font-mono-hud text-[10px] font-bold uppercase tracking-wider text-slate-300">${esc(wall.loreLink[currentLang] || wall.loreLink.en)}</span>
+                    <span class="font-mono-hud text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded border border-amber-400/50 bg-black/50 text-amber-200">${wall.icon} ${wall.roman}</span>
+                    <span class="font-mono-hud text-[10px] font-bold uppercase tracking-wider text-amber-100/80">${esc(wall.loreLink[currentLang] || wall.loreLink.en)}</span>
                   </div>
-                  <span class="font-mono-hud text-[11px] font-black uppercase px-3 py-1 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-200">${eps.length} ${esc(eps.length === 1 ? dict.film_word : dict.films_word)} • 100% YOUTUBE</span>
+                  <span class="font-mono-hud text-[10px] font-black uppercase px-3 py-1 rounded bg-amber-500/15 border border-amber-400/50 text-amber-200">⚔ ${eps.length} ${esc(eps.length === 1 ? dict.film_word : dict.films_word)} • YOUTUBE</span>
                 </div>
-                <h3 class="font-gothic text-xl sm:text-3xl font-black text-white tracking-wide">${esc(wall.title[currentLang] || wall.title.en)}</h3>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">${esc(wall.desc[currentLang] || wall.desc.en)}</p>
+                <h3 class="font-display-gothic text-xl sm:text-3xl font-black text-amber-50 tracking-wide">${esc(wall.title[currentLang] || wall.title.en)}</h3>
+                <p class="font-chronicle text-base sm:text-lg text-[#e7dac6] leading-relaxed max-w-4xl">${esc(wall.desc[currentLang] || wall.desc.en)}</p>
               </div>
 
               <!-- Sequential Mural Grid -->
@@ -1673,7 +1794,7 @@
       }
 
       // ============================================================
-      // 3. EXACT ECHOES OF SKYNET HORIZONTAL ROWS LIST (1ST TO 19TH)
+      // 3. CHRONOLOGICAL HORIZONTAL SCROLL ROWS (1ST TO 19TH)
       // ============================================================
       function buildEchoesRowHtml(ep) {
         const dict = I18N[currentLang] || I18N.en;
@@ -1681,36 +1802,33 @@
         const arcTitle = wall ? (wall.title[currentLang] || wall.title.en) : '';
         const summaryText = (ep.summary && (ep.summary[currentLang] || ep.summary.en)) || '';
         const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
+        const romanNum = ROMAN_NUMS[ep.channelNum] || String(ep.channelNum).padStart(2, '0');
 
         return `
-          <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="season1-ep-row hud-frame group rounded-lg overflow-hidden flex flex-col sm:flex-row bg-[#080b11]/95 border border-emerald-500/60 hover:border-emerald-400 transition">
-            <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
+          <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="season1-ep-row hud-frame group rounded-xl overflow-hidden flex flex-col sm:flex-row transition">
+            <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black sm:border-r border-amber-500/20">
               <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-              <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${esc(ep.duration)}</span>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+              <span class="mural-step-num absolute bottom-2 left-3 text-2xl font-black leading-none">${romanNum}</span>
+              <span class="font-mono-hud absolute top-2 right-2 rounded bg-[#0c0606]/85 border border-amber-500/35 px-2 py-0.5 text-[10px] font-bold text-amber-100 shadow">${esc(ep.duration)}</span>
             </div>
 
             <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
               <div class="space-y-2 min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
-                  <span class="rounded px-2 py-0.5 text-[10px] font-black shadow bg-[var(--t-accent)] text-white">${esc(dict.film_word)} ${String(ep.channelNum).padStart(2, '0')}</span>
-                  <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow bg-emerald-500 text-black border-emerald-400">${esc(dict.s1_status_live)}</span>
-                  <span class="rounded border border-white/20 bg-white/10 text-slate-200 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(arcTitle)}</span>
+                  <span class="rounded px-2 py-0.5 text-[10px] font-black shadow bg-[var(--t-accent)] border border-amber-300/45 text-amber-50">${esc(dict.film_word)} ${romanNum}</span>
+                  <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase bg-amber-500/20 text-amber-200 border-amber-400/50">✦ ${esc(dict.s1_status_live)}</span>
+                  <span class="rounded border border-amber-500/25 bg-black/45 text-amber-100/85 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(arcTitle)}</span>
                   <span class="rounded border border-amber-400/40 bg-amber-500/15 text-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(ep.views)} ${esc(dict.views_word)}</span>
                 </div>
-                <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-soft)] transition">
+                <h3 class="font-gothic text-base sm:text-lg font-black text-amber-50 leading-snug group-hover:text-[var(--t-gold)] transition">
                   ${esc(ep.title)}
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${esc(summaryText)}</p>
-                <div class="flex items-center gap-2.5 pt-0.5 max-w-xs">
-                  <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                    <div class="h-full bg-emerald-400" style="width: 100%;"></div>
-                  </div>
-                  <span class="font-mono-hud text-[11px] font-bold text-slate-300">100%</span>
-                </div>
+                <p class="text-xs sm:text-sm text-[#dfd1bc] leading-relaxed">${esc(summaryText)}</p>
               </div>
 
               <div class="shrink-0">
-                <span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+                <span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
                   ${YT_ICON_SVG}
                   <span>${esc(dict.s1_btn_watch)}</span>
                 </span>
@@ -1881,17 +1999,68 @@
       const sceneLabelEl = document.getElementById('reel-scene-label');
       const scrubberEl = document.getElementById('reel-scrubber');
       const btnPlayPause = document.getElementById('btn-reel-playpause');
-      const hudClockEl = document.getElementById('hud-clock');
 
       let reelIdx = 0, showingA = true;
 
-      function updateHudClock() {
-        if (!hudClockEl) return;
-        const d = new Date();
-        hudClockEl.textContent = d.toTimeString().slice(0, 8);
-      }
-      updateHudClock();
-      setInterval(updateHudClock, 1000);
+      // Floating Dark Fantasy Fire Embers Canvas (Replaces sci-fi HUD clock & scan beam)
+      (() => {
+        const canvas = document.getElementById('ember-canvas');
+        if (!canvas) return;
+        const c = canvas.getContext('2d');
+        if (!c) return;
+        let w = 0, h = 0;
+        const embers = [];
+        const COUNT = 42;
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        for (let i = 0; i < COUNT; i++) {
+          embers.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.9 + Math.random() * 2.1,
+            vy: 0.25 + Math.random() * 0.65,
+            vx: (Math.random() - 0.5) * 0.35,
+            phase: Math.random() * Math.PI * 2,
+            warm: Math.random() > 0.35
+          });
+        }
+        function tick() {
+          if (motionOn && !document.hidden) {
+            c.clearRect(0, 0, w, h);
+            for (let i = 0; i < embers.length; i++) {
+              const e = embers[i];
+              e.y -= e.vy;
+              e.phase += 0.025;
+              e.x += e.vx + Math.sin(e.phase) * 0.25;
+              if (e.y < -10) {
+                e.y = h + 10;
+                e.x = Math.random() * w;
+              }
+              const alpha = (0.35 + 0.45 * Math.sin(e.phase * 1.4)) * Math.min(1, e.y / (h * 0.35));
+              const grad = c.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 3.2);
+              if (e.warm) {
+                grad.addColorStop(0, `rgba(255, 226, 150, ${alpha.toFixed(2)})`);
+                grad.addColorStop(0.5, `rgba(234, 110, 35, ${(alpha * 0.55).toFixed(2)})`);
+                grad.addColorStop(1, 'rgba(185, 28, 28, 0)');
+              } else {
+                grad.addColorStop(0, `rgba(255, 165, 110, ${alpha.toFixed(2)})`);
+                grad.addColorStop(0.5, `rgba(185, 28, 28, ${(alpha * 0.5).toFixed(2)})`);
+                grad.addColorStop(1, 'rgba(120, 15, 15, 0)');
+              }
+              c.fillStyle = grad;
+              c.beginPath();
+              c.arc(e.x, e.y, e.r * 3.2, 0, Math.PI * 2);
+              c.fill();
+            }
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      })();
 
       function renderScrubber() {
         if (!scrubberEl) return;

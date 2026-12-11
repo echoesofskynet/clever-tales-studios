@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/tailwind.min.css?v=6" />
+  <link rel="stylesheet" href="../assets/tailwind.min.css?v=9" />
   <style>
     :root,
     [data-theme="crimson"] {
@@ -480,7 +480,6 @@
           <span class="text-[var(--t-gold)] text-xs leading-none">⚔</span>
           <span data-i18n="nav_mural">BLOOD CHRONICLES UNIVERSE</span>
         </a>
-        <a href="#sequence" data-nav-section="sequence" data-i18n="nav_sequence" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">ROWS LIST</a>
         <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent transition">WHO I AM</a>
       </nav>
 
@@ -534,7 +533,6 @@
         <span class="text-[var(--t-gold)]">⚔</span>
         <span data-i18n="nav_mural">BLOOD CHRONICLES UNIVERSE</span>
       </a>
-      <a href="#sequence" data-nav-section="sequence" data-i18n="nav_sequence" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-amber-500/5">ROWS LIST</a>
       <a href="#studio" data-nav-section="studio" data-i18n="nav_studio" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-amber-500/5">WHO I AM</a>
     </nav>
   </header>
@@ -682,128 +680,38 @@
         </div>
       </div>
 
-      <!-- OFFICIAL CHRONICLES MURAL RIGHT ON HOME (SEPARATED BY SAGA IN SEQUENCE!) -->
-      <div class="space-y-6 pt-2">
-        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-amber-500/20 pb-5">
-          <div class="space-y-1.5">
-            <p data-i18n="mural_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-gold)]">✦ OFFICIAL CHANNEL STORY ARCHIVE • SEPARATED BY SAGA IN SEQUENCE</p>
-            <h2 data-i18n="mural_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide gothic-title-metal">THE CHRONICLES MURAL</h2>
-            <p data-i18n="mural_subtitle" class="font-chronicle text-base sm:text-lg text-[#dfd1bc] max-w-3xl">Every episode analyzed directly from @BloodChronicles, grouped into its true connected saga in chronological sequence — with episode summary and direct YouTube link on every single film.</p>
+      <!-- FEATURED EPISODES ON HOME (CLEAN 4-CARD PREVIEW) -->
+      <div class="space-y-4 pt-1">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-amber-500/20 pb-4">
+          <div>
+            <p data-i18n="home_feat_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-gold)]">✦ FEATURED EPISODES • @BLOODCHRONICLES</p>
+            <h2 data-i18n="home_feat_title" class="font-display-gothic text-2xl sm:text-3xl font-black uppercase tracking-wide gothic-title-metal mt-0.5">MOST WATCHED &amp; LATEST</h2>
           </div>
-          <!-- Quick Jump Pills (Independent Anthology Groups — No Seasons) -->
-          <div class="flex flex-wrap items-center gap-1.5 font-mono-hud text-[10px]">
-            <a href="#mural-arthur" data-i18n="jump_arthur" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">⚔️ ARTHUR (8)</a>
-            <a href="#mural-bloodlines" data-i18n="jump_bloodlines" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🩸 LITTLE RED (3)</a>
-            <a href="#mural-witches" data-i18n="jump_witches" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🧙‍♀️ WITCHES (2)</a>
-            <a href="#mural-legends" data-i18n="jump_legends" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🦇 LEGENDS (3)</a>
-            <a href="#mural-anubis" data-i18n="jump_anubis" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🏜️ ANUBIS (2)</a>
-            <a href="#mural-movies" data-i18n="jump_movies" class="hud-btn-steel rounded px-2.5 py-1.5 font-bold">🎬 MOVIE (1)</a>
-          </div>
+          <button type="button" data-nav-section="mural" class="hud-btn-steel font-mono-hud text-[11px] font-bold uppercase tracking-wider rounded px-3.5 py-2 cursor-pointer">
+            <span data-i18n="see_all_19">ALL 19 EPISODES →</span>
+          </button>
         </div>
 
-        <div id="home-mural-container" class="space-y-8"></div>
+        <div id="home-mural-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
 
     </section>
 
-    <!-- ==================== TAB 2: BLOOD CHRONICLES UNIVERSE (INDEPENDENT EPISODES — NO SEASONS) ==================== -->
-    <section id="tab-mural" data-tab-panel="mural" class="tab-panel space-y-6">
+    <!-- ==================== TAB 2: BLOOD CHRONICLES UNIVERSE (CLEAN 19-EPISODE LIST) ==================== -->
+    <section id="tab-mural" data-tab-panel="mural" class="tab-panel space-y-5">
       <div class="flex flex-wrap items-end justify-between gap-4 border-b border-amber-500/20 pb-5">
         <div class="space-y-1.5">
-          <p data-i18n="mural_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-gold)]">✦ ANTHOLOGY ARCHIVE • NO SEASONS — INDEPENDENT &amp; CONNECTED EPISODES</p>
+          <p data-i18n="mural_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-gold)]">✦ 19 DARK FANTASY FILMS • EXCLUSIVE ON YOUTUBE</p>
           <h2 data-i18n="mural_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide gothic-title-metal">BLOOD CHRONICLES UNIVERSE</h2>
-          <p data-i18n="mural_subtitle" class="font-chronicle text-base sm:text-lg text-[#dfd1bc] max-w-3xl">Different, independent dark fantasy tales &amp; story arcs — no seasons. Pick any universe branch below to read each episode summary and watch directly on YouTube.</p>
+          <p data-i18n="mural_subtitle" class="font-chronicle text-base sm:text-lg text-[#dfd1bc] max-w-3xl">All 19 episodes in one clean list — read the short description and click any episode to watch directly on YouTube.</p>
         </div>
         <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-          <span data-i18n="s1_yt_cta">SUBSCRIBE FOR NEW EPISODES ↗</span>
+          <span data-i18n="s1_yt_cta">SUBSCRIBE ON YOUTUBE ↗</span>
         </a>
       </div>
 
-      <!-- Independent Episode & Tale Separation Bar (No Seasons) -->
-      <div id="mural-subtabs" class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/25 bg-[#120a09]/92 p-2 font-mono-hud text-[11px]">
-        <button type="button" data-mural-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          <span class="text-[var(--t-gold)]">✦</span>
-          <span data-i18n="mural_all">ALL EPISODES</span>
-          <span class="opacity-75">(19)</span>
-        </button>
-        <button type="button" data-mural-arc="arthur" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          ⚔️ <span data-i18n="arc_arthur">KING ARTHUR</span> <span class="opacity-75">(8)</span>
-        </button>
-        <button type="button" data-mural-arc="bloodlines" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          🩸 <span data-i18n="arc_bloodlines">BLOODLINES / LITTLE RED</span> <span class="opacity-75">(3)</span>
-        </button>
-        <button type="button" data-mural-arc="witches" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          🧙‍♀️ <span data-i18n="arc_witches">BLOOD WITCHES</span> <span class="opacity-75">(2)</span>
-        </button>
-        <button type="button" data-mural-arc="legends" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          🦇 <span data-i18n="arc_legends">STANDALONE LEGENDS</span> <span class="opacity-75">(3)</span>
-        </button>
-        <button type="button" data-mural-arc="anubis" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          🏜️ <span data-i18n="arc_anubis">ANUBIS &amp; EGYPT</span> <span class="opacity-75">(2)</span>
-        </button>
-        <button type="button" data-mural-arc="movies" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          🎬 <span data-i18n="arc_movies">FULL MOVIE</span> <span class="opacity-75">(1)</span>
-        </button>
-      </div>
-
-      <div id="tab-mural-container" class="space-y-8"></div>
-    </section>
-
-    <!-- ==================== TAB 3: CHRONOLOGICAL SCROLL LIST (1ST TO 19TH) ==================== -->
-    <section id="tab-sequence" data-tab-panel="sequence" class="tab-panel space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-amber-500/20 pb-5">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <p data-i18n="films_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--t-gold)]">✦ ORIGINAL DARK FANTASY ANTHOLOGY • BY @BLOODCHRONICLES</p>
-            <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-50 hover:bg-[#ff0033] transition">
-              <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-              <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
-            </a>
-          </div>
-          <h2 data-i18n="films_title" class="font-display-gothic text-2xl sm:text-3xl font-black uppercase tracking-wide gothic-title-metal">ALL 19 EPISODES — SEQUENTIAL ROWS</h2>
-          <p data-i18n="films_subtitle" class="font-chronicle text-base sm:text-lg text-[#dfd1bc] max-w-3xl">Every episode listed in horizontal rows from the 1st upload to the latest — click any row to watch directly on YouTube.</p>
-        </div>
-      </div>
-
-      <!-- Sub-bar Filter (Separated by Independent Episode Category) -->
-      <div id="rows-subtabs" class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/25 bg-[#120a09]/92 p-2 font-mono-hud text-[11px]">
-        <button type="button" data-row-arc="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          <span class="text-[var(--t-gold)]">✦</span>
-          <span data-i18n="arc_all">ALL 19 IN ORDER</span>
-        </button>
-        <button type="button" data-row-arc="arthur" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          ⚔️ <span data-i18n="arc_arthur">KING ARTHUR</span> (8)
-        </button>
-        <button type="button" data-row-arc="bloodlines" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          🩸 <span data-i18n="arc_bloodlines">BLOODLINES / LITTLE RED</span> (3)
-        </button>
-        <button type="button" data-row-arc="witches" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          🧙‍♀️ <span data-i18n="arc_witches">BLOOD WITCHES</span> (2)
-        </button>
-        <button type="button" data-row-arc="legends" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          🦇 <span data-i18n="arc_legends">STANDALONE LEGENDS</span> (3)
-        </button>
-        <button type="button" data-row-arc="anubis" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          🏜️ <span data-i18n="arc_anubis">ANUBIS &amp; EGYPT</span> (2)
-        </button>
-        <button type="button" data-row-arc="movies" class="universe-subtab rounded px-3 py-2 font-bold uppercase tracking-wider cursor-pointer">
-          🎬 <span data-i18n="arc_movies">FULL MOVIE</span> (1)
-        </button>
-      </div>
-
-      <!-- Summary & Progress Card -->
-      <div class="hud-frame rounded-xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
-          <span id="season1-summary-text" class="text-amber-100 font-bold uppercase">19 RELEASED ON YOUTUBE • SEQUENTIAL ORDER FROM FIRST TO LAST</span>
-          <span class="rounded border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 text-amber-200 font-black">XIX / XIX</span>
-        </div>
-        <div class="h-2 w-full overflow-hidden rounded-full bg-black/60 border border-amber-500/20">
-          <div class="h-full bg-gradient-to-r from-[var(--t-accent)] via-amber-500 to-amber-300" style="width: 100%;"></div>
-        </div>
-      </div>
-
-      <div id="season1-episodes-list" class="space-y-3.5"></div>
+      <div id="tab-mural-container" class="space-y-3.5"></div>
     </section>
 
     <!-- ==================== TAB 4: WHO I AM (DARK FANTASY GRIMOIRE EDITION + TV-TO-PHONE QR CODES) ==================== -->
@@ -1418,53 +1326,27 @@
           nav_back: 'BACK',
           nav_home: 'HOME',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
-          nav_sequence: 'ROWS LIST',
           nav_studio: 'WHO I AM',
           hero_badge_live: '19 FILMS ON YOUTUBE',
-          hero_eyebrow: '✦ DARK FANTASY ANTHOLOGY • NO SEASONS • @BLOODCHRONICLES',
+          hero_eyebrow: '✦ DARK FANTASY ANTHOLOGY • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
-          hero_desc: 'Where stories of old are reborn in darkness and fire. Independent episodes and dark fantasy tales — no seasons — organized in the Chronicles Mural below with full episode summaries and direct YouTube links.',
+          hero_desc: 'Where stories of old are reborn in darkness and fire. Original dark fantasy films with short summaries and direct links to watch on YouTube.',
           hero_cta_universe: 'ENTER BLOOD CHRONICLES UNIVERSE',
-          stat_films: 'PUBLISHED FILMS',
-          stat_arcs: 'ANTHOLOGY WALLS',
-          stat_views: 'CHANNEL VIEWS',
           cta_watch_latest: 'WATCH LATEST ON YOUTUBE ↗',
-          cta_rows_view: 'CHRONOLOGICAL LIST',
           pulse_eyebrow: 'SITE VISITORS',
           pulse_visitors: 'SOULS ENTERED',
           poll_question: 'CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)',
           poll_opt_arthur: '⚔️ KING ARTHUR',
           poll_opt_dracula: '🩸 DRACULA',
           poll_opt_bone: '💀 BONE COLLECTOR',
-          jump_arthur: '⚔️ ARTHUR (8)',
-          jump_bloodlines: '🩸 LITTLE RED (3)',
-          jump_witches: '🧙‍♀️ WITCHES (2)',
-          jump_legends: '🦇 LEGENDS (3)',
-          jump_anubis: '🏜️ ANUBIS (2)',
-          jump_movies: '🎬 MOVIE (1)',
-          mural_eyebrow: '✦ ANTHOLOGY ARCHIVE • NO SEASONS — INDEPENDENT & CONNECTED EPISODES',
+          home_feat_eyebrow: '✦ FEATURED EPISODES • @BLOODCHRONICLES',
+          home_feat_title: 'MOST WATCHED & LATEST',
+          see_all_19: 'ALL 19 EPISODES →',
+          mural_eyebrow: '✦ 19 DARK FANTASY FILMS • EXCLUSIVE ON YOUTUBE',
           mural_title: 'BLOOD CHRONICLES UNIVERSE',
-          mural_subtitle: 'Different, independent dark fantasy tales & story arcs — no seasons. Pick any universe branch below to read each episode summary and watch directly on YouTube.',
-          mural_all: 'ALL EPISODES',
-          films_eyebrow: '✦ ORIGINAL DARK FANTASY ANTHOLOGY • BY @BLOODCHRONICLES',
-          films_title: 'ALL 19 EPISODES — SEQUENTIAL CHRONICLE',
-          films_subtitle: 'Every episode listed in horizontal rows from the 1st upload to the latest — click any row to watch directly on YouTube.',
-          s1_yt_cta: 'SUBSCRIBE FOR NEW EPISODES ↗',
-          arc_all: 'ALL 19 IN ORDER',
-          arc_arthur: 'KING ARTHUR',
-          arc_bloodlines: 'BLOODLINES / LITTLE RED',
-          arc_witches: 'BLOOD WITCHES',
-          arc_legends: 'STANDALONE LEGENDS',
-          arc_anubis: 'ANUBIS & EGYPT',
-          arc_movies: 'FULL MOVIE',
-          s1_status_live: 'RELEASED NOW',
+          mural_subtitle: 'All 19 episodes in one clean list — read the short description and click any episode to watch directly on YouTube.',
+          s1_yt_cta: 'SUBSCRIBE ON YOUTUBE ↗',
           s1_btn_watch: 'WATCH ON YOUTUBE ↗',
-          chapter_word: 'CHAPTER',
-          standalone_word: 'INDEPENDENT EPISODE',
-          summary_label: 'EPISODE SUMMARY',
-          film_word: 'FILM',
-          films_word: 'FILMS',
-          views_word: 'VIEWS',
           motion_on: 'MOTION: ON',
           motion_off: 'MOTION: OFF',
           music_on: 'MUSIC: ON',
@@ -1503,53 +1385,27 @@
           nav_back: 'VOLTAR',
           nav_home: 'INÍCIO',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
-          nav_sequence: 'LISTA EM LINHAS',
           nav_studio: 'QUEM SOU EU',
           hero_badge_live: '19 FILMES NO YOUTUBE',
-          hero_eyebrow: '✦ ANTOLOGIA DARK FANTASY • SEM TEMPORADAS • @BLOODCHRONICLES',
+          hero_eyebrow: '✦ ANTOLOGIA DARK FANTASY • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO NO YOUTUBE',
-          hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Episódios independentes e histórias próprias — sem temporadas — organizados no Mural abaixo com resumo real de cada episódio e link direto para assistir no YouTube.',
+          hero_desc: 'Onde histórias antigas renascem nas trevas e no fogo. Filmes originais de dark fantasy com pequena descrição e link direto para assistir no YouTube.',
           hero_cta_universe: 'ENTRAR NO BLOOD CHRONICLES UNIVERSE',
-          stat_films: 'FILMES PUBLICADOS',
-          stat_arcs: 'MURAIS DE HISTÓRIAS',
-          stat_views: 'VIEWS NO CANAL',
           cta_watch_latest: 'ASSISTIR ÚLTIMO NO YOUTUBE ↗',
-          cta_rows_view: 'VER LISTA EM LINHAS (ECHOES)',
           pulse_eyebrow: 'VISITANTES DO SITE',
           pulse_visitors: 'ACESSOS GLOBAIS',
           poll_question: 'ESCOLHA SEU LADO NO REINO SOMBRIO (1 VOTO POR PESSOA)',
           poll_opt_arthur: '⚔️ REI ARTHUR',
           poll_opt_dracula: '🩸 DRÁCULA',
           poll_opt_bone: '💀 COLECIONADOR DE OSSOS',
-          jump_arthur: '⚔️ ARTHUR (8)',
-          jump_bloodlines: '🩸 LITTLE RED (3)',
-          jump_witches: '🧙‍♀️ BRUXAS (2)',
-          jump_legends: '🦇 LENDAS (3)',
-          jump_anubis: '🏜️ ANÚBIS (2)',
-          jump_movies: '🎬 FILME (1)',
-          mural_eyebrow: '✦ ANTOLOGIA OFICIAL • SEM TEMPORADAS — EPISÓDIOS INDEPENDENTES E HISTÓRIAS PRÓPRIAS',
+          home_feat_eyebrow: '✦ EPISÓDIOS EM DESTAQUE • @BLOODCHRONICLES',
+          home_feat_title: 'MAIS ASSISTIDOS E LANÇAMENTO',
+          see_all_19: 'TODOS OS 19 EPISÓDIOS →',
+          mural_eyebrow: '✦ 19 FILMES DE DARK FANTASY • EXCLUSIVO NO YOUTUBE',
           mural_title: 'BLOOD CHRONICLES UNIVERSE',
-          mural_subtitle: 'Episódios diferentes e independentes separados por universo — sem temporadas — com resumo real de cada episódio e link direto para o YouTube em TODOS os filmes.',
-          mural_all: 'TODOS OS EPISÓDIOS',
-          films_eyebrow: '✦ ANTOLOGIA ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
-          films_title: 'TODOS OS 19 EPISÓDIOS — CRÔNICA EM SEQUÊNCIA',
-          films_subtitle: 'Todos os episódios em linhas horizontais do 1º lançamento até o último — clique em qualquer filme para assistir diretamente no YouTube.',
-          s1_yt_cta: 'INSCREVA-SE PARA NOVOS EPISÓDIOS ↗',
-          arc_all: 'TODOS OS 19 EM ORDEM',
-          arc_arthur: 'REI ARTHUR',
-          arc_bloodlines: 'BLOODLINES / LITTLE RED',
-          arc_witches: 'BRUXAS DE SANGUE',
-          arc_legends: 'LENDAS INDEPENDENTES',
-          arc_anubis: 'ANÚBIS & EGITO',
-          arc_movies: 'FILME COMPLETO',
-          s1_status_live: 'NO YOUTUBE',
+          mural_subtitle: 'Todos os 19 episódios em uma lista limpa e direta — leia a breve descrição e clique para assistir no YouTube.',
+          s1_yt_cta: 'INSCREVER-SE NO YOUTUBE ↗',
           s1_btn_watch: 'ASSISTIR NO YOUTUBE ↗',
-          chapter_word: 'CAPÍTULO',
-          standalone_word: 'EPISÓDIO INDEPENDENTE',
-          summary_label: 'RESUMO DO EPISÓDIO',
-          film_word: 'FILME',
-          films_word: 'FILMES',
-          views_word: 'VIEWS',
           motion_on: 'FUNDO: ON',
           motion_off: 'FUNDO: OFF',
           music_on: 'MÚSICA: ON',
@@ -1574,7 +1430,7 @@
           qr_phone_title: 'ABRIR NO CELULAR',
           qr_phone_sub: '19 Filmes e Apoio',
           studio_tagline: '"Onde histórias antigas renascem nas trevas e no fogo."',
-          studio_bio: 'Chronicles of Bones & Blood é uma antologia cinematográfica original de dark fantasy produzida pela Clever Tales Studios — com episódios independentes e sagas sombrias exclusivamente no YouTube.',
+          studio_bio: 'Chronicles of Bones & Blood é uma antologia cinematográfica original de dark fantasy produzida pela Clever Tales Studios — exclusivamente no YouTube.',
           studio_yt_en: 'YOUTUBE • INGLÊS',
           studio_yt_en_desc: '19 Filmes Publicados de Dark Fantasy ↗',
           studio_yt_es: 'YOUTUBE • ESPANHOL',
@@ -1588,53 +1444,27 @@
           nav_back: 'VOLVER',
           nav_home: 'INICIO',
           nav_mural: 'BLOOD CHRONICLES UNIVERSE',
-          nav_sequence: 'LISTA EN FILAS',
           nav_studio: 'QUIÉN SOY',
           hero_badge_live: '19 PELÍCULAS EN YOUTUBE',
-          hero_eyebrow: '✦ ANTOLOGÍA DARK FANTASY • SIN TEMPORADAS • @BLOODCHRONICLES',
+          hero_eyebrow: '✦ ANTOLOGÍA DARK FANTASY • @BLOODCHRONICLES',
           yt_exclusive_badge: 'EXCLUSIVO EN YOUTUBE',
-          hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Episodios independientes y relatos propios — sin temporadas — organizados en el Mural con resumen real y enlace directo a YouTube.',
+          hero_desc: 'Donde las historias antiguas renacen en oscuridad y fuego. Películas originales de fantasía oscura con breve descripción y enlace directo a YouTube.',
           hero_cta_universe: 'ENTRAR A BLOOD CHRONICLES UNIVERSE',
-          stat_films: 'PELÍCULAS PUBLICADAS',
-          stat_arcs: 'MURALES DE HISTORIAS',
-          stat_views: 'VISTAS EN EL CANAL',
           cta_watch_latest: 'VER ÚLTIMA EN YOUTUBE ↗',
-          cta_rows_view: 'VER LISTA EN FILAS (ECHOES)',
           pulse_eyebrow: 'VISITANTES DEL SITIO',
           pulse_visitors: 'ACCESOS GLOBALES',
           poll_question: 'ELIGE TU BANDO EN EL REINO OSCURO (1 VOTO POR PERSONA)',
           poll_opt_arthur: '⚔️ REY ARTURO',
           poll_opt_dracula: '🩸 DRÁCULA',
           poll_opt_bone: '💀 COLECCIONISTA DE HUESOS',
-          jump_arthur: '⚔️ ARTURO (8)',
-          jump_bloodlines: '🩸 LITTLE RED (3)',
-          jump_witches: '🧙‍♀️ BRUJAS (2)',
-          jump_legends: '🦇 LEYENDAS (3)',
-          jump_anubis: '🏜️ ANUBIS (2)',
-          jump_movies: '🎬 PELÍCULA (1)',
-          mural_eyebrow: '✦ ANTOLOGÍA OFICIAL • SIN TEMPORADAS — EPISODIOS INDEPENDIENTES',
+          home_feat_eyebrow: '✦ EPISODIOS DESTACADOS • @BLOODCHRONICLES',
+          home_feat_title: 'MÁS VISTOS Y ESTRENO',
+          see_all_19: 'LOS 19 EPISODIOS →',
+          mural_eyebrow: '✦ 19 PELÍCULAS DE FANTASÍA OSCURA • EXCLUSIVO EN YOUTUBE',
           mural_title: 'BLOOD CHRONICLES UNIVERSE',
-          mural_subtitle: 'Episodios diferentes e independientes separados por historia — sin temporadas — con resumen completo y enlace directo a YouTube en cada película.',
-          mural_all: 'TODOS LOS EPISODIOS',
-          films_eyebrow: '✦ ANTOLOGÍA ORIGINAL DARK FANTASY • POR @BLOODCHRONICLES',
-          films_title: 'LAS 19 PELÍCULAS — CRÓNICA EN SECUENCIA',
-          films_subtitle: 'Todas las películas en filas horizontales del primero al último — haz clic para ver directamente en YouTube.',
-          s1_yt_cta: 'SUSCRÍBETE PARA NUEVOS EPISODIOS ↗',
-          arc_all: 'LAS 19 EN ORDEN',
-          arc_arthur: 'REY ARTURO',
-          arc_bloodlines: 'BLOODLINES / LITTLE RED',
-          arc_witches: 'BRUJAS DE SANGRE',
-          arc_legends: 'LEYENDAS INDEPENDIENTES',
-          arc_anubis: 'ANUBIS Y EGIPTO',
-          arc_movies: 'PELÍCULA COMPLETA',
-          s1_status_live: 'EN YOUTUBE',
+          mural_subtitle: 'Todos los 19 episodios en una lista limpia y directa — lee la breve descripción y haz clic para ver en YouTube.',
+          s1_yt_cta: 'SUSCRIBIRSE EN YOUTUBE ↗',
           s1_btn_watch: 'VER EN YOUTUBE ↗',
-          chapter_word: 'CAPÍTULO',
-          standalone_word: 'EPISODIO INDEPENDIENTE',
-          summary_label: 'RESUMEN DEL EPISODIO',
-          film_word: 'PELÍCULA',
-          films_word: 'PELÍCULAS',
-          views_word: 'VISTAS',
           motion_on: 'FONDO: ON',
           motion_off: 'FONDO: OFF',
           music_on: 'MÚSICA: ON',
@@ -1671,18 +1501,7 @@
         }
       };
 
-      const MONTH_I18N = {
-        pt: { JAN: 'JAN', FEB: 'FEV', MAR: 'MAR', APR: 'ABR', MAY: 'MAI', JUN: 'JUN', JUL: 'JUL', AUG: 'AGO', SEP: 'SET', OCT: 'OUT', NOV: 'NOV', DEC: 'DEZ' },
-        es: { JAN: 'ENE', FEB: 'FEB', MAR: 'MAR', APR: 'ABR', MAY: 'MAY', JUN: 'JUN', JUL: 'JUL', AUG: 'AGO', SEP: 'SEP', OCT: 'OCT', NOV: 'NOV', DEC: 'DIC' }
-      };
-      function formatDate(d) {
-        if (currentLang === 'en' || !MONTH_I18N[currentLang]) return d;
-        return String(d).replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/, m => MONTH_I18N[currentLang][m] || m);
-      }
-
       let currentLang = localStorage.getItem('cts_lang') || localStorage.getItem('echoes_of_skynet_lang_v1') || (navigator.language.startsWith('pt') ? 'pt' : navigator.language.startsWith('es') ? 'es' : 'en');
-      let currentMuralArc = 'all';
-      let currentRowArc = 'all';
 
       const YT_ICON_SVG = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
 
@@ -1691,136 +1510,38 @@
       }
 
       // ============================================================
-      // 2. RENDER ANTHOLOGY MURAL (INDEPENDENT & CONNECTED EPISODES — NO SEASONS)
-      //    Every episode displays: Badge, Thumbnail, Title, FULL Summary, Direct YouTube CTA!
+      // 2. CLEAN EPISODE LIST RENDERING (ZERO CLUTTER, DIRECT TO YOUTUBE)
       // ============================================================
       const ROMAN_NUMS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
+      const ARC_ORDER = { arthur: 1, bloodlines: 2, witches: 3, legends: 4, anubis: 5, movies: 6 };
 
-      function buildMuralWallsHtml(filterKey = 'all') {
-        const dict = I18N[currentLang] || I18N.en;
-        const walls = filterKey === 'all' ? SAGA_MURALS : SAGA_MURALS.filter(m => m.key === filterKey);
-
-        return walls.map(wall => {
-          const eps = EPISODES
-            .filter(e => e.arc === wall.key)
-            .sort((a, b) => a.arcStep - b.arcStep);
-
-          const gridCols = eps.length === 1
-            ? 'grid-cols-1 max-w-2xl'
-            : 'grid-cols-1 md:grid-cols-2';
-
-          const cardsHtml = eps.map(ep => {
-            const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
-            const stepNum = String(ep.arcStep).padStart(2, '0');
-            const romanStep = ROMAN_NUMS[ep.arcStep] || stepNum;
-            const summaryText = (ep.summary && (ep.summary[currentLang] || ep.summary.en)) || '';
-            const isStandalone = Boolean(ep.standalone || wall.standalone);
-            const pillText = isStandalone ? dict.standalone_word : `${dict.chapter_word} ${romanStep}`;
-            return `
-              <article class="mural-card rounded-xl overflow-hidden flex flex-col justify-between">
-                <div>
-                  <!-- Clickable Thumbnail -> Direct to YouTube -->
-                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video w-full overflow-hidden bg-black group border-b border-amber-500/20">
-                    <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0b0606]/95 via-black/20 to-transparent"></div>
-                    <!-- Top-Left: Chapter Wax Seal & Views -->
-                    <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                      <span class="font-mono-hud text-[10px] font-black uppercase px-2.5 py-1 rounded bg-[var(--t-accent)] border border-amber-300/50 text-amber-50 shadow-lg">${esc(pillText)}</span>
-                      <span class="font-mono-hud text-[10px] font-bold uppercase px-2 py-1 rounded bg-[#0c0606]/85 border border-amber-500/40 text-amber-200">${esc(ep.views)} ${esc(dict.views_word)}</span>
-                    </div>
-                    <!-- Top-Right: Duration -->
-                    <span class="font-mono-hud absolute top-2.5 right-2.5 rounded bg-[#0c0606]/85 border border-amber-500/35 px-2 py-0.5 text-[10px] font-bold text-amber-100 shadow">${esc(ep.duration)}</span>
-                    <!-- Bottom-Left Engraved Roman Numeral Watermark -->
-                    <div class="mural-step-num absolute bottom-2 left-3 text-3xl sm:text-4xl font-black leading-none pointer-events-none">
-                      ${romanStep}
-                    </div>
-                    <!-- Hover YouTube Play Crest -->
-                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-200">
-                      <span class="inline-flex items-center gap-2 rounded-full bg-[#b91c1c] border border-amber-300/70 px-4 py-2 font-mono-hud text-xs font-black text-amber-50 shadow-2xl">
-                        ${YT_ICON_SVG}
-                        <span>YOUTUBE ↗</span>
-                      </span>
-                    </div>
-                  </a>
-
-                  <!-- Episode Title + Real Analyzed Summary -->
-                  <div class="p-4 sm:p-5 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2 font-mono-hud text-[10px]">
-                      <span class="text-[var(--t-gold)] font-bold uppercase tracking-wider">✦ ${esc(dict.summary_label)}</span>
-                      <span class="text-amber-200/65">${esc(formatDate(ep.date))} • #${String(ep.channelNum).padStart(2, '0')}</span>
-                    </div>
-                    <h4 class="font-gothic text-base sm:text-lg font-black text-amber-50 leading-snug">
-                      <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--t-gold)] transition">${esc(ep.title)}</a>
-                    </h4>
-                    <p class="text-xs sm:text-[13px] text-[#dfd1bc] leading-relaxed">${esc(summaryText)}</p>
-                  </div>
-                </div>
-
-                <!-- Always Direct Link to Watch on YouTube -->
-                <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-amber-500/15 mt-1">
-                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="hud-btn-primary w-full font-mono-hud inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
-                    ${YT_ICON_SVG}
-                    <span>${esc(dict.s1_btn_watch)}</span>
-                  </a>
-                </div>
-              </article>
-            `;
-          }).join('');
-
-          return `
-            <div id="mural-${wall.key}" class="mural-wall gothic-corners rounded-2xl overflow-hidden">
-              <!-- Mural Wall Banner Header -->
-              <div class="bg-gradient-to-r ${wall.accentGlow} border-b border-amber-500/25 p-5 sm:p-7 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono-hud text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded border border-amber-400/50 bg-black/50 text-amber-200">${wall.icon} ${wall.roman}</span>
-                    <span class="font-mono-hud text-[10px] font-bold uppercase tracking-wider text-amber-100/80">${esc(wall.loreLink[currentLang] || wall.loreLink.en)}</span>
-                  </div>
-                  <span class="font-mono-hud text-[10px] font-black uppercase px-3 py-1 rounded bg-amber-500/15 border border-amber-400/50 text-amber-200">⚔ ${eps.length} ${esc(eps.length === 1 ? dict.film_word : dict.films_word)} • YOUTUBE</span>
-                </div>
-                <h3 class="font-display-gothic text-xl sm:text-3xl font-black text-amber-50 tracking-wide">${esc(wall.title[currentLang] || wall.title.en)}</h3>
-                <p class="font-chronicle text-base sm:text-lg text-[#e7dac6] leading-relaxed max-w-4xl">${esc(wall.desc[currentLang] || wall.desc.en)}</p>
-              </div>
-
-              <!-- Sequential Mural Grid -->
-              <div class="p-4 sm:p-6">
-                <div class="grid ${gridCols} gap-5">
-                  ${cardsHtml}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
+      function getOrderedEpisodes() {
+        return [...EPISODES].sort((a, b) => {
+          const oa = ARC_ORDER[a.arc] || 99;
+          const ob = ARC_ORDER[b.arc] || 99;
+          if (oa !== ob) return oa - ob;
+          return (a.arcStep || 0) - (b.arcStep || 0);
+        });
       }
 
-      // ============================================================
-      // 3. CHRONOLOGICAL HORIZONTAL SCROLL ROWS (1ST TO 19TH)
-      // ============================================================
-      function buildEchoesRowHtml(ep) {
+      function buildCleanEpisodeRow(ep, idx) {
         const dict = I18N[currentLang] || I18N.en;
-        const wall = SAGA_MURALS.find(w => w.key === ep.arc);
-        const arcTitle = wall ? (wall.title[currentLang] || wall.title.en) : '';
         const summaryText = (ep.summary && (ep.summary[currentLang] || ep.summary.en)) || '';
         const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
-        const romanNum = ROMAN_NUMS[ep.channelNum] || String(ep.channelNum).padStart(2, '0');
+        const num = idx + 1;
+        const romanNum = ROMAN_NUMS[num] || String(num).padStart(2, '0');
 
         return `
           <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="season1-ep-row hud-frame group rounded-xl overflow-hidden flex flex-col sm:flex-row transition">
-            <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black sm:border-r border-amber-500/20">
+            <div class="relative w-full sm:w-64 md:w-72 aspect-video shrink-0 overflow-hidden bg-black sm:border-r border-amber-500/20">
               <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
               <span class="mural-step-num absolute bottom-2 left-3 text-2xl font-black leading-none">${romanNum}</span>
-              <span class="font-mono-hud absolute top-2 right-2 rounded bg-[#0c0606]/85 border border-amber-500/35 px-2 py-0.5 text-[10px] font-bold text-amber-100 shadow">${esc(ep.duration)}</span>
+              <span class="font-mono-hud absolute top-2 right-2 rounded bg-[#0c0606]/85 border border-amber-500/35 px-2 py-0.5 text-[10px] font-bold text-amber-100">${esc(ep.duration)}</span>
             </div>
 
             <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
-              <div class="space-y-2 min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
-                  <span class="rounded px-2 py-0.5 text-[10px] font-black shadow bg-[var(--t-accent)] border border-amber-300/45 text-amber-50">${esc(dict.film_word)} ${romanNum}</span>
-                  <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase bg-amber-500/20 text-amber-200 border-amber-400/50">✦ ${esc(dict.s1_status_live)}</span>
-                  <span class="rounded border border-amber-500/25 bg-black/45 text-amber-100/85 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(arcTitle)}</span>
-                  <span class="rounded border border-amber-400/40 bg-amber-500/15 text-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase">${esc(ep.views)} ${esc(dict.views_word)}</span>
-                </div>
+              <div class="space-y-1.5 min-w-0 flex-1">
                 <h3 class="font-gothic text-base sm:text-lg font-black text-amber-50 leading-snug group-hover:text-[var(--t-gold)] transition">
                   ${esc(ep.title)}
                 </h3>
@@ -1839,33 +1560,43 @@
       }
 
       function renderAllViews() {
-        const homeMural = document.getElementById('home-mural-container');
-        if (homeMural) homeMural.innerHTML = buildMuralWallsHtml('all');
+        const ordered = getOrderedEpisodes();
 
-        const tabMural = document.getElementById('tab-mural-container');
-        if (tabMural) tabMural.innerHTML = buildMuralWallsHtml(currentMuralArc);
+        // Home: 4 Clean Featured Highlights (Holy Grail, Dracula, Bloodlines Pt 1, Devil's Mother)
+        const homeIds = ['rkquXrbk0jo', 'gdeHxciCK_s', 'uJV6RTlHOSQ', 'BHKLjsnxFps'];
+        const featured = homeIds.map(id => EPISODES.find(e => e.id === id)).filter(Boolean);
+        const homeGrid = document.getElementById('home-mural-container');
+        if (homeGrid) {
+          homeGrid.innerHTML = featured.map((ep, i) => {
+            const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
+            return `
+              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="mural-card rounded-xl overflow-hidden text-left group flex flex-col">
+                <div class="relative aspect-video w-full overflow-hidden bg-black border-b border-amber-500/20">
+                  <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#0b0606]/90 via-transparent to-transparent"></div>
+                  <span class="mural-step-num absolute bottom-1.5 left-2.5 text-2xl font-black leading-none">${ROMAN_NUMS[i + 1]}</span>
+                  <span class="font-mono-hud absolute top-2 right-2 rounded bg-[#0c0606]/85 border border-amber-500/35 px-2 py-0.5 text-[10px] font-bold text-amber-100">${esc(ep.duration)}</span>
+                </div>
+                <div class="p-3.5 space-y-1">
+                  <div class="font-gothic text-sm font-bold text-amber-50 leading-snug group-hover:text-[var(--t-gold)] transition">${esc(ep.title)}</div>
+                </div>
+              </a>
+            `;
+          }).join('');
+        }
 
-        const filteredRows = currentRowArc === 'all'
-          ? [...EPISODES].sort((a, b) => a.channelNum - b.channelNum)
-          : EPISODES.filter(e => e.arc === currentRowArc).sort((a, b) => a.arcStep - b.arcStep);
-        const rowsList = document.getElementById('season1-episodes-list');
-        if (rowsList) rowsList.innerHTML = filteredRows.map(buildEchoesRowHtml).join('');
-
-        const summary = document.getElementById('season1-summary-text');
-        if (summary) {
-          summary.textContent = currentLang === 'pt'
-            ? `${filteredRows.length} FILMES NO YOUTUBE • SEQUÊNCIA DO 1º AO ÚLTIMO`
-            : currentLang === 'es'
-              ? `${filteredRows.length} PELÍCULAS EN YOUTUBE • DEL 1º AL ÚLTIMO`
-              : `${filteredRows.length} RELEASED ON YOUTUBE • SEQUENTIAL ORDER FROM FIRST TO LAST`;
+        // Blood Chronicles Universe: Clean 19-Episode List (Zero extra clicks/separations)
+        const tabList = document.getElementById('tab-mural-container');
+        if (tabList) {
+          tabList.innerHTML = ordered.map((ep, idx) => buildCleanEpisodeRow(ep, idx)).join('');
         }
       }
 
       // ============================================================
-      // 4. TAB ROUTING & SUBTAB FILTERS
+      // 3. TAB ROUTING (HOME • BLOOD CHRONICLES UNIVERSE • WHO I AM)
       // ============================================================
       function switchTab(tabName) {
-        const valid = ['home', 'mural', 'sequence', 'studio'];
+        const valid = ['home', 'mural', 'studio'];
         const target = valid.includes(tabName) ? tabName : 'home';
         document.querySelectorAll('[data-tab-panel]').forEach(el => el.classList.toggle('is-active', el.dataset.tabPanel === target));
         document.querySelectorAll('[data-nav-section]').forEach(link => link.classList.toggle('is-active', link.dataset.navSection === target));
@@ -1875,22 +1606,6 @@
       document.addEventListener('click', (e) => {
         const navBtn = e.target.closest('[data-nav-section]');
         if (navBtn) { e.preventDefault(); switchTab(navBtn.dataset.navSection); }
-      });
-
-      document.querySelectorAll('#mural-subtabs [data-mural-arc]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentMuralArc = btn.dataset.muralArc;
-          document.querySelectorAll('#mural-subtabs [data-mural-arc]').forEach(b => b.classList.toggle('is-active', b.dataset.muralArc === currentMuralArc));
-          renderAllViews();
-        });
-      });
-
-      document.querySelectorAll('#rows-subtabs [data-row-arc]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentRowArc = btn.dataset.rowArc;
-          document.querySelectorAll('#rows-subtabs [data-row-arc]').forEach(b => b.classList.toggle('is-active', b.dataset.rowArc === currentRowArc));
-          renderAllViews();
-        });
       });
 
       // ============================================================

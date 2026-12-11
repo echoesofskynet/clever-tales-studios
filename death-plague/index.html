@@ -698,7 +698,8 @@
       pointer-events: none;
       overflow: hidden;
     }
-    body.motion-off #monster-lurk-layer { display: none !important; }
+    body.motion-off #monster-lurk-layer,
+    body.is-map-view #monster-lurk-layer { display: none !important; }
 
     .monster-apparition {
       position: absolute;
@@ -965,6 +966,12 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    .dp-map-pin-left .dp-map-tooltip { left: -6px; transform: translateX(0) translateY(4px); }
+    .dp-map-pin-left:hover .dp-map-tooltip,
+    .dp-map-pin-left.is-active .dp-map-tooltip { transform: translateX(0) translateY(0); }
+    .dp-map-pin-right .dp-map-tooltip { left: auto; right: -6px; transform: translateX(0) translateY(4px); }
+    .dp-map-pin-right:hover .dp-map-tooltip,
+    .dp-map-pin-right.is-active .dp-map-tooltip { transform: translateX(0) translateY(0); }
     @media (max-width: 640px) {
       .dp-map-pin { width: 26px; height: 26px; border-width: 1.5px; }
       .dp-map-pin-icon { font-size: 12px; }
@@ -2316,6 +2323,7 @@
         document.querySelectorAll('[data-nav-section]').forEach(link => link.classList.toggle('is-active', link.dataset.navSection === target));
         const mainEl = document.querySelector('main.portal-main');
         if (mainEl) mainEl.classList.toggle('is-wide-map', target === 'map');
+        document.body.classList.toggle('is-map-view', target === 'map');
         if (target !== 'map' && typeof stopMapTour === 'function') stopMapTour();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -2395,9 +2403,10 @@
           const isNorth = pt.num >= 11;
           const isActive = pt.num === activeMapEp;
           const toneCls = isPremiere ? 'dp-map-pin-premiere' : isNorth ? 'dp-map-pin-north' : '';
+          const edgeCls = pt.x <= 25 ? 'dp-map-pin-left' : pt.x >= 78 ? 'dp-map-pin-right' : '';
           const numStr = String(pt.num).padStart(2, '0');
           return `
-            <button type="button" data-map-ep="${pt.num}" style="left:${pt.x}%;top:${pt.y}%;" class="dp-map-pin ${toneCls} ${isActive ? 'is-active' : ''}" aria-label="EP. ${numStr} — ${loc(pt.place)}">
+            <button type="button" data-map-ep="${pt.num}" style="left:${pt.x}%;top:${pt.y}%;" class="dp-map-pin ${toneCls} ${edgeCls} ${isActive ? 'is-active' : ''}" aria-label="EP. ${numStr} — ${loc(pt.place)}">
               <span class="dp-map-pin-icon" aria-hidden="true">${pt.icon}</span>
               <span class="dp-map-pin-num">${numStr}</span>
               <span class="dp-map-tooltip">EP.${numStr} • ${loc(pt.place)}</span>

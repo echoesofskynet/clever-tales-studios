@@ -1269,6 +1269,88 @@
       border: 1px solid rgba(212, 170, 98, 0.45);
     }
 
+    /* Mobile-only episode card action controls (phone <= 767px) */
+    .ep-desktop-cover-link {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: block;
+    }
+    .mobile-ep-action-row,
+    .mobile-yt-sq-btn,
+    .mobile-soon-badge {
+      display: none;
+    }
+    @media (max-width: 767px) {
+      .ep-desktop-cover-link,
+      .ep-desktop-cta {
+        display: none !important;
+        pointer-events: none !important;
+      }
+      .season1-ep-row:hover {
+        transform: none;
+      }
+      .mobile-ep-action-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        width: 100%;
+        padding-top: 2px;
+      }
+      .mobile-yt-sq-btn {
+        position: relative;
+        z-index: 6;
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #ff1a40 0%, #dc0028 100%);
+        border: 1.5px solid rgba(255, 135, 155, 0.72);
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(255, 0, 51, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        flex-shrink: 0;
+        text-decoration: none;
+        transition: transform 0.14s ease, box-shadow 0.14s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mobile-yt-sq-btn:active {
+        transform: scale(0.93);
+        box-shadow: 0 2px 8px rgba(255, 0, 51, 0.58);
+      }
+      .mobile-yt-sq-btn svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+      }
+      .mobile-soon-badge {
+        position: relative;
+        z-index: 6;
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        padding: 6px 10px;
+        border-radius: 9px;
+        border: 1px solid rgba(251, 191, 36, 0.52);
+        background: rgba(120, 53, 15, 0.44);
+        color: #fde68a;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+        pointer-events: none;
+        user-select: none;
+      }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2612,13 +2694,20 @@
       function buildCleanEpisodeRow(ep, idx) {
         const dict = I18N[currentLang] || I18N.en;
         const summaryText = (ep.summary && (ep.summary[currentLang] || ep.summary.en)) || '';
-        const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
+        const hasYt = Boolean(ep.id && ep.id.trim());
+        const ytUrl = hasYt ? `https://www.youtube.com/watch?v=${ep.id}` : 'https://www.youtube.com/@BloodChronicles';
+        const comingSoonShort = currentLang === 'pt' ? 'EM BREVE' : currentLang === 'es' ? 'PRÓXIMAMENTE' : 'COMING SOON';
+        const YT_SQ_PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.8 6.8v10.4L17.8 12 8.8 6.8z"/></svg>';
         const num = idx + 1;
         const romanNum = ROMAN_NUMS[num] || String(num).padStart(2, '0');
+        const mobileRightAction = hasYt
+          ? `<a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="mobile-yt-sq-btn" aria-label="${esc(dict.s1_btn_watch)} — ${esc(ep.title)}" title="${esc(dict.s1_btn_watch)}">${YT_SQ_PLAY_SVG}</a>`
+          : `<span class="mobile-soon-badge">${comingSoonShort}</span>`;
 
         return `
           <div class="bb-episode-wrap">
-            <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="season1-ep-row group rounded-xl overflow-hidden flex flex-col sm:flex-row sm:items-center transition">
+            <div class="season1-ep-row group rounded-xl overflow-hidden flex flex-col sm:flex-row sm:items-center transition">
+              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="${esc(ep.title)}"></a>
               <div class="relative w-full sm:w-64 md:w-72 aspect-video shrink-0 sm:self-center overflow-hidden bg-black sm:border-r-2 border-amber-500/35">
                 <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
                 <span class="bb-wax-seal absolute top-2 left-2">${romanNum}</span>
@@ -2637,14 +2726,18 @@
                   <p class="text-xs sm:text-sm text-[#e4d8c3] leading-relaxed">${esc(summaryText)}</p>
                 </div>
 
-                <div class="shrink-0">
+                <div class="ep-desktop-cta shrink-0">
                   <span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
                     ${YT_ICON_SVG}
                     <span>${esc(dict.s1_btn_watch)}</span>
                   </span>
                 </div>
+
+                <div class="mobile-ep-action-row">
+                  ${mobileRightAction}
+                </div>
               </div>
-            </a>
+            </div>
           </div>
         `;
       }
@@ -2991,9 +3084,9 @@
                   <span class="rounded px-1.5 py-0.5 shrink-0 ${meta.badgeCls}">${esc(locObj(meta.label))}</span>
                 </div>
                 <div class="flex items-center gap-2.5">
-                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0">
+                  <div class="shrink-0">
                     <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="rpg-ep-thumb" />
-                  </a>
+                  </div>
                   <div class="min-w-0 flex-1 space-y-1">
                     <div class="font-mono-hud text-[9px] font-bold text-amber-200/80 uppercase">#${numStr}/19 • ${esc(ep.duration)}</div>
                     <h3 class="font-gothic text-sm font-black text-[#fff8eb] leading-snug line-clamp-2">${esc(ep.title)}</h3>

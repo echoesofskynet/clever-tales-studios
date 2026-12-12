@@ -1255,6 +1255,81 @@
       border: 1px solid rgba(212, 170, 98, 0.45);
     }
 
+    /* Mobile-only episode card action controls (phone <= 767px) */
+    .ep-desktop-cover-link {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: block;
+    }
+    .mobile-yt-sq-btn,
+    .mobile-soon-badge {
+      display: none;
+    }
+    @media (max-width: 767px) {
+      .ep-desktop-cover-link,
+      .ep-desktop-cta {
+        display: none !important;
+        pointer-events: none !important;
+      }
+      .dp-ep-row:hover,
+      .dp-ep-row-north:hover {
+        transform: none;
+      }
+      .mobile-yt-sq-btn {
+        position: relative;
+        z-index: 6;
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #ff1a40 0%, #dc0028 100%);
+        border: 1.5px solid rgba(255, 135, 155, 0.72);
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(255, 0, 51, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        flex-shrink: 0;
+        text-decoration: none;
+        transition: transform 0.14s ease, box-shadow 0.14s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mobile-yt-sq-btn:active {
+        transform: scale(0.93);
+        box-shadow: 0 2px 8px rgba(255, 0, 51, 0.58);
+      }
+      .mobile-yt-sq-btn svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+      }
+      .mobile-soon-badge {
+        position: relative;
+        z-index: 6;
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        padding: 6px 10px;
+        border-radius: 9px;
+        border: 1px solid rgba(251, 191, 36, 0.52);
+        background: rgba(120, 53, 15, 0.44);
+        color: #fde68a;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+        pointer-events: none;
+        user-select: none;
+      }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -3038,24 +3113,22 @@
         const threatBadgeLbl = currentLang === 'pt' ? '☠️ DESAFIO' : currentLang === 'es' ? '☠️ PELIGRO' : '☠️ THREAT';
         const viewMapLbl = currentLang === 'pt' ? '🗺️ MAPA' : currentLang === 'es' ? '🗺️ MAPA' : '🗺️ MAP';
 
+        const comingSoonShort = currentLang === 'pt' ? 'EM BREVE' : currentLang === 'es' ? 'PRÓXIMAMENTE' : 'COMING SOON';
+
         trailEl.innerHTML = MAP_POINTS.map((pt, i) => {
           const ep = EPISODES.find(e => e.num === pt.num) || EPISODES[0];
           const isPremiere = ep.num === 1;
           const isNorth = ep.arc === 'north';
           const isLast = i === MAP_POINTS.length - 1;
-          const href = ep.youtubeId ? `https://youtu.be/${ep.youtubeId}` : YT_SUB_URL;
+          const hasYt = Boolean(ep.youtubeId && ep.youtubeId.trim());
+          const href = hasYt ? `https://youtu.be/${ep.youtubeId}` : YT_SUB_URL;
           const cleanTitle = loc(ep.title).replace(':', ' —');
           const shortDate = loc(ep.shortDate);
           const statusText = isPremiere
             ? (currentLang === 'pt' ? `● NO AR • ${shortDate}` : currentLang === 'es' ? `● EN VIVO • ${shortDate}` : `● LIVE NOW • ${shortDate}`)
             : (currentLang === 'pt' ? `📅 ${shortDate}` : currentLang === 'es' ? `📅 ${shortDate}` : `📅 ${shortDate}`);
           const statusCls = isPremiere ? 'bg-emerald-400 text-[#04120c]' : 'border border-amber-400/55 bg-amber-950/90 text-amber-200';
-          const ytBtnText = isPremiere
-            ? (currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗')
-            : (currentLang === 'pt' ? `YOUTUBE • ${shortDate} ↗` : currentLang === 'es' ? `YOUTUBE • ${shortDate} ↗` : `YOUTUBE • ${shortDate} ↗`);
-          const ytBtnCls = isPremiere
-            ? 'bg-[#ff0033] text-white border border-[#ff4d6d]/60'
-            : 'bg-[#ff0033]/20 text-white border border-[#ff0033]/60';
+          const ytBtnText = currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗';
 
           const tm = MAP_EP_THREATS[ep.num] || null;
           const tc = tm ? CHARACTERS.find(c => c.id === tm.threatId) : null;
@@ -3076,9 +3149,9 @@
                   <span class="rounded px-1.5 py-0.5 shrink-0 ${statusCls}">${statusText}</span>
                 </div>
                 <div class="flex items-center gap-2.5">
-                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="shrink-0">
+                  <div class="shrink-0">
                     <img src="${ep.thumb}" alt="${loc(ep.title)}" loading="lazy" decoding="async" class="rpg-ep-thumb" />
-                  </a>
+                  </div>
                   <div class="min-w-0 flex-1 space-y-1">
                     <div class="font-mono-hud text-[9px] font-bold text-emerald-200/80 uppercase">${chapterPrefix} ${ep.num} • ${ep.duration}</div>
                     <h3 class="font-gothic text-sm font-black text-[#faf6ec] leading-snug">${cleanTitle}</h3>
@@ -3100,10 +3173,14 @@
                   </div>
                 ` : ''}
                 <div class="flex items-center gap-2">
-                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="${ytBtnCls} font-mono-hud flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-[10px] font-bold uppercase tracking-wider">
-                    ${YT_ICON_SVG}
-                    <span>${ytBtnText}</span>
-                  </a>
+                  ${hasYt ? `
+                    <a href="${href}" target="_blank" rel="noopener noreferrer" class="bg-[#ff0033] text-white border border-[#ff4d6d]/60 font-mono-hud flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-[10px] font-bold uppercase tracking-wider">
+                      ${YT_ICON_SVG}
+                      <span>${ytBtnText}</span>
+                    </a>
+                  ` : `
+                    <span class="font-mono-hud flex-1 inline-flex items-center justify-center rounded-lg border border-amber-400/50 bg-amber-950/60 px-3 py-2 text-[10px] font-extrabold uppercase tracking-wider text-amber-200">${comingSoonShort}</span>
+                  `}
                   <button type="button" data-open-fs-ep="${ep.num}" class="hud-btn-steel font-mono-hud shrink-0 rounded-lg px-2.5 py-2 text-[10px] font-bold uppercase cursor-pointer">${viewMapLbl}</button>
                 </div>
               </div>
@@ -3343,8 +3420,10 @@
         const releasedPrefix = currentLang === 'pt' ? 'LANÇADO' : currentLang === 'es' ? 'ESTRENO' : 'RELEASED';
         const scheduledSubBadge = currentLang === 'pt' ? 'PROGRAMADO • YOUTUBE' : currentLang === 'es' ? 'PROGRAMADO • YOUTUBE' : 'SCHEDULED • YOUTUBE';
         const premiereCta = currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗';
+        const comingSoonShort = currentLang === 'pt' ? 'EM BREVE' : currentLang === 'es' ? 'PRÓXIMAMENTE' : 'COMING SOON';
         const ctaDatePrefix = currentLang === 'pt' ? 'ESTREIA' : currentLang === 'es' ? 'ESTRENO' : 'PREMIERES';
         const chapterPrefix = currentLang === 'pt' ? 'CAPÍTULO' : currentLang === 'es' ? 'CAPÍTULO' : 'CHAPTER';
+        const YT_SQ_PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.8 6.8v10.4L17.8 12 8.8 6.8z"/></svg>';
         document.getElementById('episodes-grid').innerHTML = EPISODES.map((ep) => {
           const isPremiere = ep.num === 1;
           const isNorth = ep.arc === 'north';
@@ -3384,9 +3463,13 @@
           const statusLabel = isPremiere ? premiereTodayLabel : `${premierePrefix} • ${fullDate}`;
           const subBadgeLabel = isPremiere ? `${releasedPrefix} • ${fullDate}` : scheduledSubBadge;
           const ctaLabel = isPremiere ? premiereCta : `${ctaDatePrefix} ${shortDate} ↗`;
+          const mobileRightAction = hasYt
+            ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="mobile-yt-sq-btn" aria-label="${premiereCta} — ${titleText}" title="${premiereCta}">${YT_SQ_PLAY_SVG}</a>`
+            : `<span class="mobile-soon-badge">${comingSoonShort}</span>`;
           return `
             <div class="dp-ep-wrap ${isNorth ? 'dp-ep-wrap-north' : ''}">
-              <a href="${href}" target="_blank" rel="noopener noreferrer" class="dp-ep-row ${isNorth ? 'dp-ep-row-north' : ''} group rounded-xl overflow-hidden flex flex-col sm:flex-row sm:items-center transition">
+              <div class="dp-ep-row ${isNorth ? 'dp-ep-row-north' : ''} group rounded-xl overflow-hidden flex flex-col sm:flex-row sm:items-center transition">
+                <a href="${href}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="DEATH PLAGUE: ${cleanTitle}"></a>
                 <div class="relative w-full sm:w-80 md:w-[356px] aspect-video shrink-0 sm:self-center overflow-hidden bg-black sm:border-r-2 ${isNorth ? 'border-sky-300/35' : 'border-[var(--t-brass)]/35'}">
                   <img src="${ep.thumb}" alt="${titleText}" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
                   <span class="font-mono-hud absolute bottom-2 left-2 rounded px-2 py-0.5 text-[10px] font-black uppercase shadow ${thumbDateClass}">${isPremiere ? `● ${shortDate}` : `📅 ${fullDate}`}</span>
@@ -3400,18 +3483,19 @@
                   </div>
                   <h3 class="font-gothic text-lg sm:text-xl font-black text-[#faf6ec] leading-snug tracking-wide group-hover:text-[var(--t-accent-soft)] transition">DEATH PLAGUE: ${cleanTitle}</h3>
                   <p class="text-xs sm:text-sm text-[#d4e2da] leading-relaxed">${synHtml}</p>
-                  <div class="flex items-center gap-3 pt-1">
+                  <div class="flex items-center gap-2.5 sm:gap-3 pt-1">
                     <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden max-w-md">
                       <div class="h-full ${barWidth} rounded-full bg-gradient-to-r ${barGradient}"></div>
                     </div>
-                    <span class="font-mono-hud text-[10px] font-bold uppercase ${isPremiere ? 'text-emerald-300' : 'text-amber-200'}">${isPremiere ? '100%' : fullDate}</span>
-                    <span class="${isPremiere ? 'bg-[#ff0033] text-white border border-[#ff4d6d]/60' : 'bg-[#ff0033]/20 hover:bg-[#ff0033] text-white border border-[#ff0033]/65'} font-mono-hud ml-auto hidden md:inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider shrink-0 transition">
+                    <span class="font-mono-hud text-[10px] font-bold uppercase ${isPremiere ? 'text-emerald-300' : 'text-amber-200'}">${isPremiere ? '100%' : shortDate}</span>
+                    <span class="ep-desktop-cta ${isPremiere ? 'bg-[#ff0033] text-white border border-[#ff4d6d]/60' : 'bg-[#ff0033]/20 hover:bg-[#ff0033] text-white border border-[#ff0033]/65'} font-mono-hud ml-auto hidden md:inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider shrink-0 transition">
                       ${YT_ICON_SVG}
                       <span>${ctaLabel}</span>
                     </span>
+                    ${mobileRightAction}
                   </div>
                 </div>
-              </a>
+              </div>
             </div>
           `;
         }).join('');

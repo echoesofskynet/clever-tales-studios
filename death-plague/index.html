@@ -1085,6 +1085,172 @@
       from { opacity: 0.55; transform: translateY(4px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+
+    /* === MOBILE RPG VERTICAL QUEST TRAIL + FULLSCREEN INTERACTIVE MAP === */
+    @media (max-width: 767px) {
+      .map-desktop-toolbar { display: none !important; }
+      .map-stage-modal-wrap:not(.is-fs-open) { display: none !important; }
+      .map-stage-modal-wrap.is-fs-open {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: flex !important;
+        flex-direction: column;
+        background: rgba(5, 8, 10, 0.98);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .map-fs-scroller {
+        flex: 1;
+        overflow-x: auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        display: flex;
+        align-items: center;
+        padding: 10px 12px;
+      }
+      .map-fs-scroller .dp-map-stage,
+      .map-fs-scroller .bb-map-stage {
+        width: 860px;
+        min-width: 860px;
+        height: 484px;
+        aspect-ratio: auto;
+      }
+      .map-fs-scroller .dp-map-tooltip,
+      .map-fs-scroller .bb-map-tooltip {
+        display: none !important;
+      }
+    }
+    @media (min-width: 768px) {
+      .map-fs-header,
+      .map-fs-bottom-sheet,
+      .map-mobile-banner,
+      .rpg-quest-trail { display: none !important; }
+    }
+    .map-mobile-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      padding: 14px;
+      border: 1.5px solid rgba(212, 170, 98, 0.55);
+      background: #0a1012;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
+    }
+    .map-mobile-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.36;
+      filter: blur(1px) saturate(1.1);
+      pointer-events: none;
+    }
+    .rpg-quest-trail {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 44px;
+    }
+    .rpg-node-item {
+      position: relative;
+    }
+    .rpg-rail-line {
+      position: absolute;
+      left: -27px;
+      top: 34px;
+      bottom: -18px;
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.85), rgba(16, 185, 129, 0.45));
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+    }
+    .rpg-rail-line.is-north {
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.9), rgba(56, 189, 248, 0.45));
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+    .rpg-rail-line.is-bloodlines {
+      background: linear-gradient(180deg, rgba(216, 180, 254, 0.9), rgba(147, 51, 234, 0.45));
+      box-shadow: 0 0 10px rgba(147, 51, 234, 0.45);
+    }
+    .rpg-rail-line.is-anubis {
+      background: linear-gradient(180deg, rgba(253, 224, 71, 0.9), rgba(217, 119, 6, 0.45));
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+    }
+    .rpg-rail-line.is-arthur {
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.9), rgba(220, 38, 38, 0.5));
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.4);
+    }
+    .rpg-node-badge {
+      position: absolute;
+      left: -44px;
+      top: 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 30%, #1c2c29 0%, #091112 100%);
+      border: 2px solid rgba(212, 170, 98, 0.85);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+      z-index: 2;
+      line-height: 1;
+    }
+    .rpg-node-badge.is-north {
+      border-color: rgba(125, 211, 252, 0.9);
+      background: radial-gradient(circle at 35% 30%, #12293a 0%, #07121b 100%);
+    }
+    .rpg-node-badge.is-premiere {
+      border-color: rgba(251, 191, 36, 1);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.45), 0 4px 12px rgba(0, 0, 0, 0.85);
+    }
+    .rpg-node-badge.is-standalone {
+      border-radius: 9px;
+      border-color: rgba(248, 113, 113, 0.85);
+      background: radial-gradient(circle at 35% 30%, #2c1218 0%, #11080c 100%);
+    }
+    .rpg-node-badge-icon { font-size: 13px; }
+    .rpg-node-badge-num { font-size: 8px; font-weight: 900; color: #fef3c7; margin-top: 1px; }
+    .rpg-ep-thumb {
+      width: 108px;
+      height: 62px;
+      min-width: 108px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid rgba(212, 170, 98, 0.4);
+      background: #000;
+    }
+    .rpg-threat-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(65, 14, 18, 0.42);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+    .rpg-threat-thumb {
+      width: 62px;
+      height: 40px;
+      min-width: 62px;
+      border-radius: 5px;
+      object-fit: cover;
+      object-position: 50% 18%;
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      background: #000;
+    }
+    .rpg-mob-fs-thumb {
+      width: 78px;
+      height: 46px;
+      min-width: 78px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(212, 170, 98, 0.45);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1475,16 +1641,39 @@
           <h2 data-i18n="map_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">PLAGUE JOURNEY MAP</h2>
           <p data-i18n="map_hint" class="text-xs sm:text-sm text-[#d4e2da]">Click any episode icon on the map to explore its location, keywords &amp; direct YouTube link.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold">
+        <div class="map-desktop-toolbar flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold">
           <button type="button" id="btn-map-prev" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer">← <span data-i18n="map_prev">PREV</span></button>
           <button type="button" id="btn-map-tour" class="btn-primary-accent rounded px-4 py-2 uppercase cursor-pointer">▶ <span id="label-map-tour" data-i18n="map_tour">AUTO TOUR</span></button>
           <button type="button" id="btn-map-next" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer"><span data-i18n="map_next">NEXT</span> →</button>
         </div>
       </div>
 
-      <!-- Grand Widescreen Cartography War-Table -->
-      <div class="hud-panel rounded-xl p-3 sm:p-4 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[10px] font-bold px-1">
+      <!-- Mobile (<768px): Compact Fullscreen Map Launcher Banner -->
+      <div class="map-mobile-banner">
+        <img src="./assets/dp_plague_map.webp" alt="" class="map-mobile-banner-bg" aria-hidden="true" />
+        <div class="relative z-10 flex items-center justify-between gap-3">
+          <div class="min-w-0 space-y-0.5">
+            <div data-i18n="map_mob_kicker" class="font-mono-hud text-[10px] font-black uppercase tracking-wider text-[var(--t-brass)]">🗺️ INTERACTIVE 14TH-C. MAP</div>
+            <div data-i18n="map_mob_sub" class="text-xs text-emerald-100/90 leading-snug">Explore the full map in fullscreen or follow the RPG quest trail below.</div>
+          </div>
+          <button type="button" id="btn-open-fs-map" class="btn-primary-accent font-mono-hud shrink-0 rounded-lg px-3.5 py-2.5 text-[11px] font-black uppercase tracking-wider cursor-pointer">
+            <span data-i18n="map_open_fs">⛶ FULL MAP</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grand Widescreen Cartography War-Table (Desktop inline • Mobile Fullscreen Modal) -->
+      <div id="dp-map-modal-wrap" class="map-stage-modal-wrap hud-panel rounded-xl p-3 sm:p-4 space-y-3.5">
+        <!-- Mobile Fullscreen Modal Top Bar -->
+        <div class="map-fs-header flex items-center justify-between gap-2 px-3 py-2.5 border-b border-amber-500/30 bg-[#081012]">
+          <div class="min-w-0">
+            <div data-i18n="map_title" class="font-display-gothic text-sm font-black uppercase text-emerald-50 truncate">PLAGUE JOURNEY MAP</div>
+            <div data-i18n="map_swipe_hint" class="font-mono-hud text-[9px] uppercase tracking-wider text-[var(--t-brass)]">← SWIPE MAP TO EXPLORE • TAP ANY PIN →</div>
+          </div>
+          <button type="button" id="btn-close-fs-map" data-i18n="modal_close" class="hud-btn-steel font-mono-hud text-[11px] font-bold px-3 py-1.5 rounded-lg shrink-0 cursor-pointer">✕ CLOSE</button>
+        </div>
+
+        <div class="hidden md:flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[10px] font-bold px-1">
           <div class="flex flex-wrap items-center gap-2">
             <span data-i18n="map_leg_premiere" class="inline-flex items-center gap-1.5 rounded border border-amber-400/50 bg-amber-950/60 px-2.5 py-0.5 text-amber-200">● 01 • LIVE NOW</span>
             <span data-i18n="map_leg_outbreak" class="inline-flex items-center gap-1.5 rounded border border-emerald-400/50 bg-emerald-950/60 px-2.5 py-0.5 text-emerald-200">✝ 02–10 • FRIEDRICH &amp; RUFUS</span>
@@ -1493,22 +1682,27 @@
           <span class="hidden md:inline text-[var(--t-brass)]/80 tracking-widest uppercase">✝ 1346 • 1352 • 1361 ✝</span>
         </div>
 
-        <!-- Full-Width 16:9 Interactive Cartography Stage -->
-        <div id="plague-map-stage" class="dp-map-stage">
-          <img src="./assets/dp_plague_map.webp" alt="Interactive 14th-Century Plague Journey Map" class="dp-map-img" loading="lazy" decoding="async" />
-          <div class="dp-map-vignette" aria-hidden="true"></div>
-          <svg id="plague-map-svg" class="dp-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-          <div id="plague-map-pins" class="absolute inset-0 z-10"></div>
-          <!-- Pinned Episode HUD Card inside Top-Left Ocean Quadrant (Desktop & Tablet) -->
-          <div id="plague-map-overlay-card" class="hidden md:block"></div>
+        <!-- Full-Width 16:9 Interactive Cartography Stage (Pannable in Mobile Fullscreen) -->
+        <div id="dp-map-fs-scroller" class="map-fs-scroller">
+          <div id="plague-map-stage" class="dp-map-stage">
+            <img src="./assets/dp_plague_map.webp" alt="Interactive 14th-Century Plague Journey Map" class="dp-map-img" loading="lazy" decoding="async" />
+            <div class="dp-map-vignette" aria-hidden="true"></div>
+            <svg id="plague-map-svg" class="dp-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="plague-map-pins" class="absolute inset-0 z-10"></div>
+            <!-- Pinned Episode HUD Card inside Top-Left Ocean Quadrant (Desktop & Tablet) -->
+            <div id="plague-map-overlay-card" class="hidden md:block"></div>
+          </div>
         </div>
 
-        <!-- Quick Episode Icon Strip (Edge-to-Edge on Desktop, Scrollable on Mobile) -->
-        <div id="plague-map-strip" class="flex lg:grid lg:grid-cols-12 items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[11px] font-bold"></div>
+        <!-- Mobile Fullscreen Modal Bottom Episode + Threat Dock -->
+        <div id="plague-map-detail" class="map-fs-bottom-sheet border-t border-amber-500/35 bg-[#070f11] p-3"></div>
+
+        <!-- Quick Episode Icon Strip (Desktop) -->
+        <div id="plague-map-strip" class="hidden md:flex lg:grid lg:grid-cols-12 items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[11px] font-bold"></div>
       </div>
 
-      <!-- Mobile Selected Location Episode Card (below map on <768px screens) -->
-      <div id="plague-map-detail" class="md:hidden"></div>
+      <!-- Mobile (<768px): Vertical RPG Quest Trail -->
+      <div id="dp-mobile-rpg-trail" class="rpg-quest-trail"></div>
     </section>
 
     <!-- ==================== TAB 4: CHARACTERS, COMPANIONS & BESTIARY (14 ENTRIES) ==================== -->
@@ -2194,6 +2388,10 @@
           map_leg_premiere: '● 01 • LIVE NOW (DEC 11)',
           map_leg_outbreak: '✝ 01 → 10 • FRIEDRICH & RUFUS (DEC 11 – DEC 28)',
           map_leg_north: '❄️ 11 → 12 → 10 • MARA & SNOW (DEC 30 – FEB 2)',
+          map_mob_kicker: '🗺️ INTERACTIVE 14TH-C. MAP',
+          map_mob_sub: 'Follow the RPG quest trail below or open the full map in fullscreen.',
+          map_open_fs: '⛶ FULL MAP',
+          map_swipe_hint: '← SWIPE MAP TO EXPLORE • TAP ANY PIN →',
           s1_banner_status: 'EP. 01 LIVE NOW (DEC 11) • EP. 02–12 SCHEDULED (DEC 12 – FEB 2)',
           s1_summary_line: '12 OFFICIAL YOUTUBE CHAPTERS • DEC 11, 2026 – FEB 2, 2027 • FRIEDRICH (I–X) & MARA (XI–XII)',
           s2_badge: 'IN PRE-PRODUCTION • COMING SOON',
@@ -2293,6 +2491,10 @@
           map_leg_premiere: '● 01 • NO AR (11 DEZ)',
           map_leg_outbreak: '✝ 01 → 10 • FRIEDRICH E RUFUS (11 DEZ – 28 DEZ)',
           map_leg_north: '❄️ 11 → 12 → 10 • MARA E SNOW (30 DEZ – 2 FEV)',
+          map_mob_kicker: '🗺️ MAPA INTERATIVO • SÉC. XIV',
+          map_mob_sub: 'Siga a trilha RPG abaixo ou abra o mapa completo em tela cheia.',
+          map_open_fs: '⛶ ABRIR MAPA',
+          map_swipe_hint: '← ARRASTE O MAPA • TOQUE EM QUALQUER PINO →',
           s1_banner_status: 'EP. 01 NO AR (11 DEZ) • EP. 02–12 PROGRAMADOS (12 DEZ – 2 FEV)',
           s1_summary_line: '12 CAPÍTULOS OFICIAIS NO YOUTUBE • 11 DEZ 2026 – 2 FEV 2027 • FRIEDRICH (I–X) & MARA (XI–XII)',
           s2_badge: 'EM PRÉ-PRODUÇÃO • EM BREVE',
@@ -2392,6 +2594,10 @@
           map_leg_premiere: '● 01 • EN VIVO (11 DIC)',
           map_leg_outbreak: '✝ 01 → 10 • FRIEDRICH Y RUFUS (11 DIC – 28 DIC)',
           map_leg_north: '❄️ 11 → 12 → 10 • MARA Y SNOW (30 DIC – 2 FEB)',
+          map_mob_kicker: '🗺️ MAPA INTERACTIVO • SIGLO XIV',
+          map_mob_sub: 'Sigue la ruta RPG abajo o abre el mapa completo en pantalla completa.',
+          map_open_fs: '⛶ ABRIR MAPA',
+          map_swipe_hint: '← DESLIZA EL MAPA • TOCA CUALQUIER PIN →',
           s1_banner_status: 'EP. 01 EN VIVO (11 DIC) • EP. 02–12 PROGRAMADOS (12 DIC – 2 FEB)',
           s1_summary_line: '12 CAPÍTULOS OFICIALES EN YOUTUBE • 11 DIC 2026 – 2 FEB 2027 • FRIEDRICH (I–X) Y MARA (XI–XII)',
           s2_badge: 'EN PRE-PRODUCCIÓN • PRÓXIMAMENTE',
@@ -2510,7 +2716,7 @@
       window.addEventListener('wheel', (e) => {
         if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || Math.abs(e.deltaY) < 4) return;
         if (e.target && e.target.closest && e.target.closest('#mobile-nav-strip')) return;
-        if (document.querySelector('[role="dialog"]:not(.hidden), #preview-modal:not(.hidden), #still-modal:not(.hidden), #char-modal:not(.hidden)')) return;
+        if (document.querySelector('[role="dialog"]:not(.hidden), #preview-modal:not(.hidden), .map-stage-modal-wrap.is-fs-open, #still-modal:not(.hidden), #char-modal:not(.hidden)')) return;
 
         const now = Date.now();
         if (now < wheelLockUntil) return;
@@ -2764,34 +2970,140 @@
           `;
         }
 
-        // 2. Mobile (<768px): Full Selected Episode Card below map
+        // 2. Mobile Fullscreen Map Bottom Dock (compact, explicit thumb sizing)
         if (detailEl) {
           detailEl.innerHTML = `
-            <div class="dp-ep-row ${isNorth ? 'dp-ep-row-north' : ''} rounded-xl overflow-hidden flex flex-col">
-              <a href="${href}" target="_blank" rel="noopener noreferrer" class="relative w-full aspect-video shrink-0 overflow-hidden bg-black group border-b border-[var(--t-brass)]/35">
-                <img src="${ep.thumb}" alt="${loc(ep.title)}" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
-                <span class="font-mono-hud absolute top-2 left-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white">${pt.icon} ${String(ep.num).padStart(2, '0')}/12</span>
-                <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white">${ep.duration}</span>
-              </a>
-              <div class="flex-1 p-4 flex flex-col justify-center gap-2.5 min-w-0">
-                <div class="flex flex-wrap items-center gap-2 font-mono-hud">
-                  <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${isPremiere ? 'bg-amber-600' : isNorth ? 'bg-sky-600' : 'bg-[var(--t-accent)]'} text-white">${chapterPrefix} ${ep.num}</span>
-                  <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusCls}">${statusText}</span>
-                  <span class="rounded border border-[var(--t-brass)]/45 bg-[#070d0e]/80 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[var(--t-brass)]">${pt.icon} ${loc(pt.place)}</span>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2.5">
+                <img src="${ep.thumb}" alt="${loc(ep.title)}" class="rpg-mob-fs-thumb" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 font-mono-hud text-[9px] font-black uppercase">
+                    <span class="rounded px-1.5 py-0.5 ${isPremiere ? 'bg-amber-600' : isNorth ? 'bg-sky-600' : 'bg-[var(--t-accent)]'} text-white">EP.${String(ep.num).padStart(2, '0')}</span>
+                    <span class="rounded px-1.5 py-0.5 ${statusCls}">${statusText}</span>
+                  </div>
+                  <div class="font-gothic text-xs font-black text-[#faf6ec] truncate mt-0.5">${cleanTitle}</div>
+                  <div class="font-mono-hud text-[9px] text-[var(--t-brass)] truncate">${pt.icon} ${loc(pt.place)}</div>
                 </div>
-                <h3 class="font-gothic text-lg font-black text-[#faf6ec] leading-snug">DEATH PLAGUE: ${cleanTitle}</h3>
-                <p class="text-xs text-[#d4e2da] leading-relaxed">${synHtml}</p>
-                ${mobileThreatHtml}
-                <div class="pt-1">
-                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="${ytBtnCls} font-mono-hud w-full inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition">
+              </div>
+              ${(threatMeta && threatChar) ? `
+                <div class="rpg-threat-box">
+                  <button type="button" data-map-char-id="${threatChar.id}" class="shrink-0 cursor-pointer"><img src="${threatChar.img}" alt="${loc(threatChar.name)}" class="rpg-threat-thumb" /></button>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 font-mono-hud text-[9px] font-black uppercase">
+                      <span class="rounded bg-red-600 px-1.5 py-0.5 text-white">${threatBadgeLbl}</span>
+                      <span class="text-[var(--t-brass)] truncate">${loc(threatMeta.heroLabel)}</span>
+                    </div>
+                    <div class="font-gothic text-xs font-black text-white truncate">${loc(threatChar.name)}${subThreatChar ? ` + ${loc(subThreatChar.name)}` : ''}</div>
+                  </div>
+                </div>
+              ` : ''}
+              <a href="${href}" target="_blank" rel="noopener noreferrer" class="${ytBtnCls} font-mono-hud w-full inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[11px] font-bold uppercase tracking-wider transition">
+                ${YT_ICON_SVG}
+                <span>${ytBtnText}</span>
+              </a>
+            </div>
+          `;
+        }
+      }
+
+      function openDpFullscreenMap(epNum) {
+        if (epNum) activeMapEp = epNum;
+        updatePlagueMapCard();
+        const wrap = document.getElementById('dp-map-modal-wrap');
+        const scroller = document.getElementById('dp-map-fs-scroller');
+        if (wrap) wrap.classList.add('is-fs-open');
+        document.body.style.overflow = 'hidden';
+        if (scroller) {
+          const pt = MAP_POINTS.find(p => p.num === activeMapEp) || MAP_POINTS[0];
+          const targetX = Math.max(0, (pt.x / 100) * 860 - (scroller.clientWidth / 2));
+          setTimeout(() => scroller.scrollTo({ left: targetX, behavior: 'smooth' }), 60);
+        }
+      }
+      function closeDpFullscreenMap() {
+        const wrap = document.getElementById('dp-map-modal-wrap');
+        if (wrap) wrap.classList.remove('is-fs-open');
+        document.body.style.overflow = '';
+      }
+
+      function renderDpMobileRpgTrail() {
+        const trailEl = document.getElementById('dp-mobile-rpg-trail');
+        if (!trailEl) return;
+        const chapterPrefix = currentLang === 'pt' ? 'CAP.' : currentLang === 'es' ? 'CAP.' : 'CH.';
+        const threatBadgeLbl = currentLang === 'pt' ? '☠️ DESAFIO' : currentLang === 'es' ? '☠️ PELIGRO' : '☠️ THREAT';
+        const viewMapLbl = currentLang === 'pt' ? '🗺️ MAPA' : currentLang === 'es' ? '🗺️ MAPA' : '🗺️ MAP';
+
+        trailEl.innerHTML = MAP_POINTS.map((pt, i) => {
+          const ep = EPISODES.find(e => e.num === pt.num) || EPISODES[0];
+          const isPremiere = ep.num === 1;
+          const isNorth = ep.arc === 'north';
+          const isLast = i === MAP_POINTS.length - 1;
+          const href = ep.youtubeId ? `https://youtu.be/${ep.youtubeId}` : YT_SUB_URL;
+          const cleanTitle = loc(ep.title).replace(':', ' —');
+          const shortDate = loc(ep.shortDate);
+          const statusText = isPremiere
+            ? (currentLang === 'pt' ? `● NO AR • ${shortDate}` : currentLang === 'es' ? `● EN VIVO • ${shortDate}` : `● LIVE NOW • ${shortDate}`)
+            : (currentLang === 'pt' ? `📅 ${shortDate}` : currentLang === 'es' ? `📅 ${shortDate}` : `📅 ${shortDate}`);
+          const statusCls = isPremiere ? 'bg-emerald-400 text-[#04120c]' : 'border border-amber-400/55 bg-amber-950/90 text-amber-200';
+          const ytBtnText = isPremiere
+            ? (currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗')
+            : (currentLang === 'pt' ? `YOUTUBE • ${shortDate} ↗` : currentLang === 'es' ? `YOUTUBE • ${shortDate} ↗` : `YOUTUBE • ${shortDate} ↗`);
+          const ytBtnCls = isPremiere
+            ? 'bg-[#ff0033] text-white border border-[#ff4d6d]/60'
+            : 'bg-[#ff0033]/20 text-white border border-[#ff0033]/60';
+
+          const tm = MAP_EP_THREATS[ep.num] || null;
+          const tc = tm ? CHARACTERS.find(c => c.id === tm.threatId) : null;
+          const stc = (tm && tm.subThreatId) ? CHARACTERS.find(c => c.id === tm.subThreatId) : null;
+          const badgeTone = isPremiere ? 'is-premiere' : isNorth ? 'is-north' : '';
+          const numStr = String(ep.num).padStart(2, '0');
+
+          return `
+            <div class="rpg-node-item">
+              ${!isLast ? `<div class="rpg-rail-line ${isNorth ? 'is-north' : ''}" aria-hidden="true"></div>` : ''}
+              <button type="button" data-open-fs-ep="${ep.num}" class="rpg-node-badge ${badgeTone}" aria-label="EP. ${numStr}">
+                <span class="rpg-node-badge-icon">${pt.icon}</span>
+                <span class="rpg-node-badge-num">${numStr}</span>
+              </button>
+              <div class="dp-ep-row ${isNorth ? 'dp-ep-row-north' : ''} rounded-xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 font-mono-hud text-[9px] font-black uppercase">
+                  <span class="text-[var(--t-brass)] truncate">${pt.icon} ${loc(pt.place)}</span>
+                  <span class="rounded px-1.5 py-0.5 shrink-0 ${statusCls}">${statusText}</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="shrink-0">
+                    <img src="${ep.thumb}" alt="${loc(ep.title)}" loading="lazy" decoding="async" class="rpg-ep-thumb" />
+                  </a>
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div class="font-mono-hud text-[9px] font-bold text-emerald-200/80 uppercase">${chapterPrefix} ${ep.num} • ${ep.duration}</div>
+                    <h3 class="font-gothic text-sm font-black text-[#faf6ec] leading-snug">${cleanTitle}</h3>
+                  </div>
+                </div>
+                ${(tm && tc) ? `
+                  <div class="rpg-threat-box">
+                    <button type="button" data-map-char-id="${tc.id}" class="shrink-0 cursor-pointer">
+                      <img src="${tc.img}" alt="${loc(tc.name)}" loading="lazy" decoding="async" class="rpg-threat-thumb" />
+                    </button>
+                    <div class="min-w-0 flex-1 space-y-0.5">
+                      <div class="flex items-center gap-1.5 font-mono-hud text-[8px] font-black uppercase">
+                        <span class="rounded bg-red-600 px-1.5 py-0.5 text-white shrink-0">${threatBadgeLbl}</span>
+                        <span class="text-[var(--t-brass)] truncate">${loc(tm.heroLabel)}</span>
+                      </div>
+                      <div class="font-gothic text-xs font-black text-white truncate">${loc(tc.name)}${stc ? ` + ${loc(stc.name)}` : ''}</div>
+                      <div class="text-[10px] text-red-200/85 truncate">${loc(tm.danger)}</div>
+                    </div>
+                  </div>
+                ` : ''}
+                <div class="flex items-center gap-2">
+                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="${ytBtnCls} font-mono-hud flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-[10px] font-bold uppercase tracking-wider">
                     ${YT_ICON_SVG}
                     <span>${ytBtnText}</span>
                   </a>
+                  <button type="button" data-open-fs-ep="${ep.num}" class="hud-btn-steel font-mono-hud shrink-0 rounded-lg px-2.5 py-2 text-[10px] font-bold uppercase cursor-pointer">${viewMapLbl}</button>
                 </div>
               </div>
             </div>
           `;
-        }
+        }).join('');
       }
 
       function renderPlagueMap() {
@@ -2868,8 +3180,9 @@
           }).join('');
         }
 
-        // 4. Sync active highlight & pinned Episode HUD Card
+        // 4. Sync active highlight, pinned Episode HUD Card & Mobile RPG Trail
         updatePlagueMapCard();
+        renderDpMobileRpgTrail();
       }
 
       function selectMapEpisode(num) {
@@ -2928,6 +3241,10 @@
       });
 
       document.addEventListener('click', (e) => {
+        if (e.target.closest('#btn-open-fs-map')) { openDpFullscreenMap(); return; }
+        if (e.target.closest('#btn-close-fs-map')) { closeDpFullscreenMap(); return; }
+        const openFsEp = e.target.closest('[data-open-fs-ep]');
+        if (openFsEp) { openDpFullscreenMap(Number(openFsEp.dataset.openFsEp)); return; }
         const mapCharBtn = e.target.closest('[data-map-char-id]');
         if (mapCharBtn) {
           const c = CHARACTERS.find(ch => ch.id === Number(mapCharBtn.dataset.mapCharId));

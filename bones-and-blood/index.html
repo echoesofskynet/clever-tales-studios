@@ -1099,6 +1099,172 @@
     .bb-char-lords:hover { border-color: #fca5a5; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.88), 0 0 28px rgba(220, 38, 38, 0.38); }
     .bb-char-egypt { border-top-color: #f59e0b; }
     .bb-char-egypt:hover { border-color: #fde047; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.88), 0 0 28px rgba(245, 158, 11, 0.38); }
+
+    /* === MOBILE RPG VERTICAL QUEST TRAIL + FULLSCREEN INTERACTIVE MAP === */
+    @media (max-width: 767px) {
+      .map-desktop-toolbar { display: none !important; }
+      .map-stage-modal-wrap:not(.is-fs-open) { display: none !important; }
+      .map-stage-modal-wrap.is-fs-open {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: flex !important;
+        flex-direction: column;
+        background: rgba(5, 8, 10, 0.98);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .map-fs-scroller {
+        flex: 1;
+        overflow-x: auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        display: flex;
+        align-items: center;
+        padding: 10px 12px;
+      }
+      .map-fs-scroller .dp-map-stage,
+      .map-fs-scroller .bb-map-stage {
+        width: 860px;
+        min-width: 860px;
+        height: 484px;
+        aspect-ratio: auto;
+      }
+      .map-fs-scroller .dp-map-tooltip,
+      .map-fs-scroller .bb-map-tooltip {
+        display: none !important;
+      }
+    }
+    @media (min-width: 768px) {
+      .map-fs-header,
+      .map-fs-bottom-sheet,
+      .map-mobile-banner,
+      .rpg-quest-trail { display: none !important; }
+    }
+    .map-mobile-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      padding: 14px;
+      border: 1.5px solid rgba(212, 170, 98, 0.55);
+      background: #0a1012;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
+    }
+    .map-mobile-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.36;
+      filter: blur(1px) saturate(1.1);
+      pointer-events: none;
+    }
+    .rpg-quest-trail {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 44px;
+    }
+    .rpg-node-item {
+      position: relative;
+    }
+    .rpg-rail-line {
+      position: absolute;
+      left: -27px;
+      top: 34px;
+      bottom: -18px;
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.85), rgba(16, 185, 129, 0.45));
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+    }
+    .rpg-rail-line.is-north {
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.9), rgba(56, 189, 248, 0.45));
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+    .rpg-rail-line.is-bloodlines {
+      background: linear-gradient(180deg, rgba(216, 180, 254, 0.9), rgba(147, 51, 234, 0.45));
+      box-shadow: 0 0 10px rgba(147, 51, 234, 0.45);
+    }
+    .rpg-rail-line.is-anubis {
+      background: linear-gradient(180deg, rgba(253, 224, 71, 0.9), rgba(217, 119, 6, 0.45));
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+    }
+    .rpg-rail-line.is-arthur {
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.9), rgba(220, 38, 38, 0.5));
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.4);
+    }
+    .rpg-node-badge {
+      position: absolute;
+      left: -44px;
+      top: 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 30%, #1c2c29 0%, #091112 100%);
+      border: 2px solid rgba(212, 170, 98, 0.85);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+      z-index: 2;
+      line-height: 1;
+    }
+    .rpg-node-badge.is-north {
+      border-color: rgba(125, 211, 252, 0.9);
+      background: radial-gradient(circle at 35% 30%, #12293a 0%, #07121b 100%);
+    }
+    .rpg-node-badge.is-premiere {
+      border-color: rgba(251, 191, 36, 1);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.45), 0 4px 12px rgba(0, 0, 0, 0.85);
+    }
+    .rpg-node-badge.is-standalone {
+      border-radius: 9px;
+      border-color: rgba(248, 113, 113, 0.85);
+      background: radial-gradient(circle at 35% 30%, #2c1218 0%, #11080c 100%);
+    }
+    .rpg-node-badge-icon { font-size: 13px; }
+    .rpg-node-badge-num { font-size: 8px; font-weight: 900; color: #fef3c7; margin-top: 1px; }
+    .rpg-ep-thumb {
+      width: 108px;
+      height: 62px;
+      min-width: 108px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid rgba(212, 170, 98, 0.4);
+      background: #000;
+    }
+    .rpg-threat-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(65, 14, 18, 0.42);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+    .rpg-threat-thumb {
+      width: 62px;
+      height: 40px;
+      min-width: 62px;
+      border-radius: 5px;
+      object-fit: cover;
+      object-position: 50% 18%;
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      background: #000;
+    }
+    .rpg-mob-fs-thumb {
+      width: 78px;
+      height: 46px;
+      min-width: 78px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(212, 170, 98, 0.45);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1420,59 +1586,87 @@
           <h2 data-i18n="map_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide gothic-title-metal">DARK REALM WORLD MAP</h2>
           <p data-i18n="map_hint" class="text-xs sm:text-sm text-[#e7dcc7]">Hover or click any location icon on the map to pin the episode card &amp; watch directly on YouTube.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold">
+        <div class="map-desktop-toolbar flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold">
           <button type="button" id="btn-map-prev" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer">← <span data-i18n="map_prev">PREV</span></button>
           <button type="button" id="btn-map-tour" class="hud-btn-primary rounded px-4 py-2 uppercase cursor-pointer">▶ <span id="label-map-tour" data-i18n="map_tour">AUTO TOUR</span></button>
           <button type="button" id="btn-map-next" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer"><span data-i18n="map_next">NEXT</span> →</button>
         </div>
       </div>
 
-      <!-- Grand Widescreen Dark Fantasy War-Table -->
-      <div class="hud-frame rounded-xl p-3 sm:p-4 space-y-3.5">
-        <!-- Interactive Realm Division Filter Bar -->
-        <div id="bb-realm-filters" class="flex flex-wrap items-center justify-between gap-2 font-mono-hud px-0.5">
-          <div class="bb-realm-pills-row flex flex-wrap items-center gap-1.5">
-            <button type="button" data-realm-filter="all" class="bb-realm-pill is-active">
-              <span>🗺️</span>
-              <span data-i18n="map_filter_all">ALL REALMS (19)</span>
-            </button>
-            <button type="button" data-realm-filter="arthur" class="bb-realm-pill">
-              <span>👑</span>
-              <span data-i18n="map_filter_arthur">KING ARTHUR SAGA (8)</span>
-            </button>
-            <button type="button" data-realm-filter="bloodlines" class="bb-realm-pill">
-              <span>🐺</span>
-              <span data-i18n="map_filter_bloodlines">BLOODLINES &amp; WITCHES (5)</span>
-            </button>
-            <button type="button" data-realm-filter="anubis" class="bb-realm-pill">
-              <span>🦂</span>
-              <span data-i18n="map_filter_anubis">DESERT OF ANUBIS (2)</span>
-            </button>
-            <button type="button" data-realm-filter="legends" class="bb-realm-pill">
-              <span>🧛</span>
-              <span data-i18n="map_filter_legends">LEGENDS &amp; MOVIE (4)</span>
-            </button>
-          </div>
-          <span class="hidden xl:inline text-[10px] font-bold text-[var(--t-gold)]/85 tracking-widest uppercase" data-i18n="map_conn_note">⚔️ DASHED LINES = CONNECTED SAGAS • SINGLE PINS = STANDALONE</span>
+      <!-- Interactive Realm Division Filter Bar (Always visible on Desktop & Mobile!) -->
+      <div id="bb-realm-filters" class="flex flex-wrap items-center justify-between gap-2 font-mono-hud px-0.5">
+        <div class="bb-realm-pills-row flex flex-wrap items-center gap-1.5">
+          <button type="button" data-realm-filter="all" class="bb-realm-pill is-active">
+            <span>🗺️</span>
+            <span data-i18n="map_filter_all">ALL REALMS (19)</span>
+          </button>
+          <button type="button" data-realm-filter="arthur" class="bb-realm-pill">
+            <span>👑</span>
+            <span data-i18n="map_filter_arthur">KING ARTHUR SAGA (8)</span>
+          </button>
+          <button type="button" data-realm-filter="bloodlines" class="bb-realm-pill">
+            <span>🐺</span>
+            <span data-i18n="map_filter_bloodlines">BLOODLINES &amp; WITCHES (5)</span>
+          </button>
+          <button type="button" data-realm-filter="anubis" class="bb-realm-pill">
+            <span>🦂</span>
+            <span data-i18n="map_filter_anubis">DESERT OF ANUBIS (2)</span>
+          </button>
+          <button type="button" data-realm-filter="legends" class="bb-realm-pill">
+            <span>🧛</span>
+            <span data-i18n="map_filter_legends">LEGENDS &amp; MOVIE (4)</span>
+          </button>
         </div>
-
-        <!-- 16:9 Interactive World Map Stage -->
-        <div id="bb-map-stage" class="bb-map-stage">
-          <img src="./assets/bb_world_map.webp" alt="Chronicles of Bones & Blood Interactive Dark Fantasy World Map" class="bb-map-img" />
-          <div class="bb-map-vignette" aria-hidden="true"></div>
-          <svg id="bb-map-svg" class="bb-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-          <div id="bb-map-regions" class="absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
-          <div id="bb-map-pins" class="absolute inset-0 z-10"></div>
-          <!-- Pinned Top-Left Episode HUD Card (Desktop/Tablet inside open dark ocean quadrant) -->
-          <div id="bb-map-overlay-card" class="hidden md:block"></div>
-        </div>
-
-        <!-- Quick 19-Chronicle Icon Strip -->
-        <div id="bb-map-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[11px] font-bold"></div>
+        <span class="hidden xl:inline text-[10px] font-bold text-[var(--t-gold)]/85 tracking-widest uppercase" data-i18n="map_conn_note">⚔️ DASHED LINES = CONNECTED SAGAS • SINGLE PINS = STANDALONE</span>
       </div>
 
-      <!-- Mobile (<768px) Full Selected Episode Card below map -->
-      <div id="bb-map-detail" class="md:hidden"></div>
+      <!-- Mobile (<768px): Compact Fullscreen Map Launcher Banner -->
+      <div class="map-mobile-banner">
+        <img src="./assets/bb_world_map.webp" alt="" class="map-mobile-banner-bg" aria-hidden="true" />
+        <div class="relative z-10 flex items-center justify-between gap-3">
+          <div class="min-w-0 space-y-0.5">
+            <div data-i18n="map_mob_kicker" class="font-mono-hud text-[10px] font-black uppercase tracking-wider text-[var(--t-gold)]">🗺️ INTERACTIVE DARK REALM MAP</div>
+            <div data-i18n="map_mob_sub" class="text-xs text-amber-100/90 leading-snug">Follow the RPG quest trail below or open the full map in fullscreen.</div>
+          </div>
+          <button type="button" id="btn-open-fs-map" class="hud-btn-primary font-mono-hud shrink-0 rounded-lg px-3.5 py-2.5 text-[11px] font-black uppercase tracking-wider cursor-pointer">
+            <span data-i18n="map_open_fs">⛶ FULL MAP</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grand Widescreen Dark Fantasy War-Table (Desktop inline • Mobile Fullscreen Modal) -->
+      <div id="bb-map-modal-wrap" class="map-stage-modal-wrap hud-frame rounded-xl p-3 sm:p-4 space-y-3.5">
+        <!-- Mobile Fullscreen Modal Top Bar -->
+        <div class="map-fs-header flex items-center justify-between gap-2 px-3 py-2.5 border-b border-amber-500/30 bg-[#100a14]">
+          <div class="min-w-0">
+            <div data-i18n="map_title" class="font-display-gothic text-sm font-black uppercase text-amber-50 truncate">DARK REALM WORLD MAP</div>
+            <div data-i18n="map_swipe_hint" class="font-mono-hud text-[9px] uppercase tracking-wider text-[var(--t-gold)]">← SWIPE MAP TO EXPLORE • TAP ANY PIN →</div>
+          </div>
+          <button type="button" id="btn-close-fs-map" data-i18n="modal_close" class="hud-btn-steel font-mono-hud text-[11px] font-bold px-3 py-1.5 rounded-lg shrink-0 cursor-pointer">✕ CLOSE</button>
+        </div>
+
+        <!-- 16:9 Interactive World Map Stage (Pannable in Mobile Fullscreen) -->
+        <div id="bb-map-fs-scroller" class="map-fs-scroller">
+          <div id="bb-map-stage" class="bb-map-stage">
+            <img src="./assets/bb_world_map.webp" alt="Chronicles of Bones & Blood Interactive Dark Fantasy World Map" class="bb-map-img" />
+            <div class="bb-map-vignette" aria-hidden="true"></div>
+            <svg id="bb-map-svg" class="bb-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="bb-map-regions" class="absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
+            <div id="bb-map-pins" class="absolute inset-0 z-10"></div>
+            <!-- Pinned Top-Left Episode HUD Card (Desktop/Tablet inside open dark ocean quadrant) -->
+            <div id="bb-map-overlay-card" class="hidden md:block"></div>
+          </div>
+        </div>
+
+        <!-- Mobile Fullscreen Modal Bottom Episode + Threat Dock -->
+        <div id="bb-map-detail" class="map-fs-bottom-sheet border-t border-amber-500/35 bg-[#0e0912] p-3"></div>
+
+        <!-- Quick 19-Chronicle Icon Strip (Desktop) -->
+        <div id="bb-map-strip" class="hidden md:flex items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[11px] font-bold"></div>
+      </div>
+
+      <!-- Mobile (<768px): Vertical RPG Quest Trail (Filtered by Realm!) -->
+      <div id="bb-mobile-rpg-trail" class="rpg-quest-trail"></div>
     </section>
 
     <!-- ==================== TAB 4: CHARACTERS & DARK LEGENDS CODEX (14 PORTRAITS) ==================== -->
@@ -2155,6 +2349,10 @@
           map_filter_anubis: 'DESERT OF ANUBIS (2)',
           map_filter_legends: 'LEGENDS & MOVIE (4)',
           map_conn_note: '⚔️ DASHED LINES = CONNECTED SAGAS • SINGLE PINS = STANDALONE',
+          map_mob_kicker: '🗺️ INTERACTIVE DARK REALM MAP',
+          map_mob_sub: 'Follow the RPG quest trail below or open the full map in fullscreen.',
+          map_open_fs: '⛶ FULL MAP',
+          map_swipe_hint: '← SWIPE MAP TO EXPLORE • TAP ANY PIN →',
           pulse_eyebrow: 'SITE VISITORS',
           pulse_visitors: 'SOULS ENTERED',
           poll_question: 'CHOOSE YOUR SIDE IN THE DARK REALM (1 VOTE PER VISITOR)',
@@ -2240,6 +2438,10 @@
           map_filter_anubis: 'DESERTO DE ANÚBIS (2)',
           map_filter_legends: 'LENDAS & FILME (4)',
           map_conn_note: '⚔️ LINHAS TRACEJADAS = SAGAS CONECTADAS • PINOS SOLTOS = INDEPENDENTES',
+          map_mob_kicker: '🗺️ MAPA INTERATIVO DO REINO SOMBRIO',
+          map_mob_sub: 'Siga a trilha RPG abaixo ou abra o mapa completo em tela cheia.',
+          map_open_fs: '⛶ ABRIR MAPA',
+          map_swipe_hint: '← ARRASTE O MAPA • TOQUE EM QUALQUER PINO →',
           pulse_eyebrow: 'VISITANTES DO SITE',
           pulse_visitors: 'ACESSOS GLOBAIS',
           poll_question: 'ESCOLHA SEU LADO NO REINO SOMBRIO (1 VOTO POR PESSOA)',
@@ -2325,6 +2527,10 @@
           map_filter_anubis: 'DESIERTO DE ANUBIS (2)',
           map_filter_legends: 'LEYENDAS Y PELÍCULA (4)',
           map_conn_note: '⚔️ LÍNEAS PUNTEADAS = SAGAS CONECTADAS • PINES SUELTOS = INDEPENDIENTES',
+          map_mob_kicker: '🗺️ MAPA INTERACTIVO DEL REINO OSCURO',
+          map_mob_sub: 'Sigue la ruta RPG abajo o abre el mapa completo en pantalla completa.',
+          map_open_fs: '⛶ ABRIR MAPA',
+          map_swipe_hint: '← DESLIZA EL MAPA • TOCA CUALQUIER PIN →',
           pulse_eyebrow: 'VISITANTES DEL SITIO',
           pulse_visitors: 'ACCESOS GLOBALES',
           poll_question: 'ELIGE TU BANDO EN EL REINO OSCURO (1 VOTO POR PERSONA)',
@@ -2686,34 +2892,133 @@
           `;
         }
 
-        // 2. Mobile (<768px): Full Selected Episode Card below map
+        // 2. Mobile Fullscreen Map Bottom Dock (compact, explicit thumb sizing)
         if (detailEl) {
           detailEl.innerHTML = `
-            <div class="season1-ep-row rounded-xl overflow-hidden flex flex-col">
-              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="relative w-full aspect-video shrink-0 overflow-hidden bg-black group border-b border-amber-500/35">
-                <img src="${ep.thumb}" alt="${esc(ep.title)}" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
-                <span class="font-mono-hud absolute top-2 left-2 rounded bg-black/85 border border-amber-400/40 px-2 py-0.5 text-[11px] font-bold text-amber-100">${pt.icon} ${numStr}/19</span>
-                <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white">${esc(ep.duration)}</span>
-              </a>
-              <div class="p-4 flex flex-col gap-2.5 min-w-0">
-                <div class="flex flex-wrap items-center gap-2 font-mono-hud">
-                  <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${meta.badgeCls}">${esc(locObj(meta.label))}</span>
-                  <span class="rounded bg-emerald-400 text-[#04120c] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider">${liveLabel}</span>
-                  <span class="rounded border border-amber-500/40 bg-black/50 px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--t-gold)]">${pt.icon} ${esc(locObj(pt.place))}</span>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2.5">
+                <img src="${ep.thumb}" alt="${esc(ep.title)}" class="rpg-mob-fs-thumb" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 font-mono-hud text-[9px] font-black uppercase">
+                    <span class="rounded px-1.5 py-0.5 ${meta.badgeCls}">${esc(locObj(meta.label))}</span>
+                    <span class="rounded bg-emerald-400 text-[#04120c] px-1.5 py-0.5">${numStr}/19</span>
+                  </div>
+                  <div class="font-gothic text-xs font-black text-[#fff8eb] truncate mt-0.5">${esc(ep.title)}</div>
+                  <div class="font-mono-hud text-[9px] text-[var(--t-gold)] truncate">${pt.icon} ${esc(locObj(pt.place))}</div>
                 </div>
-                <h3 class="font-gothic text-lg font-black text-[#fff8eb] leading-snug">${esc(ep.title)}</h3>
-                <p class="text-xs text-[#e4d8c3] leading-relaxed">${esc(summaryText)}</p>
-                ${bbMobileThreatHtml}
-                <div class="pt-1">
-                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#ff0033] hover:bg-[#e0002d] text-white border border-[#ff4d6d]/60 font-mono-hud w-full inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition">
+              </div>
+              ${(tMeta && threatChar) ? `
+                <div class="rpg-threat-box">
+                  <button type="button" data-map-char-id="${threatChar.id}" class="shrink-0 cursor-pointer"><img src="${threatChar.img}" alt="${esc(locObj(threatChar.name))}" class="rpg-threat-thumb" /></button>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 font-mono-hud text-[9px] font-black uppercase">
+                      <span class="rounded bg-red-600 px-1.5 py-0.5 text-white">${threatBadgeLbl}</span>
+                      ${heroChar ? `<span class="text-[var(--t-gold)] truncate">${esc(locObj(heroChar.name))}</span>` : ''}
+                    </div>
+                    <div class="font-gothic text-xs font-black text-white truncate">${esc(locObj(threatChar.name))}</div>
+                  </div>
+                </div>
+              ` : ''}
+              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#ff0033] text-white border border-[#ff4d6d]/60 font-mono-hud w-full inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[11px] font-bold uppercase tracking-wider">
+                ${YT_ICON_SVG}
+                <span>${watchBtn}</span>
+              </a>
+            </div>
+          `;
+        }
+      }
+
+      function openBbFullscreenMap(mapIdx) {
+        if (typeof mapIdx === 'number') activeMapIdx = mapIdx;
+        updateWorldMapCard();
+        const wrap = document.getElementById('bb-map-modal-wrap');
+        const scroller = document.getElementById('bb-map-fs-scroller');
+        if (wrap) wrap.classList.add('is-fs-open');
+        document.body.style.overflow = 'hidden';
+        if (scroller) {
+          const pt = WORLD_MAP_POINTS[activeMapIdx] || WORLD_MAP_POINTS[0];
+          const targetX = Math.max(0, (pt.x / 100) * 860 - (scroller.clientWidth / 2));
+          setTimeout(() => scroller.scrollTo({ left: targetX, behavior: 'smooth' }), 60);
+        }
+      }
+      function closeBbFullscreenMap() {
+        const wrap = document.getElementById('bb-map-modal-wrap');
+        if (wrap) wrap.classList.remove('is-fs-open');
+        document.body.style.overflow = '';
+      }
+
+      function renderBbMobileRpgTrail() {
+        const trailEl = document.getElementById('bb-mobile-rpg-trail');
+        if (!trailEl) return;
+        const watchBtn = currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗';
+        const threatBadgeLbl = currentLang === 'pt' ? '☠️ PERIGO' : currentLang === 'es' ? '☠️ PELIGRO' : '☠️ THREAT';
+        const viewMapLbl = currentLang === 'pt' ? '🗺️ MAPA' : currentLang === 'es' ? '🗺️ MAPA' : '🗺️ MAP';
+
+        const visibleItems = WORLD_MAP_POINTS
+          .map((pt, idx) => ({ pt, idx }))
+          .filter(({ pt }) => currentRealmFilter === 'all' || pt.realm === currentRealmFilter);
+
+        trailEl.innerHTML = visibleItems.map(({ pt, idx }, pos) => {
+          const ep = EPISODE_BY_ID[pt.epId];
+          if (!ep) return '';
+          const meta = REALM_META[pt.realm] || REALM_META.arthur;
+          const nextItem = visibleItems[pos + 1];
+          const showRail = Boolean(pt.connected && nextItem && nextItem.pt.connected === pt.connected);
+          const railTone = pt.connected === 'bloodlines' ? 'is-bloodlines' : pt.connected === 'anubis' ? 'is-anubis' : 'is-arthur';
+          const numStr = String(idx + 1).padStart(2, '0');
+          const ytUrl = `https://www.youtube.com/watch?v=${ep.id}`;
+
+          const tm = BB_MAP_THREATS[ep.id] || null;
+          const hc = (tm && tm.heroId) ? CHARACTERS.find(c => c.id === tm.heroId) : null;
+          const tc = tm ? CHARACTERS.find(c => c.id === tm.threatId) : null;
+
+          return `
+            <div class="rpg-node-item">
+              ${showRail ? `<div class="rpg-rail-line ${railTone}" aria-hidden="true"></div>` : ''}
+              <button type="button" data-open-fs-idx="${idx}" class="rpg-node-badge ${pt.connected ? '' : 'is-standalone'}" aria-label="#${numStr}">
+                <span class="rpg-node-badge-icon">${pt.icon}</span>
+                <span class="rpg-node-badge-num">${numStr}</span>
+              </button>
+              <div class="season1-ep-row rounded-xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 font-mono-hud text-[9px] font-black uppercase">
+                  <span class="text-[var(--t-gold)] truncate">${pt.icon} ${esc(locObj(pt.place))}</span>
+                  <span class="rounded px-1.5 py-0.5 shrink-0 ${meta.badgeCls}">${esc(locObj(meta.label))}</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0">
+                    <img src="${ep.thumb}" alt="${esc(ep.title)}" loading="lazy" decoding="async" class="rpg-ep-thumb" />
+                  </a>
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div class="font-mono-hud text-[9px] font-bold text-amber-200/80 uppercase">#${numStr}/19 • ${esc(ep.duration)}</div>
+                    <h3 class="font-gothic text-sm font-black text-[#fff8eb] leading-snug line-clamp-2">${esc(ep.title)}</h3>
+                  </div>
+                </div>
+                ${(tm && tc) ? `
+                  <div class="rpg-threat-box">
+                    <button type="button" data-map-char-id="${tc.id}" class="shrink-0 cursor-pointer">
+                      <img src="${tc.img}" alt="${esc(locObj(tc.name))}" loading="lazy" decoding="async" class="rpg-threat-thumb" />
+                    </button>
+                    <div class="min-w-0 flex-1 space-y-0.5">
+                      <div class="flex items-center gap-1.5 font-mono-hud text-[8px] font-black uppercase">
+                        <span class="rounded bg-red-600 px-1.5 py-0.5 text-white shrink-0">${threatBadgeLbl}</span>
+                        ${hc ? `<span class="text-[var(--t-gold)] truncate">${esc(locObj(hc.name))}</span>` : ''}
+                      </div>
+                      <div class="font-gothic text-xs font-black text-white truncate">${esc(locObj(tc.name))}</div>
+                      <div class="text-[10px] text-red-200/85 truncate">${esc(locObj(tm.danger))}</div>
+                    </div>
+                  </div>
+                ` : ''}
+                <div class="flex items-center gap-2">
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#ff0033] text-white border border-[#ff4d6d]/60 font-mono-hud flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-[10px] font-bold uppercase tracking-wider">
                     ${YT_ICON_SVG}
                     <span>${watchBtn}</span>
                   </a>
+                  <button type="button" data-open-fs-idx="${idx}" class="hud-btn-steel font-mono-hud shrink-0 rounded-lg px-2.5 py-2 text-[10px] font-bold uppercase cursor-pointer">${viewMapLbl}</button>
                 </div>
               </div>
             </div>
           `;
-        }
+        }).join('');
       }
 
       function renderWorldMap() {
@@ -2808,8 +3113,9 @@
           }).join('');
         }
 
-        // 4. Sync active highlight & pinned Episode HUD Card
+        // 4. Sync active highlight, pinned Episode HUD Card & Mobile RPG Trail
         updateWorldMapCard();
+        renderBbMobileRpgTrail();
       }
 
       function selectWorldMapPin(idx) {
@@ -3264,7 +3570,7 @@
       window.addEventListener('wheel', (e) => {
         if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || Math.abs(e.deltaY) < 4) return;
         if (e.target && e.target.closest && e.target.closest('#mobile-nav-strip')) return;
-        if (document.querySelector('[role="dialog"]:not(.hidden), #bb-char-modal:not(.hidden)')) return;
+        if (document.querySelector('[role="dialog"]:not(.hidden), #bb-char-modal:not(.hidden), .map-stage-modal-wrap.is-fs-open')) return;
 
         const now = Date.now();
         if (now < wheelLockUntil) return;
@@ -3315,6 +3621,10 @@
       });
 
       document.addEventListener('click', (e) => {
+        if (e.target.closest('#btn-open-fs-map')) { openBbFullscreenMap(); return; }
+        if (e.target.closest('#btn-close-fs-map')) { closeBbFullscreenMap(); return; }
+        const openFsIdx = e.target.closest('[data-open-fs-idx]');
+        if (openFsIdx) { openBbFullscreenMap(Number(openFsIdx.dataset.openFsIdx)); return; }
         const mapCharBtn = e.target.closest('[data-map-char-id]');
         if (mapCharBtn) {
           const c = CHARACTERS.find(ch => ch.id === Number(mapCharBtn.dataset.mapCharId));

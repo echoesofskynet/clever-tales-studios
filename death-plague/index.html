@@ -1090,6 +1090,9 @@
     @media (max-width: 767px) {
       .map-desktop-toolbar { display: none !important; }
       .map-stage-modal-wrap:not(.is-fs-open) { display: none !important; }
+      body.is-fs-map-open #main-header,
+      body.is-fs-map-open header { display: none !important; }
+      body.is-fs-map-open main.portal-main { z-index: 90 !important; }
       .map-stage-modal-wrap.is-fs-open {
         position: fixed;
         inset: 0;
@@ -1223,6 +1226,7 @@
       border: 1px solid rgba(212, 170, 98, 0.4);
       background: #000;
     }
+    .rpg-threat-meta { display: flex; align-items: center; gap: 6px; font-size: 9px; line-height: 1.2; font-weight: 900; text-transform: uppercase; }
     .rpg-threat-box {
       display: flex;
       align-items: center;
@@ -2977,7 +2981,7 @@
               <div class="flex items-center gap-2.5">
                 <img src="${ep.thumb}" alt="${loc(ep.title)}" class="rpg-mob-fs-thumb" />
                 <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-1.5 font-mono-hud text-[9px] font-black uppercase">
+                  <div class="rpg-threat-meta font-mono-hud">
                     <span class="rounded px-1.5 py-0.5 ${isPremiere ? 'bg-amber-600' : isNorth ? 'bg-sky-600' : 'bg-[var(--t-accent)]'} text-white">EP.${String(ep.num).padStart(2, '0')}</span>
                     <span class="rounded px-1.5 py-0.5 ${statusCls}">${statusText}</span>
                   </div>
@@ -2989,7 +2993,7 @@
                 <div class="rpg-threat-box">
                   <button type="button" data-map-char-id="${threatChar.id}" class="shrink-0 cursor-pointer"><img src="${threatChar.img}" alt="${loc(threatChar.name)}" class="rpg-threat-thumb" /></button>
                   <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-1.5 font-mono-hud text-[9px] font-black uppercase">
+                    <div class="rpg-threat-meta font-mono-hud">
                       <span class="rounded bg-red-600 px-1.5 py-0.5 text-white">${threatBadgeLbl}</span>
                       <span class="text-[var(--t-brass)] truncate">${loc(threatMeta.heroLabel)}</span>
                     </div>
@@ -3012,6 +3016,7 @@
         const wrap = document.getElementById('dp-map-modal-wrap');
         const scroller = document.getElementById('dp-map-fs-scroller');
         if (wrap) wrap.classList.add('is-fs-open');
+        document.body.classList.add('is-fs-map-open');
         document.body.style.overflow = 'hidden';
         if (scroller) {
           const pt = MAP_POINTS.find(p => p.num === activeMapEp) || MAP_POINTS[0];
@@ -3022,6 +3027,7 @@
       function closeDpFullscreenMap() {
         const wrap = document.getElementById('dp-map-modal-wrap');
         if (wrap) wrap.classList.remove('is-fs-open');
+        document.body.classList.remove('is-fs-map-open');
         document.body.style.overflow = '';
       }
 
@@ -3084,7 +3090,7 @@
                       <img src="${tc.img}" alt="${loc(tc.name)}" loading="lazy" decoding="async" class="rpg-threat-thumb" />
                     </button>
                     <div class="min-w-0 flex-1 space-y-0.5">
-                      <div class="flex items-center gap-1.5 font-mono-hud text-[8px] font-black uppercase">
+                      <div class="rpg-threat-meta font-mono-hud">
                         <span class="rounded bg-red-600 px-1.5 py-0.5 text-white shrink-0">${threatBadgeLbl}</span>
                         <span class="text-[var(--t-brass)] truncate">${loc(tm.heroLabel)}</span>
                       </div>

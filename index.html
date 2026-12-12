@@ -86,11 +86,11 @@
     .header-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
+      padding: 10px 20px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand {
@@ -100,6 +100,7 @@
       text-decoration: none;
       color: #fff;
       min-width: 0;
+      justify-self: start;
     }
 
     .brand-emblem {
@@ -139,11 +140,133 @@
       text-overflow: ellipsis;
     }
 
+    /* Compact Live Total Visits Bar Centered in Fixed Header */
+    .header-stats-pill {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 5px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      background:
+        radial-gradient(65% 130% at 88% 50%, rgba(217, 119, 6, 0.18) 0%, transparent 72%),
+        linear-gradient(105deg, rgba(10, 12, 20, 0.96) 0%, rgba(18, 16, 22, 0.95) 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .header-stats-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .header-stats-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      white-space: nowrap;
+    }
+
+    .header-stats-breakdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .header-stats-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .header-stats-mini strong {
+      color: #e2e8f0;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-stats-divider {
+      width: 1px;
+      height: 26px;
+      background: rgba(251, 191, 36, 0.28);
+      flex-shrink: 0;
+    }
+
+    .header-stats-total {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .header-stats-total-num {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 52%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.35));
+    }
+
+    .header-stats-total-cap {
+      margin-top: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+      justify-self: end;
+    }
+
+    @media (max-width: 1120px) {
+      .brand-sub { display: none; }
+    }
+
+    @media (max-width: 820px) {
+      .header-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        row-gap: 8px;
+      }
+      .header-stats-pill {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding: 5px 12px;
+      }
+      .page-shell {
+        padding-top: 104px;
+      }
     }
 
     .lang-dropdown {
@@ -326,14 +449,14 @@
     }
 
     @media (max-width: 640px) {
-      .page-shell { padding-top: 56px; }
+      .page-shell { padding-top: 102px; }
       .posters-grid {
         grid-template-columns: 1fr;
         max-width: 420px;
         margin: 0 auto;
         width: 100%;
       }
-      .header-inner { padding: 10px 12px; gap: 8px; }
+      .header-inner { padding: 8px 12px; gap: 8px; }
       .brand { gap: 8px; }
       .brand-emblem { width: 32px; height: 32px; font-size: 13px; border-radius: 8px; }
       .brand-title { font-size: 12px; letter-spacing: 0.06em; overflow: hidden; text-overflow: ellipsis; }
@@ -620,135 +743,14 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Total Studio Visits Banner below the 3 Universes */
-    .studio-stats-bar {
-      width: 100%;
-      margin-top: 22px;
-      padding: 18px 24px;
-      border-radius: 16px;
-      border: 1px solid rgba(251, 191, 36, 0.34);
-      background:
-        radial-gradient(60% 120% at 85% 50%, rgba(217, 119, 6, 0.14) 0%, transparent 72%),
-        linear-gradient(105deg, rgba(10, 12, 20, 0.96) 0%, rgba(15, 16, 24, 0.94) 55%, rgba(22, 16, 14, 0.94) 100%);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px 24px;
-    }
-
-    .studio-stats-info {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      min-width: 0;
-    }
-
-    .studio-stats-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #fbbf24;
-    }
-
     .studio-stats-live-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 999px;
       background: #10b981;
-      box-shadow: 0 0 10px #10b981;
+      box-shadow: 0 0 8px #10b981;
       animation: pulse 1.6s infinite;
       flex-shrink: 0;
-    }
-
-    .studio-stats-title {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1rem, 1.8vw, 1.28rem);
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      color: #f8fafc;
-      text-transform: uppercase;
-    }
-
-    .studio-stats-breakdown {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: #94a3b8;
-    }
-
-    .studio-stats-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .studio-stats-chip strong {
-      color: #e2e8f0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .studio-stats-total-box {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 10px 20px;
-      border-radius: 12px;
-      border: 1px solid rgba(251, 191, 36, 0.48);
-      background: rgba(5, 7, 12, 0.78);
-      box-shadow: 0 0 26px rgba(217, 119, 6, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-      flex-shrink: 0;
-    }
-
-    .studio-stats-total-num {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: 0.04em;
-      font-variant-numeric: tabular-nums;
-      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 52%, #f59e0b 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.35));
-    }
-
-    .studio-stats-total-caption {
-      margin-top: 3px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #fde68a;
-    }
-
-    @media (max-width: 640px) {
-      .studio-stats-bar {
-        padding: 16px;
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
-      }
-      .studio-stats-eyebrow,
-      .studio-stats-breakdown {
-        justify-content: center;
-      }
-      .studio-stats-total-box {
-        align-items: center;
-      }
     }
 
     /* Footer */
@@ -806,6 +808,26 @@
             <div class="brand-sub" data-i18n="brand_tagline">Where stories of old are reborn in darkness and fire</div>
           </div>
         </a>
+
+        <!-- Compact Live Total Visits Bar Centered in Fixed Header -->
+        <div class="header-stats-pill" aria-label="Total Studio Visits">
+          <div class="header-stats-left">
+            <div class="header-stats-label">
+              <span class="studio-stats-live-dot" aria-hidden="true"></span>
+              <span data-i18n="total_title">TOTAL ACCESSES (3 UNIVERSES)</span>
+            </div>
+            <div class="header-stats-breakdown">
+              <span class="header-stats-mini" title="Echoes of Skynet"><span style="width:6px;height:6px;border-radius:999px;background:#ef233c;display:inline-block;"></span><strong id="sum-skynet">—</strong></span>
+              <span class="header-stats-mini" title="Chronicles of Bones &amp; Blood"><span style="width:6px;height:6px;border-radius:999px;background:#d97706;display:inline-block;"></span><strong id="sum-bones">—</strong></span>
+              <span class="header-stats-mini" title="Death Plague Chronicles"><span style="width:6px;height:6px;border-radius:999px;background:#10b981;display:inline-block;"></span><strong id="sum-plague">—</strong></span>
+            </div>
+          </div>
+          <div class="header-stats-divider" aria-hidden="true"></div>
+          <div class="header-stats-total">
+            <div class="header-stats-total-num" id="visits-total">—</div>
+            <div class="header-stats-total-cap" data-i18n="total_caption">TOTAL</div>
+          </div>
+        </div>
 
         <div class="header-actions">
           <div class="lang-dropdown" id="lang-switcher">
@@ -979,26 +1001,6 @@
           </div>
         </a>
       </section>
-
-      <!-- Live Total Visits Across All 3 Universes -->
-      <section class="studio-stats-bar" aria-label="Total Studio Visits">
-        <div class="studio-stats-info">
-          <div class="studio-stats-eyebrow">
-            <span class="studio-stats-live-dot" aria-hidden="true"></span>
-            <span data-i18n="total_eyebrow">// LIVE STUDIO TELEMETRY</span>
-          </div>
-          <div class="studio-stats-title" data-i18n="total_title">TOTAL ACCESSES ACROSS ALL 3 UNIVERSES</div>
-          <div class="studio-stats-breakdown">
-            <span class="studio-stats-chip"><span style="width:7px;height:7px;border-radius:999px;background:#ef233c;display:inline-block;"></span>Echoes of Skynet: <strong id="sum-skynet">—</strong></span>
-            <span class="studio-stats-chip"><span style="width:7px;height:7px;border-radius:999px;background:#d97706;display:inline-block;"></span>Bones &amp; Blood: <strong id="sum-bones">—</strong></span>
-            <span class="studio-stats-chip"><span style="width:7px;height:7px;border-radius:999px;background:#10b981;display:inline-block;"></span>Death Plague: <strong id="sum-plague">—</strong></span>
-          </div>
-        </div>
-        <div class="studio-stats-total-box">
-          <div class="studio-stats-total-num" id="visits-total">—</div>
-          <div class="studio-stats-total-caption" data-i18n="total_caption">TOTAL VISITS</div>
-        </div>
-      </section>
     </main>
 
     <!-- Studio Footer -->
@@ -1041,8 +1043,7 @@
           card3_desc: 'Friedrich the Last Plague Doctor, Rufus, Mara & Snow — 12 scheduled chapters (Dec 11 – Feb 2), interactive 14th-century Map & Bestiary Codex.',
           card3_cta: 'ENTER UNIVERSE',
           visits_label: 'VISITS',
-          total_eyebrow: '// LIVE STUDIO TELEMETRY',
-          total_title: 'TOTAL ACCESSES ACROSS ALL 3 UNIVERSES',
+          total_title: '3 UNIVERSES • LIVE',
           total_caption: 'TOTAL VISITS',
           footer_quote: '"Where stories of old are reborn in darkness and fire"'
         },
@@ -1067,9 +1068,8 @@
           card3_desc: 'Friedrich o Último Médico da Praga, Rufus, Mara e Snow — 12 capítulos agendados (11 dez – 2 fev), Mapa Interativo e Códice.',
           card3_cta: 'ENTRAR NO UNIVERSO',
           visits_label: 'ACESSOS',
-          total_eyebrow: '// TELEMETRIA AO VIVO DO ESTÚDIO',
-          total_title: 'TOTAL DE ACESSOS NOS 3 UNIVERSOS',
-          total_caption: 'TOTAL DE ACESSOS',
+          total_title: '3 UNIVERSOS • AO VIVO',
+          total_caption: 'TOTAL',
           footer_quote: '"Onde histórias antigas renascem nas trevas e no fogo"'
         },
         es: {
@@ -1093,9 +1093,8 @@
           card3_desc: 'Friedrich el Último Médico de la Peste, Rufus, Mara y Snow — 12 capítulos programados (11 dic – 2 feb), Mapa Interactivo y Códice.',
           card3_cta: 'ENTRAR AL UNIVERSO',
           visits_label: 'VISITAS',
-          total_eyebrow: '// TELEMETRÍA EN VIVO DEL ESTUDIO',
-          total_title: 'TOTAL DE ACCESOS EN LOS 3 UNIVERSOS',
-          total_caption: 'TOTAL DE VISITAS',
+          total_title: '3 UNIVERSOS • EN VIVO',
+          total_caption: 'TOTAL',
           footer_quote: '"Donde las historias antiguas renacen en oscuridad y fuego"'
         }
       };

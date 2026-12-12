@@ -579,6 +579,178 @@
       color: #050609;
     }
 
+    /* Per-Universe Visit Counter Strip inside Poster Card */
+    .poster-visits {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: rgba(5, 7, 12, 0.72);
+      border: 1px solid rgba(var(--card-accent-rgb), 0.28);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .poster-visits-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .poster-visits-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--card-accent);
+      box-shadow: 0 0 8px rgba(var(--card-accent-rgb), 0.85);
+      flex-shrink: 0;
+    }
+
+    .poster-visits-num {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Total Studio Visits Banner below the 3 Universes */
+    .studio-stats-bar {
+      width: 100%;
+      margin-top: 22px;
+      padding: 18px 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      background:
+        radial-gradient(60% 120% at 85% 50%, rgba(217, 119, 6, 0.14) 0%, transparent 72%),
+        linear-gradient(105deg, rgba(10, 12, 20, 0.96) 0%, rgba(15, 16, 24, 0.94) 55%, rgba(22, 16, 14, 0.94) 100%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+    }
+
+    .studio-stats-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .studio-stats-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fbbf24;
+    }
+
+    .studio-stats-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 1.6s infinite;
+      flex-shrink: 0;
+    }
+
+    .studio-stats-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 1.8vw, 1.28rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+
+    .studio-stats-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .studio-stats-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .studio-stats-chip strong {
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .studio-stats-total-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      background: rgba(5, 7, 12, 0.78);
+      box-shadow: 0 0 26px rgba(217, 119, 6, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      flex-shrink: 0;
+    }
+
+    .studio-stats-total-num {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 52%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.35));
+    }
+
+    .studio-stats-total-caption {
+      margin-top: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+
+    @media (max-width: 640px) {
+      .studio-stats-bar {
+        padding: 16px;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .studio-stats-eyebrow,
+      .studio-stats-breakdown {
+        justify-content: center;
+      }
+      .studio-stats-total-box {
+        align-items: center;
+      }
+    }
+
     /* Footer */
     .studio-footer {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -704,9 +876,15 @@
               <h2 class="poster-name">ECHOES OF SKYNET</h2>
               <p class="poster-desc" data-i18n="card1_desc">Our original sci-fi universe — Season 1 episodes, Skynet POV Lore, Music Clips, Behind the Scenes &amp; interactive T-800 Quiz.</p>
             </div>
-            <div class="poster-cta">
-              <span data-i18n="card1_cta">ENTER UNIVERSE</span>
-              <span class="cta-arrow" aria-hidden="true">→</span>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="poster-visits">
+                <span class="poster-visits-label"><span class="poster-visits-dot" aria-hidden="true"></span><span data-i18n="visits_label">VISITS</span></span>
+                <span class="poster-visits-num" id="visits-skynet">—</span>
+              </div>
+              <div class="poster-cta">
+                <span data-i18n="card1_cta">ENTER UNIVERSE</span>
+                <span class="cta-arrow" aria-hidden="true">→</span>
+              </div>
             </div>
           </div>
         </a>
@@ -743,9 +921,15 @@
               <h2 class="poster-name">CHRONICLES OF BONES &amp; BLOOD</h2>
               <p class="poster-desc" data-i18n="card2_desc">King Arthur, Bone Collector, Dracula, Little Red &amp; the Bloodlines — all 19 dark fantasy films reborn in blood and fire.</p>
             </div>
-            <div class="poster-cta">
-              <span data-i18n="card2_cta">ENTER UNIVERSE</span>
-              <span class="cta-arrow" aria-hidden="true">→</span>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="poster-visits">
+                <span class="poster-visits-label"><span class="poster-visits-dot" aria-hidden="true"></span><span data-i18n="visits_label">VISITS</span></span>
+                <span class="poster-visits-num" id="visits-bones">—</span>
+              </div>
+              <div class="poster-cta">
+                <span data-i18n="card2_cta">ENTER UNIVERSE</span>
+                <span class="cta-arrow" aria-hidden="true">→</span>
+              </div>
             </div>
           </div>
         </a>
@@ -782,12 +966,38 @@
               <h2 class="poster-name">DEATH PLAGUE CHRONICLES</h2>
               <p class="poster-desc" data-i18n="card3_desc">Friedrich the Last Plague Doctor, Rufus, Mara &amp; Snow — interactive 14th-century Plague Map, Season 1 chapters &amp; 14-entry Cast &amp; Bestiary Codex.</p>
             </div>
-            <div class="poster-cta">
-              <span data-i18n="card3_cta">ENTER UNIVERSE</span>
-              <span class="cta-arrow" aria-hidden="true">→</span>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="poster-visits">
+                <span class="poster-visits-label"><span class="poster-visits-dot" aria-hidden="true"></span><span data-i18n="visits_label">VISITS</span></span>
+                <span class="poster-visits-num" id="visits-plague">—</span>
+              </div>
+              <div class="poster-cta">
+                <span data-i18n="card3_cta">ENTER UNIVERSE</span>
+                <span class="cta-arrow" aria-hidden="true">→</span>
+              </div>
             </div>
           </div>
         </a>
+      </section>
+
+      <!-- Live Total Visits Across All 3 Universes -->
+      <section class="studio-stats-bar" aria-label="Total Studio Visits">
+        <div class="studio-stats-info">
+          <div class="studio-stats-eyebrow">
+            <span class="studio-stats-live-dot" aria-hidden="true"></span>
+            <span data-i18n="total_eyebrow">// LIVE STUDIO TELEMETRY</span>
+          </div>
+          <div class="studio-stats-title" data-i18n="total_title">TOTAL ACCESSES ACROSS ALL 3 UNIVERSES</div>
+          <div class="studio-stats-breakdown">
+            <span class="studio-stats-chip"><span style="width:7px;height:7px;border-radius:999px;background:#ef233c;display:inline-block;"></span>Echoes of Skynet: <strong id="sum-skynet">—</strong></span>
+            <span class="studio-stats-chip"><span style="width:7px;height:7px;border-radius:999px;background:#d97706;display:inline-block;"></span>Bones &amp; Blood: <strong id="sum-bones">—</strong></span>
+            <span class="studio-stats-chip"><span style="width:7px;height:7px;border-radius:999px;background:#10b981;display:inline-block;"></span>Death Plague: <strong id="sum-plague">—</strong></span>
+          </div>
+        </div>
+        <div class="studio-stats-total-box">
+          <div class="studio-stats-total-num" id="visits-total">—</div>
+          <div class="studio-stats-total-caption" data-i18n="total_caption">TOTAL VISITS</div>
+        </div>
       </section>
     </main>
 
@@ -830,6 +1040,10 @@
           card3_genre: 'MEDIEVAL HORROR • DEC 11 – FEB 2 • MAP',
           card3_desc: 'Friedrich the Last Plague Doctor, Rufus, Mara & Snow — 12 scheduled chapters (Dec 11 – Feb 2), interactive 14th-century Map & Bestiary Codex.',
           card3_cta: 'ENTER UNIVERSE',
+          visits_label: 'VISITS',
+          total_eyebrow: '// LIVE STUDIO TELEMETRY',
+          total_title: 'TOTAL ACCESSES ACROSS ALL 3 UNIVERSES',
+          total_caption: 'TOTAL VISITS',
           footer_quote: '"Where stories of old are reborn in darkness and fire"'
         },
         pt: {
@@ -852,6 +1066,10 @@
           card3_genre: 'TERROR MEDIEVAL • 11 DEZ – 2 FEV • MAPA',
           card3_desc: 'Friedrich o Último Médico da Praga, Rufus, Mara e Snow — 12 capítulos agendados (11 dez – 2 fev), Mapa Interativo e Códice.',
           card3_cta: 'ENTRAR NO UNIVERSO',
+          visits_label: 'ACESSOS',
+          total_eyebrow: '// TELEMETRIA AO VIVO DO ESTÚDIO',
+          total_title: 'TOTAL DE ACESSOS NOS 3 UNIVERSOS',
+          total_caption: 'TOTAL DE ACESSOS',
           footer_quote: '"Onde histórias antigas renascem nas trevas e no fogo"'
         },
         es: {
@@ -874,12 +1092,23 @@
           card3_genre: 'TERROR MEDIEVAL • 11 DIC – 2 FEB • MAPA',
           card3_desc: 'Friedrich el Último Médico de la Peste, Rufus, Mara y Snow — 12 capítulos programados (11 dic – 2 feb), Mapa Interactivo y Códice.',
           card3_cta: 'ENTRAR AL UNIVERSO',
+          visits_label: 'VISITAS',
+          total_eyebrow: '// TELEMETRÍA EN VIVO DEL ESTUDIO',
+          total_title: 'TOTAL DE ACCESOS EN LOS 3 UNIVERSOS',
+          total_caption: 'TOTAL DE VISITAS',
           footer_quote: '"Donde las historias antiguas renacen en oscuridad y fuego"'
         }
       };
 
       const STORAGE_KEY = 'cts_lang';
       const ECHOES_LANG_KEY = 'echoes_of_skynet_lang_v1';
+      const VISITS_CACHE_KEY = 'cts_hub_visits_cache_v1';
+      const UNIVERSE_COUNTERS = {
+        skynet: 'echoesofskynet-portal-v1',
+        bones: 'clever-tales-bones-blood-v1',
+        plague: 'clever-tales-death-plague-v1'
+      };
+      const visitCounts = { skynet: null, bones: null, plague: null };
       let currentLang = 'en';
 
       try {
@@ -891,6 +1120,79 @@
           else if (code.startsWith('es')) currentLang = 'es';
         }
       } catch {}
+
+      function formatCount(val) {
+        if (typeof val !== 'number' || !Number.isFinite(val)) return '—';
+        const locale = currentLang === 'pt' ? 'pt-BR' : currentLang === 'es' ? 'es-ES' : 'en-US';
+        return Math.max(0, Math.floor(val)).toLocaleString(locale);
+      }
+
+      function renderVisitCounters() {
+        const s = visitCounts.skynet;
+        const b = visitCounts.bones;
+        const p = visitCounts.plague;
+        const setTxt = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = formatCount(val);
+        };
+        setTxt('visits-skynet', s);
+        setTxt('visits-bones', b);
+        setTxt('visits-plague', p);
+        setTxt('sum-skynet', s);
+        setTxt('sum-bones', b);
+        setTxt('sum-plague', p);
+
+        const hasAny = [s, b, p].some((v) => typeof v === 'number' && Number.isFinite(v));
+        const total = hasAny ? (Number(s) || 0) + (Number(b) || 0) + (Number(p) || 0) : null;
+        setTxt('visits-total', total);
+      }
+
+      function loadCachedVisits() {
+        try {
+          const raw = localStorage.getItem(VISITS_CACHE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (typeof parsed.skynet === 'number') visitCounts.skynet = parsed.skynet;
+            if (typeof parsed.bones === 'number') visitCounts.bones = parsed.bones;
+            if (typeof parsed.plague === 'number') visitCounts.plague = parsed.plague;
+          }
+        } catch {}
+      }
+
+      function saveCachedVisits() {
+        try {
+          localStorage.setItem(VISITS_CACHE_KEY, JSON.stringify(visitCounts));
+        } catch {}
+      }
+
+      async function fetchAbacusVisits(namespace) {
+        try {
+          const res = await fetch(`https://abacus.jasoncameron.dev/get/${namespace}/visits`, {
+            mode: 'cors',
+            cache: 'no-store'
+          });
+          if (res.status === 404) return 0;
+          if (!res.ok) return null;
+          const data = await res.json();
+          return typeof data.value === 'number' ? Math.max(0, data.value) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      async function syncUniverseVisits() {
+        const [s, b, p] = await Promise.all([
+          fetchAbacusVisits(UNIVERSE_COUNTERS.skynet),
+          fetchAbacusVisits(UNIVERSE_COUNTERS.bones),
+          fetchAbacusVisits(UNIVERSE_COUNTERS.plague)
+        ]);
+        if (s !== null) visitCounts.skynet = s;
+        if (b !== null) visitCounts.bones = b;
+        if (p !== null) visitCounts.plague = p;
+        saveCachedVisits();
+        renderVisitCounters();
+      }
 
       const langSwitcher = document.getElementById('lang-switcher');
       const langTrigger = document.getElementById('lang-trigger');
@@ -921,6 +1223,7 @@
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-selected', String(active));
         });
+        renderVisitCounters();
         setLangMenuOpen(false);
       }
 
@@ -965,7 +1268,13 @@
         });
       });
 
+      loadCachedVisits();
       applyLang(currentLang);
+      syncUniverseVisits();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') syncUniverseVisits();
+      });
     })();
   </script>
 </body>
